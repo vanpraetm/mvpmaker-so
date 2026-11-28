@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [{ source: "/elveda", destination: "/elveda/index.html" }];
+  },
 };
 
 export default nextConfig;
