@@ -24,9 +24,11 @@ Niets.
 - Beeldmerk uit de fototegels gehaald en vervangen door de bol, zodat het merk alleen nog staat waar Elveda zichzelf toont (`d293f26`)
 - Beeldmerk op de linkkaart in de WhatsApp-weergave, op 84×50 in plaats van de 52×32 die klaarstond (`c58d557`)
 - Illustraties gesynchroniseerd met de tekeningen uit het prototype (`ad35935`)
+- Elke fototegel toont nu hetzelfde teken, drie gevulde stippen: de wisselende vormen maakten het raster te druk (`fdf2f83`)
 
 ### Verwijderd
 - De krijtmachinerie `CRAYON`, `WOB`, `CRP` en `ILLD`: niets gebruikte ze nog (`b394899`)
+- `SHAPES` en `SHAPEOF`, de vier wisselende vormen per foto: vervangen door één teken (`fdf2f83`)
 
 ### Beveiliging
 - `/elveda` en alles eronder op `noindex, nofollow`, zodat het prototype niet in zoekmachines komt (`06e583e`)
