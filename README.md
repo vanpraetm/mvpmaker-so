@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# mvpmaker.so
 
-## Getting Started
+De persoonlijke site van Michiel Van Praet, plus de pagina's die daarnaast
+meeliften: voorstellen voor klanten en prototypes achter een code.
 
-First, run the development server:
+Live op https://www.mvpmaker.so
+
+## Wat erop staat
+
+| Route | Wat het is |
+|---|---|
+| `/` | Portfolio: wie ik ben, wat ik bouw, en een formulier om een bron op te vragen |
+| `/proposals/Borro1_26` | Voorstelpagina voor Borro, met drie tracks |
+| `/elveda` | Prototype van Elveda, achter een slot van vier cijfers |
+
+## Hoe het werkt
+
+De site is een Next.js-app met de App Router. Twee dingen wijken af van een
+gewone pagina:
+
+**`/elveda` is geen React-pagina.** Het is één statisch HTML-bestand,
+`public/elveda/index.html`, met alle CSS en JavaScript inline en zonder
+build-stap. `next.config.ts` zet een rewrite van `/elveda` naar dat bestand en
+stuurt `X-Robots-Tag: noindex, nofollow` mee, zodat het prototype niet in
+zoekmachines komt. Bewerken doe je rechtstreeks in dat bestand; een refresh
+volstaat.
+
+**Het slot is een API-route, geen echte beveiliging.** De bezoeker typt vier
+cijfers, `POST /api/elveda-unlock` vergelijkt die met `ELVEDA_PIN` en antwoordt
+`{ok:true}` of `{ok:false}`. De pagina onthoudt een geslaagde poging in
+`sessionStorage`. Het houdt voorbijgangers tegen, meer niet: de inhoud van de
+pagina staat gewoon in de HTML.
+
+Het formulier op de homepage stuurt via `POST /api/resources-signup` een mail
+met Resend naar mijn eigen adres. Geen database, geen opslag.
+
+## Stack
+
+Next.js 16 · React 19 · TypeScript · Tailwind 4 · Resend · gehost op Vercel
+
+## Aan de slag
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Daarna http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Voor `/elveda` heb je lokaal een pincode nodig. Zet in `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+ELVEDA_PIN=<vier cijfers naar keuze>
+```
 
-## Learn More
+Zonder die regel keurt de route elke code af, ook de juiste. Dit is een
+wegwerpcode voor je eigen machine; de echte staat in Vercel onder Production.
 
-To learn more about Next.js, take a look at the following resources:
+Voor het formulier op de homepage heb je `RESEND_API_KEY` nodig.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Commando's
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| | |
+|---|---|
+| `npm run dev` | Dev-server op poort 3000 |
+| `npm run build` | Productiebuild |
+| `npm start` | Productiebuild draaien |
+| `npm run lint` | ESLint |
 
-## Deploy on Vercel
+## Deployen
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Het Vercel-project is gekoppeld aan GitHub. Een push naar `main` deployt binnen
+ongeveer twintig seconden naar productie. `vercel --prod` is alleen een
+noodknop.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Let op: `vercel ls` toont alleen deploys die via de CLI gingen, niet die van
+`vercel[bot]`. Wil je weten of een push gedeployd is, kijk dan aan de
+GitHub-kant:
+
+```bash
+gh api /repos/vanpraetm/mvpmaker-so/deployments
+```
+
+## Mappen
+
+```
+src/app/
+  page.tsx                      portfolio
+  layout.tsx                    metadata, fonts
+  proposals/Borro1_26/page.tsx  voorstelpagina
+  api/elveda-unlock/route.ts    pincode van /elveda
+  api/resources-signup/route.ts formulier van de homepage
+public/
+  elveda/index.html             het hele Elveda-prototype
+  elveda/elveda-video.mp4       video in de Video-tab
+  proposals/borro1/             beelden van de Borro-pagina
+```

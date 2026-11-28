@@ -1,0 +1,78 @@
+# CLAUDE.md — mvpmaker.so
+
+Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
+`~/CLAUDE.md`; wat hier staat gaat over deze code.
+
+## Harde regels
+
+- **`public/elveda/index.html` is één bestand zonder build-stap.** Alle CSS en
+  JavaScript staan inline, vanilla, geen framework en geen externe libraries.
+  Hou dat zo. Geen imports toevoegen, geen bundler erbij halen.
+- **Bewerk dat bestand gericht.** Het is ruim 1800 regels en er werken soms
+  meerdere sessies tegelijk in. Lees het opnieuw van schijf vlak voor je iets
+  wijzigt en schrijf het nooit in één keer helemaal weg.
+- **Tekenconstanten staan boven `var PHOTOS=`.** `PHOTOS` bouwt zijn
+  achtergronden op bij het laden. Staat een constante eronder, dan krijgt elke
+  fototegel `d="undefined"`. Verplaats ze niet.
+- **Het beeldmerk hoort alleen waar Elveda zichzelf toont**: welkomscherm,
+  deelkaart en de linkkaart in WhatsApp, alle drie via `LOGOP`. Niet als
+  illustratie tussen de foto's.
+- **Geen pincodes, sleutels of mailadressen in de code of in deze documenten.**
+  `ELVEDA_PIN` en `RESEND_API_KEY` leven in Vercel en in `.env.local`.
+- **`/elveda` blijft op `noindex`.** De headers staan in `next.config.ts`.
+- **Elke wijziging krijgt een regel in `CHANGELOG.md`.** Raakt ze de opzet, de
+  routes, de env vars of deze regels, werk dan ook `README.md` en dit bestand
+  bij in dezelfde commit.
+
+## Waar wat zit
+
+| | |
+|---|---|
+| Portfolio | `src/app/page.tsx` |
+| Borro-voorstel | `src/app/proposals/Borro1_26/page.tsx` |
+| Elveda-prototype | `public/elveda/index.html` |
+| Pincode van Elveda | `src/app/api/elveda-unlock/route.ts` |
+| Formulier homepage | `src/app/api/resources-signup/route.ts` |
+| Rewrite en noindex | `next.config.ts` |
+
+## Elveda: hoe de pagina in elkaar zit
+
+Een lifecycle-document met een tabstrip, klasse-prefix `lc-`. De tabs zijn
+Verhaal, Probleem, JTBD, Onderzoek, Interview, Prototype, Video, Sessie en
+Resultaten. `show(k)` toont `#lc-<k>` en bewaart de keuze onder de sleutel in
+`KEY`; Verhaal is de standaardtab.
+
+De Prototype-tab draait een klikbare prototype-engine met drie persona's:
+Familielid (`fam`), Beslisser (`dec`) en Ondernemer (`fd`). Er is maar één
+instantie: `#app` met daarin `#screen`. `setApp(a)` wisselt van persona,
+`renderStep()` tekent de huidige stap, en de `TRY`-map springt naar een
+specifieke staat (`intro`, `upload`, `vote`, `create`, `export`, …).
+
+De Verhaal-tab leent datzelfde `#app`-element: het verhuist met `appendChild`
+naar de actieve slide en gaat terug naar `#ptFrame` zodra de Prototype-tab
+opent. Niet kopiëren, niet herschrijven — het is dezelfde node.
+
+Vinkjes en ingevulde velden blijven in `localStorage` van de browser. Er is
+geen database en niets wordt gedeeld tussen mensen.
+
+## Commando's
+
+```bash
+npm run dev     # poort 3000
+npm run build
+npm run lint
+npx tsc --noEmit
+```
+
+## Deployen
+
+Push naar `main` deployt vanzelf naar productie. `vercel ls` verbergt de
+deploys van `vercel[bot]`, dus controleer via
+`gh api /repos/vanpraetm/mvpmaker-so/deployments`, en vergelijk daarna de live
+HTML met `git show <sha>:<pad>` in plaats van af te gaan op de build-status.
+
+## Stijl
+
+Nederlands in commits, documentatie en alle tekst op de pagina's. Korte zinnen,
+geen inspiratietaal. De volledige schrijfregels staan in `~/CLAUDE.md` onder
+"Writing Voice".
