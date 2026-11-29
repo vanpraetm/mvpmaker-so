@@ -14,8 +14,9 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 - **Tekenconstanten staan boven `var PHOTOS=`.** `PHOTOS` bouwt zijn
   achtergronden op bij het laden. Staat een constante eronder, dan krijgt elke
   fototegel `d="undefined"`. Verplaats ze niet.
-- **Het beeldmerk hoort alleen waar Elveda zichzelf toont**: welkomscherm,
-  deelkaart en de linkkaart in WhatsApp, alle drie via `LOGOP`. Niet als
+- **Het beeldmerk hoort alleen waar Elveda zichzelf toont**: welkomscherm
+  (`ART[0]`, maat via `.wel-mark`), deelkaart en de linkkaart in WhatsApp,
+  alle drie via `LOGOP`. Niet als
   illustratie tussen de foto's.
 - **Geen pincodes, sleutels of mailadressen in de code of in deze documenten.**
   `ELVEDA_PIN` en `RESEND_API_KEY` leven in Vercel en in `.env.local`.
@@ -38,9 +39,28 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 ## Elveda: hoe de pagina in elkaar zit
 
 Een lifecycle-document met een tabstrip, klasse-prefix `lc-`. De tabs zijn
-Verhaal, Probleem, JTBD, Onderzoek, Interview, Prototype, Video, Sessie en
-Resultaten. `show(k)` toont `#lc-<k>` en bewaart de keuze onder de sleutel in
-`KEY`; Verhaal is de standaardtab.
+Verhaal, Probleem, JTBD, Onderzoek, Prototype, Sessie en Resultaten. `show(k)`
+toont `#lc-<k>` en bewaart de keuze onder de sleutel in `KEY`; Verhaal is de
+standaardtab.
+
+De Sessie-tab is de volledige gespreksleidraad en het invulformulier in een:
+Regels, 1 Onderneming, 2 Vandaag, 3 Discovery (vier sub-blokken `.jb-g.sub`),
+4 Card sorting, 5 Prijs per uitvaart, 6 Afronden. De vinkjes van de vragen
+staan in `localStorage` onder `GK`, geïndexeerd op de volgorde van
+`.guide tr[data-q]` in het document. Verander je die volgorde, verhoog dan `GK`,
+anders staan de vinkjes van bestaande gebruikers bij de verkeerde vraag.
+
+De kaarten van de card sorting komen uit `FEATURES`: `[id, naam, publiek,
+voordeel]`. Het voordeel is de regel die de ondernemer leest, dus elke nieuwe
+kaart krijgt er een.
+
+Bij elke kaart hoort een miniatuur in `MN`, op id. `MN` is een tekenconstante
+en staat dus boven `PHOTOS`, niet bij `FEATURES`. Het is het schermpje waar de
+feature over gaat, geen icoon: wit vlak, hairline `#e3e2e0`, tegels `#eceae6`,
+tekst als balkjes `#d6d4d0`, en hoogstens een accent `#1f6fbf` per tekening.
+Teken op een viewBox van 100 x 62. De miniatuur staat alleen in de stapel; in
+de kolommen is de keuze gemaakt en is de kaart weer een label (`.board .card
+.mn{display:none}`).
 
 De Prototype-tab draait een klikbare prototype-engine met drie persona's:
 Familielid (`fam`), Beslisser (`dec`) en Ondernemer (`fd`). Er is maar één

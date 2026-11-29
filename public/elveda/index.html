@@ -32,6 +32,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Groepen en rijen */
 .jb-g{margin:22px 0 0}
+.jb-g.sub{margin-left:18px;border-left:1px solid var(--line);padding-left:14px}
+.jb-g.sub .jb-h h3{font-size:14px;font-weight:500}
 .jb-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .jb-h h3{margin:0;font-size:15px;font-weight:600}
 .jb-h span{font-size:13px;color:var(--ink2)}
@@ -561,9 +563,8 @@ a.src-a:hover{text-decoration-color:currentColor}
 .logo{width:100%;height:100%;display:block}
 .wm{width:36px;height:22px;color:var(--a-ink);flex:none}
 .wmt{font-size:20px;margin-left:-10px;white-space:nowrap}
-.wel-ic .logo{width:38px;height:24px;color:#fff}
 .wa-card .im{background:var(--a-soft)!important;color:var(--a-ink)}
-.wa-card .im .logo{width:84px;height:50px}
+.wa-card .im .logo{width:67px;height:40px}
 .ph,.slide:not(.title),.ed-th .pv:not(.txt),.ed-slide .cv:not(.txt),.aula-s .cv:not(.txt){color:var(--a-ink)!important;text-shadow:none!important}
 .slide:not(.title) .cap,.ed-slide .cv .cap,.aula-s .cv .cap{text-shadow:none;color:var(--a-ink)}
 .ph{box-shadow:inset 0 0 0 1px var(--a-line)}
@@ -574,7 +575,7 @@ a.src-a:hover{text-decoration-color:currentColor}
 .ed-th .pv:not(.txt),.ed-slide .cv:not(.txt),.pk-c,.pk-s,.wel-th,.in-grid i,.in-covers i,.col3 i,.ms-cv,.sh-cv,.det-hero{box-shadow:inset 0 0 0 1px var(--a-line)}
 .wel-th b{background:var(--a-card);color:var(--a-ink2);box-shadow:inset 0 0 0 1px var(--a-line)}
 .sh-cv{color:var(--a-ink);background:var(--a-soft)}
-.sh-cv svg{width:62%;height:auto;display:block}
+.sh-cv svg{width:50%;height:auto;display:block}
 .wel{background:var(--a-soft)}
 .wel .ios-sb{color:var(--a-ink)}
 .pk-n{border-color:var(--a-ink2);background:rgba(255,255,255,.6);color:var(--a-ink)}
@@ -619,7 +620,7 @@ a.src-a:hover{text-decoration-color:currentColor}
 .logo-svg{display:block;width:100%;height:100%;overflow:visible}
 .wel-art{flex:1;min-height:0;display:grid;place-items:center;padding:20px 26px 0}
 .wel-art svg{width:100%;max-width:175px;height:auto}
-.vid{display:block;width:100%;margin-top:12px;border-radius:8px;background:#000;box-shadow:0 0 0 1px var(--line)}
+.wel-art svg.wel-mark{max-width:140px}
 /* Sessie */
 .sesbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#fff;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 .sesbar .left{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
@@ -650,14 +651,21 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 .list{display:flex;flex-direction:column;gap:6px}
 .pile{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;padding:8px 0;border-radius:6px}
 .pile.over{background:var(--hov)}
-.card{background:#fff;border-radius:4px;padding:7px 6px 7px 9px;font-size:13.5px;line-height:1.35;cursor:grab;user-select:none;display:grid;grid-template-columns:1fr auto;gap:1px 6px;box-shadow:0 0 0 1px rgb(15 15 15 / .1),0 2px 4px rgb(15 15 15 / .06)}
-.pile .card{flex:1 1 230px;max-width:100%}
-.card .who{font-size:11.5px;color:var(--ink3);grid-column:1}
-.card .tx{grid-column:1}
-.card .pay{grid-column:2;grid-row:1/3;align-self:center;appearance:none;width:28px;height:28px;border-radius:4px;border:0;background:var(--hov);color:var(--ink3);font:600 13px Roboto,system-ui,sans-serif;cursor:pointer}
+.card{background:#fff;border-radius:5px;padding:9px 8px 10px 9px;font-size:13.5px;line-height:1.35;cursor:grab;user-select:none;display:grid;align-content:start;grid-template-columns:auto 1fr auto;gap:2px 10px;box-shadow:0 0 0 1px rgb(15 15 15 / .1),0 2px 4px rgb(15 15 15 / .06)}
+.card .mn{grid-column:1;grid-row:1/4;align-self:start;width:78px;height:48px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.card .mn svg{display:block;width:100%;height:100%}
+.pile .card{flex:1 1 320px;max-width:100%}
+.card .who{font-size:11.5px;color:var(--ink3);grid-column:2}
+.card .tx{grid-column:2;font-weight:500}
+.card .bf{grid-column:2;font-size:11.5px;line-height:1.35;color:var(--ink3);margin-top:3px}
+.card .pay{grid-column:3;grid-row:1/4;align-self:center;appearance:none;width:28px;height:28px;border-radius:4px;border:0;background:var(--hov);color:var(--ink3);font:600 13px Roboto,system-ui,sans-serif;cursor:pointer}
 .card .pay[aria-pressed="true"]{background:var(--y-bg);color:var(--y-ink)}
 .card.sel{box-shadow:0 0 0 2px var(--selink)}
 .card.dragging{opacity:.4}
+.board .card{grid-template-columns:1fr auto}
+.board .card .mn{display:none}
+.board .card .who,.board .card .tx,.board .card .bf{grid-column:1}
+.board .card .pay{grid-column:2}
 .hint{font-size:13px;color:var(--ink2)}
 
 /* Resultaten */
@@ -801,9 +809,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     <button role="tab" data-lc="probleem" aria-selected="false">Probleem</button>
     <button role="tab" data-lc="jtbd" aria-selected="false">JTBD</button>
     <button role="tab" data-lc="plan" aria-selected="false">Onderzoek</button>
-    <button role="tab" data-lc="interview" aria-selected="false">Interview</button>
     <button role="tab" data-lc="proto" aria-selected="false">Prototype</button>
-    <button role="tab" data-lc="video" aria-selected="false">Video</button>
     <button role="tab" data-lc="sessie" aria-selected="false">Sessie</button>
     <button role="tab" data-lc="res" aria-selected="false">Resultaten</button>
   </div>
@@ -909,80 +915,6 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 </div>
 </section>
 
-<!-- Video -->
-<section id="lc-video" class="lc-view" role="tabpanel" hidden>
-<div class="jb-g"><div class="jb-h"><h3>Video</h3><span>24 seconden</span></div>
-<video class="vid" src="/elveda/elveda-video.mp4" poster="/elveda/elveda-video.jpg" controls playsinline preload="metadata"></video>
-</div>
-</section>
-
-<!-- Interview -->
-<section id="lc-interview" class="lc-view" role="tabpanel" hidden>
-<div class="jb-g"><div class="jb-h"><h3>Regels</h3><span>± 50 min</span><button class="btn" type="button" id="guideReset" style="margin-left:auto">Vinkjes wissen</button></div><table class="jb-t">
-<tr><td>Open vragen. Vraag naar wat ze deden.</td></tr>
-<tr><td>Complimenten tellen niet. Een pilot of een prijs wel.</td></tr>
-<tr><td>Concept pas in fase 6.</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>1 · Introductie</h3><span>2 min</span></div><table class="jb-t guide">
-<tr data-q><td class="q">"Bedankt dat u tijd maakt."</td></tr>
-<tr data-q><td class="note">Vraag naar de onderneming, hun rol en hoe lang ze in het vak zitten.</td></tr>
-<tr data-q><td class="q">"Er zijn geen goede of foute antwoorden. Ik kom niets verkopen."</td></tr>
-<tr data-q><td class="q">"Mag ik notities nemen?"</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>2 · Hoe het nu gaat</h3><span>7 min · Sessie 1 en 2</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Hoe verloopt een afscheid bij u, van het eerste gesprek met de familie tot de dienst?</td></tr>
-<tr data-q><td class="q">Welke rol spelen beeld en muziek in die dienst?</td></tr>
-<tr data-q><td class="q">Hoe maakt u vandaag een presentatie? Wie doet wat?</td></tr>
-<tr data-q><td class="q">Hoe vaak maakt u er een, en voor welke families?</td></tr>
-<tr data-q><td class="q">Wat wil de familie bereiken met zo'n presentatie?</td></tr>
-<tr data-q><td class="q">Wat wilt u er zelf mee bereiken?</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>3 · Problemen ontdekken</h3><span>6 min</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Welke taken rond een uitvaart kosten u de meeste tijd?</td></tr>
-<tr data-q><td class="q">Waar zit de meeste stress in de dagen voor de dienst?</td></tr>
-<tr data-q><td class="q">Waar lopen families tegenaan als ze foto's moeten aanleveren?</td></tr>
-<tr data-q><td class="q">Wat zou u daar graag anders zien?</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>4 · Probleem valideren</h3><span>8 min · Sessie 2</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Vertel eens over de laatste keer dat een presentatie niet liep zoals u wou. Wat gebeurde er?</td></tr>
-<tr data-q><td class="q">Wat is het moeilijkste aan een presentatie maken?</td></tr>
-<tr data-q><td class="q">Hoe heeft u dat toen opgelost?</td></tr>
-<tr data-q><td class="q">Wat kost het u, in tijd of in geld?</td></tr>
-<tr data-q><td class="q">Hoe reageren families op het resultaat?</td></tr>
-<tr data-q><td class="q">Wat heeft u al geprobeerd om het makkelijker te maken? Waarom bleef dat wel of niet?</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>5 · Oplossing ontdekken</h3><span>5 min</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Wat zou u helpen?</td></tr>
-<tr data-q><td class="q">Als u de perfecte oplossing kon bedenken, hoe zou die eruitzien?</td></tr>
-<tr data-q><td class="q">Welke tools of diensten gebruikt u nu? Wat vindt u daar goed en slecht aan?</td></tr>
-<tr data-q><td class="q">Wie beslist bij u mee over zo'n tool?</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>6 · Concept valideren</h3><span>12 min · Video, Prototype, Sessie 3</span></div><table class="jb-t guide">
-<tr data-q><td class="note">Speel de video en laat hen zelf door het prototype klikken.</td></tr>
-<tr data-q><td class="q">Wat valt u op?</td></tr>
-<tr data-q><td class="q">Wat begrijpt u niet?</td></tr>
-<tr data-q><td class="q">Bij welke uitvaart van de afgelopen maand had dit gewerkt, en bij welke niet? Waarom?</td></tr>
-<tr data-q><td class="q">Wat ontbreekt er? Wat is overbodig?</td></tr>
-<tr data-q><td class="q">Wat moet er zeker in, wat kan later, wat hoeft niet? Waarom?</td></tr>
-<tr data-q><td class="q">Voor welke van deze kaarten zou u extra betalen? Waarom die?</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>7 · Prijs en pilot</h3><span>6 min · Sessie 4</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Bij welke prijs per uitvaart is het zo goedkoop dat u aan de kwaliteit twijfelt?</td></tr>
-<tr data-q><td class="q">Bij welke prijs is het een koopje?</td></tr>
-<tr data-q><td class="q">Bij welke prijs wordt het duur, maar zou u het nog overwegen?</td></tr>
-<tr data-q><td class="q">Bij welke prijs is het te duur?</td></tr>
-<tr data-q><td class="q">Hoe betaalt u het liefst: per uitvaart, per maand, of iets anders? Waarom?</td></tr>
-<tr data-q><td class="q">Wat zou er moeten gebeuren om het de komende maanden bij een echte uitvaart te proberen?</td></tr>
-</table></div>
-<div class="jb-g"><div class="jb-h"><h3>8 · Verbeteren en afronden</h3><span>4 min · Sessie 5</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Wat zou dit beter maken?</td></tr>
-<tr data-q><td class="q">Welke features zou u nog willen?</td></tr>
-<tr data-q><td class="q">Wat zou u tegenhouden om dit te gebruiken?</td></tr>
-<tr data-q><td class="q">Met wie zou ik nog moeten praten?</td></tr>
-<tr data-q><td class="q">Wanneer mag ik terugkomen met een eerste versie?</td></tr>
-</table></div>
-</section>
-
 <!-- Sessie -->
 <section id="lc-sessie" class="lc-view" role="tabpanel" hidden>
 <div class="sesbar">
@@ -990,7 +922,14 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   <span class="savestate" id="saveState" role="status"></span>
 </div>
 
-<div class="jb-g"><div class="jb-h"><h3>1 · Onderneming</h3></div>
+<div class="jb-g"><div class="jb-h"><h3>Regels</h3><span>± 55 min</span><button class="btn" type="button" id="guideReset" style="margin-left:auto">Vinkjes wissen</button></div><table class="jb-t">
+<tr><td>Open vragen. Vraag naar wat ze deden.</td></tr>
+<tr><td>Complimenten tellen niet. Een pilot of een prijs wel.</td></tr>
+<tr><td>Concept pas bij 3.4.</td></tr>
+<tr><td>Vul de velden tijdens het gesprek in. Alles bewaart vanzelf.</td></tr>
+</table></div>
+
+<div class="jb-g"><div class="jb-h"><h3>1 · Onderneming</h3><span>2 min</span></div>
 <div class="fields">
   <div class="field"><label for="f-code">Code</label><input type="text" id="f-code" placeholder="BO-01" autocomplete="off"></div>
   <div class="field"><label for="f-org">Onderneming</label><input type="text" id="f-org" placeholder="Optioneel" autocomplete="off"></div>
@@ -998,9 +937,15 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   <div class="field"><label for="f-regio">Regio</label><input type="text" id="f-regio" placeholder="Leeg" autocomplete="off"></div>
   <div class="field"><span class="lbl" id="l-type">Type</span><div class="choices" role="group" aria-labelledby="l-type" data-key="type" data-opts="Zelfstandig|Meerdere vestigingen|Keten of groep|Coöperatie"></div></div>
   <div class="field"><label for="f-uitv">Uitvaarten per jaar</label><input type="number" id="f-uitv" min="0" inputmode="numeric" placeholder="Leeg"></div>
-</div></div>
+</div>
+<table class="jb-t guide">
+<tr data-q><td class="q">"Bedankt dat u tijd maakt."</td></tr>
+<tr data-q><td class="note">Vraag naar de onderneming, hun rol en hoe lang ze in het vak zitten.</td></tr>
+<tr data-q><td class="q">"Er zijn geen goede of foute antwoorden. Ik kom niets verkopen."</td></tr>
+<tr data-q><td class="q">"Mag ik notities nemen?"</td></tr>
+</table></div>
 
-<div class="jb-g"><div class="jb-h"><h3>2 · Vandaag</h3></div>
+<div class="jb-g"><div class="jb-h"><h3>2 · Vandaag</h3><span>7 min · Sessie 1 en 2</span></div>
 <div class="fields">
   <div class="field"><label for="f-pct">Uitvaarten met presentatie (%)</label><input type="number" id="f-pct" min="0" max="100" inputmode="numeric" placeholder="Leeg"></div>
   <div class="field"><label for="f-prijsnu">Prijs voor de familie</label><div class="euro"><span>€</span><input type="number" id="f-prijsnu" min="0" inputmode="decimal" placeholder="Leeg"></div></div>
@@ -1008,14 +953,70 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   <div class="field"><span class="lbl" id="l-wie">Wie maakt hem</span><div class="choices" role="group" aria-labelledby="l-wie" data-key="wie" data-opts="Ondernemer|Medewerker|Familie|Externe partij"></div></div>
   <div class="field wide"><span class="lbl" id="l-afspelen">Afspelen in de aula</span><div class="choices" role="group" aria-labelledby="l-afspelen" data-key="afspelen" data-multi="1" data-opts="PowerPoint|Video (MP4)|Usb op aula-pc|Systeem van de aula|Anders"></div></div>
   <div class="field wide"><span class="lbl" id="l-pijn">Noemt zelf een probleem, zonder voorzeggen</span><div class="choices" role="group" aria-labelledby="l-pijn" data-key="pijn" data-opts="Ja, duidelijk|Een beetje|Nee"></div></div>
-</div></div>
+</div>
+<table class="jb-t guide">
+<tr data-q><td class="q">Hoe verloopt een afscheid bij u, van het eerste gesprek met de familie tot de dienst?</td></tr>
+<tr data-q><td class="q">Welke rol spelen beeld en muziek in die dienst?</td></tr>
+<tr data-q><td class="q">Hoe maakt u vandaag een presentatie? Wie doet wat?</td></tr>
+<tr data-q><td class="q">Hoe vaak maakt u er een, en voor welke families?</td></tr>
+<tr data-q><td class="q">Wat wil de familie bereiken met zo'n presentatie?</td></tr>
+<tr data-q><td class="q">Wat wilt u er zelf mee bereiken?</td></tr>
+</table></div>
 
-<div class="jb-g"><div class="jb-h"><h3>3 · Card sorting</h3><span id="sortHint"></span><button class="btn" id="btnReset" type="button" style="margin-left:auto">Wissen</button></div>
+<div class="jb-g"><div class="jb-h"><h3>3 · Discovery</h3><span>29 min</span></div><table class="jb-t">
+<tr><td>Vier blokken vragen. Pas bij 3.4 komt het prototype op tafel.</td></tr>
+</table></div>
+
+<div class="jb-g sub"><div class="jb-h"><h3>3.1 · Problemen ontdekken</h3><span>6 min</span></div><table class="jb-t guide">
+<tr data-q><td class="q">Welke taken rond een uitvaart kosten u de meeste tijd?</td></tr>
+<tr data-q><td class="q">Waar zit de meeste stress in de dagen voor de dienst?</td></tr>
+<tr data-q><td class="q">Waar lopen families tegenaan als ze foto's moeten aanleveren?</td></tr>
+<tr data-q><td class="q">Wat zou u daar graag anders zien?</td></tr>
+</table></div>
+
+<div class="jb-g sub"><div class="jb-h"><h3>3.2 · Probleem valideren</h3><span>8 min · Sessie 2</span></div><table class="jb-t guide">
+<tr data-q><td class="q">Vertel eens over de laatste keer dat een presentatie niet liep zoals u wou. Wat gebeurde er?</td></tr>
+<tr data-q><td class="q">Wat is het moeilijkste aan een presentatie maken?</td></tr>
+<tr data-q><td class="q">Hoe heeft u dat toen opgelost?</td></tr>
+<tr data-q><td class="q">Wat kost het u, in tijd of in geld?</td></tr>
+<tr data-q><td class="q">Hoe reageren families op het resultaat?</td></tr>
+<tr data-q><td class="q">Wat heeft u al geprobeerd om het makkelijker te maken? Waarom bleef dat wel of niet?</td></tr>
+</table></div>
+
+<div class="jb-g sub"><div class="jb-h"><h3>3.3 · Oplossing ontdekken</h3><span>5 min</span></div><table class="jb-t guide">
+<tr data-q><td class="q">Wat zou u helpen?</td></tr>
+<tr data-q><td class="q">Als u de perfecte oplossing kon bedenken, hoe zou die eruitzien?</td></tr>
+<tr data-q><td class="q">Welke tools of diensten gebruikt u nu? Wat vindt u daar goed en slecht aan?</td></tr>
+<tr data-q><td class="q">Wie beslist bij u mee over zo'n tool?</td></tr>
+</table></div>
+
+<div class="jb-g sub"><div class="jb-h"><h3>3.4 · Concept valideren</h3><span>10 min · Prototype, Sessie 3</span></div><table class="jb-t guide">
+<tr data-q><td class="note">Laat hen zelf door het prototype klikken. Zwijg zolang ze klikken.</td></tr>
+<tr data-q><td class="q">Wat valt u op?</td></tr>
+<tr data-q><td class="q">Wat begrijpt u niet?</td></tr>
+<tr data-q><td class="q">Bij welke uitvaart van de afgelopen maand had dit gewerkt, en bij welke niet? Waarom?</td></tr>
+<tr data-q><td class="q">Wat ontbreekt er? Wat is overbodig?</td></tr>
+</table></div>
+
+<div class="jb-g"><div class="jb-h"><h3>4 · Card sorting</h3><span>8 min</span><span id="sortHint"></span><button class="btn" id="btnReset" type="button" style="margin-left:auto">Wissen</button></div>
+  <table class="jb-t guide">
+  <tr data-q><td class="note">Leg de kaarten voor. Lees het voordeel mee, niet alleen de naam.</td></tr>
+  <tr data-q><td class="q">Wat moet er zeker in, wat kan later, wat hoeft niet? Waarom?</td></tr>
+  <tr data-q><td class="q">Voor welke van deze kaarten zou u extra betalen? Waarom die?</td></tr>
+  </table>
   <div class="pile" id="pile" data-col="pile" aria-label="Nog te sorteren"></div>
   <div class="board" id="board"></div>
 </div>
 
-<div class="jb-g"><div class="jb-h"><h3>4 · Prijs per uitvaart</h3><span>excl. btw</span></div>
+<div class="jb-g"><div class="jb-h"><h3>5 · Prijs per uitvaart</h3><span>6 min · Sessie 4 · excl. btw</span></div>
+<table class="jb-t guide">
+<tr data-q><td class="q">Bij welke prijs per uitvaart is het zo goedkoop dat u aan de kwaliteit twijfelt?</td></tr>
+<tr data-q><td class="q">Bij welke prijs is het een koopje?</td></tr>
+<tr data-q><td class="q">Bij welke prijs wordt het duur, maar zou u het nog overwegen?</td></tr>
+<tr data-q><td class="q">Bij welke prijs is het te duur?</td></tr>
+<tr data-q><td class="q">Hoe betaalt u het liefst: per uitvaart, per maand, of iets anders? Waarom?</td></tr>
+<tr data-q><td class="q">Wat zou er moeten gebeuren om het de komende maanden bij een echte uitvaart te proberen?</td></tr>
+</table>
 <div class="fields">
   <div class="field"><label for="w-tg">Te goedkoop, twijfel aan kwaliteit</label><div class="euro"><span>€</span><input type="number" id="w-tg" min="0" inputmode="decimal" placeholder="Leeg"></div></div>
   <div class="field"><label for="w-g">Koopje</label><div class="euro"><span>€</span><input type="number" id="w-g" min="0" inputmode="decimal" placeholder="Leeg"></div></div>
@@ -1029,8 +1030,15 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <p class="warnline" id="wtpCheck" hidden>Bedragen lopen niet op. Vraag na.</p>
 </div>
 
-<div class="jb-g"><div class="jb-h"><h3>5 · Notities</h3></div>
-<div class="field" style="border:0"><label for="f-notes" hidden>Notities</label><textarea id="f-notes" placeholder="Letterlijke uitspraken"></textarea></div>
+<div class="jb-g"><div class="jb-h"><h3>6 · Afronden</h3><span>4 min · Sessie 5</span></div>
+<table class="jb-t guide">
+<tr data-q><td class="q">Wat zou dit beter maken?</td></tr>
+<tr data-q><td class="q">Welke features zou u nog willen?</td></tr>
+<tr data-q><td class="q">Wat zou u tegenhouden om dit te gebruiken?</td></tr>
+<tr data-q><td class="q">Met wie zou ik nog moeten praten?</td></tr>
+<tr data-q><td class="q">Wanneer mag ik terugkomen met een eerste versie?</td></tr>
+</table>
+<div class="field" style="border:0;margin-top:10px"><label for="f-notes" hidden>Notities</label><textarea id="f-notes" placeholder="Letterlijke uitspraken"></textarea></div>
 <div style="margin-top:10px"><button class="btn primary" type="button" id="sesDone">Sessie afronden</button></div>
 </div>
 </section>
@@ -1102,8 +1110,8 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   });
 
 
-  /* ---------- Interview: vinkjes (alleen in deze browser) ---------- */
-  var GK='aib-guide-v2', gstate=ls(GK)||{};
+  /* ---------- Discovery: vinkjes (alleen in deze browser) ---------- */
+  var GK='aib-guide-v3', gstate=ls(GK)||{};
   [].forEach.call(document.querySelectorAll('.guide tr[data-q]'),function(tr,i){
     var c=document.createElement('td');c.className='cb';var cb=document.createElement('input');cb.type='checkbox';cb.id='gq'+i;
     cb.setAttribute('aria-label','Gesteld: '+tr.textContent.trim());cb.checked=!!gstate[i];tr.classList.toggle('done',cb.checked);
@@ -1134,6 +1142,34 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     ['onedrive','OneDrive','<svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#fff" stroke="#e2ded7"/><path d="M8 19.5h12.5a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.4-1.5A4 4 0 0 0 8 19.5z" fill="#0364b8"/></svg>'],
     ['mail','Mail','<svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><defs><linearGradient id="mg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ec3ff"/><stop offset="1" stop-color="#1a6cf0"/></linearGradient></defs><rect width="28" height="28" rx="7" fill="url(#mg4)"/><rect x="6" y="9" width="16" height="11" rx="1.5" fill="#fff"/><path d="m6.6 9.7 7.4 5.6 7.4-5.6" fill="none" stroke="#1a73e8" stroke-width="1"/></svg>']
   ];
+  /* Miniatuur per kaart. Eén tekentaal: wit vlak, hairline #e3e2e0, tegels
+     #eceae6, tekst als balkjes #d6d4d0, één accent #1f6fbf per tekening.
+     Geen iconen: elk plaatje is het schermpje waar de feature over gaat. */
+  var MN={
+    f1:'<rect x="4" y="8" width="62" height="46" rx="7" fill="#f3f1ee"/><rect x="10" y="14" width="44" height="19" rx="3" fill="#fff" stroke="#e3e2e0"/><circle cx="21" cy="23.5" r="4.5" fill="#dcdad6"/><rect x="29" y="19" width="19" height="3" rx="1.5" fill="#d6d4d0"/><rect x="29" y="25" width="12" height="3" rx="1.5" fill="#e3e2e0"/><rect x="10" y="38" width="38" height="3" rx="1.5" fill="#d6d4d0"/><rect x="10" y="45" width="26" height="3" rx="1.5" fill="#1f6fbf" opacity=".5"/><rect x="72" y="20" width="24" height="22" rx="4" fill="#eceae6"/>',
+    f2:'<rect x="30" y="3" width="40" height="56" rx="7" fill="#fff" stroke="#e3e2e0"/><rect x="43" y="7" width="14" height="2" rx="1" fill="#e3e2e0"/><rect x="36" y="14" width="13" height="13" rx="2" fill="#eceae6"/><rect x="51" y="14" width="13" height="13" rx="2" fill="#eceae6"/><rect x="36" y="30" width="13" height="13" rx="2" fill="#eceae6"/><rect x="51" y="30" width="13" height="13" rx="2" fill="#e7f0fb" stroke="#1f6fbf" stroke-dasharray="2.5 2"/><path d="M57.5 33.5v6M54.5 36.5h6" stroke="#1f6fbf" stroke-width="1.4" stroke-linecap="round"/><rect x="42" y="50" width="16" height="2.5" rx="1.25" fill="#e3e2e0"/>',
+    f3:'<rect x="6" y="14" width="54" height="36" rx="4" fill="#fff" stroke="#e3e2e0"/><path d="M6 19l27 17 27-17" fill="none" stroke="#e3e2e0" stroke-width="1.5"/><rect x="14" y="40" width="22" height="3" rx="1.5" fill="#d6d4d0"/><rect x="66" y="12" width="26" height="18" rx="3" fill="#eceae6"/><rect x="70" y="24" width="26" height="18" rx="3" fill="#eceae6" stroke="#fff" stroke-width="1.5"/><rect x="66" y="36" width="26" height="18" rx="3" fill="#e7f0fb" stroke="#1f6fbf"/>',
+    f4:'<rect x="4" y="16" width="26" height="20" rx="4" fill="#eceae6"/><rect x="4" y="40" width="26" height="14" rx="4" fill="#eceae6"/><path d="M34 32h14m0 0l-4-4m4 4l-4 4" stroke="#1f6fbf" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="54" y="10" width="42" height="42" rx="4" fill="#fff" stroke="#e3e2e0"/><rect x="59" y="15" width="15" height="15" rx="2" fill="#eceae6"/><rect x="77" y="15" width="15" height="15" rx="2" fill="#eceae6"/><rect x="59" y="33" width="15" height="14" rx="2" fill="#eceae6"/><rect x="77" y="33" width="15" height="14" rx="2" fill="#eceae6"/>',
+    f5:'<rect x="6" y="8" width="40" height="30" rx="3" fill="#eceae6"/><rect x="52" y="8" width="40" height="30" rx="3" fill="#fff" stroke="#1f6fbf"/><rect x="58" y="14" width="28" height="18" rx="2" fill="#eceae6"/><path d="M72 46.8c-3.4-3-6-4.6-6-7.2a3 3 0 015.9-.8 3 3 0 016 .8c0 2.6-2.6 4.2-6 7.2z" fill="#1f6fbf"/><rect x="6" y="44" width="14" height="3" rx="1.5" fill="#e3e2e0"/><rect x="24" y="44" width="14" height="3" rx="1.5" fill="#e3e2e0"/>',
+    f6:'<rect x="4" y="22" width="20" height="20" rx="3" fill="#eceae6"/><rect x="48" y="22" width="20" height="20" rx="3" fill="#eceae6"/><rect x="72" y="22" width="20" height="20" rx="3" fill="#eceae6"/><rect x="26" y="14" width="20" height="20" rx="3" fill="#fff" stroke="#1f6fbf"/><path d="M31 20h10M31 24h10M31 28h10" stroke="#cfd8e4" stroke-width="1.4" stroke-linecap="round"/><rect x="26" y="38" width="20" height="3" rx="1.5" fill="#e7f0fb"/>',
+    f7:'<rect x="20" y="6" width="60" height="34" rx="3" fill="#eceae6"/><circle cx="38" cy="22" r="7" fill="#dcdad6"/><rect x="20" y="45" width="44" height="3.5" rx="1.75" fill="#d6d4d0"/><rect x="20" y="52" width="30" height="3.5" rx="1.75" fill="#e3e2e0"/><rect x="20" y="45" width="3" height="11" rx="1.5" fill="#1f6fbf"/>',
+    f8:'<circle cx="18" cy="20" r="9" fill="#eceae6"/><circle cx="40" cy="20" r="9" fill="#eceae6"/><circle cx="62" cy="20" r="9" fill="#eceae6"/><circle cx="84" cy="20" r="9" fill="#eceae6"/><circle cx="62" cy="20" r="9" fill="none" stroke="#1f6fbf" stroke-width="1.5"/><circle cx="84" cy="20" r="9" fill="none" stroke="#1f6fbf" stroke-width="1.5"/><path d="M58.5 20.5l2.5 2.5 4.5-5M80.5 20.5l2.5 2.5 4.5-5" stroke="#1f6fbf" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="38" width="18" height="3" rx="1.5" fill="#e3e2e0"/><rect x="53" y="38" width="40" height="3" rx="1.5" fill="#d6d4d0"/>',
+    f9:'<rect x="8" y="8" width="84" height="15" rx="3" fill="#f3f1ee"/><rect x="8" y="26" width="84" height="15" rx="3" fill="#e7f0fb"/><rect x="8" y="44" width="84" height="15" rx="3" fill="#f3f1ee"/><rect x="13" y="12" width="7" height="7" rx="1.5" fill="#dcdad6"/><rect x="13" y="30" width="7" height="7" rx="1.5" fill="#1f6fbf"/><rect x="13" y="48" width="7" height="7" rx="1.5" fill="#dcdad6"/><rect x="25" y="14" width="34" height="3" rx="1.5" fill="#d6d4d0"/><rect x="25" y="32" width="28" height="3" rx="1.5" fill="#1f6fbf" opacity=".5"/><rect x="25" y="50" width="38" height="3" rx="1.5" fill="#d6d4d0"/>',
+    f10:'<rect x="12" y="6" width="76" height="50" rx="6" fill="#fff" stroke="#e3e2e0"/><rect x="18" y="12" width="64" height="32" rx="3" fill="#eceae6"/><path d="M45 21.5l11 6.5-11 6.5z" fill="#1f6fbf"/><circle cx="50" cy="50" r="2" fill="#e3e2e0"/>',
+    f11:'<rect x="4" y="16" width="28" height="28" rx="3" fill="#eceae6"/><rect x="36" y="16" width="28" height="28" rx="3" fill="#f6f5f3"/><rect x="68" y="16" width="28" height="28" rx="3" fill="#eceae6"/><path d="M44 24l12 12M56 24l-12 12" stroke="#1f6fbf" stroke-width="2" stroke-linecap="round"/>',
+    f12:'<rect x="18" y="6" width="64" height="50" rx="3" fill="#eceae6"/><circle cx="50" cy="28" r="11" fill="#dcdad6"/><path d="M30 16v-6h6M70 16v-6h-6M30 46v6h6M70 46v6h-6" stroke="#1f6fbf" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    f13:'<rect x="8" y="14" width="34" height="34" rx="2" fill="#eceae6" transform="rotate(-9 25 31)"/><path d="M48 31h12m0 0l-4-4m4 4l-4 4" stroke="#1f6fbf" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="66" y="14" width="30" height="34" rx="2" fill="#fff" stroke="#1f6fbf"/><circle cx="81" cy="27" r="6" fill="#eceae6"/><rect x="71" y="38" width="20" height="3" rx="1.5" fill="#eceae6"/>',
+    f14:'<path d="M6 31h4M14 24v14M22 18v26M30 27v8M38 14v34M46 22v18M54 10v42M62 25v12M70 19v24M78 28v6M86 23v16M94 31h0" stroke="#dcdad6" stroke-width="3" stroke-linecap="round"/><path d="M22 4v54M54 4v54" stroke="#1f6fbf" stroke-width="1.2" stroke-dasharray="3 3"/><rect x="16" y="2" width="12" height="4" rx="2" fill="#1f6fbf"/><rect x="48" y="2" width="12" height="4" rx="2" fill="#1f6fbf"/>',
+    f15:'<rect x="6" y="26" width="88" height="10" rx="5" fill="#eceae6"/><rect x="6" y="26" width="58" height="10" rx="5" fill="#1f6fbf" opacity=".45"/><circle cx="64" cy="31" r="6" fill="#fff" stroke="#1f6fbf" stroke-width="1.5"/><rect x="6" y="46" width="22" height="3" rx="1.5" fill="#e3e2e0"/><path d="M78 12v12a4 4 0 11-2-3.4V14l10-2v10a4 4 0 11-2-3.4" fill="none" stroke="#d6d4d0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    f22:'<rect x="4" y="12" width="26" height="20" rx="2" fill="#eceae6"/><rect x="4" y="36" width="26" height="20" rx="2" fill="#eceae6"/><rect x="36" y="12" width="26" height="20" rx="2" fill="#e7f0fb" stroke="#1f6fbf"/><rect x="41" y="19" width="16" height="3" rx="1.5" fill="#1f6fbf" opacity=".5"/><rect x="41" y="25" width="10" height="2.5" rx="1.25" fill="#9dbfe4"/><rect x="36" y="36" width="26" height="20" rx="2" fill="#eceae6"/><rect x="68" y="12" width="26" height="20" rx="2" fill="#eceae6"/><rect x="68" y="36" width="26" height="20" rx="2" fill="#eceae6"/>',
+    f16:'<rect x="6" y="12" width="40" height="38" rx="3" fill="#fff" stroke="#e3e2e0"/><rect x="54" y="12" width="40" height="38" rx="3" fill="#fff" stroke="#e3e2e0"/><rect x="14" y="26" width="24" height="4" rx="2" fill="#1f6fbf" opacity=".5"/><rect x="18" y="34" width="16" height="3" rx="1.5" fill="#e3e2e0"/><rect x="62" y="26" width="24" height="4" rx="2" fill="#1f6fbf" opacity=".5"/><rect x="66" y="34" width="16" height="3" rx="1.5" fill="#e3e2e0"/>',
+    f17:'<rect x="14" y="8" width="72" height="46" rx="3" fill="#fff" stroke="#e3e2e0"/><rect x="14" y="8" width="72" height="8" rx="3" fill="#1f6fbf" opacity=".45"/><rect x="22" y="26" width="34" height="4" rx="2" fill="#d6d4d0"/><rect x="22" y="34" width="22" height="3" rx="1.5" fill="#e3e2e0"/><circle cx="74" cy="42" r="7" fill="none" stroke="#1f6fbf" stroke-width="1.6"/><circle cx="68" cy="42" r="7" fill="none" stroke="#1f6fbf" stroke-width="1.6"/>',
+    f18:'<rect x="24" y="6" width="52" height="50" rx="4" fill="#fff" stroke="#e3e2e0"/><path d="M60 6v12h16" fill="none" stroke="#e3e2e0" stroke-width="1.5"/><path d="M44 24.5l15 8.5-15 8.5z" fill="#1f6fbf"/><rect x="34" y="47" width="22" height="3" rx="1.5" fill="#e3e2e0"/>',
+    f19:'<rect x="24" y="6" width="52" height="50" rx="4" fill="#fff" stroke="#e3e2e0"/><path d="M60 6v12h16" fill="none" stroke="#e3e2e0" stroke-width="1.5"/><rect x="33" y="24" width="34" height="18" rx="2" fill="#eceae6"/><rect x="38" y="29" width="18" height="3" rx="1.5" fill="#1f6fbf" opacity=".5"/><rect x="38" y="35" width="12" height="2.5" rx="1.25" fill="#d6d4d0"/><rect x="34" y="47" width="22" height="3" rx="1.5" fill="#e3e2e0"/>',
+    f20:'<rect x="8" y="10" width="84" height="38" rx="3" fill="#fff" stroke="#e3e2e0"/><rect x="14" y="16" width="72" height="26" rx="2" fill="#eceae6"/><rect x="40" y="48" width="20" height="6" rx="2" fill="#e3e2e0"/><path d="M68 32a8 8 0 018-8M72 36a4 4 0 014-4" fill="none" stroke="#1f6fbf" stroke-width="1.6" stroke-linecap="round"/><path d="M64 22l20 20" stroke="#1f6fbf" stroke-width="1.8" stroke-linecap="round"/>',
+    f21:'<rect x="8" y="8" width="84" height="46" rx="4" fill="#fff" stroke="#e3e2e0"/><path d="M8 18h84" stroke="#e3e2e0" stroke-width="1.2"/><circle cx="15" cy="13" r="1.8" fill="#e3e2e0"/><circle cx="21" cy="13" r="1.8" fill="#e3e2e0"/><rect x="30" y="11" width="40" height="4" rx="2" fill="#f3f1ee"/><rect x="16" y="24" width="30" height="24" rx="2" fill="#eceae6"/><rect x="52" y="26" width="30" height="4" rx="2" fill="#1f6fbf" opacity=".5"/><rect x="52" y="34" width="24" height="3" rx="1.5" fill="#e3e2e0"/><rect x="52" y="41" width="18" height="3" rx="1.5" fill="#e3e2e0"/>'
+  };
+
   var PHOTOS=[
     {y:'1956',c:'Communie',bg:ILL('church',0),from:'Tante Rita',fix:'Hersteld',note:'Ze was zo trots op die witte jurk.'},
     {y:'1962',c:'Trouwdag',bg:ILL('rings',1),from:'Jan',fix:'Rechtgezet',note:'Papa zei altijd dat het regende, mama dat de zon scheen.'},
@@ -1238,7 +1274,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     } else if(s==='intro'){
       screen.innerHTML='';
       var ART=[
-        '<svg viewBox="0 0 100 60" fill="#2b2925" fill-rule="evenodd" aria-hidden="true"><path d="'+LOGOP+'"/></svg>',
+        '<svg class="wel-mark" viewBox="0 0 100 60" fill="#2b2925" fill-rule="evenodd" aria-hidden="true"><path d="'+LOGOP+'"/></svg>',
         '<svg viewBox="0 0 200 192" fill="#2b2925" fill-rule="evenodd" aria-hidden="true"><path d="'+FOTOP+'"/></svg>',
         '<svg viewBox="22 7 76 76" fill="none" stroke="#2b2925" stroke-width="2.6" aria-hidden="true">'+DISC+'</svg>'
       ];
@@ -1701,9 +1737,28 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 
   /* ---------- Sessie ---------- */
   var FEATURES=[
-    ['f1','Deellink voor de familie-WhatsApp','Familie'],['f2',"Foto's toevoegen vanaf gsm, zonder app of account",'Familie'],['f3',"Foto's doorsturen via e-mail",'Familie'],['f4',"Import uit Google Foto's of Drive",'Familie'],['f5',"Stemmen op favoriete foto's",'Familie'],['f6','Volgorde slepen of chronologisch sorteren','Familie'],['f7','Bijschrift of herinnering bij een foto','Familie'],['f8','Rollen: iedereen geeft input, 2 à 3 beslissers keuren goed','Familie'],['f9','Muziek kiezen uit een bibliotheek','Familie'],['f10','Voorbeeld afspelen op tablet','Familie'],
-    ['f11',"Dubbels en wazige foto's automatisch eruit",'AI'],['f12','Gezichten automatisch centreren en bijsnijden','AI'],['f13',"Oude foto's rechtzetten en herstellen",'AI'],['f14','Overgangen op de tel van de muziek','AI'],['f15','Duur automatisch afstemmen op de muziek','AI'],['f22','Automatisch eerste ontwerp met hoofdstukken (tussenbladen)','AI'],
-    ['f16','Mooie begin- en eindslide','Ondernemer'],['f17','Eigen logo en huisstijl','Ondernemer'],['f18','Export als video (MP4)','Ondernemer'],['f19','Export als PowerPoint','Ondernemer'],['f20','Offline afspelen in de aula','Ondernemer'],['f21','Online herdenkingspagina na de uitvaart','Ondernemer']
+    ['f1','Deellink voor de familie-WhatsApp','Familie',"Foto's komen binnen waar de familie toch al praat"],
+    ['f2',"Foto's toevoegen vanaf gsm, zonder app of account",'Familie','Ook de tante van 78 krijgt haar foto erin'],
+    ['f3',"Foto's doorsturen via e-mail",'Familie','Wie niet op WhatsApp zit, doet toch mee'],
+    ['f4',"Import uit Google Foto's of Drive",'Familie',"Geen foto's heen en weer kopiëren"],
+    ['f5',"Stemmen op favoriete foto's",'Familie','De keuze is gemaakt zonder dat iemand moet beslissen'],
+    ['f6','Volgorde slepen of chronologisch sorteren','Familie','Het verhaal loopt van jong naar oud, vanzelf'],
+    ['f7','Bijschrift of herinnering bij een foto','Familie','De aula weet wie ze ziet en waarom'],
+    ['f8','Rollen: iedereen geeft input, 2 à 3 beslissers keuren goed','Familie','Iedereen mag meedoen, niemand kan het verknoeien'],
+    ['f9','Muziek kiezen uit een bibliotheek','Familie','Geen gedoe met rechten of een cd die niet speelt'],
+    ['f10','Voorbeeld afspelen op tablet','Familie','De familie ziet het resultaat al voor de dienst'],
+    ['f11',"Dubbels en wazige foto's automatisch eruit",'AI','Niemand moet 300 foto\'s nakijken'],
+    ['f12','Gezichten automatisch centreren en bijsnijden','AI','Geen half afgesneden hoofden op het grote scherm'],
+    ['f13',"Oude foto's rechtzetten en herstellen",'AI','Een gekreukte scan uit 1964 is weer te tonen'],
+    ['f14','Overgangen op de tel van de muziek','AI','Beeld en muziek lopen gelijk'],
+    ['f15','Duur automatisch afstemmen op de muziek','AI','De presentatie stopt wanneer het nummer stopt'],
+    ['f22','Automatisch eerste ontwerp met hoofdstukken (tussenbladen)','AI','Er staat al iets klaar voor de familie begint'],
+    ['f16','Mooie begin- en eindslide','Ondernemer','De dienst begint en eindigt netjes'],
+    ['f17','Eigen logo en huisstijl','Ondernemer','Het blijft uw werk, niet dat van een tool'],
+    ['f18','Export als video (MP4)','Ondernemer','Speelt af op elk scherm, ook zonder internet'],
+    ['f19','Export als PowerPoint','Ondernemer','Nog snel iets aanpassen op de dag zelf'],
+    ['f20','Offline afspelen in de aula','Ondernemer','Geen paniek als de wifi wegvalt'],
+    ['f21','Online herdenkingspagina na de uitvaart','Ondernemer','De familie kan het achteraf nog delen']
   ];
   var COLS=[['must','Must',3],['should','Should',2],['could','Could',1],['not','Niet nu',0]];
   var cur=null, form=blank(), selected=null, saveTimer=null;
@@ -1758,11 +1813,13 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     pile.innerHTML='';board.querySelectorAll('.list').forEach(function(l){l.innerHTML=''});
     FEATURES.forEach(function(f){
       var c=document.createElement('div');c.className='card'+(selected===f[0]?' sel':'');c.draggable=true;c.tabIndex=0;
+      var mn=document.createElement('span');mn.className='mn';mn.innerHTML=MN[f[0]]?'<svg viewBox="0 0 100 62" aria-hidden="true">'+MN[f[0]]+'</svg>':'';
       var w=document.createElement('span');w.className='who';w.textContent=f[2];
       var tx=document.createElement('span');tx.className='tx';tx.textContent=f[1];
+      var bf=document.createElement('span');bf.className='bf';bf.textContent=f[3]||'';
       var pay=document.createElement('button');pay.type='button';pay.className='pay';pay.textContent='€';pay.setAttribute('aria-pressed',!!form.paid[f[0]]);pay.setAttribute('aria-label','Zou extra betalen voor: '+f[1]);
       pay.addEventListener('click',function(e){e.stopPropagation();if(form.paid[f[0]])delete form.paid[f[0]];else form.paid[f[0]]=true;renderSort();scheduleSave()});
-      c.appendChild(w);c.appendChild(pay);c.appendChild(tx);
+      if(MN[f[0]])c.appendChild(mn);c.appendChild(w);c.appendChild(pay);c.appendChild(tx);if(f[3])c.appendChild(bf);
       c.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',f[0]);c.classList.add('dragging')});
       c.addEventListener('dragend',function(){c.classList.remove('dragging')});
       function pick(){selected=selected===f[0]?null:f[0];renderSort()}

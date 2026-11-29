@@ -92,6 +92,5 @@ src/app/
   api/resources-signup/route.ts formulier van de homepage
 public/
   elveda/index.html             het hele Elveda-prototype
-  elveda/elveda-video.mp4       video in de Video-tab
   proposals/borro1/             beelden van de Borro-pagina
 ```
