@@ -245,7 +245,7 @@ a.src-a:hover{text-decoration-color:currentColor}
 .wa-hint{align-self:center;background:#111;color:#fff;font-size:11.5px;padding:4px 10px;border-radius:999px;margin-top:4px}
 
 
-/* Slideshow-editor */
+/* Presentatie-editor */
 .dk-main.ed{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0;align-items:stretch}
 .ed-rail{grid-row:1/3;border-right:1px solid var(--a-line);overflow:auto;padding:12px 12px 20px;display:flex;flex-direction:column;gap:0;background:#fafafa}
 .ed-th{appearance:none;border:0;background:none;padding:0;cursor:pointer;display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;align-items:start;text-align:left}
@@ -715,6 +715,30 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 .st-arrow:hover{background:var(--line)}
 .st-arrow[disabled]{opacity:.35;cursor:default}
 .st-arrow[disabled]:hover{background:var(--hov)}
+.st-main.solo{grid-template-columns:minmax(0,820px)}
+.st-main.solo .st-stage{display:none}
+.st-main.solo .st-text{min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.st-main.solo .st-text h2{font-size:48px;line-height:1.08;letter-spacing:-.03em}
+.st-stage.side>.app{display:none}
+.st-stage:not(.side)>.st-side{display:none}
+.st-side{width:100%;max-width:660px}
+.st-pills{display:flex;flex-direction:column;gap:14px}
+.st-row{display:flex;align-items:center;gap:14px;transition:opacity .25s}
+.st-row.off{opacity:.3}
+.st-pill{display:flex;align-items:center;gap:12px;min-width:270px;padding:14px 24px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 8px rgb(15 15 15 / .05);font:600 18px/1.3 Roboto,system-ui,sans-serif;color:var(--ink)}
+.st-pill i{font-style:normal;font-size:20px;line-height:1}
+.st-ics{display:flex;gap:8px}
+.st-ics i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);font-style:normal;font-size:22px}
+.st-pills.red .st-pill,.st-pills.green .st-pill{flex:1;min-width:0}
+.st-pills.red .st-pill{box-shadow:0 0 0 2px #c0392b}
+.st-pills.green .st-pill{box-shadow:0 0 0 2px #2f7d4a}
+.st-pills.sm{gap:8px;margin-top:4px}
+.st-pills.sm .st-pill{padding:9px 16px;font-size:15px}
+.st-flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;text-align:center}
+.st-flow .st-ics{flex-wrap:wrap;justify-content:center}
+.st-flow .out i{width:92px;height:92px;font-size:42px}
+.st-flow small{display:block;margin-top:12px;font-size:14px;color:var(--ink2)}
+.st-flow svg{color:var(--ink3)}
 
 
 @media (max-width:1200px){
@@ -743,6 +767,13 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   .st-dots{order:1;width:100%;margin-right:0;justify-content:center}
   .st-count{order:2;margin-right:auto}
   .st-arrow{order:3;height:36px}
+  .st-main.solo .st-text{min-height:300px}
+  .st-main.solo .st-text h2{font-size:32px}
+  .st-pill{min-width:0;padding:11px 16px;font-size:15px}
+  .st-row{flex-wrap:wrap;gap:8px}
+  .st-ics i{width:38px;height:38px;font-size:18px}
+  .st-flow{grid-template-columns:1fr;gap:10px}
+  .st-flow svg{transform:rotate(90deg);margin:0 auto}
 }
 @media (max-width:640px){
   .lc-page{padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -764,7 +795,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <div class="lc-page">
 <div class="lc-head">
   <h1>Elveda</h1>
-  <p class="lead">Een afscheidsslideshow die de familie samen maakt en die vanzelf op de muziek staat. Eerst testen we bij begrafenisondernemers wat telt en wat ze willen betalen.</p>
+  <p class="lead">Een afscheidspresentatie die de familie samen maakt en die vanzelf op de muziek staat. Eerst testen we bij begrafenisondernemers wat telt en wat ze willen betalen.</p>
   <div class="tabs" role="tablist" aria-label="Elveda">
     <button role="tab" data-lc="verhaal" aria-selected="false">Verhaal</button>
     <button role="tab" data-lc="probleem" aria-selected="false">Probleem</button>
@@ -786,7 +817,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     <h2 id="stH"></h2>
     <div class="st-b" id="stB"></div>
   </div>
-  <div class="st-stage" id="stStage"></div>
+  <div class="st-stage" id="stStage"><div class="st-side" id="stSide"></div></div>
 </div>
 <div class="st-nav">
   <div class="st-dots" id="stDots"></div>
@@ -805,12 +836,12 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <tr><td class="k">Proces</td><td>Laat en versnipperd, via usb, mail en WhatsApp.</td></tr>
 </table></div>
 <div class="jb-g"><div class="jb-h"><h3>Wat het nu kost</h3></div><table class="jb-t">
-<tr><td>Prijs voor de familie per slideshow</td><td class="r num">€ 100</td><td class="r"></td></tr>
-<tr><td>Tijd per slideshow bij de onderneming</td><td class="r num">1 à 2 u</td><td class="r"><span class="tag o">Aanname</span></td></tr>
+<tr><td>Prijs voor de familie per presentatie</td><td class="r num">€ 100</td><td class="r"></td></tr>
+<tr><td>Tijd per presentatie bij de onderneming</td><td class="r num">1 à 2 u</td><td class="r"><span class="tag o">Aanname</span></td></tr>
 <tr><td>Overlijdens per jaar in België</td><td class="r num">± 110.000</td><td class="r"><span class="tag o">Aanname</span></td></tr>
 </table></div>
 <div class="jb-g"><div class="jb-h"><h3>USP</h3></div><table class="jb-t">
-<tr><td><b style="font-weight:500">Een slideshow die vanzelf op de muziek staat.</b> AI maakt het eerste ontwerp, de ondernemer kijkt na.</td><td class="r"><button type="button" class="jb-go" data-goto="editor">Prototype →</button></td></tr>
+<tr><td><b style="font-weight:500">Een presentatie die vanzelf op de muziek staat.</b> AI maakt het eerste ontwerp, de ondernemer kijkt na.</td><td class="r"><button type="button" class="jb-go" data-goto="editor">Prototype →</button></td></tr>
 </table></div>
 <div class="jb-g"><div class="jb-h"><h3>Het idee</h3></div><table class="jb-t">
 <tr><td class="k">1</td><td>De ondernemer deelt één link.</td><td class="r"><span class="tag y">Ondernemer</span></td></tr>
@@ -823,7 +854,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <!-- JTBD -->
 <section id="lc-jtbd" class="lc-view" role="tabpanel" hidden>
 <div class="jb-g" data-who="fd"><div class="jb-h"><h3>Begrafenisondernemer</h3><span>Betaalt.</span></div><table class="jb-t stackable">
-<tr><td>Wanneer ik een slideshow aanbied, wil ik de familie zelf laten aanleveren, zodat ik geen usb-sticks en mails moet najagen.</td><td class="r"><button type="button" class="jb-go" data-goto="fd">Prototype →</button></td></tr>
+<tr><td>Wanneer ik een presentatie aanbied, wil ik de familie zelf laten aanleveren, zodat ik geen usb-sticks en mails moet najagen.</td><td class="r"><button type="button" class="jb-go" data-goto="fd">Prototype →</button></td></tr>
 <tr><td>Wanneer de familie klaar is, wil ik in vijf minuten nakijken en exporteren, zodat het past in de planning van de aula.</td><td class="r"><button type="button" class="jb-go" data-goto="fd">Prototype →</button></td></tr>
 <tr><td>Wanneer ik iets aan families geef, wil ik dat het eruitziet als mijn huis, zodat het mijn naam versterkt.</td><td class="r"><button type="button" class="jb-go" data-goto="fd">Prototype →</button></td></tr>
 </table></div>
@@ -831,7 +862,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <tr><td>Wanneer ik de uitvaart regel, wil ik één plek waar iedereen foto's kan droppen, zodat ik niet twintig berichten moet verzamelen.</td><td class="r"><button type="button" class="jb-go" data-goto="fam">Prototype →</button></td></tr>
 <tr><td>Wanneer ik de link krijg, wil ik een foto in twee tikken toevoegen, zonder app of account.</td><td class="r"><button type="button" class="jb-go" data-goto="fam">Prototype →</button></td></tr>
 <tr><td>Wanneer de foto's binnen zijn, wil ik zien welke de familie het mooiste vindt, zodat ik niet alleen moet kiezen.</td><td class="r"><button type="button" class="jb-go" data-goto="fam">Prototype →</button></td></tr>
-<tr><td>Wanneer de slideshow klaar is, wil ik hem rustig bekijken, zodat er in de aula niets verrast.</td><td class="r"><button type="button" class="jb-go" data-goto="fam">Prototype →</button></td></tr>
+<tr><td>Wanneer de presentatie klaar is, wil ik ze rustig bekijken, zodat er in de aula niets verrast.</td><td class="r"><button type="button" class="jb-go" data-goto="fam">Prototype →</button></td></tr>
 </table></div>
 <div class="jb-g" data-who="ai"><div class="jb-h"><h3>AI-assistent</h3><span>Doet het handwerk.</span></div><table class="jb-t stackable">
 <tr><td>Wanneer een foto binnenkomt, dubbels en wazige foto's markeren, rechtzetten en het onderwerp centreren.</td><td class="r"><button type="button" class="jb-go" data-goto="fam">Prototype →</button></td></tr>
@@ -863,13 +894,13 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   <div class="ey">Jobs to be done</div>
   <ul class="jobs" data-jobs="fam"></ul>
   <hr><div class="ey">Probeer</div>
-  <div class="try"><button type="button" data-try="vote">Stem op een foto</button><button type="button" data-try="music">Kies muziek</button><button type="button" data-try="play">Keur de slideshow goed</button></div>
+  <div class="try"><button type="button" data-try="vote">Stem op een foto</button><button type="button" data-try="music">Kies muziek</button><button type="button" data-try="play">Keur de presentatie goed</button></div>
 </div>
 <div data-ctx="fd" hidden>
   <div class="ey">Jobs to be done</div>
   <ul class="jobs" data-jobs="fd"></ul>
   <hr><div class="ey">Probeer</div>
-  <div class="try"><button type="button" data-try="ask">Vraag de assistent iets</button><button type="button" data-try="create">Stuur de deellink</button><button type="button" data-try="insert">Voeg een tussenblad toe</button><button type="button" data-try="export">Exporteer de slideshow</button></div>
+  <div class="try"><button type="button" data-try="ask">Vraag de assistent iets</button><button type="button" data-try="create">Stuur de deellink</button><button type="button" data-try="insert">Voeg een tussenblad toe</button><button type="button" data-try="export">Exporteer de presentatie</button></div>
 </div>
 </aside>
 </div>
@@ -901,9 +932,9 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <div class="jb-g"><div class="jb-h"><h3>2 · Hoe het nu gaat</h3><span>7 min · Sessie 1 en 2</span></div><table class="jb-t guide">
 <tr data-q><td class="q">Hoe verloopt een afscheid bij u, van het eerste gesprek met de familie tot de dienst?</td></tr>
 <tr data-q><td class="q">Welke rol spelen beeld en muziek in die dienst?</td></tr>
-<tr data-q><td class="q">Hoe maakt u vandaag een slideshow? Wie doet wat?</td></tr>
+<tr data-q><td class="q">Hoe maakt u vandaag een presentatie? Wie doet wat?</td></tr>
 <tr data-q><td class="q">Hoe vaak maakt u er een, en voor welke families?</td></tr>
-<tr data-q><td class="q">Wat wil de familie bereiken met zo'n slideshow?</td></tr>
+<tr data-q><td class="q">Wat wil de familie bereiken met zo'n presentatie?</td></tr>
 <tr data-q><td class="q">Wat wilt u er zelf mee bereiken?</td></tr>
 </table></div>
 <div class="jb-g"><div class="jb-h"><h3>3 · Problemen ontdekken</h3><span>6 min</span></div><table class="jb-t guide">
@@ -913,8 +944,8 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <tr data-q><td class="q">Wat zou u daar graag anders zien?</td></tr>
 </table></div>
 <div class="jb-g"><div class="jb-h"><h3>4 · Probleem valideren</h3><span>8 min · Sessie 2</span></div><table class="jb-t guide">
-<tr data-q><td class="q">Vertel eens over de laatste keer dat een slideshow niet liep zoals u wou. Wat gebeurde er?</td></tr>
-<tr data-q><td class="q">Wat is het moeilijkste aan een slideshow maken?</td></tr>
+<tr data-q><td class="q">Vertel eens over de laatste keer dat een presentatie niet liep zoals u wou. Wat gebeurde er?</td></tr>
+<tr data-q><td class="q">Wat is het moeilijkste aan een presentatie maken?</td></tr>
 <tr data-q><td class="q">Hoe heeft u dat toen opgelost?</td></tr>
 <tr data-q><td class="q">Wat kost het u, in tijd of in geld?</td></tr>
 <tr data-q><td class="q">Hoe reageren families op het resultaat?</td></tr>
@@ -971,9 +1002,9 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 
 <div class="jb-g"><div class="jb-h"><h3>2 · Vandaag</h3></div>
 <div class="fields">
-  <div class="field"><label for="f-pct">Uitvaarten met slideshow (%)</label><input type="number" id="f-pct" min="0" max="100" inputmode="numeric" placeholder="Leeg"></div>
+  <div class="field"><label for="f-pct">Uitvaarten met presentatie (%)</label><input type="number" id="f-pct" min="0" max="100" inputmode="numeric" placeholder="Leeg"></div>
   <div class="field"><label for="f-prijsnu">Prijs voor de familie</label><div class="euro"><span>€</span><input type="number" id="f-prijsnu" min="0" inputmode="decimal" placeholder="Leeg"></div></div>
-  <div class="field"><label for="f-tijd">Tijd per slideshow (min)</label><input type="number" id="f-tijd" min="0" inputmode="numeric" placeholder="Leeg"></div>
+  <div class="field"><label for="f-tijd">Tijd per presentatie (min)</label><input type="number" id="f-tijd" min="0" inputmode="numeric" placeholder="Leeg"></div>
   <div class="field"><span class="lbl" id="l-wie">Wie maakt hem</span><div class="choices" role="group" aria-labelledby="l-wie" data-key="wie" data-opts="Ondernemer|Medewerker|Familie|Externe partij"></div></div>
   <div class="field wide"><span class="lbl" id="l-afspelen">Afspelen in de aula</span><div class="choices" role="group" aria-labelledby="l-afspelen" data-key="afspelen" data-multi="1" data-opts="PowerPoint|Video (MP4)|Usb op aula-pc|Systeem van de aula|Anders"></div></div>
   <div class="field wide"><span class="lbl" id="l-pijn">Noemt zelf een probleem, zonder voorzeggen</span><div class="choices" role="group" aria-labelledby="l-pijn" data-key="pijn" data-opts="Ja, duidelijk|Een beetje|Nee"></div></div>
@@ -1024,7 +1055,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <!-- Onderzoek -->
 <section id="lc-plan" class="lc-view" role="tabpanel" hidden>
 <div class="sl-phase"><div class="sl-ph"><span class="sl-k">K</span><h3>Onderzoeksvragen</h3></div>
-<div class="sl-step"><div class="sl-n">K1</div><div class="sl-b"><b>Is de slideshow een echt probleem voor de ondernemer?</b><p>Ja als de meerderheid het zelf noemt.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 2</span></div></div></div>
+<div class="sl-step"><div class="sl-n">K1</div><div class="sl-b"><b>Is de presentatie een echt probleem voor de ondernemer?</b><p>Ja als de meerderheid het zelf noemt.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 2</span></div></div></div>
 <div class="sl-step"><div class="sl-n">K2</div><div class="sl-b"><b>Welke features zijn echt nodig?</b><p>Ja als een top 5 bij 60% Must is.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 3</span></div></div></div>
 <div class="sl-step"><div class="sl-n">K3</div><div class="sl-b"><b>Wat willen ze betalen?</b><p>Ja vanaf € 25 per uitvaart.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 4</span></div></div></div>
 <div class="sl-step"><div class="sl-n">K4</div><div class="sl-b"><b>Doen ze echt mee?</b><p>Ja bij 3 pilots.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 4</span></div></div></div>
@@ -1167,7 +1198,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     screen.innerHTML='';
     var d=el('<div class="dk2"></div>');
     var top=el('<div class="dk2-top"><span class="wm">'+LOGO+'</span><nav class="dk2-tabs" aria-label="Menu"></nav><span class="av">DL</span></div>');
-    [['home','Overzicht'],['create','Herdenking'],['editor','Slideshow'],['finish','Export']].forEach(function(x){
+    [['home','Overzicht'],['create','Herdenking'],['editor','Presentatie'],['finish','Export']].forEach(function(x){
       var b=el('<button type="button">'+x[1]+'</button>');if(x[0]===nav)b.setAttribute('aria-current','page');
       b.addEventListener('click',function(){step=FLOW.fd.indexOf(x[0]);renderStep()});top.querySelector('nav').appendChild(b)});
     d.appendChild(top);var m=el('<div class="dk-main"></div>');main(m);d.appendChild(m);screen.appendChild(d);
@@ -1212,7 +1243,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
         '<svg viewBox="22 7 76 76" fill="none" stroke="#2b2925" stroke-width="2.6" aria-hidden="true">'+DISC+'</svg>'
       ];
       var T=[
-        {h:'We maken samen de slideshow voor Maria. Heb jij nog foto\'s?',p:'',art:''+[0,1,3,4].map(function(i){return '<span class="wel-th" style="background:'+PHOTOS[i].bg+'"><b class="mono">'+PHOTOS[i].y+'</b></span>'}).join('')},
+        {h:'We maken samen de presentatie voor Maria. Heb jij nog foto\'s?',p:'',art:''+[0,1,3,4].map(function(i){return '<span class="wel-th" style="background:'+PHOTOS[i].bg+'"><b class="mono">'+PHOTOS[i].y+'</b></span>'}).join('')},
         {h:'Welke foto\'s heb je nog van Maria?',p:'',art:'<span class="in-grid">'+[2,5,7,0,4,1].map(function(i){return '<i style="background:'+PHOTOS[i].bg+'"></i>'}).join('')+'</span>'},
         {h:'Welke liedjes doen je denken aan Maria?',p:'',art:'<span class="in-covers">'+[0,3,1,5].map(function(i){return '<i style="background:'+SONGS[i][3]+'"></i>'}).join('')+'</span>'}
       ];
@@ -1305,7 +1336,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
         var tx=el('<div class="det-tx"><h2 class="serif">Maria Peeters</h2><p>1938 – 2026</p><p>Aula De Linde · zaterdag 10:30</p><span class="pill"><i class="dot '+(created?'ok':'wait')+'"></i>'+(created?'Link gedeeld':'Nog niet gedeeld')+'</span><span class="mono det-m">31 FOTO\'S · 9 FAMILIELEDEN · 3:40</span></div>');
         m.appendChild(tx);
         var bar=el('<div class="fbar"></div>');
-        [['link','Deellink',shareSheet],['slides','Slideshow',function(){step=2;renderStep()}],['music','Muziek',function(){musicSheet()}],['export','Export',function(){step=3;renderStep()}]].forEach(function(o){var b=el('<button type="button">'+ic(o[0])+'<span>'+o[1]+'</span></button>');b.addEventListener('click',o[2]);bar.appendChild(b)});
+        [['link','Deellink',shareSheet],['slides','Presentatie',function(){step=2;renderStep()}],['music','Muziek',function(){musicSheet()}],['export','Export',function(){step=3;renderStep()}]].forEach(function(o){var b=el('<button type="button">'+ic(o[0])+'<span>'+o[1]+'</span></button>');b.addEventListener('click',o[2]);bar.appendChild(b)});
         m.appendChild(bar);
       });
     } else if(s==='editor'){
@@ -1488,42 +1519,77 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   frame.addEventListener('animationend',function(e){if(e.animationName==='lcPulse')frame.classList.remove('pulse')});
 
   /* ---------- Verhaal: slides met het echte prototype ernaast ---------- */
+  function pills(list,o){
+    o=o||{};
+    return '<div class="st-pills'+(o.tone?' '+o.tone:'')+(o.sm?' sm':'')+'">'+list.map(function(p,i){
+      var off=o.on!=null&&i!==o.on;
+      var ic=(p.ic&&o.ic)?'<span class="st-ics" aria-hidden="true">'+p.ic.map(function(c){return '<i>'+c+'</i>'}).join('')+'</span>':'';
+      return '<div class="st-row'+(off?' off':'')+'"><span class="st-pill">'+(p.e?'<i aria-hidden="true">'+p.e+'</i>':'')+p.t+'</span>'+ic+'</div>';
+    }).join('')+'</div>';
+  }
+  var PH=[
+    {e:'◔',t:'Verzamelen',ic:['💾','✉️','💬']},
+    {e:'◑',t:'Kiezen',ic:['📞','💬']},
+    {e:'◕',t:'Op muziek zetten',ic:['🖥️','🎵']},
+    {e:'●',t:'Afspelen in de aula',ic:['💾','📺']}
+  ];
+  function phase(k){return pills(PH.slice(0,k+1),{on:k,ic:true})}
   var STORY=[
-    {ey:'Het afscheid',h:'In de aula draait een slideshow',
-     b:"<p>Bijna elke uitvaart heeft er een. Foto's van een leven, op muziek, op het scherm achter de kist. Het is het enige moment waarop de hele zaal naar hetzelfde kijkt.</p><p>Meestal klopt er iets niet.</p><ul><li>Foto's wazig, scheef, slecht gecadreerd.</li><li>De muziek staat niet op de tel en stopt midden in een zin.</li><li>Begin en einde zijn een witte slide met een naam.</li></ul>",
-     go:function(){setApp('dec');step=2;renderStep()}},
-    {ey:'Vandaag',h:"De foto's komen los binnen",
-     b:"<p>Een usb-stick aan de balie, een paar foto's in de mailbox, de rest in de familiegroep op WhatsApp. Twintig berichten, drie bronnen, geen volgorde.</p><p>De ondernemer verzamelt het, sorteert het en zet het in elkaar. Dat kost hem <b>1 \u00e0 2 uur</b> per slideshow. De familie betaalt er <b>\u20ac 100</b> voor.</p>",
-     go:function(){setApp('fam');step=0;renderStep()}},
-    {ey:'Elveda',h:'De ondernemer deelt \u00e9\u00e9n link',
-     b:"<p>Hij maakt een herdenking aan en stuurt de link door. Naar de familiegroep, per bericht of per mail.</p><p>Vanaf dat moment komt alles op \u00e9\u00e9n plek binnen. Geen usb, geen bijlagen, geen app om te installeren.</p>",
+    {solo:true,h:'Wat er misloopt met de presentatie op een uitvaart, en hoe het eenvoudig kan.'},
+    {ey:'Het probleem, en wie het heeft',h:'Een presentatie voor een uitvaart maken is vier stappen. De ondernemer en de familie doen ze samen.',
+     side:pills(PH)},
+    {ey:'Hoe het nu gaat',h:"De foto's komen binnen via een usb-stick, de mail en de familiegroep op WhatsApp.",side:phase(0)},
+    {ey:'Hoe het nu gaat',h:'Eén persoon kiest. De rest belt nog na of stuurt achteraf een foto die er niet in staat.',side:phase(1)},
+    {ey:'Hoe het nu gaat',h:'De ondernemer zet alles in PowerPoint. Elke foto vijf seconden, de muziek eronder.',side:phase(2)},
+    {ey:'Hoe het nu gaat',h:'Op de dag zelf: een usb-stick, een laptop en het scherm in de aula.',side:phase(3)},
+    {ey:'Waarom dat niet werkt',h:'Vier stappen, verspreid over usb, mail, WhatsApp en PowerPoint. Niemand heeft het overzicht.',
+     side:pills(PH,{ic:true})},
+    {ey:'Wat het kost',h:'Slecht afwerken heeft gevolgen, en een uitvaart doe je maar één keer.',
+     side:pills([
+       {e:'⏱️',t:'1 à 2 uur werk per presentatie, voor € 100'},
+       {e:'🫥',t:"De familie heeft in de rouw weinig ruimte om foto's te verzamelen of hulp te vragen"},
+       {e:'🧩',t:"Foto's ontbreken, staan dubbel of zijn wazig"},
+       {e:'🎵',t:'De muziek staat niet op de tel en stopt midden in een zin'}
+     ],{tone:'red'})},
+    {solo:true,ey:'Even stilstaan',h:'Herkent u dit?'},
+    {ey:'Wat er veranderd is',h:"De foto's zitten nu op twintig gsm's. En software hoort het ritme van een lied en ziet welke foto wazig is.",
+     side:'<div class="st-flow"><div><div class="st-ics" aria-hidden="true"><i>📱</i><i>📱</i><i>📱</i><i>🎵</i></div><small>Foto\'s en muziek van de hele familie</small></div><svg width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h42M34 3l10 9-10 9"/></svg><div><div class="st-ics out" aria-hidden="true"><i>🎞️</i></div><small>Eén presentatie op de muziek</small></div></div>'},
+    {ey:'Hoe het werkt',h:"De ondernemer deelt één link. De familie voegt foto's toe en stemt, en de presentatie staat vanzelf op de muziek.",
      go:function(){setApp('fd');step=1;renderStep();shareSheet()}},
-    {ey:'De familie',h:'Iedereen voegt toe, in twee tikken',
-     b:"<p>Wie de link opent, ziet meteen zijn eigen camerarol. Aanduiden en klaar. Ook Google Foto's, iCloud, Dropbox of een mail werkt.</p><p>Geen account, geen wachtwoord. Een nonkel van 78 moet hier niets voor leren.</p>",
-     go:function(){setApp('fam');step=2;renderStep()}},
-    {ey:'Kiezen',h:'Iedereen stemt, twee of drie beslissen',
-     b:"<p>Elk familielid zet een hartje bij de foto's die hij goed vindt. De telling staat erbij en iedereen ziet ze.</p><p>De twee of drie die de uitvaart regelen, zien zo waar de familie het over eens is. Ze moeten niet alleen kiezen en niemand wordt overgeslagen.</p>",
-     go:function(){setApp('dec');step=0;mine[1]=true;renderStep()}},
-    {ey:'De assistent',h:'De wissels vallen op de tel',
-     b:"<p>De muziek komt uit wat de familie voorstelde. De slides wisselen mee met het ritme, niet om de vijf seconden.</p><p>Ondertussen markeert de assistent dubbels en wazige foto's, zet scheve foto's recht en maakt een rustige begin- en eindslide. Niemand moet iets slepen.</p>",
+    {ey:'Hoe het werkt',h:'Minder werk voor de ondernemer. De familie doet mee zonder iets te moeten regelen.',
+     b:pills([
+       {e:'🔗',t:"Eén link, iedereen voegt foto's toe"},
+       {e:'❤️',t:'De familie stemt samen'},
+       {e:'🎵',t:"Wissels op de tel, dubbels en wazige foto's eruit"},
+       {e:'✅',t:'Vijf minuten nakijken, dan exporteren'}
+     ],{tone:'green',sm:true}),
      go:function(){setApp('dec');step=1;renderStep()}},
-    {ey:'De ondernemer',h:'Vijf minuten nakijken, dan exporteren',
-     b:"<p>Hij ziet in \u00e9\u00e9n scherm wat er klaar is: de foto's, de goedkeuring van de familie, zijn eigen huisstijl, de test in de aula.</p><p>Exporteren kan als MP4 of als PowerPoint. Het speelt ook af zonder internet.</p>",
-     go:function(){setApp('fd');step=3;renderStep()}},
-    {ey:'Nu',h:'Wat we testen bij ondernemers',
-     b:"<p>Dit is een prototype, geen product. We leggen het voor aan begrafenisondernemers en vragen drie dingen.</p><ul><li>Welke stukken ze echt nodig hebben, en welke ze niet missen.</li><li>Wat ze ervoor willen betalen, en per wat: per uitvaart of per maand.</li><li>Of ze mee willen in een pilot.</li></ul><p>Daarna pas bouwen we.</p>",
-     go:function(){setApp('fd');step=0;renderStep()}}
+    {ey:'Hoe we weten dat het beter is',h:'Dat weten we nog niet. Dit meten we in de pilot.',
+     side:pills([
+       {e:'⏱️',t:'Tijd per presentatie, nu 1 à 2 uur'},
+       {e:'📷',t:"Hoeveel familieleden foto's aanleveren"},
+       {e:'🎯',t:'Fouten in de aula'}
+     ])},
+    {solo:true,ey:'Even stilstaan',h:'Welke voordelen zouden voor u het verschil maken?'},
+    {solo:true,ey:'De vraag',h:'Doet u mee aan een pilot?',
+     b:'<ul><li>Welke stukken heeft u echt nodig, en welke mist u niet?</li><li>Wat wilt u ervoor betalen, en per wat: per uitvaart of per maand?</li><li>Mogen we het een maand met u testen?</li></ul>'}
   ];
   var storyI=0, stDotsDone=false;
-  var stText=$('#stText'), stEy=$('#stEy'), stH=$('#stH'), stB=$('#stB'), stStage=$('#stStage'), stDots=$('#stDots'), stCount=$('#stCount'), stPrev=$('#stPrev'), stNext=$('#stNext');
+  var stText=$('#stText'), stEy=$('#stEy'), stH=$('#stH'), stB=$('#stB'), stStage=$('#stStage'), stDots=$('#stDots'), stCount=$('#stCount'), stPrev=$('#stPrev'), stNext=$('#stNext'), stMain=$('#lc-verhaal .st-main'), stSide=$('#stSide');
   function storyShow(i){
     if(!stDotsDone){stDotsDone=true;STORY.forEach(function(s,k){var b=el('<button type="button"></button>');b.setAttribute('aria-label',(k+1)+'. '+s.h);b.addEventListener('click',function(){storyShow(k)});stDots.appendChild(b)})}
     storyI=Math.max(0,Math.min(STORY.length-1,i));
     var s=STORY[storyI];
-    stEy.textContent=s.ey;stH.textContent=s.h;stB.innerHTML=s.b;
+    stMain.classList.toggle('solo',!!s.solo);
+    stEy.textContent=s.ey||'';stH.textContent=s.h;stB.innerHTML=s.b||'';
     stText.classList.remove('st-fade');void stText.offsetWidth;stText.classList.add('st-fade');
-    if(appEl.parentNode!==stStage)stStage.appendChild(appEl);
-    s.go();
+    if(s.go){
+      stStage.classList.remove('side');
+      if(appEl.parentNode!==stStage)stStage.appendChild(appEl);
+      s.go();
+    }else{
+      stopPlayer();stStage.classList.add('side');stSide.innerHTML=s.side||'';
+    }
     [].forEach.call(stDots.children,function(b,k){b.setAttribute('aria-current',String(k===storyI))});
     stCount.textContent=(storyI+1)+' / '+STORY.length;
     stPrev.disabled=storyI===0;stNext.disabled=storyI===STORY.length-1;
@@ -1565,7 +1631,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
       [0,'Overzicht','Lopende herdenkingen en de assistent'],
       [1,'Herdenking','Eén dossier met de vier acties'],
       [1,'Deellink sturen','Delen via WhatsApp, Berichten of mail',null,shareSheet],
-      [2,'Slideshow-editor','Slides, tellen en waveform onder elkaar'],
+      [2,'Presentatie-editor','Slides, tellen en waveform onder elkaar'],
       [3,'Export','Nakijken en uitvoeren als MP4 of PowerPoint']
     ]]
   ];
@@ -1719,7 +1785,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     var py=S.filter(function(s){return s.pilot==='Ja'}).length,pm=S.filter(function(s){return s.pilot==='Misschien'}).length;
     var mt=median(S.map(function(s){return s.tijd}));
     var k=$('#kpis');k.innerHTML='';
-    [[n,'gesprekken'],[eur(median(S.map(function(s){return s.prijsNu}))),'prijs vandaag (mediaan)'],[mt===null?'–':Math.round(mt)+' min','tijd per slideshow'],[py+(pm?' + '+pm+'?':''),'willen een pilot']].forEach(function(t){var d=document.createElement('div');d.className='kpi';var b=document.createElement('b');b.textContent=t[0];var s=document.createElement('span');s.textContent=t[1];d.appendChild(b);d.appendChild(s);k.appendChild(d)});
+    [[n,'gesprekken'],[eur(median(S.map(function(s){return s.prijsNu}))),'prijs vandaag (mediaan)'],[mt===null?'–':Math.round(mt)+' min','tijd per presentatie'],[py+(pm?' + '+pm+'?':''),'willen een pilot']].forEach(function(t){var d=document.createElement('div');d.className='kpi';var b=document.createElement('b');b.textContent=t[0];var s=document.createElement('span');s.textContent=t[1];d.appendChild(b);d.appendChild(s);k.appendChild(d)});
 
     var stats=FEATURES.map(function(f){var c={must:0,should:0,could:0,not:0},kk=0,sum=0,paid=0;
       sorted.forEach(function(s){var v=s.sort[f[0]];if(v&&c[v]!==undefined){c[v]++;kk++;sum+=COLS.filter(function(x){return x[0]===v})[0][2]}});
