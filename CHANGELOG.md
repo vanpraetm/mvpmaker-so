@@ -15,28 +15,28 @@ Niets.
 - "Slideshow" heet overal op de Elveda-pagina "presentatie", ook in het prototype, de interviewvragen en de resultaten (`23f2959`)
 - Sessie en Interview zijn een tab: Regels, Onderneming, Vandaag, Discovery,
   Card sorting, Prijs per uitvaart, Afronden. De vragen staan bij de velden
-  die ze invullen (`98f918f`)
+  die ze invullen (`872aa9c`)
 - Elke kaart in de card sorting toont het voordeel voor de gebruiker, niet
-  alleen de featurenaam (`98f918f`)
+  alleen de featurenaam (`872aa9c`)
 - Elke kaart krijgt een miniatuur van het scherm waar de feature over gaat
   (`MN`), zodat de ondernemer ziet wat hij sorteert. Alleen in de stapel; in
-  de kolommen is de kaart weer een label (`98f918f`)
+  de kolommen is de kaart weer een label (`872aa9c`)
 - Alle drie de beeldmerken 20% kleiner: welkomscherm 175 naar 140 px via
   `.wel-mark`, deelkaart 62 naar 50%, linkkaart in WhatsApp 84x50 naar
-  67x40 (`98f918f`)
+  67x40 (`872aa9c`)
 
 ### Opgelost
 - Dode regel `.wel-ic .logo` verwijderd: die klasse stond nergens in de
   markup, dus die maat deed niets. Het welkomscherm-logo zit in `ART[0]`
-  (`98f918f`)
+  (`872aa9c`)
 - "Concept pas bij 3.6" wees naar een blok dat niet bestaat, nu 3.4
-  (`98f918f`)
+  (`872aa9c`)
 - Tijden in de Sessie-tab tellen weer op: Discovery 29 min, Card sorting
-  8 min, samen ± 55 min (`98f918f`)
+  8 min, samen ± 55 min (`872aa9c`)
 
 ### Verwijderd
 - Video-tab en `elveda-video.mp4` en `.jpg`: de video liep achter op het
-  prototype en moest bij elke visuele wijziging opnieuw (`98f918f`)
+  prototype en moest bij elke visuele wijziging opnieuw (`872aa9c`)
 
 ## 2026-11-28
 
