@@ -6,7 +6,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
-Niets.
+### Gewijzigd
+- Tab Verhaal volgt het verhaalmodel van Founding Sales: vijftien slides met één zin per slide, pillen die stap voor stap opbouwen en twee vraagslides. Het prototype staat alleen nog bij de oplossing (`23f2959`)
+- "Slideshow" heet overal op de Elveda-pagina "presentatie", ook in het prototype, de interviewvragen en de resultaten (`23f2959`)
 
 ## 2026-11-28
 
