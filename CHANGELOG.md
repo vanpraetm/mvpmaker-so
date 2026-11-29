@@ -6,15 +6,12 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
-### Gewijzigd
-- Tab Verhaal is nu een reeks echte 16:9-slides in de huisstijl van het prototype (Newsreader, Inter, IBM Plex Mono, papier en inkt), met het beeldmerk rechtsboven. Emoji zijn vervangen door één set lijniconen, de fasen tonen taartjes, de vraagslides hebben grote aanhalingstekens. De deelslide toont de WhatsApp-deellink, en de drukke slide met prototype en voordelen is in twee gesplitst (nog geen commit)
-
-### Docs
-- `CLAUDE.md`: huisstijl van het prototype als regel, beeldmerk ook op de slides, opbouw van `STORY` (nog geen commit)
+Niets.
 
 ## 2026-11-29
 
 ### Gewijzigd
+- Tab Verhaal is nu een reeks echte 16:9-slides in de huisstijl van het prototype (Newsreader, Inter, IBM Plex Mono, papier en inkt), met het beeldmerk rechtsboven. Emoji zijn vervangen door één set lijniconen, de fasen tonen taartjes, de vraagslides hebben grote aanhalingstekens. De deelslide toont de WhatsApp-deellink, en de drukke slide met prototype en voordelen is in twee gesplitst (`1770dbc`)
 - Tab Verhaal volgt het verhaalmodel van Founding Sales: vijftien slides met één zin per slide, pillen die stap voor stap opbouwen en twee vraagslides. Het prototype staat alleen nog bij de oplossing (`23f2959`)
 - "Slideshow" heet overal op de Elveda-pagina "presentatie", ook in het prototype, de interviewvragen en de resultaten (`23f2959`)
 - Sessie en Interview zijn een tab: Regels, Onderneming, Vandaag, Discovery,
@@ -41,6 +38,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ### Verwijderd
 - Video-tab en `elveda-video.mp4` en `.jpg`: de video liep achter op het
   prototype en moest bij elke visuele wijziging opnieuw (`872aa9c`)
+
+### Docs
+- `CLAUDE.md`: huisstijl van het prototype als regel, beeldmerk ook op de slides, opbouw van `STORY` (`4e432bc`)
 
 ## 2026-11-28
 
