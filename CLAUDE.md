@@ -15,9 +15,13 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
   achtergronden op bij het laden. Staat een constante eronder, dan krijgt elke
   fototegel `d="undefined"`. Verplaats ze niet.
 - **Het beeldmerk hoort alleen waar Elveda zichzelf toont**: welkomscherm
-  (`ART[0]`, maat via `.wel-mark`), deelkaart en de linkkaart in WhatsApp,
-  alle drie via `LOGOP`. Niet als
-  illustratie tussen de foto's.
+  (`ART[0]`, maat via `.wel-mark`), deelkaart, de linkkaart in WhatsApp en
+  rechtsboven op elke slide van Verhaal (`#stLogo`), allemaal via `LOGOP`.
+  Niet als illustratie tussen de foto's.
+- **De huisstijl is die van het prototype.** Kleuren: papier `#eeebe5`, kaart
+  `#f7f5f0`, inkt `#1b1a18`, grijs `#8a857c`, lijn `#e0dcd4`, groen `#2f7d4a`,
+  rood `#c0392b`. Fonts: Newsreader voor koppen, Inter voor tekst, IBM Plex
+  Mono voor kleine labels. Nieuwe onderdelen, ook de slides, volgen die.
 - **Geen pincodes, sleutels of mailadressen in de code of in deze documenten.**
   `ELVEDA_PIN` en `RESEND_API_KEY` leven in Vercel en in `.env.local`.
 - **`/elveda` blijft op `noindex`.** De headers staan in `next.config.ts`.
@@ -68,9 +72,15 @@ instantie: `#app` met daarin `#screen`. `setApp(a)` wisselt van persona,
 `renderStep()` tekent de huidige stap, en de `TRY`-map springt naar een
 specifieke staat (`intro`, `upload`, `vote`, `create`, `export`, …).
 
-De Verhaal-tab leent datzelfde `#app`-element: het verhuist met `appendChild`
-naar de actieve slide en gaat terug naar `#ptFrame` zodra de Prototype-tab
-opent. Niet kopiëren, niet herschrijven — het is dezelfde node.
+De Verhaal-tab is een reeks 16:9-slides (`.st-slide`, maten in `cqw` zodat
+alles meeschaalt). Elke slide in `STORY` heeft een label (`ey`), een kop (`h`)
+en rechts één van drie dingen: `side` (pillen via `pills()`, met iconen uit
+`ICON` en taartjes via `pie()`), `go` (een prototypescherm) of niets
+(`solo`, met `q` voor een vraagslide).
+
+Voor `go` leent Verhaal datzelfde `#app`-element: het verhuist met
+`appendChild` naar de slide en gaat terug naar `#ptFrame` zodra de
+Prototype-tab opent. Niet kopiëren, niet herschrijven — het is dezelfde node.
 
 Vinkjes en ingevulde velden blijven in `localStorage` van de browser. Er is
 geen database en niets wordt gedeeld tussen mensen.

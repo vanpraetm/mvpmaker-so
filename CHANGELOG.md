@@ -6,7 +6,11 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
-Niets.
+### Gewijzigd
+- Tab Verhaal is nu een reeks echte 16:9-slides in de huisstijl van het prototype (Newsreader, Inter, IBM Plex Mono, papier en inkt), met het beeldmerk rechtsboven. Emoji zijn vervangen door één set lijniconen, de fasen tonen taartjes, de vraagslides hebben grote aanhalingstekens. De deelslide toont de WhatsApp-deellink, en de drukke slide met prototype en voordelen is in twee gesplitst (nog geen commit)
+
+### Docs
+- `CLAUDE.md`: huisstijl van het prototype als regel, beeldmerk ook op de slides, opbouw van `STORY` (nog geen commit)
 
 ## 2026-11-29
 
