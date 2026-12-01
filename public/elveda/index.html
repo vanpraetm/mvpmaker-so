@@ -668,6 +668,27 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 .board .card .pay{grid-column:2}
 .hint{font-size:13px;color:var(--ink2)}
 
+/* Interviews: subtabs */
+.ivtabs{margin-top:0;margin-bottom:8px}
+.ivtabs button[aria-selected="true"]{border-bottom-color:var(--ink)}
+.ivhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:18px}
+.ivhead h3{margin:0;font:400 24px/1.25 "Newsreader",Georgia,serif}
+.ivmeta{font:12px "IBM Plex Mono",ui-monospace,monospace;color:#8a857c}
+.ivhead .tag{margin-left:auto}
+.ivwn{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px}
+.ivwn ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6}
+.ivwn .ok{color:#2f7d4a}.ivwn .no{color:#c0392b}
+.ivtop{margin:8px 0 0;padding-left:22px;font-size:14.5px;line-height:1.6}
+.ivtop li{margin-bottom:6px}
+.ivconcl p{margin:8px 0 0;font-size:15px}
+.ivconcl h4{margin:16px 0 0;font:500 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a857c}
+.ivnext{margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6}
+.ivscript td{vertical-align:top;font-size:14px;line-height:1.5}
+.ivscript .ivq{width:42%;font-weight:500}
+.ivscript .ivsec td{font:500 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#8a857c;padding-top:16px}
+@media (max-width:600px){.ivscript .ivq{width:auto}}
+@media (max-width:600px){.ivwn{grid-template-columns:1fr}}
+
 /* Resultaten */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px}
 .kpi{padding:12px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -837,8 +858,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     <button role="tab" data-lc="jtbd" aria-selected="false">JTBD</button>
     <button role="tab" data-lc="plan" aria-selected="false">Onderzoek</button>
     <button role="tab" data-lc="proto" aria-selected="false">Prototype</button>
-    <button role="tab" data-lc="sessie" aria-selected="false">Sessie</button>
-    <button role="tab" data-lc="res" aria-selected="false">Resultaten</button>
+    <button role="tab" data-lc="sessie" aria-selected="false">Interviews</button>
   </div>
 </div>
 
@@ -947,6 +967,64 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 
 <!-- Sessie -->
 <section id="lc-sessie" class="lc-view" role="tabpanel" hidden>
+<div class="tabs ivtabs" role="tablist" aria-label="Interviews">
+  <button role="tab" data-iv="1" aria-selected="false">Interview 1 · Jeroen Bastaens</button>
+  <button role="tab" data-iv="res" aria-selected="false">Overzicht</button>
+  <button role="tab" data-iv="gids" aria-selected="false">Leidraad</button>
+</div>
+<div id="iv-1" class="iv" hidden>
+<div class="ivhead"><h3>Jeroen Bastaens · begrafenisondernemer met eigen aula</h3><span class="ivmeta">1 december · telefoon · ± 15 min</span><span class="tag y">Terug naar de tekentafel</span></div>
+<div class="jb-g ivconcl"><div class="jb-h"><h3>Conclusie</h3></div>
+<p>Voor een ondernemer met een eigen aula die digitaal werkt, lost Elveda geen probleem op. Het filmpje kost minuten, niet een uur.</p>
+<ol class="ivtop"><li><b>Het filmpje is geen werk.</b> Een paar minuten per presentatie.</li><li><b>Het werk zit in analoge foto's.</b> Inscannen en bijsnijden.</li><li><b>Wie geen eigen aula heeft, krijgt het al.</b> Crematoria en grote groepen doen het zelf, andere aanbieders vragen € 15 per filmpje.</li></ol>
+<h4>Next steps</h4>
+<ul class="ivnext"><li>Een ondernemer zonder eigen aula spreken.</li><li>Een crematorium of stedelijke aula spreken: zij maken de filmpjes nu.</li><li>Nagaan of het inscannen van analoge foto's het echte probleem is.</li></ul></div>
+<div class="jb-g"><div class="jb-h"><h3>Inhoud van het interview</h3></div>
+<div class="ivwn"><div><b class="ok">Wat wel?</b><ul><li>Werkwijze vandaag en tijd per presentatie</li><li>Techniek in de aula</li><li>Concurrentie en prijs per filmpje</li><li>Muziekrechten</li><li>Wie het nog zou gebruiken</li></ul></div>
+<div><b class="no">Wat niet?</b><ul><li>Prototype getoond</li><li>Card sorting</li><li>Prijs per uitvaart</li><li>Pilot gevraagd</li></ul></div></div></div>
+<div class="jb-g"><div class="jb-h"><h3>Doel van het interview</h3></div>
+<table class="jb-t stackable"><tbody>
+<tr><td class="k">A1</td><td>Een presentatie kost de ondernemer ongeveer een uur werk.</td><td class="r"><span class="tag o">Gesneuveld</span></td></tr>
+<tr><td class="k">A2</td><td>Een presentatie die zichzelf maakt, met alleen een korte check, haalt waardevol werk van zijn bord.</td><td class="r"><span class="tag o">Niet bevestigd</span></td></tr>
+<tr><td class="k">A3</td><td>Ondernemers met een eigen aula zijn een markt die groot genoeg is.</td><td class="r"><span class="tag y">Twijfel</span></td></tr>
+</tbody></table></div>
+<div class="jb-g"><div class="jb-h"><h3>Script</h3></div>
+<table class="jb-t ivscript"><thead><tr><th>Vraag</th><th>Antwoord</th></tr></thead><tbody>
+<tr class="ivsec"><td colspan="2">1. De vraag</td></tr>
+<tr><td class="ivq">Als de presentatie zichzelf maakt en jullie alleen nog een korte check doen, haalt dat waardevol werk van je bord?</td><td>Nee. Het grootste werk is analoge foto's inscannen. Is alles digitaal, dan maakt hij het filmpje in DaVinci Resolve en is het snel klaar.</td></tr>
+<tr class="ivsec"><td colspan="2">2. Werkwijze vandaag</td></tr>
+<tr><td class="ivq">Hoeveel tijd kost een filmpje?</td><td>Een minuut per filmpje, en nog anderhalve minuut om de timing juist te zetten. Geen zotte overgangen. Een liedje van 180 seconden met 30 foto's geeft 6 seconden per foto.</td></tr>
+<tr><td class="ivq">Waar zit dan het werk?</td><td>Analoge foto's inscannen en op maat snijden zodat er geen rand op staat. "Die filmpjes maken is geen werk."</td></tr>
+<tr><td class="ivq">Is een filmpje videomateriaal of foto's op muziek?</td><td>Vooral losse foto's op muziek, maar er kunnen ook beelden bij. Dat kan allemaal in DaVinci Resolve, gratis, gekregen van een collega.</td></tr>
+<tr><td class="ivq">En als de dienst in een crematorium is?</td><td>In Antwerpen upload hij de foto's op het platform van Pontus. Het crematorium maakt het filmpje zelf.</td></tr>
+<tr class="ivsec"><td colspan="2">3. Aula en techniek</td></tr>
+<tr><td class="ivq">Hoe wordt het filmpje getoond?</td><td>Via Livio, een klein computertje met een USB-stick. Het is samen met de lichten geprogrammeerd: bij het filmpje gaan de lichten uit, daarna krijgt de spreker weer licht. Elke ondernemer heeft zijn eigen opstelling.</td></tr>
+<tr class="ivsec"><td colspan="2">4. Markt en concurrentie</td></tr>
+<tr><td class="ivq">Zijn er andere aanbieders?</td><td>Ja, andere merken maken het filmpje voor zo'n € 15 per stuk. Dat kan oplopen tot € 100 per familie, voor werk dat hem een tiental minuten kost.</td></tr>
+<tr><td class="ivq">Zijn er collega's bij wie dit meer tijd kost?</td><td>Wie het zou gebruiken, moet een eigen aula hebben en nog geen installatie. De collega's die hij kent, werken grotendeels zoals hij. Doe je de dienst in een crematorium, dan doet het crematorium het.</td></tr>
+<tr><td class="ivq">En de grote groepen?</td><td>TBO in Mechelen en Smits zijn één grote groep. Die hebben eigen interne pakketten voor al hun filialen.</td></tr>
+<tr><td class="ivq">Zijn er ondernemers zonder eigen aula?</td><td>Veel. Een collega in Tienen houdt zijn diensten altijd in een crematorium of een stedelijke aula.</td></tr>
+<tr class="ivsec"><td colspan="2">5. Muziek</td></tr>
+<tr><td class="ivq">Hoe zit het met muziekrechten?</td><td>Hij heeft over de jaren een grote map met nummers opgebouwd. Hij vermoedt dat de directie Sabam betaalt, maar weet het niet zeker. Grijze zone.</td></tr>
+<tr class="ivsec"><td colspan="2">6. Afronden</td></tr>
+<tr><td class="ivq">Dus jullie flow werkt, en de markt is klein?</td><td>"Er zullen mensen zijn die het al kunnen gebruiken." Maar de markt is te klein voor het werk dat je erin steekt.</td></tr>
+</tbody></table></div>
+<div id="iv-res" class="iv" hidden>
+<div id="resEmpty" class="empty"><span>Nog geen ingevulde leidraad.</span><button class="btn" type="button" id="goSessie">Open de leidraad →</button></div>
+<div id="resBody" hidden>
+  <div class="kpis" id="kpis"></div>
+  <div class="jb-g"><div class="jb-h"><h3>Bouwen of niet</h3></div><table class="jb-t" id="crit"></table></div>
+  <div class="jb-g"><div class="jb-h"><h3>Features</h3></div>
+    <div style="overflow-x:auto"><table class="jb-t" style="min-width:560px"><thead><tr><th>Feature</th><th class="r"><span class="sw" style="background:var(--m1)"></span>Must</th><th class="r"><span class="sw" style="background:var(--m2)"></span>Should</th><th class="r"><span class="sw" style="background:var(--m3)"></span>Could</th><th class="r"><span class="sw" style="background:var(--m4)"></span>Niet nu</th><th class="r">€</th></tr></thead><tbody id="fbars"></tbody></table></div>
+  </div>
+  <div class="jb-g"><div class="jb-h"><h3>Prijs per uitvaart</h3></div>
+    <div id="wtp"></div>
+    <div style="overflow-x:auto"><table class="jb-t" style="min-width:560px"><thead><tr><th>Mediaan</th><th class="r">Te goedkoop</th><th class="r">Koopje</th><th class="r">Duur</th><th class="r">Te duur</th><th class="r">Starten</th><th class="r">Per maand</th></tr></thead><tbody id="wtpTable"></tbody></table></div>
+  </div>
+  <div class="jb-g"><div class="jb-h"><h3>Ingevulde leidraden</h3><button class="btn" type="button" id="btnCopyRes" style="margin-left:auto">Kopieer samenvatting</button></div><table class="jb-t stackable" id="seslist"></table></div>
+</div>
+</div>
+<div id="iv-gids" class="iv" hidden>
 <div class="sesbar">
   <div class="left"><select id="sesPick" aria-label="Kies een sessie"></select><button class="btn" type="button" id="sesNew">Nieuwe sessie</button></div>
   <span class="savestate" id="saveState" role="status"></span>
@@ -1071,34 +1149,19 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
 <div class="field" style="border:0;margin-top:10px"><label for="f-notes" hidden>Notities</label><textarea id="f-notes" placeholder="Letterlijke uitspraken"></textarea></div>
 <div style="margin-top:10px"><button class="btn primary" type="button" id="sesDone">Sessie afronden</button></div>
 </div>
-</section>
-
-<!-- Resultaten -->
-<section id="lc-res" class="lc-view" role="tabpanel" hidden>
-<div id="resEmpty" class="empty"><span>Nog geen sessies.</span><button class="btn" type="button" id="goSessie">Start een sessie →</button></div>
-<div id="resBody" hidden>
-  <div class="kpis" id="kpis"></div>
-  <div class="jb-g"><div class="jb-h"><h3>Bouwen of niet</h3></div><table class="jb-t" id="crit"></table></div>
-  <div class="jb-g"><div class="jb-h"><h3>Features</h3></div>
-    <div style="overflow-x:auto"><table class="jb-t" style="min-width:560px"><thead><tr><th>Feature</th><th class="r"><span class="sw" style="background:var(--m1)"></span>Must</th><th class="r"><span class="sw" style="background:var(--m2)"></span>Should</th><th class="r"><span class="sw" style="background:var(--m3)"></span>Could</th><th class="r"><span class="sw" style="background:var(--m4)"></span>Niet nu</th><th class="r">€</th></tr></thead><tbody id="fbars"></tbody></table></div>
-  </div>
-  <div class="jb-g"><div class="jb-h"><h3>Prijs per uitvaart</h3></div>
-    <div id="wtp"></div>
-    <div style="overflow-x:auto"><table class="jb-t" style="min-width:560px"><thead><tr><th>Mediaan</th><th class="r">Te goedkoop</th><th class="r">Koopje</th><th class="r">Duur</th><th class="r">Te duur</th><th class="r">Starten</th><th class="r">Per maand</th></tr></thead><tbody id="wtpTable"></tbody></table></div>
-  </div>
-  <div class="jb-g"><div class="jb-h"><h3>Sessies</h3><button class="btn" type="button" id="btnCopyRes" style="margin-left:auto">Kopieer samenvatting</button></div><table class="jb-t stackable" id="seslist"></table></div>
 </div>
 </section>
+
 
 <!-- Onderzoek -->
 <section id="lc-plan" class="lc-view" role="tabpanel" hidden>
 <div class="sl-phase"><div class="sl-ph"><span class="sl-k">K</span><h3>Onderzoeksvragen</h3></div>
-<div class="sl-step"><div class="sl-n">K1</div><div class="sl-b"><b>Is de presentatie een echt probleem voor de ondernemer?</b><p>Ja als de meerderheid het zelf noemt.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 2</span></div></div></div>
+<div class="sl-step"><div class="sl-n">K1</div><div class="sl-b"><b>Is de presentatie een echt probleem voor de ondernemer?</b><p>Ja als de meerderheid het zelf noemt.</p><p>Interview 1: nee. Het filmpje kost minuten. Wat wel werk is, is analoge foto's inscannen.</p><div class="sl-meta"><span class="tag y">Eerste signaal: nee</span><span><em>Waar</em>Sessie 2</span></div></div></div>
 <div class="sl-step"><div class="sl-n">K2</div><div class="sl-b"><b>Welke features zijn echt nodig?</b><p>Ja als een top 5 bij 60% Must is.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 3</span></div></div></div>
-<div class="sl-step"><div class="sl-n">K3</div><div class="sl-b"><b>Wat willen ze betalen?</b><p>Ja vanaf € 25 per uitvaart.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 4</span></div></div></div>
+<div class="sl-step"><div class="sl-n">K3</div><div class="sl-b"><b>Wat willen ze betalen?</b><p>Ja vanaf € 25 per uitvaart.</p><p>Interview 1: andere aanbieders vragen zo'n € 15 per filmpje, tot € 100 per familie.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 4</span></div></div></div>
 <div class="sl-step"><div class="sl-n">K4</div><div class="sl-b"><b>Doen ze echt mee?</b><p>Ja bij 3 pilots.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 4</span></div></div></div>
-<div class="sl-step"><div class="sl-n">K5</div><div class="sl-b"><b>Video of PowerPoint?</b><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Sessie 2</span></div></div></div>
-<div class="sl-step"><div class="sl-n">K6</div><div class="sl-b"><b>Welke muziek mag erin?</b><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Juridisch</span></div></div></div>
+<div class="sl-step"><div class="sl-n">K5</div><div class="sl-b"><b>Video of PowerPoint?</b><p>Interview 1: video. Foto's op muziek, afgespeeld via een computertje dat ook het licht stuurt.</p><div class="sl-meta"><span class="tag y">Eerste signaal: video</span><span><em>Waar</em>Sessie 2</span></div></div></div>
+<div class="sl-step"><div class="sl-n">K6</div><div class="sl-b"><b>Welke muziek mag erin?</b><p>Interview 1: eigen map met nummers. Hij vermoedt dat de directie Sabam betaalt, maar weet het niet zeker.</p><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Juridisch</span></div></div></div>
 <div class="sl-step"><div class="sl-n">K7</div><div class="sl-b"><b>Hoe lang bewaren we foto's, en wie opent de link?</b><div class="sl-meta"><span class="tag o">Open</span><span><em>Waar</em>Privacy</span></div></div></div>
 </div>
 </section>
@@ -1126,13 +1189,18 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
     if(k==='proto'){if(appEl.parentNode!==frame)frame.appendChild(appEl);renderStep();buildGal();fitGal()}
     else if(k==='verhaal')storyShow(storyI);
     else stopPlayer();
-    if(k==='res')renderResults();
+    if(k==='sessie')showIv(ivCur);
   }
   chips.forEach(function(c,i){
     c.addEventListener('click',function(){show(c.dataset.lc)});
     c.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(!$('#lc-verhaal').hidden)return;var n=chips[(i+(e.key==='ArrowRight'?1:chips.length-1))%chips.length];n.focus();show(n.dataset.lc)}});
   });
-  function go(k){show(k);window.scrollTo(0,0)}
+  function go(k){if(k==='res'||k==='gids'){ivCur=k;k='sessie'}show(k);window.scrollTo(0,0)}
+  /* Subtabs van Interviews */
+  var ivChips=[].slice.call(document.querySelectorAll('.ivtabs [data-iv]')),IVK='lc-iv:elveda-v1';
+  var ivCur=(function(){var v=ls(IVK);return ivChips.some(function(c){return c.dataset.iv===v})?v:'1'})();
+  function showIv(k){ivCur=k;ivChips.forEach(function(c){var on=c.dataset.iv===k;c.setAttribute('aria-selected',String(on));c.tabIndex=on?0:-1;document.getElementById('iv-'+c.dataset.iv).hidden=!on});ls(IVK,k);if(k==='res')renderResults()}
+  ivChips.forEach(function(c){c.addEventListener('click',function(){showIv(c.dataset.iv)})});
 
   // Eén bron per feit: de zijkolom leest de jobs uit de JTBD-tab
   document.querySelectorAll('[data-jobs]').forEach(function(ul){
@@ -1788,7 +1856,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
         if(first){var local=ls('aib-sessions-v1')||{};Object.keys(local).forEach(function(k){if(!fresh[k]){fresh[k]=local[k];coll.doc(k).set(local[k]).catch(function(){})}});try{localStorage.removeItem('aib-sessions-v1')}catch(e){}}
         if(cur&&writing[cur])fresh[cur]=sessions[cur];
         sessions=fresh;fillPicker();
-        if(!$('#lc-res').hidden)renderResults();
+        if(!$('#iv-res').hidden)renderResults();
       },function(){mode='local'});
     }).catch(function(){});
   }
@@ -1854,7 +1922,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
   $('#sesPick').addEventListener('change',function(e){if(e.target.value)loadIntoForm(e.target.value)});
   $('#sesNew').addEventListener('click',function(){startNew();$('#f-code').focus()});
   $('#sesDone').addEventListener('click',function(){if(!form.code.trim()){toast('Vul eerst een code in');$('#f-code').focus();return}form.done=true;scheduleSave();toast('Sessie afgerond');setTimeout(function(){go('res')},800)});
-  $('#goSessie').addEventListener('click',function(){go('sessie')});
+  $('#goSessie').addEventListener('click',function(){go('gids')});
 
   var pile=$('#pile'),board=$('#board'),hint=$('#sortHint');
   COLS.forEach(function(c){var col=document.createElement('div');col.className='col';col.dataset.col=c[0];
@@ -1953,7 +2021,7 @@ textarea{min-height:110px;resize:vertical;box-shadow:inset 0 0 0 1px var(--line)
       m.textContent=[s.date,s.regio,s.type,Object.keys(s.sort||{}).length+'/'+FEATURES.length+' gesorteerd'].filter(Boolean).join(' · ');a.appendChild(b);a.appendChild(m);tr.appendChild(a);
       var t2=document.createElement('td');t2.className='r';if(s.pilot){var tg=document.createElement('span');tg.className='tag '+(s.pilot==='Ja'?'g':s.pilot==='Misschien'?'y':'');tg.textContent='Pilot: '+s.pilot.toLowerCase();t2.appendChild(tg)}tr.appendChild(t2);
       var t3=document.createElement('td');t3.className='r';var rb=document.createElement('div');rb.className='rowbtns';
-      var op=document.createElement('button');op.type='button';op.className='btn';op.textContent='Openen';op.addEventListener('click',function(){loadIntoForm(id);go('sessie')});
+      var op=document.createElement('button');op.type='button';op.className='btn';op.textContent='Openen';op.addEventListener('click',function(){loadIntoForm(id);go('gids')});
       var del=document.createElement('button');del.type='button';del.className='btn danger';del.textContent=pendingDelete===id?'Zeker?':'Verwijderen';
       del.addEventListener('click',function(){if(pendingDelete!==id){pendingDelete=id;renderResults();return}pendingDelete=null;deleteSession(id).then(function(){if(cur===id)startNew();toast('Verwijderd');renderResults();fillPicker()}).catch(function(){toast('Verwijderen lukte niet')})});
       rb.appendChild(op);rb.appendChild(del);t3.appendChild(rb);tr.appendChild(t3);sl.appendChild(tr)});

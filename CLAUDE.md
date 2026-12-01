@@ -43,11 +43,18 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 ## Elveda: hoe de pagina in elkaar zit
 
 Een lifecycle-document met een tabstrip, klasse-prefix `lc-`. De tabs zijn
-Verhaal, Probleem, JTBD, Onderzoek, Prototype, Sessie en Resultaten. `show(k)`
+Verhaal, Probleem, JTBD, Onderzoek, Prototype en Interviews. `show(k)`
 toont `#lc-<k>` en bewaart de keuze onder de sleutel in `KEY`; Verhaal is de
 standaardtab.
 
-De Sessie-tab is de volledige gespreksleidraad en het invulformulier in een:
+De Interviews-tab (`#lc-sessie`, sleutel `sessie`) heeft subtabs via `showIv(k)`,
+bewaard onder `IVK`: een tab per gevoerd interview (`#iv-1`, …), Overzicht
+(`#iv-res`, de vroegere Resultaten) en Leidraad (`#iv-gids`). Een interview
+volgt de Notion-template: conclusie en next steps bovenaan, wat wel en niet,
+de geteste aannames, en het script met vragen links en antwoorden rechts.
+Een nieuw interview is een nieuwe knop in `.ivtabs` plus een `#iv-<n>`-blok.
+
+De Leidraad is de volledige gespreksleidraad en het invulformulier in een:
 Regels, 1 Onderneming, 2 Vandaag, 3 Discovery (vier sub-blokken `.jb-g.sub`),
 4 Card sorting, 5 Prijs per uitvaart, 6 Afronden. De vinkjes van de vragen
 staan in `localStorage` onder `GK`, geïndexeerd op de volgorde van
