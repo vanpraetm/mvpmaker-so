@@ -11,7 +11,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ### Gewijzigd
 - Miniaturen op de kaarten van de card sorting zijn faux UI in de stijl van het prototype: papier en inkt, een telefoon of venster dat van de rand loopt, fototegels
-- Verhaal spreekt de ondernemer aan met "je" in plaats van "u"
+- De hele pagina spreekt de ondernemer aan met "je" in plaats van "u": Verhaal, de leidraad en de kaartteksten
 - Tab Sessie heet Interviews en neemt Resultaten op. Subtabs: Interview 1 · Jeroen Bastaens, Overzicht en Leidraad. Het interview volgt de Notion-template: conclusie en next steps bovenaan, vragen links, antwoorden rechts. Onderzoek toont de eerste signalen bij K1, K3, K5 en K6
 
 ## 2026-11-29
