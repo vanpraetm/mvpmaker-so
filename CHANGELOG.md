@@ -6,6 +6,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
+### Opgelost
+- Leidraad en Overzicht bleven leeg: het blok van Interview 1 sloot niet af, waardoor ze erin genest zaten
+
 ### Gewijzigd
 - Tab Sessie heet Interviews en neemt Resultaten op. Subtabs: Interview 1 · Jeroen Bastaens, Overzicht en Leidraad. Het interview volgt de Notion-template: conclusie en next steps bovenaan, vragen links, antwoorden rechts. Onderzoek toont de eerste signalen bij K1, K3, K5 en K6
 
