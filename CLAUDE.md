@@ -66,12 +66,15 @@ voordeel]`. Het voordeel is de regel die de ondernemer leest, dus elke nieuwe
 kaart krijgt er een.
 
 Bij elke kaart hoort een miniatuur in `MN`, op id. `MN` is een tekenconstante
-en staat dus boven `PHOTOS`, niet bij `FEATURES`. Het is het schermpje waar de
-feature over gaat, geen icoon: wit vlak, hairline `#e3e2e0`, tegels `#eceae6`,
-tekst als balkjes `#d6d4d0`, en hoogstens een accent `#1f6fbf` per tekening.
-Teken op een viewBox van 100 x 62. De miniatuur staat alleen in de stapel; in
-de kolommen is de keuze gemaakt en is de kaart weer een label (`.board .card
-.mn{display:none}`).
+en staat dus boven `PHOTOS`, niet bij `FEATURES`, samen met zijn helpers
+(`mB` balkje, `mT` fototegel, `mK`/`mO` selectie, `mH` hart, `mPH` telefoon,
+`mDK` venster, `mGrid`). Het is faux UI van het scherm waar de feature over
+gaat, in de stijl van het prototype: papier `#eeebe5`, kaart `#f7f5f0`, lijn
+`#e0dcd4`, fototegels in warm grijs (`MP`), tekst als balkjes (`MF`). Een
+telefoon of venster loopt van de rand. Het focuspunt staat in inkt `#1b1a18`;
+groen en rood alleen als status. Teken op een viewBox van 100 x 62. De
+miniatuur staat alleen in de stapel; in de kolommen is de keuze gemaakt en is
+de kaart weer een label (`.board .card .mn{display:none}`).
 
 De Prototype-tab draait een klikbare prototype-engine met drie persona's:
 Familielid (`fam`), Beslisser (`dec`) en Ondernemer (`fd`). Er is maar één
