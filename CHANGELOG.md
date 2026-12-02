@@ -6,6 +6,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
+### Nieuw
+- `/otto`: shaping-artefact over de eerste prijssimulatie van een biker in o2o Biker. Briefing, AS-IS als klikbaar prototype (fietshandelaar of webshop, loonruil of cafetariaplan), Open vragen, JTBD en drie versies om te testen. Achter een pincode (`OTTO_PIN`) en op `noindex`
+
 ### Opgelost
 - Leidraad en Overzicht bleven leeg: het blok van Interview 1 sloot niet af, waardoor ze erin genest zaten
 

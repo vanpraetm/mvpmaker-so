@@ -24,6 +24,7 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
   Mono voor kleine labels. Nieuwe onderdelen, ook de slides, volgen die.
 - **Geen pincodes, sleutels of mailadressen in de code of in deze documenten.**
   `ELVEDA_PIN` en `RESEND_API_KEY` leven in Vercel en in `.env.local`.
+- **`/otto` bevat geen o2o-codepaden en geen klant- of bikergegevens.** De repo is publiek; namen in het prototype zijn nep.
 - **`/elveda` blijft op `noindex`.** De headers staan in `next.config.ts`.
 - **Elke wijziging krijgt een regel in `CHANGELOG.md`.** Raakt ze de opzet, de
   routes, de env vars of deze regels, werk dan ook `README.md` en dit bestand
@@ -37,6 +38,8 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 | Borro-voorstel | `src/app/proposals/Borro1_26/page.tsx` |
 | Elveda-prototype | `public/elveda/index.html` |
 | Pincode van Elveda | `src/app/api/elveda-unlock/route.ts` |
+| Otto-artefact (o2o) | `public/otto/index.html`, screenshots in `public/otto/shots/` |
+| Pincode van Otto | `src/app/api/otto-unlock/route.ts` (`OTTO_PIN`) |
 | Formulier homepage | `src/app/api/resources-signup/route.ts` |
 | Rewrite en noindex | `next.config.ts` |
 

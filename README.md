@@ -12,11 +12,14 @@ Live op https://www.mvpmaker.so
 | `/` | Portfolio: wie ik ben, wat ik bouw, en een formulier om een bron op te vragen |
 | `/proposals/Borro1_26` | Voorstelpagina voor Borro, met drie tracks |
 | `/elveda` | Prototype van Elveda, achter een slot van vier cijfers |
+| `/otto` | Shaping-artefact voor o2o: de eerste prijssimulatie van een biker, achter een slot van vier cijfers |
 
 ## Hoe het werkt
 
 De site is een Next.js-app met de App Router. Twee dingen wijken af van een
 gewone pagina:
+
+**`/elveda` en `/otto` zijn geen React-pagina's.** `/otto` werkt net zo, met `public/otto/index.html`, `POST /api/otto-unlock` en `OTTO_PIN`; op localhost staat het slot uit.
 
 **`/elveda` is geen React-pagina.** Het is één statisch HTML-bestand,
 `public/elveda/index.html`, met alle CSS en JavaScript inline en zonder
@@ -51,6 +54,7 @@ Voor `/elveda` heb je lokaal een pincode nodig. Zet in `.env.local`:
 
 ```
 ELVEDA_PIN=<vier cijfers naar keuze>
+OTTO_PIN=<vier cijfers naar keuze>
 ```
 
 Zonder die regel keurt de route elke code af, ook de juiste. Dit is een

@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otto · Shaping</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff;--blue:#0029D6;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+.pt-screen{min-height:420px;display:grid;place-items:center;padding:40px;font:15px/1.5 Roboto,system-ui,sans-serif;color:#595959;text-align:center}
+.logo-img{display:inline-block;background-repeat:no-repeat;background-position:left center;background-size:contain;flex:none}
+.logo-o2o{background-image:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAxIiBoZWlnaHQ9IjIzMiIgdmlld0JveD0iMCAwIDgwMSAyMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF80MTZfNTA1KSI+CjxjaXJjbGUgY3g9IjExNS45IiBjeT0iMTE1LjkiIHI9IjExNS45IiBmaWxsPSIjOTlBREZGIi8+CjxjaXJjbGUgY3g9IjExNS41MiIgY3k9IjExNS41MiIgcj0iOTguNTE5OCIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTExNS41MiAxN0MxNjkuOTMgMTcgMjE0LjA0IDYxLjEwODcgMjE0LjA0IDExNS41MkMyMTQuMDQgMTY5LjkzMSAxNjkuOTMxIDIxNC4wNCAxMTUuNTIgMjE0LjA0QzYxLjEwODcgMjE0LjA0IDE3IDE2OS45MyAxNyAxMTUuNTJDMTcuMDAwMSA2MS4xMDg4IDYxLjEwODggMTcuMDAwMSAxMTUuNTIgMTdaTTc5LjA2NjQgMTA0LjY1OUM2Ni44Nzk3IDEwNC42NTkgNTcuMDAwNCAxMTQuNTM5IDU3IDEyNi43MjZDNTcgMTM4LjcyMiA2Ni41NzMzIDE0OC40ODQgNzguNDk3MSAxNDguNzg2TDc5LjA2NjQgMTQ4Ljc5M0M5MS4wNjMxIDE0OC43OTMgMTAwLjgyNSAxMzkuMjIgMTAxLjEyNyAxMjcuMjk2TDEwMS4xMzQgMTI2LjcyNkMxMDEuMTMzIDExNC41MzkgOTEuMjUzNCAxMDQuNjU5IDc5LjA2NjQgMTA0LjY1OVpNMTE5Ljc4MiA4NC45Mzk1QzExNi4zMjYgODQuOTM5NiAxMTIuOTg4IDg1Ljc5NjggMTA5LjcyNiA4Ny45NDA0QzEwNi41NTIgOTAuMDI2IDEwMy42MzUgOTMuMjA3IDEwMC43MzQgOTcuNTU4NkM5OS41MDkzIDk5LjM5NjYgMTAwLjAwNiAxMDEuODggMTAxLjg0NCAxMDMuMTA1QzEwMy42ODIgMTA0LjMzMSAxMDYuMTY1IDEwMy44MzQgMTA3LjM5MSAxMDEuOTk2QzEwOS45NTcgOTguMTQ2OCAxMTIuMTY3IDk1LjkwOSAxMTQuMTE5IDk0LjYyNkMxMTUuOTgzIDkzLjQwMTMgMTE3Ljc3MSA5Mi45Mzk2IDExOS43ODIgOTIuOTM5NUMxMjIuNDQzIDkyLjkzOTUgMTIzLjkzNCA5My41NDM0IDEyNC43MjMgOTQuMjI0NkMxMjUuNDAzIDk0LjgxMjYgMTI2LjEzMyA5NS45NTIxIDEyNi4xMzMgOTguNTA3OEMxMjYuMTMzIDk4LjQxNTIgMTI2LjEyIDk4LjgxNjUgMTI1LjU4NyA5OS45MDUzQzEyNS4xMDMgMTAwLjg5MyAxMjQuMzU4IDEwMi4xMTUgMTIzLjM3MyAxMDMuNTM1QzEyMS40MDcgMTA2LjM3MSAxMTguNzI3IDEwOS42NTUgMTE1LjkzOSAxMTIuOTA4QzExMy4xMjQgMTE2LjE5NSAxMTAuNDA1IDExOS4yMTcgMTA4LjE2NSAxMjEuNzk0QzEwNy4wOCAxMjMuMDQyIDEwNi4xMDggMTI0LjE4NiAxMDUuMzc4IDEyNS4xMTlDMTA1LjAxNiAxMjUuNTgyIDEwNC42NjcgMTI2LjA1MiAxMDQuMzgxIDEyNi40OTFDMTA0LjE4NSAxMjYuNzkzIDEwMy42OTUgMTI3LjU0OSAxMDMuNDg0IDEyOC40NjRMMTAzLjQ2MiAxMjguNTYyTDEwMy40NDQgMTI4LjY2M0MxMDMuMTUgMTMwLjMyMSAxMDMuNjYzIDEzMi4wODIgMTA1LjAxNCAxMzMuMzdDMTA2LjIyNSAxMzQuNTI1IDEwNy43OTMgMTM1LjAxMSAxMDkuMjMgMTM1LjE5N0MxMTIuMDgyIDEzNS41NjcgMTE2LjE5MSAxMzQuOTg3IDEyMi4wMzUgMTMzLjE4NkMxMjYuNTE0IDEzMS44MDUgMTI5LjQ0NCAxMzAuOSAxMzEuMzA2IDEzMC4zMjVDMTMyLjk5NCAxNDAuNjE4IDE0MS44MDMgMTQ4LjUxNSAxNTIuNTA5IDE0OC43ODZMMTUzLjA3OCAxNDguNzkzQzE2NS4wNzUgMTQ4Ljc5MyAxNzQuODM2IDEzOS4yMiAxNzUuMTM5IDEyNy4yOTZMMTc1LjE0NiAxMjYuNzI2QzE3NS4xNDUgMTE0LjUzOSAxNjUuMjY1IDEwNC42NTkgMTUzLjA3OCAxMDQuNjU5QzE0Mi41NTggMTA0LjY2IDEzMy43NTggMTEyLjAyMiAxMzEuNTQ4IDEyMS44NzVDMTMxLjMwNSAxMjEuOTUxIDEzMC44ODggMTIyLjA4MSAxMzAuMjM3IDEyMi4yODJDMTI4LjU2OSAxMjIuNzk4IDEyNS4zOCAxMjMuNzgzIDExOS42NzkgMTI1LjU0QzExNy40NzIgMTI2LjIyIDExNS43MDUgMTI2LjY1MyAxMTQuMzEgMTI2LjkyQzExNi4zODMgMTI0LjUzOCAxMTkuMjYzIDEyMS4zMjQgMTIyLjAxNSAxMTguMTEyQzEyNC44NDIgMTE0LjgxMiAxMjcuNzQgMTExLjI3OCAxMjkuOTQ3IDEwOC4wOTRDMTMxLjA0OSAxMDYuNTA1IDEzMi4wNDEgMTA0LjkxNSAxMzIuNzcxIDEwMy40MjRDMTMzLjQ1MiAxMDIuMDM1IDEzNC4xMzMgMTAwLjI4NiAxMzQuMTMzIDk4LjUwNzhDMTM0LjEzMyA5NC4zMjczIDEzMi44NiA5MC42ODI5IDEyOS45NTMgODguMTcwOUMxMjcuMTUzIDg1Ljc1MjEgMTIzLjQ2OCA4NC45Mzk1IDExOS43ODIgODQuOTM5NVpNNzkuMDY2NCAxMTIuNjU5Qzg2LjgzNTEgMTEyLjY1OSA5My4xMzM0IDExOC45NTcgOTMuMTMzOCAxMjYuNzI2QzkzLjEzMzggMTM0LjQ5NSA4Ni44MzUzIDE0MC43OTMgNzkuMDY2NCAxNDAuNzkzQzcxLjI5NzggMTQwLjc5MyA2NSAxMzQuNDk0IDY1IDEyNi43MjZDNjUuMDAwNCAxMTguOTU3IDcxLjI5OCAxMTIuNjU5IDc5LjA2NjQgMTEyLjY1OVpNMTUzLjA3OCAxMTIuNjU5QzE2MC44NDcgMTEyLjY1OSAxNjcuMTQ1IDExOC45NTcgMTY3LjE0NiAxMjYuNzI2QzE2Ny4xNDYgMTM0LjQ5NSAxNjAuODQ3IDE0MC43OTMgMTUzLjA3OCAxNDAuNzkzQzE0NS4zMSAxNDAuNzkzIDEzOS4wMTIgMTM0LjQ5NCAxMzkuMDEyIDEyNi43MjZDMTM5LjAxMiAxMTguOTU3IDE0NS4zMSAxMTIuNjYgMTUzLjA3OCAxMTIuNjU5Wk05OC41OTQ3IDc0Qzk0LjcxMjIgNzQuMDAwMiA5MS41NjQ1IDc3LjE0NzcgOTEuNTY0NSA4MS4wMzAzQzkxLjU2NDUgODQuOTEyOCA5NC43MTIyIDg4LjA2MDQgOTguNTk0NyA4OC4wNjA1QzEwMi40NzcgODguMDYwNSAxMDUuNjI1IDg0LjkxMjkgMTA1LjYyNSA4MS4wMzAzQzEwNS42MjUgNzcuMTQ3NiAxMDIuNDc3IDc0IDk4LjU5NDcgNzRaIiBmaWxsPSIjMDAyOUQ2Ii8+CjxwYXRoIGQ9Ik01OTkuNDU3IDEzMy43MDlDNjAzLjMxMyAxMzMuNzA5IDYwNi43MDMgMTM0LjQ4NiA2MDkuNjI3IDEzNi4wNDJDNjEyLjU1MSAxMzcuNTM0IDYxNC44NTIgMTM5LjQ5NCA2MTYuNTMxIDE0MS45MlYxMzQuNTQ5SDYyOS42ODdWMTg2LjYxMkM2MjkuNjg3IDE5MS40MDIgNjI4LjcyMyAxOTUuNjYzIDYyNi43OTUgMTk5LjM5NUM2MjQuODY3IDIwMy4xODkgNjIxLjk3NCAyMDYuMTc1IDYxOC4xMTggMjA4LjM1MkM2MTQuMjYxIDIxMC41OTEgNjA5LjU5NiAyMTEuNzExIDYwNC4xMjIgMjExLjcxMUM1OTYuNzgyIDIxMS43MTEgNTkwLjc0OCAyMTAgNTg2LjAyMSAyMDYuNTc5QzU4MS4zNTYgMjAzLjE1OCA1NzguNzEyIDE5OC40OTMgNTc4LjA5IDE5Mi41ODRINTkxLjA1OUM1OTEuNzQ0IDE5NC45NDcgNTkzLjIwNSAxOTYuODE0IDU5NS40NDUgMTk4LjE4MkM1OTcuNzQ2IDE5OS42MTMgNjAwLjUxNCAyMDAuMzI4IDYwMy43NDkgMjAwLjMyOEM2MDcuNTQzIDIwMC4zMjggNjEwLjYyMiAxOTkuMTc3IDYxMi45ODYgMTk2Ljg3NkM2MTUuMzUgMTk0LjYzNiA2MTYuNTMxIDE5MS4yMTUgNjE2LjUzMSAxODYuNjEyVjE3OC41ODhDNjE0Ljg1MiAxODEuMDE0IDYxMi41MTkgMTgzLjAzNiA2MDkuNTM0IDE4NC42NTNDNjA2LjYxIDE4Ni4yNyA2MDMuMjUxIDE4Ny4wNzkgNTk5LjQ1NyAxODcuMDc5QzU5NS4xMDMgMTg3LjA3OSA1OTEuMTIyIDE4NS45NTkgNTg3LjUxNCAxODMuNzJDNTgzLjkwNiAxODEuNDgxIDU4MS4wNDUgMTc4LjMzOSA1NzguOTMgMTc0LjI5NkM1NzYuODc3IDE3MC4xOTEgNTc1Ljg1MSAxNjUuNDk0IDU3NS44NTEgMTYwLjIwN0M1NzUuODUxIDE1NC45ODIgNTc2Ljg3NyAxNTAuMzQ4IDU3OC45MyAxNDYuMzA1QzU4MS4wNDUgMTQyLjI2MiA1ODMuODc1IDEzOS4xNTIgNTg3LjQyMSAxMzYuOTc1QzU5MS4wMjggMTM0Ljc5NyA1OTUuMDQgMTMzLjcwOSA1OTkuNDU3IDEzMy43MDlaTTYxNi41MzEgMTYwLjM5NEM2MTYuNTMxIDE1Ny4yMjIgNjE1LjkwOSAxNTQuNTE2IDYxNC42NjUgMTUyLjI3NkM2MTMuNDIxIDE0OS45NzUgNjExLjc0MiAxNDguMjMzIDYwOS42MjcgMTQ3LjA1MUM2MDcuNTEyIDE0NS44MDcgNjA1LjI0MiAxNDUuMTg1IDYwMi44MTYgMTQ1LjE4NUM2MDAuMzkgMTQ1LjE4NSA1OTguMTUxIDE0NS43NzYgNTk2LjA5OCAxNDYuOTU4QzU5NC4wNDUgMTQ4LjE0IDU5Mi4zNjYgMTQ5Ljg4MiA1OTEuMDU5IDE1Mi4xODNDNTg5LjgxNSAxNTQuNDIyIDU4OS4xOTMgMTU3LjA5NyA1ODkuMTkzIDE2MC4yMDdDNTg5LjE5MyAxNjMuMzE3IDU4OS44MTUgMTY2LjA1NCA1OTEuMDU5IDE2OC40MThDNTkyLjM2NiAxNzAuNzE5IDU5NC4wNDUgMTcyLjQ5MiA1OTYuMDk4IDE3My43MzZDNTk4LjIxMyAxNzQuOTggNjAwLjQ1MiAxNzUuNjAyIDYwMi44MTYgMTc1LjYwMkM2MDUuMjQyIDE3NS42MDIgNjA3LjUxMiAxNzUuMDExIDYwOS42MjcgMTczLjgzQzYxMS43NDIgMTcyLjU4NiA2MTMuNDIxIDE3MC44NDQgNjE0LjY2NSAxNjguNjA1QzYxNS45MDkgMTY2LjMwMyA2MTYuNTMxIDE2My41NjYgNjE2LjUzMSAxNjAuMzk0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTU0Ni4xNjggMTMzLjgwMkM1NTIuMzI2IDEzMy44MDIgNTU3LjMwMiAxMzUuNzYyIDU2MS4wOTcgMTM5LjY4QzU2NC44OTEgMTQzLjUzNyA1NjYuNzg4IDE0OC45NDkgNTY2Ljc4OCAxNTUuOTE1VjE4Ni4yMzlINTUzLjcyNlYxNTcuNjg4QzU1My43MjYgMTUzLjU4MyA1NTIuNjk5IDE1MC40NDEgNTUwLjY0NiAxNDguMjY0QzU0OC41OTQgMTQ2LjAyNSA1NDUuNzk1IDE0NC45MDUgNTQyLjI0OSAxNDQuOTA1QzUzOC42NDEgMTQ0LjkwNSA1MzUuNzggMTQ2LjAyNSA1MzMuNjY1IDE0OC4yNjRDNTMxLjYxMiAxNTAuNDQxIDUzMC41ODYgMTUzLjU4MyA1MzAuNTg2IDE1Ny42ODhWMTg2LjIzOUg1MTcuNTI0VjEzNC41NDlINTMwLjU4NlYxNDAuOTg3QzUzMi4zMjggMTM4Ljc0NyA1MzQuNTM2IDEzNy4wMDYgNTM3LjIxMSAxMzUuNzYyQzUzOS45NDggMTM0LjQ1NSA1NDIuOTMzIDEzMy44MDIgNTQ2LjE2OCAxMzMuODAyWiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTQ5OC4xOCAxMjguMzkxQzQ5NS44NzggMTI4LjM5MSA0OTMuOTUgMTI3LjY3NSA0OTIuMzk1IDEyNi4yNDVDNDkwLjkwMiAxMjQuNzUyIDQ5MC4xNTYgMTIyLjkxNyA0OTAuMTU2IDEyMC43NEM0OTAuMTU2IDExOC41NjMgNDkwLjkwMiAxMTYuNzU5IDQ5Mi4zOTUgMTE1LjMyOEM0OTMuOTUgMTEzLjgzNSA0OTUuODc4IDExMy4wODkgNDk4LjE4IDExMy4wODlDNTAwLjQ4MSAxMTMuMDg5IDUwMi4zNzggMTEzLjgzNSA1MDMuODcxIDExNS4zMjhDNTA1LjQyNiAxMTYuNzU5IDUwNi4yMDQgMTE4LjU2MyA1MDYuMjA0IDEyMC43NEM1MDYuMjA0IDEyMi45MTcgNTA1LjQyNiAxMjQuNzUyIDUwMy44NzEgMTI2LjI0NUM1MDIuMzc4IDEyNy42NzUgNTAwLjQ4MSAxMjguMzkxIDQ5OC4xOCAxMjguMzkxWk01MDQuNjE4IDEzNC41NDlWMTg2LjIzOUg0OTEuNTU1VjEzNC41NDlINTA0LjYxOFoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik00NjAuNDkyIDE4Ny4wNzlDNDU2LjI2MiAxODcuMDc5IDQ1Mi40NjggMTg2LjMzMiA0NDkuMTA5IDE4NC44MzlDNDQ1Ljc1IDE4My4yODQgNDQzLjA3NiAxODEuMjAxIDQ0MS4wODUgMTc4LjU4OEM0MzkuMTU3IDE3NS45NzYgNDM4LjA5OSAxNzMuMDgzIDQzNy45MTMgMTY5LjkxMUg0NTEuMDY5QzQ1MS4zMTcgMTcxLjkwMSA0NTIuMjgyIDE3My41NSA0NTMuOTYxIDE3NC44NTZDNDU1LjcwMyAxNzYuMTYyIDQ1Ny44NDkgMTc2LjgxNSA0NjAuMzk5IDE3Ni44MTVDNDYyLjg4NyAxNzYuODE1IDQ2NC44MTUgMTc2LjMxOCA0NjYuMTg0IDE3NS4zMjJDNDY3LjYxNCAxNzQuMzI3IDQ2OC4zMyAxNzMuMDUyIDQ2OC4zMyAxNzEuNDk3QzQ2OC4zMyAxNjkuODE4IDQ2Ny40NTkgMTY4LjU3NCA0NjUuNzE3IDE2Ny43NjVDNDY0LjAzOCAxNjYuODk0IDQ2MS4zMzIgMTY1Ljk2MSA0NTcuNiAxNjQuOTY2QzQ1My43NDMgMTY0LjAzMyA0NTAuNTcxIDE2My4wNjkgNDQ4LjA4MyAxNjIuMDczQzQ0NS42NTcgMTYxLjA3OCA0NDMuNTQyIDE1OS41NTQgNDQxLjczOCAxNTcuNTAxQzQzOS45OTcgMTU1LjQ0OSA0MzkuMTI2IDE1Mi42ODEgNDM5LjEyNiAxNDkuMTk3QzQzOS4xMjYgMTQ2LjMzNiA0MzkuOTM0IDE0My43MjQgNDQxLjU1MiAxNDEuMzZDNDQzLjIzMSAxMzguOTk2IDQ0NS41OTUgMTM3LjEzIDQ0OC42NDMgMTM1Ljc2MkM0NTEuNzUzIDEzNC4zOTMgNDU1LjM5MiAxMzMuNzA5IDQ1OS41NTkgMTMzLjcwOUM0NjUuNzE3IDEzMy43MDkgNDcwLjYzMSAxMzUuMjY0IDQ3NC4zMDEgMTM4LjM3NEM0NzcuOTcxIDE0MS40MjIgNDc5Ljk5MyAxNDUuNTU5IDQ4MC4zNjYgMTUwLjc4NEg0NjcuODYzQzQ2Ny42NzcgMTQ4LjczMSA0NjYuODA2IDE0Ny4xMTQgNDY1LjI1MSAxNDUuOTMyQzQ2My43NTggMTQ0LjY4OCA0NjEuNzM2IDE0NC4wNjYgNDU5LjE4NiAxNDQuMDY2QzQ1Ni44MjIgMTQ0LjA2NiA0NTQuOTg3IDE0NC41MDEgNDUzLjY4MSAxNDUuMzcyQzQ1Mi40MzcgMTQ2LjI0MyA0NTEuODE1IDE0Ny40NTYgNDUxLjgxNSAxNDkuMDExQzQ1MS44MTUgMTUwLjc1MiA0NTIuNjg2IDE1Mi4wOSA0NTQuNDI4IDE1My4wMjNDNDU2LjE2OSAxNTMuODk0IDQ1OC44NzUgMTU0Ljc5NiA0NjIuNTQ1IDE1NS43MjlDNDY2LjI3NyAxNTYuNjYyIDQ2OS4zNTYgMTU3LjYyNiA0NzEuNzgyIDE1OC42MjFDNDc0LjIwOCAxNTkuNjE2IDQ3Ni4yOTIgMTYxLjE3MSA0NzguMDMzIDE2My4yODZDNDc5LjgzNyAxNjUuMzM5IDQ4MC43NyAxNjguMDc2IDQ4MC44MzMgMTcxLjQ5N0M0ODAuODMzIDE3NC40ODMgNDc5Ljk5MyAxNzcuMTU3IDQ3OC4zMTMgMTc5LjUyMUM0NzYuNjk2IDE4MS44ODUgNDc0LjMzMiAxODMuNzUxIDQ3MS4yMjIgMTg1LjExOUM0NjguMTc0IDE4Ni40MjYgNDY0LjU5OCAxODcuMDc5IDQ2MC40OTIgMTg3LjA3OVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zNzQuMTE4IDE2MC4yMDdDMzc0LjExOCAxNTQuOTgyIDM3NS4xNDQgMTUwLjM0OCAzNzcuMTk3IDE0Ni4zMDVDMzc5LjMxMSAxNDIuMjYyIDM4Mi4xNDIgMTM5LjE1MiAzODUuNjg3IDEzNi45NzVDMzg5LjI5NSAxMzQuNzk3IDM5My4zMDcgMTMzLjcwOSAzOTcuNzIzIDEzMy43MDlDNDAxLjU4IDEzMy43MDkgNDA0LjkzOSAxMzQuNDg2IDQwNy44IDEzNi4wNDJDNDEwLjcyNCAxMzcuNTk3IDQxMy4wNTYgMTM5LjU1NiA0MTQuNzk4IDE0MS45MlYxMzQuNTQ5SDQyNy45NTRWMTg2LjIzOUg0MTQuNzk4VjE3OC42ODFDNDEzLjExOSAxODEuMTA3IDQxMC43ODYgMTgzLjEyOSA0MDcuOCAxODQuNzQ2QzQwNC44NzcgMTg2LjMwMSA0MDEuNDg3IDE4Ny4wNzkgMzk3LjYzIDE4Ny4wNzlDMzkzLjI3NiAxODcuMDc5IDM4OS4yOTUgMTg1Ljk1OSAzODUuNjg3IDE4My43MkMzODIuMTQyIDE4MS40ODEgMzc5LjMxMSAxNzguMzM5IDM3Ny4xOTcgMTc0LjI5NkMzNzUuMTQ0IDE3MC4xOTEgMzc0LjExOCAxNjUuNDk0IDM3NC4xMTggMTYwLjIwN1pNNDE0Ljc5OCAxNjAuMzk0QzQxNC43OTggMTU3LjIyMiA0MTQuMTc2IDE1NC41MTYgNDEyLjkzMiAxNTIuMjc2QzQxMS42ODggMTQ5Ljk3NSA0MTAuMDA5IDE0OC4yMzMgNDA3Ljg5NCAxNDcuMDUxQzQwNS43NzkgMTQ1LjgwNyA0MDMuNTA4IDE0NS4xODUgNDAxLjA4MiAxNDUuMTg1QzM5OC42NTcgMTQ1LjE4NSAzOTYuNDE3IDE0NS43NzYgMzk0LjM2NSAxNDYuOTU4QzM5Mi4zMTIgMTQ4LjE0IDM5MC42MzIgMTQ5Ljg4MiAzODkuMzI2IDE1Mi4xODNDMzg4LjA4MiAxNTQuNDIyIDM4Ny40NiAxNTcuMDk3IDM4Ny40NiAxNjAuMjA3QzM4Ny40NiAxNjMuMzE3IDM4OC4wODIgMTY2LjA1NCAzODkuMzI2IDE2OC40MThDMzkwLjYzMiAxNzAuNzE5IDM5Mi4zMTIgMTcyLjQ5MiAzOTQuMzY1IDE3My43MzZDMzk2LjQ3OSAxNzQuOTggMzk4LjcxOSAxNzUuNjAyIDQwMS4wODIgMTc1LjYwMkM0MDMuNTA4IDE3NS42MDIgNDA1Ljc3OSAxNzUuMDExIDQwNy44OTQgMTczLjgzQzQxMC4wMDkgMTcyLjU4NiA0MTEuNjg4IDE3MC44NDQgNDEyLjkzMiAxNjguNjA1QzQxNC4xNzYgMTY2LjMwMyA0MTQuNzk4IDE2My41NjYgNDE0Ljc5OCAxNjAuMzk0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2Ny45NDIgMTU5LjI3NEMzNjcuOTQyIDE2MS4xNCAzNjcuODE4IDE2Mi44MiAzNjcuNTY5IDE2NC4zMTNIMzI5Ljc4MUMzMzAuMDkyIDE2OC4wNDUgMzMxLjM5OCAxNzAuOTY4IDMzMy42OTkgMTczLjA4M0MzMzYuMDAxIDE3NS4xOTggMzM4LjgzMSAxNzYuMjU2IDM0Mi4xOSAxNzYuMjU2QzM0Ny4wNDIgMTc2LjI1NiAzNTAuNDk0IDE3NC4xNzIgMzUyLjU0NyAxNzAuMDA0SDM2Ni42MzZDMzY1LjE0MyAxNzQuOTggMzYyLjI4MiAxNzkuMDg2IDM1OC4wNTIgMTgyLjMyQzM1My44MjIgMTg1LjQ5MyAzNDguNjI4IDE4Ny4wNzkgMzQyLjQ3IDE4Ny4wNzlDMzM3LjQ5NCAxODcuMDc5IDMzMy4wMTUgMTg1Ljk5IDMyOS4wMzQgMTgzLjgxM0MzMjUuMTE1IDE4MS41NzQgMzIyLjAzNiAxNzguNDMzIDMxOS43OTcgMTc0LjM4OUMzMTcuNjIgMTcwLjM0NiAzMTYuNTMyIDE2NS42ODEgMzE2LjUzMiAxNjAuMzk0QzMxNi41MzIgMTU1LjA0NCAzMTcuNjIgMTUwLjM0OCAzMTkuNzk3IDE0Ni4zMDVDMzIxLjk3NCAxNDIuMjYyIDMyNS4wMjIgMTM5LjE1MiAzMjguOTQxIDEzNi45NzVDMzMyLjg2IDEzNC43OTcgMzM3LjM2OSAxMzMuNzA5IDM0Mi40NyAxMzMuNzA5QzM0Ny4zODQgMTMzLjcwOSAzNTEuNzY5IDEzNC43NjYgMzU1LjYyNiAxMzYuODgxQzM1OS41NDUgMTM4Ljk5NiAzNjIuNTYxIDE0Mi4wMTMgMzY0LjY3NiAxNDUuOTMyQzM2Ni44NTMgMTQ5Ljc4OCAzNjcuOTQyIDE1NC4yMzYgMzY3Ljk0MiAxNTkuMjc0Wk0zNTQuNDEzIDE1NS41NDJDMzU0LjM1MSAxNTIuMTgzIDM1My4xMzggMTQ5LjUwOCAzNTAuNzc0IDE0Ny41MThDMzQ4LjQxIDE0NS40NjUgMzQ1LjUxOCAxNDQuNDM5IDM0Mi4wOTcgMTQ0LjQzOUMzMzguODYyIDE0NC40MzkgMzM2LjEyNSAxNDUuNDM0IDMzMy44ODYgMTQ3LjQyNUMzMzEuNzA5IDE0OS4zNTMgMzMwLjM3MiAxNTIuMDU5IDMyOS44NzQgMTU1LjU0MkgzNTQuNDEzWiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTI5MC4xMjggMTc1Ljg4MkgzMTEuNTg4VjE4Ni4yMzlIMjc3LjA2NVYxMjEuMTEzSDI5MC4xMjhWMTc1Ljg4MloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik04MDAuNTY2IDY2LjI3NDJDODAwLjU2NiA2OC4xNDAzIDgwMC40NDIgNjkuODE5OCA4MDAuMTkzIDcxLjMxMjZINzYyLjQwNUM3NjIuNzE2IDc1LjA0NDggNzY0LjAyMiA3Ny45NjgzIDc2Ni4zMjQgODAuMDgzMkM3NjguNjI1IDgyLjE5ODEgNzcxLjQ1NSA4My4yNTU1IDc3NC44MTQgODMuMjU1NUM3NzkuNjY2IDgzLjI1NTUgNzgzLjExOCA4MS4xNzE3IDc4NS4xNzEgNzcuMDA0Mkg3OTkuMjZDNzk3Ljc2NyA4MS45ODA0IDc5NC45MDYgODYuMDg1NyA3OTAuNjc2IDg5LjMyMDNDNzg2LjQ0NiA5Mi40OTI2IDc4MS4yNTIgOTQuMDc4OCA3NzUuMDk0IDk0LjA3ODhDNzcwLjExOCA5NC4wNzg4IDc2NS42MzkgOTIuOTkwMiA3NjEuNjU4IDkwLjgxMzJDNzU3Ljc0IDg4LjU3MzkgNzU0LjY2MSA4NS40MzI2IDc1Mi40MjEgODEuMzg5NUM3NTAuMjQ0IDc3LjM0NjMgNzQ5LjE1NiA3Mi42ODExIDc0OS4xNTYgNjcuMzkzOUM3NDkuMTU2IDYyLjA0NDQgNzUwLjI0NCA1Ny4zNDgxIDc1Mi40MjEgNTMuMzA1Qzc1NC41OTggNDkuMjYxOCA3NTcuNjQ2IDQ2LjE1MTcgNzYxLjU2NSA0My45NzQ2Qzc2NS40ODQgNDEuNzk3NSA3NjkuOTk0IDQwLjcwODkgNzc1LjA5NCA0MC43MDg5Qzc4MC4wMDggNDAuNzA4OSA3ODQuMzk0IDQxLjc2NjQgNzg4LjI1IDQzLjg4MTNDNzkyLjE2OSA0NS45OTYxIDc5NS4xODYgNDkuMDEzIDc5Ny4zMDEgNTIuOTMxN0M3OTkuNDc4IDU2Ljc4ODMgODAwLjU2NiA2MS4yMzU4IDgwMC41NjYgNjYuMjc0MlpNNzg3LjAzNyA2Mi41NDJDNzg2Ljk3NSA1OS4xODMxIDc4NS43NjIgNTYuNTA4NCA3ODMuMzk4IDU0LjUxNzlDNzgxLjAzNSA1Mi40NjUyIDc3OC4xNDIgNTEuNDM4OSA3NzQuNzIxIDUxLjQzODlDNzcxLjQ4NyA1MS40Mzg5IDc2OC43NSA1Mi40MzQxIDc2Ni41MSA1NC40MjQ2Qzc2NC4zMzMgNTYuMzUyOSA3NjIuOTk2IDU5LjA1ODcgNzYyLjQ5OCA2Mi41NDJINzg3LjAzN1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik03MzkuNjA5IDI0LjE5NDFWOTMuMjM5MUg3MjYuNTQ2VjI0LjE5NDFINzM5LjYwOVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik02NjcuMDU5IDY3LjM5MzlDNjY3LjA1OSA2Mi4wNDQ0IDY2OC4xNDggNTcuMzc5MiA2NzAuMzI1IDUzLjM5ODNDNjcyLjUwMiA0OS4zNTUxIDY3NS41MTkgNDYuMjQ1IDY3OS4zNzUgNDQuMDY3OUM2ODMuMjMyIDQxLjgyODYgNjg3LjY0OCA0MC43MDg5IDY5Mi42MjQgNDAuNzA4OUM2OTkuMDMxIDQwLjcwODkgNzA0LjMxOSA0Mi4zMjYyIDcwOC40ODYgNDUuNTYwN0M3MTIuNzE2IDQ4LjczMzEgNzE1LjU0NiA1My4yMTE3IDcxNi45NzcgNTguOTk2NUg3MDIuODg4QzcwMi4xNDEgNTYuNzU3MiA3MDAuODY2IDU1LjAxNTUgNjk5LjA2MiA1My43NzE1QzY5Ny4zMjEgNTIuNDY1MiA2OTUuMTQ0IDUxLjgxMjEgNjkyLjUzMSA1MS44MTIxQzY4OC43OTkgNTEuODEyMSA2ODUuODQ0IDUzLjE4MDYgNjgzLjY2NyA1NS45MTc1QzY4MS40OSA1OC41OTIyIDY4MC40MDIgNjIuNDE3NiA2ODAuNDAyIDY3LjM5MzlDNjgwLjQwMiA3Mi4zMDc5IDY4MS40OSA3Ni4xMzMzIDY4My42NjcgNzguODcwMkM2ODUuODQ0IDgxLjU0NSA2ODguNzk5IDgyLjg4MjMgNjkyLjUzMSA4Mi44ODIzQzY5Ny44MTggODIuODgyMyA3MDEuMjcxIDgwLjUxODYgNzAyLjg4OCA3NS43OTEySDcxNi45NzdDNzE1LjU0NiA4MS4zODk1IDcxMi43MTYgODUuODM2OSA3MDguNDg2IDg5LjEzMzdDNzA0LjI1NiA5Mi40MzA0IDY5OC45NjkgOTQuMDc4OCA2OTIuNjI0IDk0LjA3ODhDNjg3LjY0OCA5NC4wNzg4IDY4My4yMzIgOTIuOTkwMiA2NzkuMzc1IDkwLjgxMzJDNjc1LjUxOSA4OC41NzM5IDY3Mi41MDIgODUuNDYzNyA2NzAuMzI1IDgxLjQ4MjhDNjY4LjE0OCA3Ny40Mzk2IDY2Ny4wNTkgNzIuNzQzMyA2NjcuMDU5IDY3LjM5MzlaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNjYzLjM3NyA0MS41NDg3TDYzMS4zNzMgMTE3LjY4NUg2MTcuNDcxTDYyOC42NjggOTEuOTMyOEw2MDcuOTU0IDQxLjU0ODdINjIyLjYwM0w2MzUuOTQ1IDc3LjY1NzNMNjQ5LjQ3NCA0MS41NDg3SDY2My4zNzdaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNTU0LjQzOCA2Ny4zOTM5QzU1NC40MzggNjIuMDQ0NCA1NTUuNTI3IDU3LjM3OTIgNTU3LjcwNCA1My4zOTgzQzU1OS44ODEgNDkuMzU1MSA1NjIuODk4IDQ2LjI0NSA1NjYuNzU1IDQ0LjA2NzlDNTcwLjYxMSA0MS44Mjg2IDU3NS4wMjcgNDAuNzA4OSA1ODAuMDA0IDQwLjcwODlDNTg2LjQxMSA0MC43MDg5IDU5MS42OTggNDIuMzI2MiA1OTUuODY1IDQ1LjU2MDdDNjAwLjA5NSA0OC43MzMxIDYwMi45MjUgNTMuMjExNyA2MDQuMzU2IDU4Ljk5NjVINTkwLjI2N0M1ODkuNTIxIDU2Ljc1NzIgNTg4LjI0NiA1NS4wMTU1IDU4Ni40NDIgNTMuNzcxNUM1ODQuNyA1Mi40NjUyIDU4Mi41MjMgNTEuODEyMSA1NzkuOTEgNTEuODEyMUM1NzYuMTc4IDUxLjgxMjEgNTczLjIyNCA1My4xODA2IDU3MS4wNDcgNTUuOTE3NUM1NjguODY5IDU4LjU5MjIgNTY3Ljc4MSA2Mi40MTc2IDU2Ny43ODEgNjcuMzkzOUM1NjcuNzgxIDcyLjMwNzkgNTY4Ljg2OSA3Ni4xMzMzIDU3MS4wNDcgNzguODcwMkM1NzMuMjI0IDgxLjU0NSA1NzYuMTc4IDgyLjg4MjMgNTc5LjkxIDgyLjg4MjNDNTg1LjE5OCA4Mi44ODIzIDU4OC42NSA4MC41MTg2IDU5MC4yNjcgNzUuNzkxMkg2MDQuMzU2QzYwMi45MjUgODEuMzg5NSA2MDAuMDk1IDg1LjgzNjkgNTk1Ljg2NSA4OS4xMzM3QzU5MS42MzYgOTIuNDMwNCA1ODYuMzQ4IDk0LjA3ODggNTgwLjAwNCA5NC4wNzg4QzU3NS4wMjcgOTQuMDc4OCA1NzAuNjExIDkyLjk5MDIgNTY2Ljc1NSA5MC44MTMyQzU2Mi44OTggODguNTczOSA1NTkuODgxIDg1LjQ2MzcgNTU3LjcwNCA4MS40ODI4QzU1NS41MjcgNzcuNDM5NiA1NTQuNDM4IDcyLjc0MzMgNTU0LjQzOCA2Ny4zOTM5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTUzOC40NTQgMzUuMzkwNkM1MzYuMTUyIDM1LjM5MDYgNTM0LjIyNCAzNC42NzUzIDUzMi42NjkgMzMuMjQ0NkM1MzEuMTc2IDMxLjc1MTcgNTMwLjQyOSAyOS45MTY4IDUzMC40MjkgMjcuNzM5N0M1MzAuNDI5IDI1LjU2MjYgNTMxLjE3NiAyMy43NTg3IDUzMi42NjkgMjIuMzI4QzUzNC4yMjQgMjAuODM1MiA1MzYuMTUyIDIwLjA4ODcgNTM4LjQ1NCAyMC4wODg3QzU0MC43NTUgMjAuMDg4NyA1NDIuNjUyIDIwLjgzNTIgNTQ0LjE0NSAyMi4zMjhDNTQ1LjcgMjMuNzU4NyA1NDYuNDc4IDI1LjU2MjYgNTQ2LjQ3OCAyNy43Mzk3QzU0Ni40NzggMjkuOTE2OCA1NDUuNyAzMS43NTE3IDU0NC4xNDUgMzMuMjQ0NkM1NDIuNjUyIDM0LjY3NTMgNTQwLjc1NSAzNS4zOTA2IDUzOC40NTQgMzUuMzkwNlpNNTQ0Ljg5MiA0MS41NDg3VjkzLjIzOTFINTMxLjgyOVY0MS41NDg3SDU0NC44OTJaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNTA4LjgyMiA1OS44MzYyQzUxMi40OTIgNjAuNTIwNSA1MTUuNTA5IDYyLjM1NTQgNTE3Ljg3MyA2NS4zNDEyQzUyMC4yMzYgNjguMzI2OSA1MjEuNDE4IDcxLjc0OCA1MjEuNDE4IDc1LjYwNDZDNTIxLjQxOCA3OS4wODggNTIwLjU0NyA4Mi4xNjcgNTE4LjgwNiA4NC44NDE3QzUxNy4xMjYgODcuNDU0MiA1MTQuNjY5IDg5LjUwNjkgNTExLjQzNSA5MC45OTk4QzUwOC4yIDkyLjQ5MjYgNTA0LjM3NSA5My4yMzkxIDQ5OS45NTggOTMuMjM5MUg0NzEuODc0VjI4LjExMjlINDk4Ljc0NUM1MDMuMTYyIDI4LjExMjkgNTA2Ljk1NiAyOC44MjgyIDUxMC4xMjkgMzAuMjU4OUM1MTMuMzYzIDMxLjY4OTUgNTE1Ljc4OSAzMy42OCA1MTcuNDA2IDM2LjIzMDNDNTE5LjA4NiAzOC43ODA2IDUxOS45MjUgNDEuNjczMSA1MTkuOTI1IDQ0LjkwNzZDNTE5LjkyNSA0OC43MDIgNTE4Ljg5OSA1MS44NzQzIDUxNi44NDYgNTQuNDI0NkM1MTQuODU2IDU2Ljk3NDkgNTEyLjE4MSA1OC43Nzg4IDUwOC44MjIgNTkuODM2MlpNNDg0LjkzNiA1NC45ODQ0SDQ5Ni44NzlDNDk5Ljk4OSA1NC45ODQ0IDUwMi4zODQgNTQuMzAwMiA1MDQuMDY0IDUyLjkzMTdDNTA1Ljc0MyA1MS41MDExIDUwNi41ODMgNDkuNDc5NSA1MDYuNTgzIDQ2Ljg2N0M1MDYuNTgzIDQ0LjI1NDUgNTA1Ljc0MyA0Mi4yMzI5IDUwNC4wNjQgNDAuODAyMkM1MDIuMzg0IDM5LjM3MTYgNDk5Ljk4OSAzOC42NTYyIDQ5Ni44NzkgMzguNjU2Mkg0ODQuOTM2VjU0Ljk4NDRaTTQ5OC4wOTIgODIuNjAyNEM1MDEuMjY1IDgyLjYwMjQgNTAzLjcyMiA4MS44NTYgNTA1LjQ2MyA4MC4zNjMxQzUwNy4yNjcgNzguODcwMyA1MDguMTY5IDc2Ljc1NTQgNTA4LjE2OSA3NC4wMTg0QzUwOC4xNjkgNzEuMjE5MyA1MDcuMjM2IDY5LjA0MjIgNTA1LjM3IDY3LjQ4NzJDNTAzLjUwNCA2NS44Njk5IDUwMC45ODUgNjUuMDYxMyA0OTcuODEyIDY1LjA2MTNINDg0LjkzNlY4Mi42MDI0SDQ5OC4wOTJaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNDEzLjA5NSA5NC4wNzg4QzQwOC4xMTggOTQuMDc4OCA0MDMuNjQgOTIuOTkwMiAzOTkuNjU5IDkwLjgxMzJDMzk1LjY3OCA4OC41NzM5IDM5Mi41MzcgODUuNDMyNiAzOTAuMjM1IDgxLjM4OTVDMzg3Ljk5NiA3Ny4zNDYzIDM4Ni44NzYgNzIuNjgxMSAzODYuODc2IDY3LjM5MzlDMzg2Ljg3NiA2Mi4xMDY2IDM4OC4wMjcgNTcuNDQxNCAzOTAuMzI4IDUzLjM5ODNDMzkyLjY5MiA0OS4zNTUxIDM5NS44OTYgNDYuMjQ1IDM5OS45MzkgNDQuMDY3OUM0MDMuOTgyIDQxLjgyODYgNDA4LjQ5MiA0MC43MDg5IDQxMy40NjggNDAuNzA4OUM0MTguNDQ0IDQwLjcwODkgNDIyLjk1NCA0MS44Mjg2IDQyNi45OTcgNDQuMDY3OUM0MzEuMDQgNDYuMjQ1IDQzNC4yMTIgNDkuMzU1MSA0MzYuNTE0IDUzLjM5ODNDNDM4Ljg3OCA1Ny40NDE0IDQ0MC4wNTkgNjIuMTA2NiA0NDAuMDU5IDY3LjM5MzlDNDQwLjA1OSA3Mi42ODExIDQzOC44NDYgNzcuMzQ2MyA0MzYuNDIxIDgxLjM4OTVDNDM0LjA1NyA4NS40MzI2IDQzMC44MjIgODguNTczOSA0MjYuNzE3IDkwLjgxMzJDNDIyLjY3NCA5Mi45OTAyIDQxOC4xMzMgOTQuMDc4OCA0MTMuMDk1IDk0LjA3ODhaTTQxMy4wOTUgODIuNjk1N0M0MTUuNDU4IDgyLjY5NTcgNDE3LjY2NiA4Mi4xMzU5IDQxOS43MTkgODEuMDE2MkM0MjEuODM0IDc5LjgzNDQgNDIzLjUxNCA3OC4wOTI3IDQyNC43NTggNzUuNzkxMkM0MjYuMDAyIDczLjQ4OTcgNDI2LjYyNCA3MC42OTA2IDQyNi42MjQgNjcuMzkzOUM0MjYuNjI0IDYyLjQ3OTggNDI1LjMxNyA1OC43MTY2IDQyMi43MDUgNTYuMTA0MUM0MjAuMTU1IDUzLjQyOTQgNDE3LjAxMyA1Mi4wOTIgNDEzLjI4MSA1Mi4wOTJDNDA5LjU0OSA1Mi4wOTIgNDA2LjQwOCA1My40Mjk0IDQwMy44NTcgNTYuMTA0MUM0MDEuMzY5IDU4LjcxNjYgNDAwLjEyNSA2Mi40Nzk4IDQwMC4xMjUgNjcuMzkzOUM0MDAuMTI1IDcyLjMwNzkgNDAxLjMzOCA3Ni4xMDIyIDQwMy43NjQgNzguNzc2OUM0MDYuMjUyIDgxLjM4OTUgNDA5LjM2MiA4Mi42OTU3IDQxMy4wOTUgODIuNjk1N1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zMzkuMTc3IDc4LjQ5N0MzNDUuMTQ5IDczLjUyMDggMzQ5LjkwNyA2OS4zODQzIDM1My40NTMgNjYuMDg3NkMzNTYuOTk4IDYyLjcyODcgMzU5Ljk1MyA1OS4yNDUzIDM2Mi4zMTcgNTUuNjM3NkMzNjQuNjggNTIuMDI5OCAzNjUuODYyIDQ4LjQ4NDMgMzY1Ljg2MiA0NS4wMDA5QzM2NS44NjIgNDEuODI4NiAzNjUuMTE2IDM5LjM0MDUgMzYzLjYyMyAzNy41MzY2QzM2Mi4xMyAzNS43MzI3IDM1OS44MjkgMzQuODMwOCAzNTYuNzE5IDM0LjgzMDhDMzUzLjYwOCAzNC44MzA4IDM1MS4yMTQgMzUuODg4MiAzNDkuNTM0IDM4LjAwMzFDMzQ3Ljg1NSA0MC4wNTU4IDM0Ni45ODQgNDIuODg2IDM0Ni45MjIgNDYuNDkzOEgzMzQuMjMyQzMzNC40ODEgMzkuMDI5NSAzMzYuNjg5IDMzLjM2OSAzNDAuODU3IDI5LjUxMjRDMzQ1LjA4NyAyNS42NTU5IDM1MC40MzYgMjMuNzI3NiAzNTYuOTA1IDIzLjcyNzZDMzYzLjk5NiAyMy43Mjc2IDM2OS40MzkgMjUuNjI0OCAzNzMuMjMzIDI5LjQxOTFDMzc3LjAyOCAzMy4xNTEzIDM3OC45MjUgMzguMDk2NCAzNzguOTI1IDQ0LjI1NDVDMzc4LjkyNSA0OS4xMDYzIDM3Ny42MTkgNTMuNzQwNCAzNzUuMDA2IDU4LjE1NjhDMzcyLjM5NCA2Mi41NzMyIDM2OS40MDggNjYuNDI5NyAzNjYuMDQ5IDY5LjcyNjVDMzYyLjY5IDcyLjk2MSAzNTguMzA1IDc2Ljg3OTggMzUyLjg5MyA4MS40ODI4SDM4MC40MThWOTIuMzA2SDMzNC4zMjZWODIuNjAyNEwzMzkuMTc3IDc4LjQ5N1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zMDAuMDE4IDk0LjA3ODhDMjk1LjA0MiA5NC4wNzg4IDI5MC41NjMgOTIuOTkwMiAyODYuNTgyIDkwLjgxMzJDMjgyLjYwMSA4OC41NzM5IDI3OS40NiA4NS40MzI2IDI3Ny4xNTkgODEuMzg5NUMyNzQuOTE5IDc3LjM0NjMgMjczLjggNzIuNjgxMSAyNzMuOCA2Ny4zOTM5QzI3My44IDYyLjEwNjYgMjc0Ljk1MSA1Ny40NDE0IDI3Ny4yNTIgNTMuMzk4M0MyNzkuNjE2IDQ5LjM1NTEgMjgyLjgxOSA0Ni4yNDUgMjg2Ljg2MiA0NC4wNjc5QzI5MC45MDYgNDEuODI4NiAyOTUuNDE1IDQwLjcwODkgMzAwLjM5MSA0MC43MDg5QzMwNS4zNjggNDAuNzA4OSAzMDkuODc3IDQxLjgyODYgMzEzLjkyIDQ0LjA2NzlDMzE3Ljk2NCA0Ni4yNDUgMzIxLjEzNiA0OS4zNTUxIDMyMy40MzcgNTMuMzk4M0MzMjUuODAxIDU3LjQ0MTQgMzI2Ljk4MyA2Mi4xMDY2IDMyNi45ODMgNjcuMzkzOUMzMjYuOTgzIDcyLjY4MTEgMzI1Ljc3IDc3LjM0NjMgMzIzLjM0NCA4MS4zODk1QzMyMC45OCA4NS40MzI2IDMxNy43NDYgODguNTczOSAzMTMuNjQxIDkwLjgxMzJDMzA5LjU5NyA5Mi45OTAyIDMwNS4wNTcgOTQuMDc4OCAzMDAuMDE4IDk0LjA3ODhaTTMwMC4wMTggODIuNjk1N0MzMDIuMzgyIDgyLjY5NTcgMzA0LjU5IDgyLjEzNTkgMzA2LjY0MyA4MS4wMTYyQzMwOC43NTggNzkuODM0NCAzMTAuNDM3IDc4LjA5MjcgMzExLjY4MSA3NS43OTEyQzMxMi45MjUgNzMuNDg5NyAzMTMuNTQ3IDcwLjY5MDYgMzEzLjU0NyA2Ny4zOTM5QzMxMy41NDcgNjIuNDc5OCAzMTIuMjQxIDU4LjcxNjYgMzA5LjYyOCA1Ni4xMDQxQzMwNy4wNzggNTMuNDI5NCAzMDMuOTM3IDUyLjA5MiAzMDAuMjA1IDUyLjA5MkMyOTYuNDczIDUyLjA5MiAyOTMuMzMxIDUzLjQyOTQgMjkwLjc4MSA1Ni4xMDQxQzI4OC4yOTMgNTguNzE2NiAyODcuMDQ5IDYyLjQ3OTggMjg3LjA0OSA2Ny4zOTM5QzI4Ny4wNDkgNzIuMzA3OSAyODguMjYyIDc2LjEwMjIgMjkwLjY4OCA3OC43NzY5QzI5My4xNzYgODEuMzg5NSAyOTYuMjg2IDgyLjY5NTcgMzAwLjAxOCA4Mi42OTU3WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF80MTZfNTA1Ij4KPHJlY3Qgd2lkdGg9IjgwMC41NjYiIGhlaWdodD0iMjMxLjgiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==);aspect-ratio:801/232}
+/* Shaping shell in the Notion look of the Product Marketing tool; the prototype keeps o2o's style */
+body{background:#fff}
+.lc-page{--ink:#37352f;--ink2:#787774;--ink3:#9b9a97;--line:#e9e9e7;--hov:#f1f1ef;--acc:#2383e2;--sel:#e7f0fb;--selink:#1f6fbf;
+  --g-bg:#dbeddb;--g-ink:#1c3829;--o-bg:#fadec9;--o-ink:#49290e;--r-bg:#ffe2dd;--r-ink:#5d1715;--gr-bg:rgb(227 226 224 / .6);--gr-ink:#73726e;
+  color:var(--ink);font:400 15px/1.5 Roboto,-apple-system,system-ui,sans-serif;max-width:1480px;margin:0 auto;padding:48px 40px 80px}
+.lc-page h1,.lc-page h2,.lc-page h3{font-family:Poppins,system-ui,sans-serif;color:var(--ink)}
+.lc-logo{display:block;height:28px;width:97px;margin-bottom:18px}
+.lc-head{margin-bottom:28px}
+.lc-head h1{margin:0;font-weight:700;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+.lead{margin:8px 0 0;max-width:68ch;color:var(--ink2);font-size:17px}
+.tabs{display:flex;gap:2px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabs button{height:34px;padding:0 10px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.lc-view{max-width:900px}
+#lc-proto,#lc-fp{max-width:none}
+.jb-g{margin:22px 0 0}
+/* Begrippen: a plain list inside a Briefing moment, no box and no heading */
+.def-l{margin:0;max-width:900px;border-top:1px solid var(--line)}
+.def-l>div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.def-l dt{font-weight:500;font-size:14px}
+.def-l dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.5}
+@media (max-width:600px){.def-l>div{grid-template-columns:1fr;gap:2px}}
+.fp-work{margin-top:4px;font-size:12.5px}.fp-work a{color:var(--ink2)}
+.fp-work button{border:0;background:none;padding:0 0 0 8px;color:var(--ink2);font:inherit;cursor:pointer}.fp-work button:hover{color:var(--ink);text-decoration:underline}
+.jb-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.jb-h h3{margin:0;font-size:15px;font-weight:600}
+.jb-h span{font-size:13px;color:var(--ink2)}
+.jb-t{width:100%;border-collapse:collapse;font-size:14px}
+.jb-t tr:first-child{display:none}
+.jb-t td{padding:7px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.jb-t tr:hover td{background:var(--hov)}
+.jb-t td:last-child{width:1%;white-space:nowrap;text-align:right}
+.jb-t code,.fps code,.sl-b code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgb(135 131 120 / .15);color:#eb5757;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.jb-go{border:0;background:none;padding:2px 6px;border-radius:4px;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
+.src-a{color:var(--ink);text-decoration:underline;text-decoration-color:#d3d1cb;text-underline-offset:3px}
+.src-a:hover{text-decoration-color:currentColor}
+.src-t td.src-w{color:var(--ink3);font-size:13px;white-space:nowrap;text-align:right}
+.jb-go:hover{background:var(--line);color:var(--ink)}
+.jb-go{opacity:0;transition:opacity .12s}
+.jb-t tr:hover .jb-go,.jb-go:focus-visible{opacity:1}
+@media (hover:none){.jb-go{opacity:1}}
+.sl-phase{margin:26px 0 0}
+.sl-ph{display:flex;gap:8px;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sl-k{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:4px;background:var(--hov);color:var(--ink2);font:600 12px Roboto,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.sl-ph h3{margin:0;font-size:15px;font-weight:600}
+.sl-ph p{margin:0;font-size:13px;color:var(--ink2)}
+.sl-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:9px 8px;border-bottom:1px solid var(--line);border-radius:0}
+.sl-step:hover{background:var(--hov)}
+.sl-n{color:var(--ink3);font-size:13px;padding-top:1px}
+.sl-b b{font-size:14px;font-weight:500}
+.sl-b p{margin:2px 0 6px;font-size:13.5px;color:var(--ink2)}
+.sl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--ink2)}
+.sl-meta em{font-style:normal;color:var(--ink3);margin-right:6px}
+.sl-st{display:inline-block;padding:0 6px;border-radius:3px;font:500 12px/1.6 Roboto,system-ui,sans-serif;background:var(--gr-bg);color:var(--gr-ink)}
+.sl-st.done{background:var(--g-bg);color:var(--g-ink)}
+.sl-st.fm{background:var(--o-bg);color:var(--o-ink)}
+.sl-st.sh{background:#e8deee;color:#412454}
+.sl-st.rev{background:#fbf3db;color:#5c4100}
+.sl-st.todo{background:#e7f0fb;color:#183347}
+.sl-st.filem{background:#eee0da;color:#442a1e}
+.sl-st.des{background:#f9e2ef;color:#4c2337}
+.sl-st.new{background:#d3e5ef;color:#183347}
+.sl-st.pain{background:var(--r-bg);color:var(--r-ink)}
+.sl-st.gone{background:var(--gr-bg);color:var(--gr-ink)}
+.pt-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.pt-sub button{height:30px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.pt-sub button:hover{background:var(--hov);color:var(--ink)}
+.pt-sub button[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+.pt-sub .reset{width:30px;padding:0;border-radius:999px;display:inline-grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.pt-sub .reset:hover svg{transform:rotate(-60deg)}
+.pt-sub .reset svg{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.pt-sub .reset svg{transition:none}}
+.pt-row{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+#lc-proto{margin-inline:calc(50% - 50vw + 24px);max-width:none}
+.pt-frame{position:relative;margin-right:28px;border-radius:4px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 4px 18px rgb(15 15 15 / .06)}
+.pt-sub .push{margin-left:auto}
+.pt-lbl{font:600 12px Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-right:4px}
+.pt-rel{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding-left:12px;border-left:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pt-rel select{height:28px;border:0;border-radius:6px;background:var(--hov);color:var(--ink);font:500 13px Roboto,system-ui,sans-serif;padding:0 6px;cursor:pointer}
+.pt-status{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:3px;font:500 12px Roboto,system-ui,sans-serif;background:var(--gr-bg);color:var(--gr-ink)}
+.pt-status.ready{background:var(--g-bg);color:var(--g-ink)}
+.pt-status:empty{display:none}
+[data-rel].rel-off{display:none!important}
+.pt-sub .ghost{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;font-size:13px}
+.pt-sub .ghost svg{color:var(--ink3)}
+.pt-frame.zoomed{position:fixed;inset:40px 48px;z-index:90;margin:0;overflow:auto;border-radius:12px;box-shadow:0 0 0 100vmax rgb(15 15 15 / .62),0 24px 80px rgb(0 0 0 / .35)}
+.pt-close{position:fixed;top:16px;right:16px;z-index:95;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:999px;background:#fff;color:#37352f;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0 / .25)}
+.pt-close[hidden]{display:none}
+@media (max-width:640px){.pt-frame.zoomed{inset:8px}.pt-sub .ghost{padding:0 6px}}
+.pt-frame .pt-overlay{position:absolute;inset:0}
+.ctx2{position:sticky;top:0;padding:4px 0 24px 28px;border-left:2px dashed #d3d1cb;font-size:14px}
+.ctx2 [data-ctx][hidden]{display:none}
+.ctx2 .ey{font:600 13px Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.ctx2 hr{border:0;border-top:1px solid var(--line);margin:18px 0 0}
+.ctx2 .ctx-t{margin:0;font:600 16px Poppins,system-ui,sans-serif}
+.ctx2 .ctx-s{margin:4px 0 0;color:var(--ink2);line-height:1.45}
+.ctx2 .ctx-sec{margin-top:18px}
+.ctx2 .pi-box{margin-top:18px}
+.tabs button{white-space:nowrap;flex:none}
+.ctx2 .try-r{display:flex;align-items:center;gap:6px}
+.ctx2 .try-r > button:first-child{flex:1;min-width:0}
+.rel-tag{flex:none;border:0;padding:0 6px;border-radius:3px;background:var(--gr-bg);color:var(--gr-ink);font:500 12px/1.6 Roboto,system-ui,sans-serif;cursor:pointer}
+.rel-tag:hover{background:var(--sel);color:var(--selink)}
+.ctx2 .later{list-style:none;padding:0;margin:6px 0 0}
+.ctx2 .later li{padding:5px 6px;color:var(--ink2);line-height:1.45}
+.ctx2 .try{display:flex;flex-direction:column;align-items:stretch;gap:1px;margin-top:6px}
+.ctx2 .try button:not(.rel-tag){border:0;background:none;padding:5px 6px;border-radius:4px;color:var(--ink);font:400 14px Roboto,system-ui,sans-serif;text-align:left;cursor:pointer}
+.ctx2 .try button:not(.rel-tag):hover{background:var(--hov)}
+.ctx2 .try button:not(.rel-tag)::before{content:"→ ";color:var(--ink3)}
+@media (max-width:1560px){
+.pt-row{grid-template-columns:1fr}
+.pt-frame{margin-right:0}
+.ctx2{position:static;order:-1;margin:0 0 16px;padding:0 0 14px;border-left:0;border-bottom:2px dashed #d3d1cb;display:block}
+.ctx2 [data-ctx]:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;align-items:start}
+.ctx2 [data-ctx] > :is(.ctx-t,.ctx-s,.pi-box){grid-column:1 / -1}
+}
+@media (max-width:860px){.ctx2 [data-ctx]:not([hidden]){grid-template-columns:1fr}}
+@media (max-width:640px){
+.sr-box:focus-within input,.sr-box input:not(:placeholder-shown){width:120px}
+.lc-page{padding:24px 16px 48px}
+.lc-head h1{font-size:30px}
+.lead{font-size:15px}
+.tabs{overflow-x:auto}
+.jb-t tr{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+.jb-t td{display:block;border-bottom:0;padding:2px 0;text-align:left!important;width:auto!important}
+}
+#lc-fp{--n-text:#37352F;--n-muted:rgba(55,53,47,.65);--n-faint:rgba(55,53,47,.45);--n-line:rgba(55,53,47,.09);--n-line2:rgba(55,53,47,.16);--n-hover:rgba(55,53,47,.06);--n-bg2:#F7F6F3;--n-blue:#337EA9;--n-purple:#9065B0;--n-orange:#D9730D;--n-gray:#787774;--n-green:#448361;
+  max-width:1240px;margin:0 auto;color:var(--n-text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.55}
+#lc-fp code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:85%;background:rgba(135,131,120,.15);color:#EB5757;padding:.15em .4em;border-radius:4px}
+.fp-page{padding:8px 4px 60px}
+.fp-st{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;border-radius:3px;white-space:nowrap;font-weight:500}
+.fp-st.built{background:#DBEDDB;color:#1C3829}
+.fp-st.part{background:#FDECC8;color:#402C1B}
+.fp-st.todo{background:#E3E2E0;color:#32302C}
+.fp-st.fp-lt{background:#E8DEEE;color:#412454}
+.fp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.fp-map{position:relative}
+.fp-cols{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.fp-col h4{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;margin:0 0 10px;color:var(--n-text)}
+.fp-col h4 small{display:block}
+.fp-node{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:#fff;border-radius:6px;padding:9px 10px;margin:0 0 8px;box-shadow:rgba(15,15,15,.06) 0 0 0 1px,rgba(15,15,15,.05) 0 2px 4px;transition:background .12s,opacity .15s,box-shadow .12s}
+.fp-node:hover{background:#FBFBFA}
+.fp-node:focus-visible{box-shadow:0 0 0 2px var(--n-blue)}
+.fp-node b{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;line-height:1.3}
+.fp-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%}
+.fp-node small{display:block;font-size:12.5px;color:var(--n-muted);line-height:1.4;margin-top:3px}
+.fp-node .fp-st{margin-top:6px}
+.fp-node.todo,.fp-node.fp-lt{background:transparent;box-shadow:none;outline:1px dashed var(--n-line2);outline-offset:-1px}
+.fp-node.todo b,.fp-node.fp-lt b{color:var(--n-muted)}
+.fp-node.sel{box-shadow:0 0 0 2px var(--n-text)}
+.fp-map.focus .fp-node:not(.on){opacity:.3}
+.fp-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fp-svg path{fill:none;stroke:rgba(55,53,47,.18);stroke-width:1.2}
+.fp-svg path.todo{stroke-dasharray:3 4}
+.fp-map.focus .fp-svg path{opacity:.15}
+.fp-map.focus .fp-svg path.on{opacity:1;stroke:var(--n-text);stroke-width:1.6}
+.fp-side{position:sticky;top:12px;border-left:1px solid var(--n-line);padding:2px 0 2px 20px;font-size:14px;max-height:calc(100vh - 24px);overflow:auto}
+.fp-side h3{font-family:inherit;font-size:22px;font-weight:700;margin:0 0 10px;line-height:1.2}
+.fp-side p{margin:0 0 10px}
+.fp-side .fp-k{font-size:12px;color:var(--n-faint);margin:16px 0 6px}
+.fp-side ul{margin:0;padding-left:18px}
+.fp-side li{margin:2px 0}
+.fp-side .fp-note{color:var(--n-muted);font-size:13.5px}
+#lc-fp a{color:inherit;text-decoration:underline;text-decoration-color:var(--n-line2);text-underline-offset:3px}
+#lc-fp a:hover{text-decoration-color:var(--n-text)}
+.fp-rt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.fp-m{display:inline-block;min-width:48px;font-weight:600;font-size:11.5px}
+.fp-m.GET{color:var(--n-blue)}
+.fp-m.POST{color:var(--n-green)}
+.fp-m.PUT{color:var(--n-purple)}
+.fp-m.PATCH{color:var(--n-orange)}
+.fp-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.fp-tbl th{text-align:left;font-size:13px;font-weight:400;color:var(--n-muted);padding:7px 8px;border-top:1px solid var(--n-line);border-bottom:1px solid var(--n-line)}
+.fp-tbl th+th,.fp-tbl td+td{border-left:1px solid var(--n-line)}
+.fp-tbl td{padding:7px 8px;border-bottom:1px solid var(--n-line);vertical-align:top}
+.fp-tbl tr.todo td:first-child{color:var(--n-muted)}
+#fp-routes td:last-child,#fp-routes td:nth-child(4),#fp-jtbd td:last-child{white-space:nowrap}
+@media (max-width:1040px){.fp-wrap{grid-template-columns:1fr}
+.fp-side{position:static;max-height:none;border-left:0;border-top:1px solid var(--n-line);padding:16px 0 0}}
+@media (max-width:760px){.fp-cols{grid-template-columns:1fr;gap:14px}
+.fp-svg{display:none}}
+/* canvas,after the Floorplan viewer: dot grid,pan and zoom,orthogonal bundled edges,flowing dots,glass panels */
+#lc-fp{--fp-ease:cubic-bezier(.16,1,.3,1);--fp-card:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05),0 12px 28px -18px rgba(0,0,0,.28);--fp-lift:0 0 0 1px rgba(0,0,0,.1),0 18px 34px -18px rgba(0,0,0,.4);--fp-float:0 0 0 1px rgba(0,0,0,.08),0 20px 48px -22px rgba(0,0,0,.4)}
+.fp-wrap{grid-template-columns:minmax(0,1fr) 320px}
+.fp-map{position:relative;height:clamp(560px,76vh,820px);border-radius:14px;overflow:hidden;background:#F3F3F1 radial-gradient(#D2D2CE 1px,transparent 1px) 0 0/24px 24px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);cursor:grab;touch-action:none;user-select:none}
+.fp-map.drag{cursor:grabbing}
+.fp-world{position:absolute;left:0;top:0;width:1200px;padding:96px 48px 48px;transform-origin:0 0;will-change:transform}
+.fp-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:104px}
+.fp-col h4{font-size:13px;color:rgba(55,53,47,.75);text-transform:none}
+.fp-node{border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:var(--fp-card);transition:transform .25s var(--fp-ease),box-shadow .25s var(--fp-ease),opacity .25s var(--fp-ease),background .25s;animation:fpIn .55s var(--fp-ease) both}
+.fp-node:hover{transform:translateY(-2px);box-shadow:var(--fp-lift);background:#fff}
+.fp-node.sel{box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 0 6px rgba(0,0,0,.05),var(--fp-lift)}
+.fp-node.fp-lt,.fp-node.todo{background:rgba(255,255,255,.55);box-shadow:none;outline:1.5px dashed rgba(55,53,47,.22);outline-offset:-1.5px}
+.fp-map.focus .fp-node:not(.on){opacity:.22}
+@keyframes fpIn{from{opacity:0;transform:translateY(8px) scale(.985)}}
+.fp-svg{overflow:visible}
+.fp-svg .tr{fill:none;stroke:#50555C;stroke-opacity:.32;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .25s var(--fp-ease),stroke-width .25s var(--fp-ease)}
+.fp-svg .tr.todo{stroke-dasharray:3 5}
+.fp-svg .fl{fill:none;stroke:#161616;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;opacity:0;transition:opacity .25s var(--fp-ease)}
+.fp-svg .pt{fill:#F3F3F1;stroke:#50555C;stroke-opacity:.5;stroke-width:1.4}
+.fp-map.focus .fp-svg .tr{stroke-opacity:.08}
+.fp-map.focus .fp-svg .pt{opacity:.15}
+.fp-map.focus .fp-svg g.on .tr{stroke-opacity:.55;stroke-width:1.6}
+.fp-map.focus .fp-svg g.on .pt{opacity:1;stroke:#161616}
+.fp-svg g.on .fl{opacity:.9;animation:fpFlow 1.1s linear infinite}
+@keyframes fpFlow{to{stroke-dashoffset:-24}}
+.fp-glass{position:absolute;z-index:3;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:var(--fp-float);border-radius:14px}
+.fp-zoom{right:14px;bottom:14px;display:flex;padding:4px;gap:2px;cursor:default}
+.fp-zoom button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:#3F3F3F}
+.fp-zoom button:hover{background:rgba(0,0,0,.06)}
+.fp-zoom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fp-hint{position:absolute;left:16px;bottom:18px;z-index:2;font-size:12px;color:rgba(55,53,47,.55);pointer-events:none}
+@media (max-width:1040px){.fp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.fp-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:104px}
+.fp-svg{display:block}
+.fp-map{height:70vh}
+.fp-hint{display:none}}
+.fp-wrap{display:block}
+.fp-map{height:clamp(600px,80vh,860px);--pw:330px}
+.fp-side{position:absolute;top:14px;right:14px;bottom:14px;width:300px;max-height:none;border-left:0;padding:16px 18px;overflow:auto;cursor:default;font-size:13.5px}
+.fp-side h3{font-size:19px}
+.fp-side .fp-rt{overflow-wrap:anywhere}
+.fp-side ul{padding-left:0;list-style:none}
+.fp-side li{margin:3px 0}
+.fp-zoom{right:calc(var(--pw) + 14px)}
+@media (max-width:760px){.fp-map{--pw:0px;height:78vh}
+.fp-side{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:42%}
+.fp-zoom{right:auto;left:10px;top:auto;bottom:calc(42% + 20px)}}
+/* five steps,after the AS-IS chain */
+/* Floorplan steps: Notion view tabs (number + title only, no cards, no arrows) */
+.fp-chain{display:flex;gap:2px;margin:4px 0 18px;border-bottom:1px solid var(--n-line);overflow-x:auto;scrollbar-width:none}
+.fp-chain::-webkit-scrollbar{display:none}
+.fp-ck{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px 8px;margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:4px 4px 0 0;font-size:14px;color:var(--n-muted);white-space:nowrap;transition:background .15s ease-out,color .15s ease-out}
+.fp-ck:hover{background:var(--n-hover);color:var(--n-text)}
+.fp-ck[aria-selected=true]{color:var(--n-text);font-weight:500;border-bottom-color:var(--n-text)}
+.fp-ck:focus-visible{outline:2px solid #2383e2;outline-offset:-2px}
+.fp-cn{font-size:12px;color:var(--n-faint);font-variant-numeric:tabular-nums}
+/* Selected step: heading + status tag, story, a database table, gaps as a callout */
+.fp-step{margin:0 0 28px;max-width:900px}
+.fp-sh{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.fp-sh h3{font-size:18px;font-weight:600;margin:0;color:var(--n-text)}
+.fp-story{font-size:14.5px;line-height:1.6;margin:0 0 16px;max-width:760px}
+.fp-who{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500;color:var(--n-text)}
+.fp-who-t{width:100%;border-collapse:collapse;font-size:14px}
+.fp-who-t th{text-align:left;font-weight:400;font-size:12.5px;color:var(--n-faint);padding:6px 8px;border-top:1px solid var(--n-line);border-bottom:1px solid var(--n-line)}
+.fp-who-t td{border:0!important;border-bottom:1px solid var(--n-line)!important;padding:8px;vertical-align:top}
+.fp-who-t td:first-child{width:140px}
+.fp-who-t td.fp-rt{width:38%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--n-muted)}
+.fp-who-t tr{cursor:pointer}
+.fp-who-t tr:hover td,.fp-who-t tr.hl td{background:var(--n-hover)}
+.fp-who-t tr:focus-visible{outline:2px solid #2383e2;outline-offset:-2px}
+.fp-who-t .fp-work{font-family:ui-sans-serif,-apple-system,system-ui,sans-serif;color:var(--n-faint)}
+.fp-who-t .fp-work a{color:var(--n-faint);text-decoration:none}.fp-who-t .fp-work a:hover{color:var(--n-text);text-decoration:underline}
+.fp-who-t .fp-work button{opacity:0;transition:opacity .15s ease-out}
+.fp-who-t tr:hover .fp-work button,.fp-who-t tr.hl .fp-work button,.fp-who-t tr:focus-within .fp-work button{opacity:1}
+@media (hover:none){.fp-who-t .fp-work button{opacity:1}}
+.fp-miss{display:flex;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:4px;background:#f1f1ef;font-size:14px;color:var(--n-text)}
+.fp-miss::before{content:"💡";flex:none}
+.fp-miss b{font-weight:600}
+@media (max-width:760px){.fp-who-t thead{display:none}.fp-who-t td{display:block;width:auto!important;border-bottom:0!important;padding:2px 0}.fp-who-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--n-line)}}
+.fp-map{height:clamp(520px,68vh,720px)}
+.fp-world{padding:28px 48px 40px}
+.fp-side .fp-st{margin:0 0 8px}
+.fp-svg g.on .fl{animation:none;opacity:0}
+.fp-svg g.hot .fl{opacity:.9;animation:fpFlow 1.1s linear infinite}
+.fp-map.focus .fp-svg g.hot .tr{stroke-opacity:.75;stroke-width:1.8}
+.fp-node.sel{box-shadow:0 0 0 2px #0029D6,var(--fp-lift)}
+#lc-fp{max-width:none}
+.fp-st.todo{background:#e8deee;color:#412454}
+
+/* Motion: quiet, 120–200 ms, ease-out; off for reduced motion */
+.lc-page{--ease:cubic-bezier(.2,.8,.2,1)}
+@keyframes lcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes lcFade{from{opacity:0}to{opacity:1}}
+@keyframes lcPulse{0%{box-shadow:0 0 0 0 rgb(35 131 226 / .45),0 0 0 1px var(--line)}100%{box-shadow:0 0 0 10px rgb(35 131 226 / 0),0 0 0 1px var(--line)}}
+@keyframes lcDim{from{box-shadow:0 0 0 100vmax rgb(15 15 15 / 0)}}
+.tabs{position:relative}
+.tabs button[aria-selected="true"]{border-bottom-color:transparent}
+.tabs .lc-ind{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ink);transition:transform .2s var(--ease),width .2s var(--ease);pointer-events:none}
+.lc-view:not([hidden]){animation:lcIn .18s var(--ease)}
+.ctx2 [data-ctx]:not([hidden]){animation:lcFade .16s ease-out}
+.pt-frame.zoomed{animation:lcDim .2s ease-out}
+.pt-frame.pulse{animation:lcPulse .7s ease-out}
+.fp-side.sw > *{animation:lcIn .16s var(--ease)}
+.pt-sub button,.fpc button,.jb-go,.ctx2 .try button{transition:background .12s,color .12s,opacity .12s}
+@media (prefers-reduced-motion:reduce){
+.lc-page *,.lc-page *::before{animation:none!important;transition:none!important}
+}
+
+/* Comments on the prototype: anchored to the clicked element, saved in the vibers collection "postits" */
+.pt-sub .pi-btn[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+.pi-cnt{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#e9e9e7;color:#37352f;font-size:11px;font-weight:600}
+.pi-cnt:empty{display:none}
+.pt-frame.pi-on{cursor:crosshair}
+.pt-frame.pi-on *{cursor:crosshair!important}
+.pi-layer{position:absolute;inset:0;z-index:85;pointer-events:none}
+.pi-layer > *{pointer-events:auto}
+.pt-frame.pi-on .pi-layer *{cursor:default!important}
+.pt-frame.pi-on .pi-layer .pi-pin,.pt-frame.pi-on .pi-layer button{cursor:pointer!important}
+.pi-pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;border-radius:50% 50% 50% 2px;background:#2383e2;color:#fff;font:600 11.5px/24px Roboto,system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgb(15 15 15 / .25);cursor:pointer!important;animation:lcIn .16s ease-out}
+.pi-pin.done{background:#dbeddb;color:#1c3829}
+.pi-pin.hot{outline:2px solid #2383e2;outline-offset:2px}
+.pi-card{position:absolute;width:260px;padding:12px;border-radius:8px;background:#fff;color:#37352f;font:14px/1.45 Roboto,system-ui,sans-serif;box-shadow:0 0 0 1px rgb(15 15 15 / .06),0 8px 24px rgb(15 15 15 / .18);animation:lcIn .16s ease-out}
+.pi-card textarea{width:100%;min-height:72px;resize:vertical;border:0;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #e3e2e0;padding:8px;font:inherit;color:inherit;outline:none}
+.pi-card textarea:focus{box-shadow:inset 0 0 0 2px #9cc6f0}
+.pi-card p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pi-who{font-size:12px;color:#787774;margin:0 0 6px}
+.pi-acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.pi-acts button{height:28px;padding:0 10px;border:0;border-radius:6px;background:none;color:#37352f;font:500 13px Roboto,system-ui,sans-serif;cursor:pointer!important}
+.pi-acts button:hover{background:rgb(55 53 47 / .08)}
+.pi-acts .pi-save{background:#2383e2;color:#fff}
+.pi-acts .pi-save:hover{background:#1f6fbf}
+.pi-err{color:#c8321e;font-size:12.5px;margin-top:6px}
+.ctx2 .pi-list{list-style:none;padding:0;margin:6px 0 0}
+.ctx2 .pi-list li{display:flex;gap:8px;padding:6px;border-radius:4px;cursor:pointer;font-size:13px;line-height:1.4}
+.ctx2 .pi-list li:hover{background:rgb(55 53 47 / .06)}
+.ctx2 .pi-list li b{flex:none;width:20px;height:20px;border-radius:50% 50% 50% 2px;background:#2383e2;color:#fff;font-size:11px;display:grid;place-items:center}
+.ctx2 .pi-list li.done b{background:#dbeddb;color:#1c3829}
+.ctx2 .pi-list li span{min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ctx2 .pi-list li small{display:block;color:#9b9a97}
+.pi-empty{font-size:13px;color:#9b9a97;margin:6px 0 0}
+/* Search across the artefact: tabs, prototype screens and comments */
+.tabrow{display:flex;align-items:center;gap:4px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabrow .tabs{margin-top:0;border-bottom:0;min-width:0}
+.sr{position:relative;flex:none}
+.sr-box{display:flex;align-items:center;gap:6px;height:28px;padding:0 6px;border-radius:6px;cursor:pointer;transition:background .12s,box-shadow .12s}
+.sr-box:hover{background:rgb(55 53 47 / .06)}
+.sr-box:focus-within,.sr-box:has(input:not(:placeholder-shown)){background:#fff;box-shadow:inset 0 0 0 1px #e3e2e0;cursor:text}
+.sr-box svg{flex:none;color:#9b9a97}
+.sr-box input{width:0;height:100%;padding:0;border:0;background:none;outline:none;font:400 14px Roboto,system-ui,sans-serif;color:#37352f;transition:width .18s var(--ease,ease)}
+.sr-box:focus-within input,.sr-box input:not(:placeholder-shown){width:200px}
+.sr-box input::placeholder{color:#9b9a97}
+.sr-box kbd{display:none}
+.sr-list{position:absolute;right:0;width:min(440px,calc(100vw - 32px));top:calc(100% + 6px);z-index:60;max-height:min(420px,60vh);overflow-y:auto;padding:6px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgb(15 15 15 / .05),0 3px 6px rgb(15 15 15 / .1),0 9px 24px rgb(15 15 15 / .2);animation:lcIn .14s ease-out}
+.sr-list[hidden]{display:none}
+.sr-item{display:flex;gap:10px;align-items:baseline;width:100%;padding:7px 8px;border:0;border-radius:6px;background:none;text-align:left;font:400 14px/1.4 Roboto,system-ui,sans-serif;color:#37352f;cursor:pointer}
+.sr-item[aria-selected="true"],.sr-item:hover{background:rgb(55 53 47 / .06)}
+.sr-tab{flex:none;min-width:74px;font-size:12px;color:#9b9a97}
+.sr-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-txt mark{background:#fbf3db;color:inherit;border-radius:2px;padding:0 1px}
+.sr-none{padding:8px;font-size:13.5px;color:#9b9a97}
+@keyframes srHit{0%,40%{box-shadow:0 0 0 3px #f5c443;background-color:#fbf3db}100%{box-shadow:0 0 0 3px rgb(245 196 67 / 0);background-color:transparent}}
+.sr-hit{animation:srHit 1.6s ease-out;border-radius:4px}
+
+/* Steps as Notion view tabs: grey number, title, a tag; the active step light blue */
+.st-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.st-tabs button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer;transition:background .12s,color .12s}
+.st-tabs button i{font-style:normal;font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
+.st-tabs button:hover{background:var(--hov);color:var(--ink)}
+.st-tabs button[aria-selected="true"]{background:var(--sel);color:var(--selink)}
+.st-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-h h3{margin:0;font-size:17px;font-weight:600}
+.st-panel > p{margin:6px 0 12px;color:var(--ink2)}
+.st-panel:not([hidden]){animation:lcFade .16s ease-out}
+.st-panel .jb-t tr:first-child,.oq tr:first-child,.dlog tr:first-child,.wg tr:first-child{display:table-row}
+@media (max-width:640px){.st-panel .jb-t tr:first-child,.oq tr:first-child,.dlog tr:first-child,.wg tr:first-child{display:none}}
+.jb-t th{padding:6px 8px;text-align:left;font-weight:500;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+.lc-h2{margin:34px 0 8px;font-size:15px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+.callout{display:flex;gap:10px;padding:12px 14px;margin:14px 0 0;border-radius:4px;background:rgb(241 241 239);font-size:14px;line-height:1.5}
+.dlog tr.old td{color:var(--ink3)}
+.dlog tr.old s{text-decoration-color:var(--ink3)}
+.dlog .by{display:block;font-size:12.5px;color:var(--ink3)}
+.dlog td:first-child{white-space:nowrap;width:1%;color:var(--ink2);font-variant-numeric:tabular-nums}
+/* Flowchart: tools or parties as lanes; manual work red and dashed */
+.fc{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.fc-grid{position:relative;display:grid;grid-template-columns:130px repeat(var(--cols),minmax(150px,1fr));min-width:calc(130px + var(--cols)*170px)}
+.fc-lane{grid-column:1;position:sticky;left:0;z-index:2;background:#fff;padding:14px 10px;font-size:13px;font-weight:500;border-bottom:1px solid var(--line)}
+.fc-row{grid-column:2 / -1;border-bottom:1px solid var(--line)}
+.fc-grid > :nth-last-child(-n+2 of .fc-lane,.fc-row){border-bottom:0}
+.fc-n{position:relative;z-index:1;align-self:center;justify-self:center;max-width:150px;margin:12px 8px;padding:6px 10px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #d3d1cb;font-size:12.5px;line-height:1.4;text-align:center}
+.fc-n.manual{box-shadow:none;outline:1.5px dashed #e16f64;outline-offset:-1.5px;color:#5d1715}
+.fc-n.new{box-shadow:inset 0 0 0 1px #9cc6f0}
+.fc-n small{display:block;color:var(--ink3);font-size:11.5px}
+.fc svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.fc svg path{fill:none;stroke:#b4b2ad;stroke-width:1.2}
+.fc svg text{font:11px Roboto,system-ui,sans-serif;fill:#787774}
+.fc svg .lbl-bg{fill:#fff}
+/* Briefing: one case as a scroll story; the window shows the real screen of each moment */
+#lc-brief{max-width:1200px}
+.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start}
+.bf-m{min-height:62vh;padding:6px 0 40px;border-top:1px solid var(--line)}
+.bf-m:first-child{border-top:0}
+.bf-k{font-size:12.5px;color:var(--ink3);margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.bf-m h3{margin:0 0 8px;font-size:20px;font-weight:600;line-height:1.3}
+.bf-m > p{margin:0 0 10px;line-height:1.6}
+.bf-m .bf-pol{color:var(--ink2);font-size:14px}
+.bf-m .bf-pol b{font-weight:500;color:var(--ink)}
+.bf-m .def-l{margin:14px 0 0}
+.bf-m .def-l>div{grid-template-columns:150px 1fr}
+.bf-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:13.5px}
+.bf-links a{color:var(--ink2);text-decoration:none}
+.bf-links a:hover{color:var(--ink);text-decoration:underline}
+.bf-win{position:sticky;top:20px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(15 15 15 / .08);background:#fff}
+.bf-bar{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:#f7f7f5}
+.bf-bar button{height:26px;padding:0 10px;border:0;border-radius:5px;background:none;color:var(--ink2);font:500 13px Roboto,system-ui,sans-serif;cursor:pointer}
+.bf-bar button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.bf-bar span{margin-left:auto;font-size:12px;color:var(--ink3)}
+.bf-view{position:relative;aspect-ratio:16/10;background:#fbfbfa}
+.bf-view img,.bf-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.bf-ph{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--ink3);font-size:13.5px;text-align:center}
+.bf-view img:not([src]),.bf-view img[src=""]{display:none}
+.bf-view.sw{animation:lcFade .18s ease-out}
+.bf-fig{display:none;margin:14px 0 0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);aspect-ratio:16/10;background:#fbfbfa;position:relative}
+.bf-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.bf-choice button{height:32px;padding:0 12px;border:0;border-radius:6px;background:var(--hov);color:var(--ink);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.bf-choice button[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+.bf-stop{margin:10px 0 0;color:var(--ink2);font-size:14px}
+@media (max-width:960px){.bf{grid-template-columns:1fr}.bf-win{display:none}.bf-fig{display:block}.bf-m{min-height:0}}
+/* To Build: the old plan collapsed */
+.tb-old{margin:0 0 8px;border-bottom:1px solid var(--line)}
+.tb-old summary{padding:8px 2px;cursor:pointer;color:var(--ink2);font-size:14px}
+.tb-old summary:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="lc-page">
+<div class="lc-head">
+  <div>
+    <span class="logo-img logo-o2o lc-logo" role="img" aria-label="o2o Bicycle Leasing"></span>
+    <h1>Otto · de eerste simulatie</h1>
+    <p class="lead">Een nieuwe biker laadt de offerte van een echte fiets op en wil één ding weten: wat kost die mij per maand, na belastingen? Vandaag krijgt hij een "€ 0,00", of het jaarbedrag dat zijn werkgever betaalt. Wat hij zelf echt betaalt en hoeveel hij bespaart, staat er niet. We testen drie versies van dezelfde pagina.</p>
+  </div>
+  <div class="tabrow">
+  <div class="tabs" role="tablist" aria-label="Shaping">
+    <button role="tab" data-lc="brief" aria-selected="true">Briefing</button>
+    <button role="tab" data-lc="asis" aria-selected="false">AS-IS</button>
+    <button role="tab" data-lc="open" aria-selected="false">Open vragen</button>
+    <button role="tab" data-lc="jtbd" aria-selected="false">JTBD</button>
+    <button role="tab" data-lc="proto" aria-selected="false">Prototype</button>
+  </div>
+  <div class="sr" role="search"><label class="sr-box" title="Zoek in dit artefact (⌘K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srIn" type="search" placeholder="Zoek" aria-label="Zoek in dit artefact" autocomplete="off" aria-controls="srList"><kbd>⌘K</kbd></label><div class="sr-list" id="srList" role="listbox" hidden></div></div>
+  </div>
+</div>
+
+<section id="lc-brief" class="lc-view" role="tabpanel">
+<div class="bf">
+<div class="bf-text">
+  <article class="bf-m" data-shot="/otto/shots/1.png">
+    <div class="bf-k">1 · Sam, biker</div>
+    <h3>Sam laadt een offerte op</h3>
+    <p>Sam werkt bij een bedrijf met een fietsplan. Bij de fietsenwinkel kiest hij een Brompton P Line en krijgt een offerte van € 839,90: fiets, verplicht slot, een helm en de administratiekost. Hij laadt die op in o2o Biker en komt op de pagina "Offertes vergelijken".</p>
+    <dl class="def-l">
+      <div><dt>Offerte</dt><dd>Het document van de fietsenwinkel. o2o leest het uit en maakt er een offerte in o2o Biker van, met een eigen nummer.</dd></div>
+      <div><dt>Fietsplan</dt><dd>De afspraak tussen o2o en de werkgever: hoe de lease betaald wordt, voor hoe lang, met welk budget.</dd></div>
+    </dl>
+    <p class="bf-links"><a href="#asis">AS-IS →</a></p>
+    <figure class="bf-fig"><div class="bf-ph">Offertes vergelijken</div></figure>
+  </article>
+  <article class="bf-m" data-shot="/otto/shots/2.png">
+    <div class="bf-k">2 · Sam, loonruil via o2o</div>
+    <h3>"Netto per maand: € 0,00"</h3>
+    <p>Rechts bovenaan staat de leaseprijs. Netto € 0,00, bruto € 0,00. Sam denkt dat de berekening nog niet klaar is. Dat zijn werkgever het volledige leasebedrag van € 48,40 per maand betaalt, staat pas onder de vouw, in een kleiner kader.</p>
+    <dl class="def-l">
+      <div><dt>Bruto loonruil</dt><dd>Je ruilt een stukje brutoloon voor de lease. Je betaalt minder RSZ en belastingen, dus het netto verschil is kleiner dan het bruto bedrag.</dd></div>
+      <div><dt>Netto per maand</dt><dd>Wat er echt minder op je rekening komt. Het enige getal dat de biker vergelijkt met zelf kopen.</dd></div>
+    </dl>
+    <p class="bf-links"><a href="#asis">AS-IS →</a><a href="#open">Open vragen →</a></p>
+    <figure class="bf-fig"><div class="bf-ph">Netto € 0,00</div></figure>
+  </article>
+  <article class="bf-m" data-shot="/otto/shots/3.png">
+    <div class="bf-k">3 · Lena, cafetariaplan</div>
+    <h3>"Leasebedrag voor je werkgever: € 2.306,04 per jaar"</h3>
+    <p>Lena werkt bij een ander bedrijf, met een cafetariaplan via Payflip. Ze laadt geen offerte op maar kiest in de o2o webshop een Stromer ST1. Dezelfde mechaniek, met foto's en een configurator. Rechts ziet ze één getal: wat haar werkgever per jaar betaalt. Dat het uit haar eigen budget komt, en wat het haar netto per maand kost, staat er niet.</p>
+    <dl class="def-l">
+      <div><dt>Cafetariaplan</dt><dd>Een budget dat de werkgever geeft om zelf in te vullen: een fiets, een laptop, extra verlof. Wat je niet gebruikt, krijg je meestal belast uitbetaald.</dd></div>
+    </dl>
+    <p class="bf-links"><a href="#asis">AS-IS →</a></p>
+    <figure class="bf-fig"><div class="bf-ph">€ 2.306,04 per jaar</div></figure>
+  </article>
+  <article class="bf-m" data-shot="/otto/shots/4.png">
+    <div class="bf-k">4 · Sam</div>
+    <h3>De besparing staat onderaan</h3>
+    <p>Wie verder scrollt, vindt "Detailberekening". Een privé-aankoop kost € 1.515,50, via o2o betaalt Sam enkel de overnameprijs van € 167,98: hij bespaart € 1.347,52. Dat is het argument om te leasen, maar het staat onder de vouw, in een grafiek zonder per-maandbedrag, en bij een cafetariaplan helemaal niet.</p>
+    <p class="bf-links"><a href="#asis">AS-IS →</a><a href="#jtbd">JTBD →</a></p>
+    <figure class="bf-fig"><div class="bf-ph">Detailberekening</div></figure>
+  </article>
+  <article class="bf-m" data-shot="/otto/shots/5.png">
+    <div class="bf-k">5</div>
+    <h3>Wat we testen</h3>
+    <p>Drie versies van dezelfde pagina, elk voor een offerte van de fietshandelaar en voor de webshop, met de twee fietsplannen. <b>A</b> zet het nettobedrag per maand vooraan. <b>B</b> zet lease en zelf kopen naast elkaar, per maand. <b>C</b> laat de biker zijn eigen belastingschijf en woon-werkafstand invullen. We tonen ze aan bikers en kiezen er één.</p>
+    <p class="bf-links"><a href="#proto/a">Versie A →</a><a href="#proto/b">Versie B →</a><a href="#proto/c">Versie C →</a><a href="#open">Open vragen →</a></p>
+    <figure class="bf-fig"><div class="bf-ph">Versie A</div></figure>
+  </article>
+</div>
+<div class="bf-win" aria-label="Scherm bij dit moment">
+  <div class="bf-bar"><button type="button" data-v="shot" aria-pressed="true">Scherm</button><span id="bfN">1</span></div>
+  <div class="bf-view" id="bfView"><img alt="" id="bfImg"><div class="bf-ph" id="bfPh">Offertes vergelijken</div></div>
+</div>
+</div>
+</section>
+
+<section id="lc-asis" class="lc-view" role="tabpanel" hidden>
+<div class="pt-sub"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="as-hint">Wissel van fietsplan in de dropdown "Kies je fietsplan".</span></div>
+<div class="pt-frame bk-host" id="asFrame"><div class="bk" data-v="asis"></div></div>
+<h2 class="lc-h2">Wat misloopt</h2>
+<table class="jb-t"><tr><th>Waar</th><th>Wat de biker ziet</th><th>Wat misloopt</th></tr>
+<tr><td>Je leaseprijs, loonruil</td><td>Netto € 0,00 en bruto € 0,00 als grootste getal.</td><td><span class="sl-st pain">Pijnpunt</span> € 0 leest als "nog niet berekend". Dat de werkgever alles betaalt, staat er niet.</td></tr>
+<tr><td>Je leaseprijs, cafetariaplan</td><td>"Leasebedrag voor je werkgever / jaar": € 1.053,24.</td><td><span class="sl-st pain">Pijnpunt</span> Een jaarbedrag, vanuit de werkgever. Geen bedrag per maand en niet wat het netto voor de biker betekent.</td></tr>
+<tr><td>Detailberekening</td><td>Een staafgrafiek: besparing € 1.347,52 en overnameprijs € 167,98 tegen privé-aankoop € 1.515,50.</td><td><span class="sl-st pain">Pijnpunt</span> De besparing staat onder de vouw, als totaal over drie jaar, en alleen bij loonruil. Bij een cafetariaplan is er geen grafiek.</td></tr>
+<tr><td>Webshop</td><td>Dezelfde prijskaart naast foto's en een configurator (Stromer ST1: € 0,00 netto, € 187,82 per maand voor de werkgever, of € 2.306,04 per jaar via Payflip).</td><td>Zelfde mechaniek, zelfde problemen. De biker koos hier een echte fiets, dus het verwachte antwoord is nog concreter: "wat kost deze mij?"</td></tr>
+<tr><td>Fietsvergoeding</td><td>Velden voor km/dag, dagen/week, vergoeding per km.</td><td>Ze rekenen niets uit dat de biker ziet. De vergoeding staat op € 0.</td></tr>
+<tr><td>Melding onder de stappen</td><td>"Deze brutobijdrage is een inschatting op basis van de gegevens die je zonet ingaf."</td><td>De biker gaf niets in. Het blijft onduidelijk waarop de schatting rust.</td></tr></table>
+<p class="note">Bron: screenshots van een offerte en van de webshop (Stromer ST1) in o2o Biker, productie, 02/12/2026.</p>
+</section>
+
+<section id="lc-open" class="lc-view" role="tabpanel" hidden>
+<table class="jb-t oq"><tr><th>Vraag</th><th>Wie beslist</th><th>Stand</th><th></th></tr>
+<tr><td>Met welke belastingvoet rekenen we netto uit als we het loon van de biker niet kennen? Het prototype neemt RSZ 13,07% en 45% belasting (factor 0,478).</td><td>Michiel</td><td><span class="sl-st todo">Voorstel</span></td><td><button type="button" class="jb-go" data-goto="c">Versie C →</button></td></tr>
+<tr><td>Is netto € 0 bij loonruil altijd "je werkgever betaalt alles", of zijn er plannen waar het nul is omdat er nog gegevens ontbreken?</td><td>Product</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="asis">AS-IS →</button></td></tr>
+<tr><td>Hoe tonen we een cafetariaplan eerlijk? Met de voorgestelde factor is de Stromer via lease € 2.493 goedkoper dan zelf kopen, maar de Brompton van de fietshandelaar € 163 duurder (netto € 41,96 per maand plus de overnameprijs). Tonen we dat ook?</td><td>Michiel</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="b">Versie B →</button></td></tr>
+<tr><td>Wat zit er in de € 1.515,50 voor een privé-aankoop, terwijl de offerte € 839,90 is? Onderhoud, verzekering, bijstand?</td><td>Product</td><td><span class="sl-st fm">Open</span></td><td></td></tr>
+<tr><td>De berekening kent een netto bedrag, maar toont het niet bij elk fietsplan. Kunnen we een netto bedrag per maand tonen voor een cafetariaplan, en met welk loon?</td><td>Dev</td><td><span class="sl-st fm">Open</span></td><td></td></tr>
+<tr><td>Welke versie leggen we voor aan bikers, en aan hoeveel?</td><td>Michiel</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="a">Prototype →</button></td></tr></table>
+<h2 class="lc-h2">Decision log</h2>
+<table class="jb-t dlog"><tr><th>Datum</th><th>Keuze</th><th>Wie</th></tr>
+<tr><td>02/12</td><td>We werken op de pagina "Offertes vergelijken" in o2o Biker, niet op een nieuwe flow.</td><td>Michiel</td></tr>
+<tr><td>02/12</td><td>Twee fietsplannen in elke versie: loonruil via o2o (netto, bruto, leasebedrag) en cafetariaplan (leasebedrag).</td><td>Michiel</td></tr>
+<tr><td>02/12</td><td>AS-IS toont de pagina van vandaag als prototype; de tab Prototype test Versie A, B en C.</td><td>Michiel</td></tr>
+<tr><td>02/12</td><td>Elke versie bestaat voor een offerte van de fietshandelaar én voor de webshop: zelfde mechaniek, de webshop is visueler.</td><td>Michiel</td></tr>
+<tr><td>02/12</td><td>Geen Linear en geen Notion voor dit artefact. Het staat op mvpmaker.so/otto.</td><td>Michiel</td></tr></table>
+</section>
+
+<section id="lc-jtbd" class="lc-view" role="tabpanel" hidden>
+<div class="jb-g" data-who="biker"><div class="jb-h"><h3>Biker</h3><span>Nieuw, eerste offerte opgeladen</span></div><table class="jb-t"><tr><th>Job</th><th>Zie</th></tr>
+<tr><td>Wanneer ik een fiets gekozen heb, wil ik meteen zien wat die mij per maand kost na belastingen, zodat ik weet of ik ze kan betalen.</td><td><button type="button" class="jb-go" data-goto="a">Versie A →</button></td></tr>
+<tr><td>Wanneer ik twijfel tussen leasen en zelf kopen, wil ik beide per maand naast elkaar zien, zodat ik zonder rekenen kies.</td><td><button type="button" class="jb-go" data-goto="b">Versie B →</button></td></tr>
+<tr><td>Wanneer ik "€ 0" zie, wil ik in één zin lezen waarom, zodat ik de berekening vertrouw.</td><td><button type="button" class="jb-go" data-goto="a">Versie A →</button></td></tr>
+<tr><td>Wanneer mijn werkgever met een cafetariaplan werkt, wil ik weten hoeveel van mijn budget de fiets opeet, zodat ik het afweeg tegen iets anders.</td><td><button type="button" class="jb-go" data-goto="b">Versie B →</button></td></tr>
+<tr><td>Wanneer ik met de fiets naar het werk rijd, wil ik de fietsvergoeding mee in de som zien, zodat ik weet wat de fiets mij netto oplevert.</td><td><button type="button" class="jb-go" data-goto="c">Versie C →</button></td></tr>
+</table></div>
+</section>
+
+<section id="lc-proto" class="lc-view" role="tabpanel" hidden>
+<div class="pt-sub" role="tablist" aria-label="Prototype">
+  <span class="pt-lbl">Versie</span>
+  <button type="button" role="tab" data-app="a" aria-pressed="true">A · Netto eerst</button>
+  <button type="button" role="tab" data-app="b" aria-pressed="false">B · Lease of zelf kopen</button>
+  <button type="button" role="tab" data-app="c" aria-pressed="false">C · Reken het zelf uit</button>
+  <span class="pt-rel"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span></span>
+  <label class="pt-rel" hidden>Release <select id="ptRel" aria-label="Release"><option value="99" selected>Alles</option></select></label>
+  <span class="pt-status push" id="ptStatus"></span><button type="button" class="ghost pi-btn" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Comment <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+</div>
+<div class="pt-row">
+<div class="pt-frame bk-host" id="ptFrame"><button type="button" class="pt-close" id="ptClose" aria-label="Sluiten" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div data-screen="a" data-status="wireframe" class="bk" data-v="a"></div>
+  <div data-screen="b" data-status="wireframe" class="bk" data-v="b" hidden></div>
+  <div data-screen="c" data-status="wireframe" class="bk" data-v="c" hidden></div>
+</div>
+<aside class="ctx2" aria-label="Over deze versie">
+<div data-ctx="a">
+  <h3 class="ctx-t">Versie A · Netto eerst</h3>
+  <p class="ctx-s">Het grootste getal is wat de biker zelf per maand betaalt, met in één zin waarom.</p>
+  <div class="ctx-sec">
+  <div class="ey">Probeer als biker</div>
+  <div class="try">
+    <div class="try-r"><button type="button" data-try="a-loon">Loonruil via o2o: € 0 met uitleg</button></div>
+    <div class="try-r"><button type="button" data-try="a-caf">Cafetariaplan: netto per maand uit je budget</button></div>
+  </div>
+  </div>
+  <div class="ctx-sec">
+  <div class="ey">Wat we willen leren</div>
+  <ul class="later"><li>Begrijpt de biker € 0 zonder verder te scrollen?</li><li>Vertrouwt hij een netto bedrag dat op een geschatte belastingvoet rust?</li></ul>
+  </div>
+</div>
+<div data-ctx="b" hidden>
+  <h3 class="ctx-t">Versie B · Lease of zelf kopen</h3>
+  <p class="ctx-s">Leasen en zelf kopen staan per maand naast elkaar, met het verschil als kop.</p>
+  <div class="ctx-sec">
+  <div class="ey">Probeer als biker</div>
+  <div class="try">
+    <div class="try-r"><button type="button" data-try="b-loon">Loonruil via o2o: je bespaart de hele fiets</button></div>
+    <div class="try-r"><button type="button" data-try="b-caf">Cafetariaplan: bijna gelijk</button></div>
+  </div>
+  </div>
+  <div class="ctx-sec">
+  <div class="ey">Wat we willen leren</div>
+  <ul class="later"><li>Kiest de biker sneller als hij het verschil per maand ziet in plaats van over drie jaar?</li><li>Wat doet een eerlijk "bijna gelijk" met het vertrouwen?</li></ul>
+  </div>
+</div>
+<div data-ctx="c" hidden>
+  <h3 class="ctx-t">Versie C · Reken het zelf uit</h3>
+  <p class="ctx-s">De biker kiest zijn belastingschijf en vult zijn woon-werkrit in. Het netto bedrag en de fietsvergoeding rekenen mee.</p>
+  <div class="ctx-sec">
+  <div class="ey">Probeer als biker</div>
+  <div class="try">
+    <div class="try-r"><button type="button" data-try="c-km">Vul 12 km per rit en € 0,35 per km in</button></div>
+    <div class="try-r"><button type="button" data-try="c-schijf">Kies de schijf van 40%</button></div>
+  </div>
+  </div>
+  <div class="ctx-sec">
+  <div class="ey">Wat we willen leren</div>
+  <ul class="later"><li>Vult een nieuwe biker zelf iets in, of haakt hij af?</li><li>Maakt de fietsvergoeding het verhaal sterker dan de besparing op de fiets?</li></ul>
+  </div>
+</div>
+</aside>
+</div>
+</section>
+
+
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const chips=[...document.querySelectorAll('.tabs [data-lc]')], tabBar=document.querySelector('.tabs');
+  const ind=document.createElement('span'); ind.className='lc-ind'; tabBar.appendChild(ind);
+  const moveInd=()=>{ const b=tabBar.querySelector('[aria-selected="true"]'); if(!b) return; ind.style.width=b.offsetWidth+'px'; ind.style.transform='translateX('+b.offsetLeft+'px)'; };
+  addEventListener('resize',moveInd); if(document.fonts) document.fonts.ready.then(moveInd);
+  const KEY='lc-tab:'+location.pathname;
+  function show(k){
+    chips.forEach(c=>c.setAttribute('aria-selected',String(c.dataset.lc===k))); moveInd();
+    chips.forEach(c=>$('lc-'+c.dataset.lc).hidden=(c.dataset.lc!==k));
+    if(typeof drawAll==='function') requestAnimationFrame(drawAll);
+    try{localStorage.setItem(KEY,k)}catch(e){}
+  }
+  chips.forEach(c=>c.addEventListener('click',()=>{ show(c.dataset.lc); history.replaceState(null,'','#'+c.dataset.lc); }));
+
+  // Step tabs (AS-IS, TO-BE): one panel per button, in the same order
+  window.stOpen=el=>{ const p=el.closest('.st-panel'); if(!p||!p.hidden) return; const st=p.closest('.st'); const k=[...st.querySelectorAll(':scope > .st-panel')].indexOf(p); st.querySelectorAll('.st-tabs [role=tab]')[k].click(); };
+  document.querySelectorAll('.st').forEach(st=>{
+    const tabs=[...st.querySelectorAll('.st-tabs [role=tab]')], panels=[...st.querySelectorAll(':scope > .st-panel')];
+    tabs.forEach((t,k)=>t.addEventListener('click',()=>{ tabs.forEach((x,j)=>x.setAttribute('aria-selected',String(j===k))); panels.forEach((p,j)=>p.hidden=j!==k); }));
+  });
+
+  // Flowchart: lanes as rows, nodes on a grid, connectors in SVG
+  function drawFc(fc){
+    const d=JSON.parse(fc.dataset.fc), cols=Math.max(...d.nodes.map(n=>n.col));
+    if(!fc.firstChild){
+      const g=document.createElement('div'); g.className='fc-grid'; g.style.setProperty('--cols',cols);
+      d.lanes.forEach((l,i)=>{ const a=document.createElement('div'); a.className='fc-lane'; a.style.gridRow=i+1; a.textContent=l; const r=document.createElement('div'); r.className='fc-row'; r.style.gridRow=i+1; g.append(a,r); });
+      d.nodes.forEach(n=>{ const e=document.createElement('div'); e.className='fc-n'+(n.manual?' manual':'')+(n.new?' new':''); e.dataset.id=n.id; e.style.gridRow=n.lane+1; e.style.gridColumn=n.col+1; e.textContent=n.t; if(n.s){ const sm=document.createElement('small'); sm.textContent=n.s; e.append(sm); } g.append(e); });
+      g.append(document.createElementNS('http://www.w3.org/2000/svg','svg')); fc.append(g);
+    }
+    const g=fc.firstChild, svg=g.lastChild, o=g.getBoundingClientRect(); if(!o.width) return;
+    const box=id=>{ const r=g.querySelector('[data-id="'+id+'"]').getBoundingClientRect(); return {l:r.left-o.left,r:r.right-o.left,t:r.top-o.top,b:r.bottom-o.top,cy:r.top-o.top+r.height/2,cx:r.left-o.left+r.width/2}; };
+    svg.innerHTML='<defs><marker id="fcA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b4b2ad" stroke="none"/></marker></defs>';
+    d.edges.forEach(([a,b,label])=>{
+      const A=box(a), B=box(b), x1=A.r, y1=A.cy, x2=B.l, y2=B.cy, mx=(x1+x2)/2;
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d',x2>x1?'M'+x1+' '+y1+' H'+mx+' V'+y2+' H'+(x2-2):'M'+A.cx+' '+A.b+' V'+(B.t-2));
+      p.setAttribute('marker-end','url(#fcA)'); svg.append(p);
+      if(label){ const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.textContent=label; t.setAttribute('x',mx+4); t.setAttribute('y',(y1+y2)/2-4); svg.append(t); }
+    });
+  }
+  function drawAll(){ document.querySelectorAll('.lc-view:not([hidden]) .fc').forEach(drawFc); }
+  addEventListener('resize',drawAll);
+
+  // Briefing: the window shows the screen of the moment in view
+  (function(){
+    const ms=[...document.querySelectorAll('.bf-m')], img=$('bfImg'), ph=$('bfPh'), view=$('bfView'), n=$('bfN'); if(!ms.length||!img) return;
+    let cur=0, mode='shot';
+    const vbtn=[...document.querySelectorAll('.bf-bar [data-v]')];
+    function paint(){ const m=ms[cur], src=m.dataset[mode]||''; n.textContent=(cur+1)+' / '+ms.length;
+      if(src){ img.src=src; img.hidden=false; ph.hidden=true; } else { img.removeAttribute('src'); ph.hidden=false; ph.textContent=(mode==='polaris'?'Polaris bij moment ':'Screenshot van moment ')+(cur+1); }
+      view.classList.remove('sw'); void view.offsetWidth; view.classList.add('sw'); }
+    img.addEventListener('error',()=>{ img.removeAttribute('src'); ph.hidden=false; });
+    vbtn.forEach(b=>b.addEventListener('click',()=>{ mode=b.dataset.v; vbtn.forEach(x=>x.setAttribute('aria-pressed',String(x===b))); paint(); }));
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const k=ms.indexOf(e.target); if(k!==cur){ cur=k; paint(); } } }),{rootMargin:'-45% 0px -45% 0px'});
+    ms.forEach(m=>{ io.observe(m); const f=m.querySelector('.bf-fig'); if(f&&m.dataset.shot){ const i=document.createElement('img'); i.alt=''; i.src=m.dataset.shot; f.replaceChildren(i); } });
+    document.querySelectorAll('.bf-choice').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); const stop=g.parentElement.querySelector('.bf-stop'); if(stop) stop.hidden=!b.hasAttribute('data-stop'); })));
+    paint();
+  })();
+
+  // One source per fact: the side column reads the jobs from the JTBD tab
+  document.querySelectorAll('[data-jobs]').forEach(ul=>ul.replaceChildren(...[...document.querySelectorAll('[data-who="'+ul.dataset.jobs+'"] .jb-t td:first-child')].map(td=>{ const li=document.createElement('li'); li.textContent=td.textContent; return li; })));
+
+  const frame=$('ptFrame'), apps=[...document.querySelectorAll('.pt-sub [data-app]')];
+  const status=$('ptStatus'), STATUS={wireframe:'Wireframe',ready:'Ready for dev'};
+  function setApp(a){
+    apps.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.app===a)));
+    frame.querySelectorAll('[data-screen]').forEach(x=>x.hidden=x.dataset.screen!==a);
+    document.querySelectorAll('.ctx2 [data-ctx]').forEach(x=>x.hidden=x.dataset.ctx!==a);
+    const scr=frame.querySelector('[data-screen="'+a+'"]'), st=scr&&scr.dataset.status;
+    status.textContent=STATUS[st]||''; status.className='pt-status push'+(st==='ready'?' ready':'');
+  }
+  // Release filter: anything with data-rel above the chosen release is hidden; prototypes can listen to "ptrelease"
+  const rel=$('ptRel');
+  function setRel(){ const r=+rel.value; window.ptRelease=r; document.querySelectorAll('#lc-proto [data-rel]').forEach(x=>x.classList.toggle('rel-off',+x.dataset.rel>r)); dispatchEvent(new CustomEvent('ptrelease',{detail:r})); }
+  rel.addEventListener('change',setRel);
+  // A release label jumps to its release in To Build
+  document.addEventListener('click',e=>{ const b=e.target.closest('[data-relgo]'); if(!b) return; show('plan'); const t=$('rel-'+b.dataset.relgo); if(t) setTimeout(()=>{ t.scrollIntoView({behavior:'smooth',block:'start'}); t.classList.remove('sr-hit'); void t.offsetWidth; t.classList.add('sr-hit'); },60); });
+  apps.forEach(b=>b.addEventListener('click',()=>setApp(b.dataset.app)));
+  $('btnReset').addEventListener('click',()=>{ if(typeof window.ptReset==='function') window.ptReset(); });
+  const TRY={}; // per data-try: a function that drives the prototype
+  document.querySelectorAll('.ctx2 [data-try]').forEach(b=>b.addEventListener('click',()=>{ if(TRY[b.dataset.try]) TRY[b.dataset.try](); frame.scrollIntoView({behavior:'smooth',block:'start'}); }));
+  const goto=g=>{ if(chips.some(c=>c.dataset.lc===g)){ show(g); return; } show('proto'); setApp(g); document.querySelector('.pt-sub').scrollIntoView({behavior:'smooth'}); frame.classList.remove('pulse'); void frame.offsetWidth; frame.classList.add('pulse'); };
+  window.lcGoto=goto; window.lcShow=show;
+  document.querySelectorAll('.jb-go[data-goto]').forEach(b=>b.addEventListener('click',()=>goto(b.dataset.goto)));
+  frame.addEventListener('animationend',e=>{ if(e.animationName==='lcPulse') frame.classList.remove('pulse'); });
+
+  // Vergroot (FLIP) and PNG
+  const pc=$('ptClose'), pz=$('ptZoom'), still=matchMedia('(prefers-reduced-motion: reduce)');
+  function zoom(on){
+    const a=frame.getBoundingClientRect();
+    frame.classList.toggle('zoomed',on); pc.hidden=!on; document.documentElement.style.overflow=on?'hidden':''; if(!on) pz.focus();
+    if(still.matches||!frame.animate) return;
+    const b=frame.getBoundingClientRect();
+    frame.animate([{transformOrigin:'0 0',transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+(a.width/b.width)+','+(Math.min(a.height,innerHeight)/b.height)+')'},{transformOrigin:'0 0',transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+  pz.addEventListener('click',()=>zoom(true)); pc.addEventListener('click',()=>zoom(false));
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&frame.classList.contains('zoomed')) zoom(false); });
+  let h2i; const loadH2i=()=>h2i||(h2i=new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js'; sc.onload=()=>ok(window.htmlToImage); sc.onerror=no; document.head.appendChild(sc); }));
+  $('ptPng').addEventListener('click',async e=>{
+    const b=e.currentTarget, t=b.lastChild, label=t.textContent; b.disabled=true; t.textContent=' Bezig…';
+    try{ const lib=await loadH2i(); await document.fonts.ready; const url=await lib.toPng(frame,{pixelRatio:2,cacheBust:true,filter:n=>n.id!=='ptClose'}); const a=document.createElement('a'); a.href=url; a.download=document.title.split(' · ')[0].toLowerCase().replace(/\W+/g,'-')+'.png'; a.click(); t.textContent=label; }
+    catch(err){ t.textContent=' Mislukt'; setTimeout(()=>{t.textContent=label;},2000); }
+    b.disabled=false;
+  });
+
+  // Links like #proto/b open a tab and, for the prototype, a product
+  function route(){ const [t,sub]=decodeURIComponent(location.hash.slice(1)).split('/'); if(!chips.some(c=>c.dataset.lc===t)) return false; show(t); if(t==='proto'&&sub) setApp(sub); return true; }
+  addEventListener('hashchange',route);
+  setRel(); setApp(apps[0].dataset.app);
+  let saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(!route()) show(chips.some(c=>c.dataset.lc===saved)?saved:'brief');
+})();
+</script>
+
+
+<script>
+// Comments: click "Comment", then anywhere in the prototype. Each note keeps the path to the clicked
+// element plus the spot inside it, so it moves with that element and hides when the element is not shown.
+(function(){
+  const frame=document.getElementById('ptFrame'); if(!frame) return;
+  const btn=document.getElementById('piBtn'), cnt=document.getElementById('piCnt');
+  const layer=document.createElement('div'); layer.className='pi-layer'; frame.appendChild(layer);
+  const V=window.vibers&&window.vibers.db;
+  const col=V?window.vibers.db.collection('postits'):null;
+  const notes=new Map(); let me=null, open=null, draft=null;
+  const curApp=()=>{ const b=document.querySelector('.pt-sub [data-app][aria-pressed="true"]'); return b?b.dataset.app:''; };
+  const esc=t=>{ const d=document.createElement('div'); d.textContent=t; return d.innerHTML; };
+
+  // local fallback outside vibers, so the page still works while building
+  const local={ all:()=>{ try{return JSON.parse(localStorage.getItem('pi:'+location.pathname)||'[]')}catch(e){return []} },
+    save:a=>{ try{localStorage.setItem('pi:'+location.pathname,JSON.stringify(a))}catch(e){} } };
+  async function load(){
+    notes.clear();
+    if(!col){ local.all().forEach(n=>notes.set(n.id,n)); render(); return null; }
+    let page=await col.find({orderBy:'createdAt',limit:200}); const since=page.changesCursor;
+    page.items.forEach(n=>notes.set(n.id,n));
+    while(page.nextCursor){ page=await col.find({orderBy:'createdAt',limit:200,cursor:page.nextCursor}); page.items.forEach(n=>notes.set(n.id,n)); }
+    render(); return since;
+  }
+  async function create(data){
+    if(col){ const d=await col.create(data); notes.set(d.id,d); }
+    else { const d=Object.assign({id:'l'+Date.now(),createdAt:new Date().toISOString(),createdBy:{name:'Jij (lokaal)'},mine:true},data); notes.set(d.id,d); local.save([...notes.values()]); }
+    render();
+  }
+  async function patch(id,p){
+    if(col){ const d=await col.update(id,p); notes.set(d.id,d); } else { Object.assign(notes.get(id),p); local.save([...notes.values()]); }
+    render();
+  }
+  async function remove(id){ if(col) await col.delete(id); notes.delete(id); if(!col) local.save([...notes.values()]); render(); }
+
+  function pathOf(el){
+    const parts=[];
+    while(el&&el!==frame){
+      if(el.id){ parts.unshift('#'+CSS.escape(el.id)); break; }
+      const tag=el.tagName.toLowerCase(); let i=1, s=el; while((s=s.previousElementSibling)) if(s.tagName===el.tagName) i++;
+      parts.unshift(tag+':nth-of-type('+i+')'); el=el.parentElement;
+    }
+    return parts.join(' > ');
+  }
+  function find(path){ try{ return path.startsWith('#')?frame.querySelector(path):frame.querySelector(':scope > '+path); }catch(e){ return null; } }
+  function spot(n){
+    const el=find(n.path); if(!el||!el.getClientRects().length) return null;
+    const r=el.getBoundingClientRect(); if(!r.width&&!r.height) return null;
+    const f=frame.getBoundingClientRect();
+    return {x:r.left-f.left+r.width*n.fx, y:r.top-f.top+r.height*n.fy};
+  }
+
+  function ordered(){ return [...notes.values()].filter(n=>n.app===curApp()).sort((a,b)=>a.createdAt<b.createdAt?-1:1); }
+  function render(){
+    const list=ordered(); cnt.textContent=list.filter(n=>!n.resolved).length||'';
+    layer.querySelectorAll('.pi-pin:not(.pi-draft)').forEach(p=>p.remove());
+    list.forEach((n,i)=>{ const s=spot(n); if(!s) return;
+      const p=document.createElement('button'); p.type='button'; p.className='pi-pin'+(n.resolved?' done':'')+(open===n.id?' hot':''); p.textContent=i+1;
+      p.style.left=s.x+'px'; p.style.top=s.y+'px'; p.setAttribute('aria-label','Comment '+(i+1));
+      p.addEventListener('click',e=>{ e.stopPropagation(); show(n.id); }); layer.appendChild(p); });
+    document.querySelectorAll('.ctx2 [data-ctx]').forEach(c=>{
+      let box=c.querySelector('.pi-box'); if(!box){ box=document.createElement('div'); box.className='pi-box'; box.innerHTML='<div class="ey">Comments</div><ul class="pi-list"></ul>'; c.appendChild(box); }
+      const ul=box.querySelector('.pi-list'); ul.replaceChildren();
+      if(c.dataset.ctx!==curApp()) return;
+      if(!list.length){ const li=document.createElement('li'); li.className='pi-empty'; li.textContent='Nog geen comments op dit scherm.'; li.style.cursor='default'; ul.appendChild(li); return; }
+      list.forEach((n,i)=>{ const li=document.createElement('li'); if(n.resolved) li.className='done';
+        const b=document.createElement('b'); b.textContent=i+1; const s=document.createElement('span'); s.textContent=n.text;
+        const sm=document.createElement('small'); sm.textContent=(n.createdBy?n.createdBy.name:'iemand')+(spot(n)?'':' · niet zichtbaar in deze staat'); s.appendChild(sm);
+        li.append(b,s); li.addEventListener('click',()=>{ if(spot(n)){ show(n.id); frame.scrollIntoView({behavior:'smooth',block:'start'}); } }); ul.appendChild(li); });
+    });
+    if(open){ const c=layer.querySelector('.pi-card'); const n=notes.get(open); const s=n&&spot(n); if(c&&s) place(c,s); }
+  }
+  function place(card,s){ const fw=frame.clientWidth; card.style.left=Math.max(8,Math.min(s.x+16,fw-276))+'px'; card.style.top=Math.max(8,s.y+16)+'px'; }
+  function closeCard(){ layer.querySelectorAll('.pi-card,.pi-draft').forEach(c=>c.remove()); open=null; draft=null; render(); }
+  function show(id){
+    closeCard(); const n=notes.get(id), s=spot(n); if(!s) return; open=id;
+    const c=document.createElement('div'); c.className='pi-card';
+    const who=(n.createdBy?n.createdBy.name:'iemand')+' · '+new Date(n.createdAt).toLocaleDateString('nl-BE',{day:'numeric',month:'short'});
+    c.innerHTML='<div class="pi-who">'+esc(who)+(n.resolved?' · opgelost':'')+'</div><p></p><div class="pi-acts">'+(n.mine?'<button type="button" data-a="del">Verwijder</button>':'')+'<button type="button" data-a="res">'+(n.resolved?'Heropen':'Opgelost')+'</button><button type="button" data-a="x">Sluit</button></div>';
+    c.querySelector('p').textContent=n.text;
+    c.addEventListener('click',async e=>{ e.stopPropagation(); const a=e.target.dataset.a; if(!a) return;
+      try{ if(a==='x') closeCard(); if(a==='del'){ await remove(id); closeCard(); } if(a==='res'){ await patch(id,{resolved:!n.resolved}); closeCard(); } }
+      catch(err){ fail(c,err); } });
+    layer.appendChild(c); place(c,s); render();
+  }
+  function fail(card,err){ let m=card.querySelector('.pi-err'); if(!m){ m=document.createElement('div'); m.className='pi-err'; card.appendChild(m); }
+    m.textContent=err&&err.code==='forbidden_mode'?'Alleen wie de comment schreef of de eigenaar kan dit.':'Niet bewaard: '+(err&&err.message||'probeer opnieuw'); }
+
+  function setMode(on){ frame.classList.toggle('pi-on',on); btn.setAttribute('aria-pressed',String(on)); if(!on&&draft) closeCard(); }
+  btn.addEventListener('click',()=>setMode(!frame.classList.contains('pi-on')));
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&frame.classList.contains('pi-on')) setMode(false); });
+  frame.addEventListener('click',e=>{
+    if(!frame.classList.contains('pi-on')||e.target.closest('.pi-layer')||e.target.closest('#ptClose')) return;
+    e.preventDefault(); e.stopPropagation();
+    const el=e.target, r=el.getBoundingClientRect();
+    const d={app:curApp(),path:pathOf(el),fx:r.width?(e.clientX-r.left)/r.width:0,fy:r.height?(e.clientY-r.top)/r.height:0,resolved:false};
+    closeCard(); draft=d;
+    const f=frame.getBoundingClientRect(), s={x:e.clientX-f.left,y:e.clientY-f.top};
+    const pin=document.createElement('div'); pin.className='pi-pin pi-draft'; pin.textContent='+'; pin.style.left=s.x+'px'; pin.style.top=s.y+'px';
+    const c=document.createElement('div'); c.className='pi-card';
+    c.innerHTML='<div class="pi-who">Nieuwe comment'+(me&&me.name?' · '+esc(me.name):'')+'</div><textarea aria-label="Comment" placeholder="Wat moet hier anders?"></textarea><div class="pi-acts"><button type="button" data-a="x">Annuleer</button><button type="button" class="pi-save" data-a="ok">Bewaar</button></div>';
+    const ta=c.querySelector('textarea');
+    const save=async()=>{ const t=ta.value.trim(); if(!t){ ta.focus(); return; } try{ await create(Object.assign({},d,{text:t.slice(0,2000)})); closeCard(); pin.remove(); }catch(err){ fail(c,err); } };
+    c.addEventListener('click',ev=>{ ev.stopPropagation(); if(ev.target.dataset.a==='x'){ pin.remove(); closeCard(); } if(ev.target.dataset.a==='ok') save(); });
+    ta.addEventListener('keydown',ev=>{ if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)) save(); });
+    layer.append(pin,c); place(c,s); ta.focus();
+  },true);
+
+  let raf=0; const again=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(render); };
+  new MutationObserver(m=>{ if(m.some(x=>!layer.contains(x.target))) again(); }).observe(frame,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});
+  addEventListener('resize',again);
+  document.querySelectorAll('.pt-sub [data-app]').forEach(b=>b.addEventListener('click',()=>{ closeCard(); again(); }));
+
+  window.piApi={ list:()=>[...notes.values()], open:id=>{ const n=notes.get(id); if(!n) return; if(spot(n)){ frame.scrollIntoView({behavior:'smooth',block:'start'}); show(id); } } };
+  (async()=>{
+    try{ if(window.vibers&&window.vibers.me) me=await window.vibers.me(); }catch(e){}
+    const since=await load().catch(()=>null);
+    if(col) col.subscribe({ onCreate:n=>{notes.set(n.id,n);again();}, onUpdate:n=>{notes.set(n.id,n);again();}, onDelete:e=>{notes.delete(e.id);again();}, onReset:()=>load() },{since});
+  })();
+})();
+</script>
+<script>
+// Search: every query word must match (any order, accents and case ignored, word starts count).
+// Results jump to the tab, switch the prototype to the right product and flash the spot.
+(function(){
+  const input=document.getElementById('srIn'), list=document.getElementById('srList'); if(!input) return;
+  const TABS={brief:'Briefing',asis:'AS-IS',tobe:'TO-BE',open:'Open vragen',jtbd:'JTBD',proto:'Prototype',plan:'To Build',fp:'Floorplan',src:'Bronnen'};
+  const SEL={brief:'.bf-m h3,.bf-m > p,.bf-m .def-l > div',asis:'.st-h h3,.st-panel tr:not(:first-child)',tobe:'.st-h h3,.st-panel tr:not(:first-child),.wg tr:not(:first-child)',open:'.oq tr:not(:first-child),.dlog tr:not(:first-child)',jtbd:'.jb-h,.jb-t tr:not(:first-child)',plan:'.sl-ph h3,.sl-step',fp:'.fp-ck,.fp-node,#fp-step tr',src:'.src-t tr:not(:first-child)',
+    proto:'#ptFrame .pt-screen,#ptFrame [data-screen] :is(h1,h2,h3,h4,button,label,th,td,p,li,.fm-row,.fm-info)'};
+  const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const clean=t=>t.replace(/\s+/g,' ').trim();
+  const textOf=el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), parts=[]; while(w.nextNode()) parts.push(w.currentNode.nodeValue); return clean(parts.join(' ')); };
+  function index(){
+    const out=[];
+    Object.keys(SEL).forEach(tab=>{ const sec=document.getElementById('lc-'+tab); if(!sec) return;
+      const seen=new Set();
+      sec.querySelectorAll(SEL[tab]).forEach(el=>{ const t=textOf(el); if(t.length<3||seen.has(t)) return; seen.add(t);
+        const scr=el.closest('[data-screen]'); out.push({tab,el,text:t,app:scr?scr.dataset.screen:null}); }); });
+    if(window.piApi) window.piApi.list().forEach(n=>out.push({tab:'proto',note:n.id,app:n.app,text:'Comment: '+n.text}));
+    return out;
+  }
+  function score(item,words){
+    const h=norm(item.text); let s=0;
+    for(const w of words){ const i=h.indexOf(w); if(i<0) return -1; s+=(i===0||/\W/.test(h[i-1]))?2:1; }
+    return s-(item.text.length/400);
+  }
+  function snippet(text,words){
+    const h=norm(text), i=Math.max(0,h.indexOf(words[0])-40), part=(i?'…':'')+text.slice(i,i+120);
+    const frag=document.createDocumentFragment(), hp=norm(part); let pos=0;
+    const hits=[]; words.forEach(w=>{ let k=hp.indexOf(w); if(k>-1) hits.push([k,k+w.length]); });
+    hits.sort((a,b)=>a[0]-b[0]).forEach(([a,b])=>{ if(a<pos) return; frag.append(part.slice(pos,a)); const m=document.createElement('mark'); m.textContent=part.slice(a,b); frag.append(m); pos=b; });
+    frag.append(part.slice(pos)); return frag;
+  }
+  let results=[], sel=0;
+  function run(){
+    const words=norm(input.value).split(/\s+/).filter(w=>w.length>1);
+    list.replaceChildren(); if(!words.length){ list.hidden=true; return; }
+    results=index().map(it=>({it,s:score(it,words)})).filter(r=>r.s>=0).sort((a,b)=>b.s-a.s).slice(0,10).map(r=>r.it);
+    sel=0; list.hidden=false;
+    if(!results.length){ const d=document.createElement('div'); d.className='sr-none'; d.textContent='Niets gevonden.'; list.append(d); return; }
+    results.forEach((r,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='sr-item'; b.setAttribute('role','option'); b.setAttribute('aria-selected',String(i===sel));
+      const t=document.createElement('span'); t.className='sr-tab'; t.textContent=TABS[r.tab]; const x=document.createElement('span'); x.className='sr-txt'; x.append(snippet(r.text,words));
+      b.append(t,x); b.addEventListener('mousedown',e=>e.preventDefault()); b.addEventListener('click',()=>go(r)); list.append(b); });
+  }
+  function mark(i){ sel=i; list.querySelectorAll('.sr-item').forEach((b,k)=>{ b.setAttribute('aria-selected',String(k===i)); if(k===i) b.scrollIntoView({block:'nearest'}); }); }
+  function go(r){
+    list.hidden=true; input.blur();
+    const tab=document.querySelector('.tabs [data-lc="'+r.tab+'"]'); if(tab) tab.click();
+    if(r.app){ const a=document.querySelector('.pt-sub [data-app="'+r.app+'"]'); if(a&&a.getAttribute('aria-pressed')!=='true') a.click(); }
+    setTimeout(()=>{
+      if(r.note&&window.piApi){ window.piApi.open(r.note); return; }
+      const el=r.el; if(el&&window.stOpen) window.stOpen(el); if(!el||!el.getClientRects().length){ document.getElementById('lc-'+r.tab).scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      if(el.matches('.fp-node,.fp-ck')) el.click();
+      if(window.stOpen) window.stOpen(el);
+      el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('sr-hit'); void el.offsetWidth; el.classList.add('sr-hit');
+      el.addEventListener('animationend',()=>el.classList.remove('sr-hit'),{once:true});
+    },60);
+  }
+  input.addEventListener('input',run);
+  input.addEventListener('focus',()=>{ if(input.value.trim()) run(); });
+  input.addEventListener('blur',()=>setTimeout(()=>{ list.hidden=true; },120));
+  input.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'&&results.length){ e.preventDefault(); mark((sel+1)%results.length); }
+    else if(e.key==='ArrowUp'&&results.length){ e.preventDefault(); mark((sel-1+results.length)%results.length); }
+    else if(e.key==='Enter'&&results[sel]){ e.preventDefault(); go(results[sel]); }
+    else if(e.key==='Escape'){ input.value=''; list.hidden=true; input.blur(); }
+  });
+  addEventListener('keydown',e=>{
+    const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
+    if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){ e.preventDefault(); input.focus(); input.select(); }
+  });
+})();
+</script>
+<style>
+/* o2o Biker screens, built on the o2o Apps colour and type tokens */
+.seg{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:var(--hov)}
+.seg button{height:26px;padding:0 10px;border:0;border-radius:5px;background:none;color:var(--ink2);font:500 13px Roboto,system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgb(15 15 15 / .1)}
+.as-hint{font-size:13px;color:var(--ink3);margin-left:6px}
+#lc-asis{max-width:none}
+#lc-asis>.jb-t,#lc-asis>.lc-h2,#lc-asis>.note{max-width:900px}
+#lc-asis>.jb-t td:last-child{white-space:normal;width:auto;text-align:left}
+.bk-img img{max-width:88%;max-height:100%;object-fit:contain}
+#asFrame{margin:0 0 8px}
+.bk-host{background:#fff}
+.bk{--b:#0025D7;--b40:#4262EA;--b90:#E1E7FF;--b95:#F3F5FF;--t:#201E26;--t2:#666272;--g80:#D7D6DB;--g90:#F2F1F3;--gr:#2A8235;--gr95:#F1F9F3;--or:#8F5A00;--or95:#FFF7EB;--pu:#86226F;--pu95:#F9EDF7;
+  container-type:inline-size;color:var(--t);font:400 13px/1.45 Roboto,system-ui,sans-serif;text-align:left}
+.bk *{box-sizing:border-box}
+.bk h1,.bk h2,.bk h3,.bk h4{font-family:Poppins,system-ui,sans-serif;margin:0;color:var(--t)}
+.bk-nav{display:flex;align-items:center;gap:22px;padding:14px 28px;border-bottom:1px solid var(--g90)}
+.bk-logo{display:flex;align-items:center;gap:8px;font:700 12px/1.05 Poppins,sans-serif}
+.bk-logo i{width:32px;height:32px;border-radius:50%;background:var(--b);box-shadow:0 0 0 3px var(--b90);display:grid;place-items:center;color:#fff;font:700 9px Poppins;font-style:normal}
+.bk-logo b{color:var(--b);font-weight:700;display:block}
+.bk-nav a{color:var(--t);text-decoration:none;font-size:12.5px}
+.bk-nav .sp{flex:1}
+.bk-nav .of{color:var(--b);font-weight:500}
+.bk-nav .of em{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--pu);color:#fff;font-size:10px;margin-left:4px}
+.bk-btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 22px;border:0;border-radius:360px;background:var(--b);color:#fff;font:500 13px Poppins,sans-serif;cursor:pointer;white-space:nowrap}
+.bk-btn.gr{background:var(--gr);width:100%;height:40px}
+.bk-crumb{padding:14px 28px 0;font-size:11.5px;color:var(--t)}
+.bk-crumb u{text-underline-offset:2px}
+.bk-tabs{display:flex;justify-content:center;margin:14px 0 4px}
+.bk-tabs span{display:flex;gap:4px;padding:3px;border:1px solid var(--b90);border-radius:4px}
+.bk-tabs b{padding:6px 8px;border-radius:3px;font:600 10.5px Poppins,sans-serif;color:var(--b)}
+.bk-tabs b:first-child{background:var(--b);color:#fff}
+.bk-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding:18px 28px 28px}
+.bk-brand{font-size:12px}
+.bk-title{font:700 26px/1.15 Poppins,sans-serif;margin:4px 0 2px}
+.bk-id{font-size:10.5px;color:var(--t2);margin-bottom:18px}
+.bk-lh{font-size:12px;font-weight:500;margin:16px 0 6px}
+.bk-line{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:var(--b95);border-radius:4px;margin-bottom:6px;font-size:11.5px}
+.bk-line .ic{width:18px;height:18px;border-radius:3px;background:var(--b90);flex:none}
+.bk-line div{flex:1}
+.bk-line small{display:block;color:var(--t2);font-size:10.5px;line-height:1.35}
+.bk-tot{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--g80);font-size:12px;margin-top:10px}
+.bk-acts{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--b)}
+.bk-acts u{text-underline-offset:2px}
+.bk-img{display:flex;align-items:center;justify-content:center;height:230px;color:#2b2a30}
+.bk-img svg{width:58%;height:auto}
+.bk-thumbs{display:flex;gap:10px;margin:6px 0 14px}
+.bk-thumbs i{width:62px;height:44px;border-radius:6px;border:1px solid var(--g80);display:block}
+.bk-thumbs i:first-child{border:2px solid var(--b)}
+.bk-p{font-size:11.5px;color:var(--t);margin:6px 0 14px}
+.bk-spec{width:100%;border-collapse:collapse;font-size:11.5px}
+.bk-spec td{padding:7px 0;border-bottom:1px solid var(--g90)}
+.bk-spec td:first-child{font-weight:500;width:45%}
+.bk-card{background:#fff;border-radius:8px;box-shadow:0 0 0 1px var(--g90),0 6px 18px -10px rgb(32 30 38 / .25);padding:16px 18px;margin-bottom:14px}
+.bk-card h4{font-size:13px;font-weight:500;margin-bottom:6px}
+.bk-sub{font-size:11px;color:var(--t2);margin-bottom:8px}
+.bk-sel{width:100%;height:34px;border:1px solid var(--g80);border-radius:4px;padding:0 8px;font:400 11.5px Roboto,sans-serif;color:var(--t);background:#fff;cursor:pointer}
+.bk-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;font-size:11px}
+.bk-row+.bk-row{border-top:1px solid var(--g90)}
+.bk-row .q{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:var(--b90);color:var(--b);font-size:9px;margin-left:3px}
+.bk-big{font:700 26px/1 Poppins,sans-serif;white-space:nowrap}
+.bk-big sup{font-size:11px;vertical-align:baseline;margin-left:1px}
+.bk-more{display:block;text-align:center;color:var(--b);font-size:11.5px;margin-top:10px;text-decoration:underline;text-underline-offset:2px}
+.bk-step{display:flex;align-items:center;gap:10px;padding:13px 2px;border-top:1px solid var(--g90);font-size:12.5px}
+.bk-step:first-of-type{border-top:0}
+.bk-step i{width:20px;height:20px;border-radius:50%;background:var(--b);color:#fff;font:600 10.5px Poppins;font-style:normal;display:grid;place-items:center}
+.bk-step span{flex:1}
+.bk-step em{width:16px;height:16px;border-radius:50%;border:1px solid var(--b40);font-style:normal}
+.bk-chips{display:grid;grid-template-columns:96px 1fr;gap:9px 10px;align-items:center;font-size:11px;padding:2px 2px 12px}
+.bk-chips b{font-weight:500}
+.bk-chips span{display:flex;gap:6px}
+.bk-chips u{text-decoration:none;padding:3px 9px;border-radius:360px;font-size:10px;color:var(--t)}
+.bk-chips u:first-child{background:var(--b);color:#fff}
+.bk-note{display:flex;gap:10px;padding:12px 14px;background:var(--b95);border-radius:6px;color:var(--b);font-size:11px}
+.bk-lead{font-size:11.5px;color:var(--t2);margin:8px 0 0}
+.bk-lead b{color:var(--t);font-weight:500}
+.bk-hero{padding:4px 0 10px}
+.bk-hero .lbl{font-size:12px;color:var(--t)}
+.bk-hero .bk-big{font-size:34px;margin:4px 0 2px;display:block}
+.bk-hero .per{font:500 13px Poppins,sans-serif;color:var(--t2)}
+.bk-ok{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--gr95);color:var(--gr);font-size:11.5px}
+.bk-ok b{font:600 15px Poppins,sans-serif;display:block}
+.bk-warn{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--or95);color:var(--or);font-size:11.5px}
+.bk-warn b{font:600 15px Poppins,sans-serif;display:block}
+.bk-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}
+.bk-vs>div{border:1px solid var(--g80);border-radius:6px;padding:10px}
+.bk-vs>div:first-child{border-color:var(--b);background:var(--b95)}
+.bk-vs small{display:block;font-size:10.5px;color:var(--t2)}
+.bk-vs .bk-big{font-size:22px;display:block;margin:3px 0}
+.bk-fine{font-size:10px;color:var(--t2);margin-top:8px}
+.bk-in{display:grid;grid-template-columns:1fr auto;border:1px solid var(--g80);border-radius:4px;overflow:hidden;margin:4px 0 10px}
+.bk-in input{border:0;padding:8px 10px;font:400 12px Roboto,sans-serif;color:var(--t);min-width:0;outline:none}
+.bk-in span{padding:8px 10px;color:var(--t2);font-size:11px;border-left:1px solid var(--g80);background:#fff}
+.bk-in:focus-within{box-shadow:0 0 0 2px var(--b90);border-color:var(--b)}
+.bk-lab{font-size:11px;font-weight:500}
+.bk-sch{display:flex;gap:6px;margin:6px 0 12px}
+.bk-sch button{flex:1;height:30px;border:1px solid var(--g80);border-radius:4px;background:#fff;font:500 11.5px Roboto,sans-serif;color:var(--t);cursor:pointer}
+.bk-sch button[aria-pressed="true"]{border-color:var(--b);background:var(--b95);color:var(--b)}
+.bk-sum .bk-row{font-size:12px}
+.bk-sum .bk-row.tot{font-weight:600;font-size:13px}
+.bk-detail{margin:0 28px 28px;padding:28px;border-radius:8px;background:var(--pu95);display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.bk-detail h3{font:700 19px/1.15 Poppins,sans-serif}
+.bk-detail .bk-p{font-size:10.5px;color:var(--t2)}
+.bk-chart{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end;height:170px;margin-top:8px}
+.bk-chart>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:10px;text-align:center;color:#fff}
+.bk-chart .a{background:var(--b90);color:var(--t)}.bk-chart .b{background:var(--b40)}.bk-chart .c{background:var(--b)}.bk-chart .p{background:var(--pu)}
+.bk-chart span{display:flex;flex-direction:column;justify-content:center}
+.bk-ch-h{display:grid;grid-template-columns:1fr 1fr;gap:6px;font:600 9.5px Poppins,sans-serif;text-align:center;margin-top:10px}
+@container (max-width:860px){
+  .bk-main{grid-template-columns:1fr}
+  .bk-detail{grid-template-columns:1fr}
+  .bk-nav>a:not(.of){display:none}
+}
+@container (max-width:520px){
+  .bk-nav{gap:12px;padding:12px 16px}.bk-main{padding:14px 16px}.bk-crumb{padding:12px 16px 0}
+  .bk-detail{margin:0 16px 16px;padding:18px}
+  .bk-nav .bk-btn{display:none}
+  .bk-tabs{display:none}
+}
+</style>
+
+<style>
+#lock{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgb(255 255 255 / .6);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+#lock form{display:flex;flex-direction:column;align-items:center;gap:18px;background:#fff;box-shadow:0 0 0 1px #e9e9e7,0 20px 50px -24px rgb(15 15 15 / .3);border-radius:12px;padding:32px 28px;width:min(360px,100%)}
+#lock h2{margin:0;font:600 20px/1.25 Poppins,system-ui,sans-serif;color:#37352f;text-align:center}
+#lock input{width:100%;text-align:center;font:500 28px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5em;padding:12px 0 12px .5em;border:0;border-radius:8px;background:#f7f6f3;box-shadow:inset 0 0 0 1px #e9e9e7;color:#37352f;outline:none}
+#lock input:focus{box-shadow:inset 0 0 0 2px #37352f}
+#lock button{appearance:none;border:0;width:100%;height:44px;border-radius:8px;background:#37352f;color:#fff;font:500 15px Roboto,system-ui,sans-serif;cursor:pointer}
+#lock .err{font:13px Roboto,system-ui,sans-serif;color:#cf0707;min-height:16px;margin:-6px 0 0}
+#lock.shake form{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){#lock.shake form{animation:none}}
+</style>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT"><form autocomplete="off"><h2 id="lockT">Vul de 4-cijferige code in</h2><input id="lockPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Code" autofocus><p class="err" id="lockErr" role="status"></p><button type="submit">Openen</button></form></div>
+<script>
+(function(){
+  var L=document.getElementById('lock'),f=L.querySelector('form'),p=document.getElementById('lockPin'),e=document.getElementById('lockErr');
+  try{if(sessionStorage.getItem('otto-ok')==='1'){L.remove();return}}catch(_){}
+  if(location.protocol==='file:'||location.hostname==='localhost'){L.remove();return}
+  document.documentElement.style.overflow='hidden';
+  function bad(m){e.textContent=m;L.classList.remove('shake');void L.offsetWidth;L.classList.add('shake');p.value='';p.focus()}
+  f.addEventListener('submit',function(ev){ev.preventDefault();var v=p.value.trim();if(!/^\d{4}$/.test(v)){bad('Vul 4 cijfers in.');return}
+    fetch('/api/otto-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:v})}).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.ok){try{sessionStorage.setItem('otto-ok','1')}catch(_){}document.documentElement.style.overflow='';L.remove()}else bad('Deze code klopt niet.')}).catch(function(){bad('Er ging iets mis. Probeer opnieuw.')})});
+  p.addEventListener('input',function(){p.value=p.value.replace(/\D/g,'').slice(0,4);if(p.value.length===4)f.requestSubmit()});
+})();
+</script>
+
+<script>
+// o2o Biker prototype: one renderer for AS-IS and Versie A, B, C.
+// Demo data from screenshots (02/12/2026); names and dealer are fake.
+(function(){
+const RSZ=0.1307, MONTHS=36, WEEKS=46;
+const BIKES={
+  dealer:{brand:'Brompton',name:'brompton p line m4 bolt blue',prive:1515.50,overname:167.98,loonWg:48.40,cafJaar:1053.24},
+  shop:{brand:'Stromer',name:'ST1',prive:6920.27,overname:1120.00,loonWg:187.82,cafJaar:2306.04}
+};
+const PLANS={loon:'VoorbeeldBV - Fietsplan met bijdrage door o2o bicycle leasing',caf:'VoorbeeldNV - Fietsplan o2o via Payflip'};
+const S0={src:'dealer',plan:'loon',schijf:45,km:20,dagen:3,vg:0};
+let S=Object.assign({},S0);
+
+const eur=(n,d=2)=>'€ '+n.toLocaleString('nl-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const big=n=>{const [i,c]=n.toFixed(2).split('.');return '€ '+(+i).toLocaleString('nl-BE')+'<sup>,'+c+'</sup>';};
+function calc(schijf){
+  const b=BIKES[S.src], f=(1-RSZ)*(1-schijf/100);
+  const budget=S.plan==='caf'?b.cafJaar/12:0;
+  const netto=S.plan==='caf'?budget*f:0;
+  const leaseTot=netto*MONTHS+b.overname, save=b.prive-leaseTot;
+  const vgM=S.km*S.dagen*WEEKS/12*S.vg;
+  return {b,budget,netto,leaseTot,save,privM:b.prive/MONTHS,vgM,f};
+}
+
+const nav='<div class="bk-nav"><div class="bk-logo"><i>o2o</i><span>o2o<b>Biker</b></span></div><a>Je leasefiets</a><a>Lease een fiets ⌄</a><a>Dienstverlening ⌄</a><span class="sp"></span><a>NL ⌄</a><a>Hey, Sam ⌄</a><a class="of">Offertes<em>3</em></a><button class="bk-btn" type="button">Upload offerte</button></div>';
+const bikeSvg=window.BIKE_SVG='<svg viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="48" cy="86" r="34"/><circle cx="172" cy="86" r="34"/><path d="M48 86 88 40h62l22 46M88 40l30 46h22M118 86 150 40M78 24h22M150 40l-6-18h18" /><rect x="96" y="44" width="40" height="12" rx="4" stroke-width="4"/></svg>';
+
+function left(){
+  if(S.src==='dealer') return '<div class="bk-brand">Brompton</div><h1 class="bk-title">brompton p line m4 bolt blue</h1><div class="bk-id">Offerte ID: 1234</div>'
+   +'<div class="bk-lh">Fiets</div><div class="bk-line"><i class="ic"></i><div>Brompton brompton p line m4 bolt blue<small>Kleur: bolt blue<br>Framemaat: U<br>Type: Vouwfiets<br>Aandrijving: Niet-elektrisch</small></div>€ 500,00</div>'
+   +'<div class="bk-lh">Verplicht fietsslot</div><div class="bk-line"><i class="ic"></i><div>BORDO BIG XPLUS 6000K/120 BLACK SH</div>€ 119,95</div>'
+   +'<div class="bk-lh">Accessoires en opties</div><div class="bk-line"><i class="ic"></i><div>GOFLUO DARKCHAMP M</div>€ 69,95</div><div class="bk-line"><i class="ic"></i><div>Administratieve kost fietshandelaar</div>€ 150,00</div>'
+   +'<div class="bk-tot"><span>Totaal incl BTW</span><span>€ 839,90</span></div>'
+   +'<div class="bk-lh">Fietshandelaar</div><div class="bk-line"><i class="ic"></i><div>Fietsen Voorbeeld<small>Kerkstraat 1<br>9000 Gent</small></div></div>'
+   +'<div class="bk-acts"><u>Aanpassen</u><u>Download</u><u>Verwijder</u></div>';
+  return '<div class="bk-brand">Stromer</div><h1 class="bk-title">ST1</h1><div class="bk-img"><img src="/otto/img/st1.webp" alt="Stromer ST1 in Dark Grey" onerror="this.replaceWith(document.createRange().createContextualFragment(window.BIKE_SVG))"></div><div class="bk-thumbs"><i></i><i></i></div>'
+   +'<h3 style="font-size:15px;font-weight:500">Meer details over deze fiets</h3><p class="bk-p">De speed pedelec voor snel en zorgeloos woon-werkverkeer. Accelereert geruisloos tot 45 km/u en brengt je tot 120 km ver op één lading.</p>'
+   +'<h3 style="font-size:15px;font-weight:500">Technische specificaties</h3><table class="bk-spec"><tr><td>Maat</td><td>L</td></tr><tr><td>Frametype</td><td>Sport</td></tr><tr><td>Kleur</td><td>Dark Grey</td></tr><tr><td>Type fiets</td><td>Speed Pedelec</td></tr><tr><td>Elektrisch</td><td>Ja</td></tr><tr><td>Batterijcapaciteit</td><td>983Wh</td></tr><tr><td>Bouwjaar</td><td>2025</td></tr></table>';
+}
+function planCard(){
+  return '<div class="bk-card"><h4>Kies je fietsplan</h4><div class="bk-sub">Selecteer het fietsplan waarmee je de fiets zal leasen</div><select class="bk-sel" data-bk="plan" aria-label="Kies je fietsplan">'
+   +Object.entries(PLANS).map(([k,v])=>'<option value="'+k+'"'+(S.plan===k?' selected':'')+'>'+v+'</option>').join('')+'</select></div>';
+}
+const btn='<button class="bk-btn gr" type="button">Leasefiets aanvragen</button><a class="bk-more">Meer info</a>';
+
+function priceCard(v){
+  const c=calc(v==='c'?S.schijf:45), b=c.b, caf=S.plan==='caf';
+  let h='<div class="bk-card">';
+  if(v==='asis'){
+    h+='<h4>Je leaseprijs</h4>';
+    h+=caf?'<div class="bk-row"><span>Leasebedrag voor je werkgever / jaar<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar)+'</span></div>'
+          :'<div class="bk-row"><span>Netto / maand*<span class="q">?</span></span><span class="bk-big">'+big(0)+'</span></div><div class="bk-row"><span>Bruto / maand*<span class="q">?</span></span><span>€ 0,00</span></div>';
+    return h+btn+'</div>';
+  }
+  if(v==='a'){
+    h+='<div class="bk-hero"><div class="lbl">'+(caf?'Jij betaalt netto ongeveer':'Jij betaalt')+'</div><span class="bk-big">'+big(c.netto)+'</span><span class="per">per maand</span>';
+    h+=caf?'<p class="bk-lead">Uit je cafetariabudget gaat <b>'+eur(c.budget)+' per maand</b>. Zonder fiets kreeg je dat belast uitbetaald, ongeveer '+eur(c.netto)+' netto.</p>'
+          :'<p class="bk-lead">Je werkgever betaalt de volledige lease van <b>'+eur(b.loonWg)+' per maand</b>. Er gaat niets van je loon af.</p>';
+    h+='</div>';
+    h+=caf?'<div class="bk-row"><span>Uit je budget / jaar</span><span>'+eur(b.cafJaar)+'</span></div>'
+          :'<div class="bk-row"><span>Bruto / maand</span><span>€ 0,00</span></div><div class="bk-row"><span>Leasebedrag voor je werkgever / maand</span><span>'+eur(b.loonWg)+'</span></div>';
+    h+='<div class="bk-row"><span>Zelf kopen</span><span>'+eur(b.prive)+'</span></div><div class="bk-row"><span>Overnemen na 3 jaar</span><span>'+eur(b.overname)+'</span></div>';
+    h+=btn+(caf?'<div class="bk-fine">Netto geschat met 13,07% RSZ en 45% belasting. Je echte bedrag staat in je addendum.</div>':'');
+    return h+'</div>';
+  }
+  if(v==='b'){
+    h+='<h4>Leasen of zelf kopen?</h4><div class="bk-vs"><div><small>Via je werkgever</small><span class="bk-big">'+big(c.netto)+'</span><small>per maand'+(caf?', netto geschat':'')+'<br>+ '+eur(b.overname)+' om hem na 3 jaar over te nemen</small></div>'
+      +'<div><small>Zelf kopen</small><span class="bk-big">'+big(c.privM)+'</span><small>per maand over 3 jaar<br>of '+eur(b.prive)+' in één keer</small></div></div>';
+    h+=c.save>=0?'<div class="bk-ok"><b>Je bespaart '+eur(c.save,0)+'</b>Over 3 jaar, inclusief de overname.</div>'
+               :'<div class="bk-warn"><b>Leasen kost '+eur(-c.save,0)+' meer</b>Met je cafetariabudget is zelf kopen voor deze fiets iets goedkoper. Lease je toch, dan zitten onderhoud en verzekering erbij.</div>';
+    return h+'<div style="margin-top:12px">'+btn+'</div>'+(caf?'<div class="bk-fine">Netto geschat met 13,07% RSZ en 45% belasting.</div>':'')+'</div>';
+  }
+  // c
+  h+='<h4>Wat kost hij jou?</h4>';
+  if(caf) h+='<div class="bk-lab">Jouw belastingschijf</div><div class="bk-sch">'+[25,40,45,50].map(t=>'<button type="button" data-bk="schijf" data-val="'+t+'" aria-pressed="'+(S.schijf===t)+'">'+t+'%</button>').join('')+'</div>';
+  h+='<div class="bk-lab">Woon-werk met de fiets</div><div class="bk-in"><input data-bk-in="km" inputmode="decimal" value="'+S.km+'" aria-label="Kilometer per dag"><span>km / dag</span></div>'
+    +'<div class="bk-in"><input data-bk-in="dagen" inputmode="decimal" value="'+S.dagen+'" aria-label="Dagen per week"><span>dagen / week</span></div>'
+    +'<div class="bk-in"><input data-bk-in="vg" inputmode="decimal" value="'+String(S.vg).replace('.',',')+'" aria-label="Vergoeding per km"><span>€ / km</span></div>';
+  const res=c.vgM-c.netto;
+  h+='<div class="bk-sum"><div class="bk-row"><span>Lease, netto per maand</span><span>− '+eur(c.netto)+'</span></div><div class="bk-row"><span>Fietsvergoeding per maand</span><span>+ '+eur(c.vgM)+'</span></div>'
+    +'<div class="bk-row tot"><span>'+(res>=0?'Je fiets levert je op':'Je fiets kost je')+'</span><span>'+eur(Math.abs(res))+' / maand</span></div></div>';
+  h+=(c.save>=0?'<div class="bk-ok"><b>'+eur(c.save,0)+' goedkoper dan zelf kopen</b>Over 3 jaar, met de overname erbij.</div>':'<div class="bk-warn"><b>'+eur(-c.save,0)+' duurder dan zelf kopen</b>Over 3 jaar, met de overname erbij.</div>');
+  return h+'<div style="margin-top:12px">'+btn+'</div></div>';
+}
+function steps(){
+  if(S.src==='dealer') return '<div class="bk-card"><div class="bk-step"><i>1</i><span>Kies je leaseperiode</span><em></em></div><div class="bk-step"><i>2</i><span>Kies je onderhoudsopties</span><em></em></div><div class="bk-step"><i>3</i><span>Kies je services</span><em></em></div></div>';
+  return '<div class="bk-card"><div class="bk-step"><i>1</i><span>Configureer je fiets</span><em></em></div><div class="bk-chips"><b>Kleur</b><span><u>Dark Grey</u><u>Deep Petrol</u></span><b>Framemaat</b><span><u>L</u><u>M</u></span><b>Frametype</b><span><u>Sport</u><u>Comfort</u></span><b>Bereik</b><span><u>983Wh</u></span></div>'
+   +'<div class="bk-step"><i>2</i><span>Kies bijhorende accessoires</span><em></em></div><div class="bk-step"><i>3</i><span>Kies je leaseperiode</span><em></em></div><div class="bk-step"><i>4</i><span>Kies je onderhoudsopties</span><em></em></div><div class="bk-step"><i>5</i><span>Kies je services</span><em></em></div></div>';
+}
+function detail(){
+  const c=calc(45), b=c.b, caf=S.plan==='caf';
+  let bij='<div class="bk-card"><h4>Je bijdrage</h4>';
+  bij+=caf?'<div class="bk-row"><span>Leasebedrag voor je werkgever / jaar</span><span class="bk-big">'+big(b.cafJaar)+'</span></div></div>'
+    :'<div class="bk-row"><span>Netto / maand*</span><span class="bk-big">'+big(0)+'</span></div><div class="bk-row"><span>Bruto / maand*</span><span>€ 0,00</span></div><div class="bk-row"><span>Leasebedrag voor je werkgever / maand</span><span>'+eur(b.loonWg)+'</span></div></div>'
+     +'<div class="bk-card"><h4 style="text-align:center">Detailberekening</h4><div class="bk-ch-h"><span>VIA O2O BICYCLE LEASING</span><span>PRIVÉ-AANKOOP</span></div><div class="bk-chart"><div><span class="a" style="flex:'+(b.prive-b.overname)+'">'+eur(b.prive-b.overname)+'<br>besparing</span><span class="b" style="flex:'+Math.max(b.overname,b.prive*0.12)+'">'+eur(b.overname)+'<br>overnameprijs</span><span class="c" style="flex:'+b.prive*0.18+'">€ 0<br>3j o2o leasing</span></div><div class="p" style="justify-content:flex-end;padding-bottom:6px">'+eur(b.prive)+'</div></div></div>';
+  return '<div class="bk-detail"><div><h3>Detailberekening leaseprijs</h3><p class="bk-p">Hoeveel bespaar je met fietsleasing ten opzichte van een privéaankoop? Afhankelijk van je leaseplan gebruikt o2o een deel van je brutoloon, nettoloon, eindejaarstoelage of cafetariaplan om je leasefiets te financieren.</p></div><div>'+bij+'</div>'
+   +'<div class="bk-card"><h4 style="text-align:center">Fietsvergoeding door je werkgever</h4><div class="bk-sub" style="text-align:center">Kijk na hoeveel cent per kilometer jij krijgt en zie bekijk je netto voordeel.</div><div class="bk-lab">Aantal kilometer</div><div class="bk-in"><input value="20" aria-label="km per dag" readonly><span>km / dag</span></div><div class="bk-lab">Aantal dagen op het werk</div><div class="bk-in"><input value="3" readonly aria-label="dagen per week"><span>/ week</span></div><div class="bk-lab">Kilometervergoeding</div><div class="bk-in"><input value="0" readonly aria-label="vergoeding per km"><span>/ km</span></div></div></div>';
+}
+function render(el){
+  const v=el.dataset.v;
+  const crumb=S.src==='dealer'?'<div class="bk-crumb"><u>Home</u> → Offertes vergelijken</div><div class="bk-tabs"><span><b>Brompton brompton p line m4 bolt blue</b><b>Brompton p line m4 bolt blue</b></span></div>'
+     :'<div class="bk-crumb"><u>Lease een fiets</u> → <u>Via de o2o webshop</u> → Stromer ST1</div>';
+  const note=S.plan==='caf'?'Ben je tevreden? Vervolledig dan de lease-aanvraag. Hierna kan je je fietslease finaal bevestigen door je keuzes in te dienen in de Payflip tool.'
+     :'Deze brutobijdrage is een inschatting op basis van de gegevens die je zonet ingaf. Na je lease aanvraag controleert o2o de gegevens en ontvang je een addendum met de exacte loonruil.';
+  el.innerHTML=nav+crumb+'<div class="bk-main"><div>'+left()+'</div><div>'+planCard()+priceCard(v)+steps()+'<div class="bk-note">'+note+'</div></div></div>'+(v==='asis'||v==='a'?detail():'');
+}
+function renderAll(){
+  const a=document.activeElement, k=a&&a.dataset&&a.dataset.bkIn, scr=a&&a.closest&&a.closest('.bk');
+  document.querySelectorAll('.bk').forEach(render);
+  document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.src===S.src)));
+  if(k&&scr){ const n=scr.querySelector('[data-bk-in="'+k+'"]'); if(n){ n.focus(); const l=n.value.length; n.setSelectionRange(l,l); } }
+}
+document.addEventListener('change',e=>{ const t=e.target; if(t.dataset&&t.dataset.bk==='plan'){ S.plan=t.value; renderAll(); } });
+document.addEventListener('input',e=>{ const t=e.target, k=t.dataset&&t.dataset.bkIn; if(!k) return; const n=parseFloat(t.value.replace(',','.')); S[k]=isNaN(n)?0:n; const keep=t.value; renderAll(); const m=document.activeElement; if(m&&m.dataset.bkIn===k){ m.value=keep; } });
+document.addEventListener('click',e=>{ const s=e.target.closest('[data-src]'); if(s){ S.src=s.dataset.src; renderAll(); return; }
+  const b=e.target.closest('[data-bk="schijf"]'); if(b){ S.schijf=+b.dataset.val; renderAll(); } });
+window.ptReset=()=>{ S=Object.assign({},S0); renderAll(); };
+window.OTTO_TRY={
+  'a-loon':()=>{S.plan='loon';renderAll();}, 'a-caf':()=>{S.plan='caf';renderAll();},
+  'b-loon':()=>{S.plan='loon';renderAll();}, 'b-caf':()=>{S.plan='caf';S.src='dealer';renderAll();},
+  'c-km':()=>{S.vg=0.35;renderAll();}, 'c-schijf':()=>{S.plan='caf';S.schijf=40;renderAll();}
+};
+document.querySelectorAll('.ctx2 [data-try]').forEach(b=>b.addEventListener('click',()=>{ const f=window.OTTO_TRY[b.dataset.try]; if(f) f(); }));
+renderAll();
+})();
+</script>
+
+</body>
+</html>
