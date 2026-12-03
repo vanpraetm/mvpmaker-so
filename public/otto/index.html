@@ -79,6 +79,7 @@ body{background:#fff}
 .sl-st.pain{background:var(--r-bg);color:var(--r-ink)}
 .sl-st.gone{background:var(--gr-bg);color:var(--gr-ink)}
 .pt-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+#lc-proto .pt-rel{margin-left:0;padding-left:0;border-left:0}
 @media (max-width:640px){.pt-rel{margin-left:0;padding-left:0;border-left:0}}
 .pt-sub button{height:30px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
 .pt-sub button:hover{background:var(--hov);color:var(--ink)}
@@ -555,8 +556,7 @@ body{background:#fff}
 
 <section id="lc-proto" class="lc-view" role="tabpanel" hidden>
 <div class="pt-sub" role="tablist" aria-label="Prototype">
-  <span class="pt-lbl">Versie</span>
-  <button type="button" role="tab" data-app="b" aria-pressed="true">Lease of zelf kopen</button>
+  <button type="button" role="tab" data-app="b" aria-pressed="true" hidden>Lease of zelf kopen</button>
   <span class="pt-rel"><span class="pt-lbl">Type loonruil</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button><button type="button" data-plan="ejp" aria-pressed="false">Eindejaarspremie</button></span></span>
   <label class="pt-rel" hidden>Release <select id="ptRel" aria-label="Release"><option value="99" selected>Alles</option></select></label>
   <button type="button" class="ghost pi-btn push" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Comment <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
