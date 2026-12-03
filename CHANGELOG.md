@@ -11,6 +11,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ### Opgelost
 - `/otto` heet nu "De eerste simulatie (Otto workshop)", toont de echte foto van de Stromer ST1 en laat de Briefing-schermen zien in gsm-formaat, zodat ze niet meer bijgesneden worden
+- `/otto`: de Briefing heeft een moment voor "Offertes vergelijken" zonder loonruil (cafetariaplan), en AS-IS en Prototype hebben een knop Fietsplan: Loonruil of Cafetariaplan
 - Leidraad en Overzicht bleven leeg: het blok van Interview 1 sloot niet af, waardoor ze erin genest zaten
 
 ### Gewijzigd

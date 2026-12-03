@@ -476,23 +476,30 @@ body{background:#fff}
   </article>
   <article class="bf-m" data-shot="/otto/shots/3.png">
     <div class="bf-k">3 · Lena, cafetariaplan</div>
-    <h3>"Leasebedrag voor je werkgever: € 2.306,04 per jaar"</h3>
-    <p>Lena werkt bij een ander bedrijf, met een cafetariaplan via Payflip. Ze laadt geen offerte op maar kiest in de o2o webshop een Stromer ST1. Dezelfde mechaniek, met foto's en een configurator. Rechts ziet ze één getal: wat haar werkgever per jaar betaalt. Dat het uit haar eigen budget komt, en wat het haar netto per maand kost, staat er niet.</p>
+    <h3>Zonder loonruil: "€ 1.053,24 per jaar"</h3>
+    <p>Lena werkt bij een ander bedrijf, met een cafetariaplan via Payflip. Ze laadt dezelfde offerte op. Op "Offertes vergelijken" verdwijnen netto en bruto: ze ziet één bedrag, het leasebedrag voor haar werkgever per jaar. Of dat veel is, en wat het haar per maand kost, moet ze zelf uitrekenen.</p>
     <dl class="def-l">
       <div><dt>Cafetariaplan</dt><dd>Een budget dat de werkgever geeft om zelf in te vullen: een fiets, een laptop, extra verlof. Wat je niet gebruikt, krijg je meestal belast uitbetaald.</dd></div>
     </dl>
+    <p class="bf-links"><a href="#asis">AS-IS →</a><a href="#open">Open vragen →</a></p>
+    <figure class="bf-fig"><div class="bf-ph">€ 1.053,24 per jaar</div></figure>
+  </article>
+  <article class="bf-m" data-shot="/otto/shots/4.png">
+    <div class="bf-k">4 · Lena, cafetariaplan in de webshop</div>
+    <h3>"Leasebedrag voor je werkgever: € 2.306,04 per jaar"</h3>
+    <p>Lena laadt geen offerte op maar kiest in de o2o webshop een Stromer ST1. Dezelfde mechaniek, met foto's en een configurator. Rechts ziet ze weer één getal per jaar. Dat het uit haar eigen budget komt, en wat het haar netto per maand kost, staat er niet.</p>
     <p class="bf-links"><a href="#asis">AS-IS →</a></p>
     <figure class="bf-fig"><div class="bf-ph">€ 2.306,04 per jaar</div></figure>
   </article>
-  <article class="bf-m" data-shot="/otto/shots/4.png">
-    <div class="bf-k">4 · Sam</div>
+  <article class="bf-m" data-shot="/otto/shots/5.png">
+    <div class="bf-k">5 · Sam</div>
     <h3>De besparing staat onderaan</h3>
     <p>Wie verder scrollt, vindt "Detailberekening". Een privé-aankoop kost € 1.515,50, via o2o betaalt Sam enkel de overnameprijs van € 167,98: hij bespaart € 1.347,52. Dat is het argument om te leasen, maar het staat onder de vouw, in een grafiek zonder per-maandbedrag, en bij een cafetariaplan helemaal niet.</p>
     <p class="bf-links"><a href="#asis">AS-IS →</a><a href="#jtbd">JTBD →</a></p>
     <figure class="bf-fig"><div class="bf-ph">Detailberekening</div></figure>
   </article>
-  <article class="bf-m" data-shot="/otto/shots/5.png">
-    <div class="bf-k">5</div>
+  <article class="bf-m" data-shot="/otto/shots/6.png">
+    <div class="bf-k">6</div>
     <h3>Wat we testen</h3>
     <p>Drie versies van dezelfde pagina, elk voor een offerte van de fietshandelaar en voor de webshop, met de twee fietsplannen. <b>A</b> zet het nettobedrag per maand vooraan. <b>B</b> zet lease en zelf kopen naast elkaar, per maand. <b>C</b> laat de biker zijn eigen belastingschijf en woon-werkafstand invullen. We tonen ze aan bikers en kiezen er één.</p>
     <p class="bf-links"><a href="#proto/a">Versie A →</a><a href="#proto/b">Versie B →</a><a href="#proto/c">Versie C →</a><a href="#open">Open vragen →</a></p>
@@ -507,7 +514,7 @@ body{background:#fff}
 </section>
 
 <section id="lc-asis" class="lc-view" role="tabpanel" hidden>
-<div class="pt-sub"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="as-hint">Wissel van fietsplan in de dropdown "Kies je fietsplan".</span></div>
+<div class="pt-sub"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="pt-lbl">Fietsplan</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button></span></div>
 <div class="pt-frame bk-host" id="asFrame"><div class="bk" data-v="asis"></div></div>
 <h2 class="lc-h2">Wat misloopt</h2>
 <table class="jb-t"><tr><th>Waar</th><th>Wat de biker ziet</th><th>Wat misloopt</th></tr>
@@ -553,7 +560,7 @@ body{background:#fff}
   <button type="button" role="tab" data-app="a" aria-pressed="true">A · Netto eerst</button>
   <button type="button" role="tab" data-app="b" aria-pressed="false">B · Lease of zelf kopen</button>
   <button type="button" role="tab" data-app="c" aria-pressed="false">C · Reken het zelf uit</button>
-  <span class="pt-rel"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span></span>
+  <span class="pt-rel"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="pt-lbl">Fietsplan</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button></span></span>
   <label class="pt-rel" hidden>Release <select id="ptRel" aria-label="Release"><option value="99" selected>Alles</option></select></label>
   <span class="pt-status push" id="ptStatus"></span><button type="button" class="ghost pi-btn" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Comment <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
 </div>
@@ -1185,11 +1192,13 @@ function renderAll(){
   const a=document.activeElement, k=a&&a.dataset&&a.dataset.bkIn, scr=a&&a.closest&&a.closest('.bk');
   document.querySelectorAll('.bk').forEach(render);
   document.querySelectorAll('[data-src]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.src===S.src)));
+  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plan===S.plan)));
   if(k&&scr){ const n=scr.querySelector('[data-bk-in="'+k+'"]'); if(n){ n.focus(); const l=n.value.length; n.setSelectionRange(l,l); } }
 }
 document.addEventListener('change',e=>{ const t=e.target; if(t.dataset&&t.dataset.bk==='plan'){ S.plan=t.value; renderAll(); } });
 document.addEventListener('input',e=>{ const t=e.target, k=t.dataset&&t.dataset.bkIn; if(!k) return; const n=parseFloat(t.value.replace(',','.')); S[k]=isNaN(n)?0:n; const keep=t.value; renderAll(); const m=document.activeElement; if(m&&m.dataset.bkIn===k){ m.value=keep; } });
 document.addEventListener('click',e=>{ const s=e.target.closest('[data-src]'); if(s){ S.src=s.dataset.src; renderAll(); return; }
+  const pl=e.target.closest('[data-plan]'); if(pl){ S.plan=pl.dataset.plan; renderAll(); return; }
   const b=e.target.closest('[data-bk="schijf"]'); if(b){ S.schijf=+b.dataset.val; renderAll(); } });
 window.ptReset=()=>{ S=Object.assign({},S0); renderAll(); };
 window.OTTO_TRY={
