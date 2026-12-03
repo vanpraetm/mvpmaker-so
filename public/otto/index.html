@@ -1067,6 +1067,8 @@ body{background:#fff}
 .bk-chart .a.vk{background:repeating-linear-gradient(45deg,#DDF3E4,#DDF3E4 6px,#C8EBD3 6px,#C8EBD3 12px);color:#14532D;box-shadow:inset 0 0 0 1px #1E8E4A}
 .bk-why{margin:12px 0 0;padding-left:16px;font-size:10px;color:var(--t2);line-height:1.45}.bk-why li{margin-bottom:4px}.bk-why b{font-weight:600;color:var(--t)}
 .bk-vgq{display:flex;gap:6px;margin:0 0 6px}.bk-vgq button{flex:1;height:30px;border:1px solid var(--g80);border-radius:6px;background:#fff;color:var(--b);font:500 11px Roboto,sans-serif;cursor:pointer}.bk-vgq button[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:#fff}
+.bk-in.pre{grid-template-columns:auto 1fr auto}.bk-in.pre span:first-child{border-left:0;border-right:1px solid var(--g80);background:var(--b95)}.bk-in span:last-child{background:var(--b95)}
+.bk-fvr{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding:16px 20px;border-radius:12px;background:#43803E;color:#fff}.bk-fvr span{font:800 26px Poppins,sans-serif}.bk-fvr sup{font-size:13px;vertical-align:baseline}.bk-fvr small{font-size:11px}
 .bk-fv{margin-top:12px;padding:10px 12px;border-radius:6px;background:#DDF3E4;color:#14532D;font-size:11px}.bk-fv b{font-weight:700}
 .bk-pf{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:8px;background:#FFF0F6;color:#2B0A3D;font-size:11px}.bk-pf b{display:block;font-weight:600;font-size:12px}.pf-logo{width:32px;height:32px;flex:none}
 .bk-add{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--b95);font-size:10.5px}.bk-add u{color:var(--b)}
@@ -1116,7 +1118,7 @@ body{background:#fff}
 // o2o Biker prototype: one renderer for AS-IS and Versie A, B, C.
 // Demo data from screenshots (02/12/2026); names and dealer are fake.
 (function(){
-const RSZ=0.1307, MONTHS=36, WEEKS=46;
+const RSZ=0.1307, MONTHS=36, WEEKS=48;
 const BIKES={
   dealer:{brand:'Brompton',name:'brompton p line m4 bolt blue',prive:1515.50,overname:167.98,loonWg:48.40,loonBruto:33.83,loonNetto:16.17,loonWgJ:580.80,loonBrutoJ:470.91,loonNettoJ:225.26,lease3j:675.78,cafJaar:1053.24},
   shop:{brand:'Stromer',name:'ST1',prive:6937.82,overname:896.00,loonWg:207.87,loonBruto:145.28,loonNetto:69.46,loonWgJ:2494.44,loonBrutoJ:2022.28,loonNettoJ:967.62,lease3j:2902.85,cafJaar:2306.04}
@@ -1204,13 +1206,15 @@ function steps(){
   return '<div class="bk-card"><div class="bk-step"><i>1</i><span>Configureer je fiets</span><em></em></div><div class="bk-chips"><b>Kleur</b><span><u>Dark Grey</u><u>Deep Petrol</u></span><b>Framemaat</b><span><u>L</u><u>M</u></span><b>Frametype</b><span><u>Sport</u><u>Comfort</u></span><b>Bereik</b><span><u>983Wh</u></span><b>Fork suspension</b><span><u>Nee</u><u>Ja</u></span><b>Seat suspension</b><span><u>Nee</u><u>Ja</u></span></div>'
    +'<div class="bk-step"><i>2</i><span>Kies bijhorende accessoires</span><em></em></div><div class="bk-step"><i>3</i><span>Kies je leaseperiode</span><em></em></div><div class="bk-step"><i>4</i><span>Kies je onderhoudsopties</span><em></em></div><div class="bk-step"><i>5</i><span>Kies je services</span><em></em></div><div class="bk-sold"><div><b>Verkoop door</b>UBike levert je nieuwe leasefiets helemaal rijklaar af bij je thuis of op het werk. Ze stellen de fiets op maat af en regelen ook onderhoud en herstellingen aan huis.</div><i>UBIKE</i></div></div>';
 }
-function fvCard(live){
-  const inp=(k,v,lbl,unit)=>'<div class="bk-in"><input '+(live?'data-bk-in="'+k+'" inputmode="decimal"':'readonly')+' value="'+v+'" aria-label="'+lbl+'"><span>'+unit+'</span></div>';
-  let h='<div class="bk-card"><h4 style="text-align:center">Fietsvergoeding door je werkgever</h4><div class="bk-sub" style="text-align:center">Kijk na hoeveel cent per kilometer jij krijgt en bekijk je netto voordeel.</div>'
-    +'<div class="bk-lab">Aantal kilometer</div>'+inp('km',live?S.km:20,'km per dag','km / dag')
-    +'<div class="bk-lab">Aantal dagen op het werk</div>'+inp('dagen',live?S.dagen:3,'dagen per week','/ week')
-    +'<div class="bk-lab">Kilometervergoeding</div>'+(live?'<div class="bk-vgq">'+[0,0.21,0.36].map(v=>'<button type="button" data-bk-vg="'+v+'" aria-pressed="'+(S.vg===v)+'">'+eur(v)+'</button>').join('')+'</div>':'')+inp('vg',live?String(S.vg).replace('.',','):0,'vergoeding per km','€ / km');
-  if(live){ const m=S.km*S.dagen*WEEKS/12*S.vg; h+='<div class="bk-fv">'+(m>0?'Je krijgt <b>'+eur(m)+' per maand</b> fietsvergoeding, belastingvrij. Dat is '+eur(m*12)+' per jaar.':'Vul je kilometervergoeding in en zie wat je per maand terugkrijgt.')+'</div>'; }
+function fvCard(live,quick){
+  const inp=(k,v,lbl,unit,pre)=>'<div class="bk-in'+(pre?' pre':'')+'">'+(pre?'<span>'+pre+'</span>':'')+'<input data-bk-in="'+k+'" inputmode="decimal" value="'+v+'" aria-label="'+lbl+'"><span>'+unit+'</span></div>';
+  const m=S.km*S.dagen*WEEKS/12*S.vg;
+  let h='<div class="bk-card"><h4 style="text-align:center">Fietsvergoeding door je werkgever</h4><div class="bk-sub" style="text-align:center">De meeste werkgevers geven een netto fietsvergoeding. Kijk na hoeveel cent per kilometer jij krijgt en zie bekijk je netto voordeel.</div>'
+    +'<div class="bk-lab">Aantal kilometer</div>'+inp('km',S.km,'km per dag','km / dag')
+    +'<div class="bk-lab">Aantal dagen op het werk</div>'+inp('dagen',S.dagen,'dagen per week','/ week')
+    +'<div class="bk-lab">Kilometervergoeding</div>'+(quick?'<div class="bk-vgq">'+[0,0.21,0.36].map(v=>'<button type="button" data-bk-vg="'+v+'" aria-pressed="'+(S.vg===v)+'">'+eur(v)+'</button>').join('')+'</div>':'')
+    +inp('vg',String(S.vg).replace('.',','),'vergoeding per km','/ km','€');
+  if(m>0) h+='<div class="bk-fvr"><span>+ '+big(m)+'</span><small>netto/maand</small></div>';
   return h+'</div>';
 }
 function vork(b){
@@ -1251,14 +1255,14 @@ function compare(c,caf,hl){
 }
 function detail(v){
   const c=calc(45), b=c.b, caf=S.plan!=='loon';
-  if(v!=='asis') return '<div class="bk-detail cmp"><div><h3>Detailberekening leaseprijs</h3><p class="bk-p">Wat de fiets je kost via je werkgever, naast wat hij kost als je hem zelf koopt.</p></div><div>'+(S.vB=v==='b',compare(c,caf,v==='c'))+'</div>'+fvCard(true)+'</div>';
+  if(v!=='asis') return '<div class="bk-detail cmp"><div><h3>Detailberekening leaseprijs</h3><p class="bk-p">Wat de fiets je kost via je werkgever, naast wat hij kost als je hem zelf koopt.</p></div><div>'+(S.vB=v==='b',compare(c,caf,v==='c'))+'</div>'+fvCard(true,true)+'</div>';
   const per=S.per||(caf?'jaar':'maand'), k=per==='jaar'?12:1, pl=per==='jaar'?'jaar':'maand';
   let bij='<div class="bk-card"><div class="bk-hd"><h4>Je bijdrage</h4><span class="bk-pt">'+['maand','jaar'].map(x=>'<button type="button" data-bk-per="'+x+'" aria-pressed="'+(per===x)+'">'+x+'</button>').join('')+'</span></div>';
   bij+=caf?'<div class="bk-row"><span>Leasebedrag voor je werkgever / '+pl+'<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar/12*k)+'</span></div></div>'
     :'<div class="bk-row"><span>Netto / '+pl+'*<span class="q">?</span></span><span class="bk-big">'+big(k>1?b.loonNettoJ:b.loonNetto)+'</span></div><div class="bk-row"><span>Bruto / '+pl+'*<span class="q">?</span></span><span>'+eur(k>1?b.loonBrutoJ:b.loonBruto)+'</span></div><div class="bk-row"><span>Leasebedrag voor je werkgever / '+pl+'<span class="q">?</span></span><span>'+eur(k>1?b.loonWgJ:b.loonWg)+'</span></div><div class="bk-add">Wil je een lagere leaseprijs? <u>Voeg een bijdrage toe.</u></div></div>'
      +'<div class="bk-card"><h4 style="text-align:center">Detailberekening</h4><div class="bk-ch-h"><span>VIA O2O BICYCLE LEASING</span><span>PRIVÉ-AANKOOP</span></div><div class="bk-chart"><div><span class="a" style="flex:'+c.save+'">'+eur(c.save)+'<br>besparing</span><span class="b" style="flex:'+Math.max(b.overname,b.prive*0.12)+'">'+eur(b.overname)+'<br>overnameprijs</span><span class="c" style="flex:'+Math.max(c.leaseNet,b.prive*0.12)+'">'+eur(c.leaseNet)+'<br>3j o2o leasing</span></div><div class="p" style="justify-content:flex-end;padding-bottom:6px">'+eur(b.prive)+'</div></div></div>';
   return '<div class="bk-detail"><div><h3>Detailberekening leaseprijs</h3><p class="bk-p">Hoeveel bespaar je met fietsleasing ten opzichte van een privéaankoop? Afhankelijk van je leaseplan gebruikt o2o een deel van je brutoloon, nettoloon, eindejaarstoelage of cafetariaplan om je leasefiets te financieren.</p></div><div>'+bij+'</div>'
-   +fvCard(false)+'</div>';
+   +fvCard(true,false)+'</div>';
 }
 function render(el){
   const v=el.dataset.v;
