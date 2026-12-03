@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otto · Shaping</title><meta name="robots" content="noindex,nofollow">
+<title>De eerste simulatie (Otto workshop)</title><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#fff;--blue:#0029D6;color-scheme:light}
@@ -394,7 +394,7 @@ body{background:#fff}
 .fc svg .lbl-bg{fill:#fff}
 /* Briefing: one case as a scroll story; the window shows the real screen of each moment */
 #lc-brief{max-width:1200px}
-.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start}
+.bf{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start}
 .bf-m{min-height:62vh;padding:6px 0 40px;border-top:1px solid var(--line)}
 .bf-m:first-child{border-top:0}
 .bf-k{font-size:12.5px;color:var(--ink3);margin:12px 0 4px;font-variant-numeric:tabular-nums}
@@ -407,17 +407,17 @@ body{background:#fff}
 .bf-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:13.5px}
 .bf-links a{color:var(--ink2);text-decoration:none}
 .bf-links a:hover{color:var(--ink);text-decoration:underline}
-.bf-win{position:sticky;top:20px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(15 15 15 / .08);background:#fff}
+.bf-win{position:sticky;top:20px;width:100%;max-width:330px;justify-self:center;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(15 15 15 / .08);background:#fff}
 .bf-bar{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:#f7f7f5}
 .bf-bar button{height:26px;padding:0 10px;border:0;border-radius:5px;background:none;color:var(--ink2);font:500 13px Roboto,system-ui,sans-serif;cursor:pointer}
 .bf-bar button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .bf-bar span{margin-left:auto;font-size:12px;color:var(--ink3)}
-.bf-view{position:relative;aspect-ratio:16/10;background:#fbfbfa}
+.bf-view{position:relative;aspect-ratio:390/844;background:#fbfbfa}
 .bf-view img,.bf-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .bf-ph{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--ink3);font-size:13.5px;text-align:center}
 .bf-view img:not([src]),.bf-view img[src=""]{display:none}
 .bf-view.sw{animation:lcFade .18s ease-out}
-.bf-fig{display:none;margin:14px 0 0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);aspect-ratio:16/10;background:#fbfbfa;position:relative}
+.bf-fig{display:none;margin:14px auto 0;max-width:330px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line);aspect-ratio:390/844;background:#fbfbfa;position:relative}
 .bf-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .bf-choice button{height:32px;padding:0 12px;border:0;border-radius:6px;background:var(--hov);color:var(--ink);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
 .bf-choice button[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
@@ -434,7 +434,7 @@ body{background:#fff}
 <div class="lc-head">
   <div>
     <span class="logo-img logo-o2o lc-logo" role="img" aria-label="o2o Bicycle Leasing"></span>
-    <h1>Otto · de eerste simulatie</h1>
+    <h1>De eerste simulatie (Otto workshop)</h1>
     <p class="lead">Een nieuwe biker laadt de offerte van een echte fiets op en wil één ding weten: wat kost die mij per maand, na belastingen? Vandaag krijgt hij een "€ 0,00", of het jaarbedrag dat zijn werkgever betaalt. Wat hij zelf echt betaalt en hoeveel hij bespaart, staat er niet. We testen drie versies van dezelfde pagina.</p>
   </div>
   <div class="tabrow">
