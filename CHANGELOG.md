@@ -19,6 +19,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/otto`: Versie B toont per type loonruil iets anders, met een dropdown "Type loonruil" bovenaan: bij bruto loonruil de exacte besparing, bij cafetariaplan of eindejaarspremie (nieuw derde fietsplan) een winstvork in procent met knoppen voor sector en woon-werk. Fietsvergoeding heeft snelknoppen € 0, € 0,21 en € 0,36 per km. Payflip-logo hersteld
 - `/otto`: fietsvergoeding volgt de echte component in AS-IS en alle versies: euro links in het veld, een groen blok "+ € 86,40 netto/maand" zodra er een bedrag staat, rekenen met 4 weken per maand
 - `/otto`: Type loonruil en Werkgever (privésector of non-profit) staan boven het prototype, niet in de kaart van Versie B. Uitleg-bullets, de addendum-zin en de woon-werkknop weg
+- `/otto`: één prototype (Versie B, lease of zelf kopen) en enkel de webshop. Versie A en C, de offerte van de fietshandelaar en de knop Werkgever zijn weg. Briefing herschreven rond de Stromer ST1 in vijf momenten
 - Leidraad en Overzicht bleven leeg: het blok van Interview 1 sloot niet af, waardoor ze erin genest zaten
 
 ### Gewijzigd
