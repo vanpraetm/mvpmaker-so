@@ -15,6 +15,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/otto`: de webshop in AS-IS volgt de echte pagina beter: maand/jaar-knop bij "Je bijdrage", de volledige Payflip-tekst, vering, "Verkoop door" en de ontbrekende specs
 - `/otto`: elke versie toont de vergelijking leasen of zelf kopen, ook bij een cafetariaplan. Versie C (zelf rekenen) vervangen door "Besparing in de kijker": A met de besparing groen in de balken. Knop "Wireframe" weg
 - `/otto`: loonruil rekent met echte bedragen in plaats van € 0 (Stromer ST1: € 69,46 netto, € 145,28 bruto, € 207,87 werkgever per maand; € 3.138,97 besparing). De vergelijking heet "Hoe komen we aan die cijfers?". Zonder loonruil verwijst een Payflip-blok naar de concrete besparing
+- `/otto`: bij een cafetariaplan tonen de versies enkel het jaarbedrag uit het budget en het Payflip-blok, zonder netto-schatting of besparing. De fietsvergoeding staat in elke versie en rekent mee wat je per maand krijgt
 - Leidraad en Overzicht bleven leeg: het blok van Interview 1 sloot niet af, waardoor ze erin genest zaten
 
 ### Gewijzigd
