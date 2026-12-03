@@ -1120,6 +1120,7 @@ function planCard(){
 const btn='<button class="bk-btn gr" type="button">Leasefiets aanvragen</button><a class="bk-more">Meer info</a>';
 
 function priceCard(v){
+  if(v==='b'&&S.plan==='loon') return priceCard('asis');
   const c=calc(v==='c'?S.schijf:45), b=c.b, caf=S.plan!=='loon';
   let h='<div class="bk-card">';
   if(caf&&v!=='asis'){ const vk=v==='b'?vork(b):null; return h+'<h4>Je leaseprijs</h4><div class="bk-row"><span>Leasebedrag uit je '+PLAN_LBL[S.plan]+' / jaar<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar)+'</span></div>'+(vk?'<div class="bk-fv">'+(vk.hi>0?'Rekening houdend met je '+(S.plan==='caf'?'cafetariaplan':'eindejaarspremie')+' win je tussen <b>'+vk.pLo+'% en '+vk.pHi+'%</b> tegenover zelf kopen.':'Naar schatting niet goedkoper dan zelf kopen.')+'</div>':'')+btn+'</div>'; }
