@@ -601,7 +601,7 @@ body{background:#fff}
   <div class="try">
     <div class="try-r"><button type="button" data-try="b-loon">Loonruil via o2o: duidelijk goedkoper</button></div>
     <div class="try-r"><button type="button" data-try="b-caf">Cafetariaplan: winstvork in procent</button></div>
-    <div class="try-r"><button type="button" data-try="b-ejp">Eindejaarspremie, non-profit, geen woon-werk</button></div>
+    <div class="try-r"><button type="button" data-try="b-ejp">Eindejaarspremie bij een non-profit</button></div>
   </div>
   </div>
   <div class="ctx-sec">
@@ -1233,7 +1233,6 @@ function vorkCard(b){
   return '<div class="bk-card"><h4 style="text-align:center">Hoe komen we aan die cijfers?</h4>'
     +'<div class="bk-vk"><small>Rekening houdend met je '+(S.plan==='caf'?'cafetariaplan':'eindejaarspremie')+' win je tussen</small><b>'+(k.hi>0?k.pLo+'% en '+k.pHi+'%':'0%')+'</b><small>'+(k.hi>0?'of '+rng(Math.max(k.lo,0),k.hi)+' netto over 36 maanden':'Zelf kopen is hier niet duurder')+'</small>'+(k.lo<0&&k.hi>0?'<small>Onderaan de vork kan het ook iets duurder uitvallen.</small>':'')+'</div>'
     +'<div class="bk-sub" style="text-align:center">Met overname, onderhoud en verzekering, voor een brutoloon tussen € 2.800 en € 4.200. Je hoeft je loonbrief niet te delen.</div>'
-    +'<div class="bk-tg"><span>Woon-werk met de fiets</span>'+seg('woon',[['1','Ja'],['0','Nee']],S.woon?1:0)+'</div>'
     +'<div class="bk-ch-h"><span>VIA O2O BICYCLE LEASING</span><span>PRIVÉ-AANKOOP</span></div><div class="bk-chart v2"><div>'
     +(mid>0?'<span class="a vk" style="flex:'+mid+' 1 0">'+rng(Math.max(k.lo,0),k.hi)+'<br>winst</span>':'')
     +'<span class="c" style="flex:'+(b.prive-Math.max(mid,0))+' 1 0">'+rng(k.leaseLo,k.leaseHi)+'<br>3j lease, netto</span></div><div><span class="p" style="flex:1 1 0">± '+eur(b.prive,0)+'</span></div></div>'
@@ -1291,7 +1290,7 @@ document.addEventListener('click',e=>{ const s=e.target.closest('[data-src]'); i
 window.ptReset=()=>{ S=Object.assign({},S0); renderAll(); };
 window.OTTO_TRY={
   'a-loon':()=>{S.plan='loon';renderAll();}, 'a-caf':()=>{S.plan='caf';renderAll();},
-  'b-loon':()=>{S.plan='loon';renderAll();}, 'b-caf':()=>{S.plan='caf';S.src='shop';S.sector='prive';S.woon=true;renderAll();}, 'b-ejp':()=>{S.plan='ejp';S.src='shop';S.sector='np';S.woon=false;renderAll();},
+  'b-loon':()=>{S.plan='loon';renderAll();}, 'b-caf':()=>{S.plan='caf';S.src='shop';S.sector='prive';S.woon=true;renderAll();}, 'b-ejp':()=>{S.plan='ejp';S.src='shop';S.sector='np';S.woon=true;renderAll();},
   'c-loon':()=>{S.src='dealer';S.plan='loon';renderAll();}, 'c-shop':()=>{S.src='shop';S.plan='loon';renderAll();}, 'c-caf':()=>{S.src='dealer';S.plan='caf';renderAll();}
 };
 document.querySelectorAll('.ctx2 [data-try]').forEach(b=>b.addEventListener('click',()=>{ const f=window.OTTO_TRY[b.dataset.try]; if(f) f(); }));
