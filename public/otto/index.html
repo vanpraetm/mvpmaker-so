@@ -502,7 +502,7 @@ body{background:#fff}
   <article class="bf-m" data-shot="/otto/shots/6.png">
     <div class="bf-k">6</div>
     <h3>Wat we testen</h3>
-    <p>Drie versies van dezelfde pagina, elk voor een offerte van de fietshandelaar en voor de webshop, met de twee fietsplannen. <b>A</b> zet het nettobedrag per maand vooraan. <b>B</b> zet lease en zelf kopen naast elkaar, per maand. <b>C</b> is A, met de besparing groen in de vergelijkende balken. Bij loonruil tonen alle drie de vergelijking met zelf kopen. Bij een cafetariaplan is er geen loonruil: dan staat er enkel het jaarbedrag, met een verwijzing naar Payflip. De fietsvergoeding staat er altijd bij. We tonen ze aan bikers en kiezen er één.</p>
+    <p>Drie versies van dezelfde pagina, elk voor een offerte van de fietshandelaar en voor de webshop, met de twee fietsplannen. <b>A</b> zet het nettobedrag per maand vooraan. <b>B</b> zet lease en zelf kopen naast elkaar, en toont per type loonruil iets anders: bij bruto loonruil de exacte besparing, bij een cafetariaplan of eindejaarspremie een veilige winstvork in procent. <b>C</b> is A, met de besparing groen in de vergelijkende balken. Bij loonruil tonen alle drie de vergelijking met zelf kopen. Bij een cafetariaplan is er geen loonruil: dan staat er enkel het jaarbedrag, met een verwijzing naar Payflip. De fietsvergoeding staat er altijd bij. We tonen ze aan bikers en kiezen er één.</p>
     <p class="bf-links"><a href="#proto/a">Versie A →</a><a href="#proto/b">Versie B →</a><a href="#proto/c">Versie C →</a><a href="#open">Open vragen →</a></p>
     <figure class="bf-fig"><div class="bf-ph">Versie A</div></figure>
   </article>
@@ -515,7 +515,7 @@ body{background:#fff}
 </section>
 
 <section id="lc-asis" class="lc-view" role="tabpanel" hidden>
-<div class="pt-sub"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="pt-lbl">Fietsplan</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button></span></div>
+<div class="pt-sub"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="pt-lbl">Fietsplan</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button><button type="button" data-plan="ejp" aria-pressed="false">Eindejaarspremie</button></span></div>
 <div class="pt-frame bk-host" id="asFrame"><div class="bk" data-v="asis"></div></div>
 <h2 class="lc-h2">Wat misloopt</h2>
 <table class="jb-t"><tr><th>Waar</th><th>Wat de biker ziet</th><th>Wat misloopt</th></tr>
@@ -533,6 +533,7 @@ body{background:#fff}
 <tr><td>Met welke belastingvoet rekenen we netto uit als we het loon van de biker niet kennen? Beslist 03/12: we schatten niets. Bij een cafetariaplan is er geen loonruil, dus tonen we enkel het jaarbedrag en verwijzen we naar Payflip.</td><td>Michiel</td><td><span class="sl-st done">Beslist</span></td><td><button type="button" class="jb-go" data-goto="a">Versie A →</button></td></tr>
 <tr><td>Is netto € 0 bij loonruil altijd "je werkgever betaalt alles", of zijn er plannen waar het nul is omdat er nog gegevens ontbreken?</td><td>Product</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="asis">AS-IS →</button></td></tr>
 <tr><td>Hoe tonen we een cafetariaplan eerlijk? Met de voorgestelde factor is de Stromer via lease € 2.734 goedkoper dan zelf kopen, maar de Brompton van de fietshandelaar € 163 duurder (netto € 41,96 per maand plus de overnameprijs). Beslist 03/12: we tonen bij een cafetariaplan geen besparing en geen vergelijking, enkel het jaarbedrag en de verwijzing naar Payflip.</td><td>Michiel</td><td><span class="sl-st done">Beslist</span></td><td><button type="button" class="jb-go" data-goto="b">Versie B →</button></td></tr>
+<tr><td>Waar komt de winstvork van Versie B vandaan? Het prototype rekent 39% tot 47% van de privékost, uit een tabel die nog niemand nagerekend heeft. Onder € 2.950 privékost (de Brompton) is de vork onzeker.</td><td>Michiel</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="b">Versie B →</button></td></tr>
 <tr><td>Wat zit er in de € 1.515,50 voor een privé-aankoop, terwijl de offerte € 839,90 is? Onderhoud, verzekering, bijstand?</td><td>Product</td><td><span class="sl-st fm">Open</span></td><td></td></tr>
 <tr><td>De berekening kent een netto bedrag, maar toont het niet bij elk fietsplan. Kunnen we een netto bedrag per maand tonen voor een cafetariaplan, en met welk loon? Beslist 03/12: nee, er is geen loonruil.</td><td>Dev</td><td><span class="sl-st done">Beslist</span></td><td></td></tr>
 <tr><td>Welke versie leggen we voor aan bikers, en aan hoeveel?</td><td>Michiel</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="a">Prototype →</button></td></tr></table>
@@ -543,6 +544,7 @@ body{background:#fff}
 <tr><td>02/12</td><td>AS-IS toont de pagina van vandaag als prototype; de tab Prototype test Versie A, B en C.</td><td>Michiel</td></tr>
 <tr><td>03/12</td><td>Versie C (zelf belastingschijf en woon-werk invullen) geschrapt. Nieuwe C: A met de besparing gemarkeerd in de vergelijkende balken. Alle versies tonen bij loonruil de vergelijking met zelf kopen.</td><td>Michiel</td></tr>
 <tr><td>03/12</td><td>Cafetariaplan: geen netto-schatting, geen besparing. Enkel het jaarbedrag uit het budget en "Weten wat je concreet bespaart? Stuur je leaseaanvraag door naar Payflip." De fietsvergoeding staat in elke versie.</td><td>Michiel</td></tr>
+<tr><td>03/12</td><td>Versie B toont per type loonruil iets anders. Bruto loonruil: exacte besparing. Cafetariaplan en eindejaarspremie (nieuw derde fietsplan): "Rekening houdend met je … win je tussen X% en Y%", met knoppen voor sector en woon-werk.</td><td>Michiel</td></tr>
 <tr><td>03/12</td><td>Loonruil rekent met realistische bedragen in plaats van € 0: Stromer ST1 € 207,87 voor de werkgever, € 145,28 bruto, € 69,46 netto per maand (per jaar € 967,62 netto); over 3 jaar € 2.902,85 leasing plus € 896,00 overname tegen € 6.937,82 privé, dus € 3.138,97 besparing. De Brompton in dezelfde verhouding. Zonder loonruil verwijzen we naar Payflip voor de concrete besparing.</td><td>Michiel</td></tr>
 <tr><td>02/12</td><td>Elke versie bestaat voor een offerte van de fietshandelaar én voor de webshop: zelfde mechaniek, de webshop is visueler.</td><td>Michiel</td></tr>
 <tr><td>02/12</td><td>Geen Linear en geen Notion voor dit artefact. Het staat op mvpmaker.so/otto.</td><td>Michiel</td></tr></table>
@@ -564,7 +566,7 @@ body{background:#fff}
   <button type="button" role="tab" data-app="a" aria-pressed="true">A · Netto eerst</button>
   <button type="button" role="tab" data-app="b" aria-pressed="false">B · Lease of zelf kopen</button>
   <button type="button" role="tab" data-app="c" aria-pressed="false">C · Besparing in de kijker</button>
-  <span class="pt-rel"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="pt-lbl">Fietsplan</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button></span></span>
+  <span class="pt-rel"><span class="pt-lbl">Bron</span><span class="seg" data-src-seg><button type="button" data-src="dealer" aria-pressed="true">Fietshandelaar</button><button type="button" data-src="shop" aria-pressed="false">Webshop</button></span><span class="pt-lbl">Fietsplan</span><span class="seg"><button type="button" data-plan="loon" aria-pressed="true">Loonruil</button><button type="button" data-plan="caf" aria-pressed="false">Cafetariaplan</button><button type="button" data-plan="ejp" aria-pressed="false">Eindejaarspremie</button></span></span>
   <label class="pt-rel" hidden>Release <select id="ptRel" aria-label="Release"><option value="99" selected>Alles</option></select></label>
   <button type="button" class="ghost pi-btn push" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Comment <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
 </div>
@@ -598,12 +600,13 @@ body{background:#fff}
   <div class="ey">Probeer als biker</div>
   <div class="try">
     <div class="try-r"><button type="button" data-try="b-loon">Loonruil via o2o: duidelijk goedkoper</button></div>
-    <div class="try-r"><button type="button" data-try="b-caf">Cafetariaplan: enkel het jaarbedrag, met Payflip</button></div>
+    <div class="try-r"><button type="button" data-try="b-caf">Cafetariaplan: winstvork in procent</button></div>
+    <div class="try-r"><button type="button" data-try="b-ejp">Eindejaarspremie, non-profit, geen woon-werk</button></div>
   </div>
   </div>
   <div class="ctx-sec">
   <div class="ey">Wat we willen leren</div>
-  <ul class="later"><li>Kiest de biker sneller als hij het verschil per maand ziet in plaats van over drie jaar?</li><li>Stuurt een biker met een cafetariaplan zijn aanvraag door naar Payflip om de besparing te kennen?</li></ul>
+  <ul class="later"><li>Kiest de biker sneller als hij het verschil per maand ziet in plaats van over drie jaar?</li><li>Vertrouwt een biker zonder bruto loonruil een vork in procent, zonder zijn loonbrief te delen?</li></ul>
   </div>
 </div>
 <div data-ctx="c" hidden>
@@ -1058,6 +1061,12 @@ body{background:#fff}
 .bk-chart .a.hl{background:#DDF3E4;color:#14532D;box-shadow:inset 0 0 0 2px #1E8E4A;font-size:12px}.bk-chart .a.hl b{font-weight:600;font-size:10px}
 .bk-save{margin:8px auto 2px;width:max-content;max-width:100%;padding:5px 12px;border-radius:360px;background:#DDF3E4;color:#14532D;font-size:11.5px}.bk-save b{font-weight:700}
 .bk-nosave{margin:8px auto 2px;width:max-content;max-width:100%;padding:5px 12px;border-radius:360px;background:var(--g95,#f1f1f1);color:var(--t2);font-size:11.5px}
+.bk-type{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--g80);font-size:10.5px;font-weight:500}.bk-type .bk-sel{flex:1;margin:0}
+.bk-vk{text-align:center;margin:8px 0 4px}.bk-vk small{display:block;font-size:10.5px;color:var(--t2)}.bk-vk b{display:block;font:700 22px Poppins,sans-serif;color:#14532D;margin:2px 0}
+.bk-tg{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10.5px}.bk-tg .bk-pt{margin-left:auto}
+.bk-chart .a.vk{background:repeating-linear-gradient(45deg,#DDF3E4,#DDF3E4 6px,#C8EBD3 6px,#C8EBD3 12px);color:#14532D;box-shadow:inset 0 0 0 1px #1E8E4A}
+.bk-why{margin:12px 0 0;padding-left:16px;font-size:10px;color:var(--t2);line-height:1.45}.bk-why li{margin-bottom:4px}.bk-why b{font-weight:600;color:var(--t)}
+.bk-vgq{display:flex;gap:6px;margin:0 0 6px}.bk-vgq button{flex:1;height:30px;border:1px solid var(--g80);border-radius:6px;background:#fff;color:var(--b);font:500 11px Roboto,sans-serif;cursor:pointer}.bk-vgq button[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:#fff}
 .bk-fv{margin-top:12px;padding:10px 12px;border-radius:6px;background:#DDF3E4;color:#14532D;font-size:11px}.bk-fv b{font-weight:700}
 .bk-pf{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:8px;background:#FFF0F6;color:#2B0A3D;font-size:11px}.bk-pf b{display:block;font-weight:600;font-size:12px}.pf-logo{width:32px;height:32px;flex:none}
 .bk-add{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--b95);font-size:10.5px}.bk-add u{color:var(--b)}
@@ -1112,17 +1121,18 @@ const BIKES={
   dealer:{brand:'Brompton',name:'brompton p line m4 bolt blue',prive:1515.50,overname:167.98,loonWg:48.40,loonBruto:33.83,loonNetto:16.17,loonWgJ:580.80,loonBrutoJ:470.91,loonNettoJ:225.26,lease3j:675.78,cafJaar:1053.24},
   shop:{brand:'Stromer',name:'ST1',prive:6937.82,overname:896.00,loonWg:207.87,loonBruto:145.28,loonNetto:69.46,loonWgJ:2494.44,loonBrutoJ:2022.28,loonNettoJ:967.62,lease3j:2902.85,cafJaar:2306.04}
 };
-const PLANS={loon:'VoorbeeldBV - Fietsplan met bijdrage door o2o bicycle leasing',caf:'VoorbeeldNV - Fietsplan o2o via Payflip'};
-const S0={src:'dealer',plan:'loon',schijf:45,km:20,dagen:3,vg:0};
+const PLANS={loon:'VoorbeeldBV - Fietsplan met bijdrage door o2o bicycle leasing',caf:'VoorbeeldNV - Fietsplan o2o via Payflip',ejp:'VoorbeeldCV - Fietsplan via eindejaarspremie'};
+const PLAN_LBL={caf:'cafetariabudget',ejp:'eindejaarspremie'};
+const S0={src:'dealer',plan:'loon',schijf:45,km:20,dagen:3,vg:0,sector:'prive',woon:true};
 let S=Object.assign({},S0);
 
 const eur=(n,d=2)=>'€ '+n.toLocaleString('nl-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const big=n=>{const [i,c]=n.toFixed(2).split('.');return '€ '+(+i).toLocaleString('nl-BE')+'<sup>,'+c+'</sup>';};
 function calc(schijf){
   const b=BIKES[S.src], f=(1-RSZ)*(1-schijf/100);
-  const budget=S.plan==='caf'?b.cafJaar/12:0;
-  const netto=S.plan==='caf'?budget*f:b.loonNetto;
-  const leaseNet=S.plan!=='caf'&&b.lease3j?b.lease3j:netto*MONTHS;
+  const budget=S.plan!=='loon'?b.cafJaar/12:0;
+  const netto=S.plan!=='loon'?budget*f:b.loonNetto;
+  const leaseNet=S.plan==='loon'&&b.lease3j?b.lease3j:netto*MONTHS;
   const leaseTot=leaseNet+b.overname, save=b.prive-leaseTot;
   const vgM=S.km*S.dagen*WEEKS/12*S.vg;
   return {b,budget,netto,leaseNet,leaseTot,save,privM:b.prive/MONTHS,vgM,f};
@@ -1150,9 +1160,9 @@ function planCard(){
 const btn='<button class="bk-btn gr" type="button">Leasefiets aanvragen</button><a class="bk-more">Meer info</a>';
 
 function priceCard(v){
-  const c=calc(v==='c'?S.schijf:45), b=c.b, caf=S.plan==='caf';
+  const c=calc(v==='c'?S.schijf:45), b=c.b, caf=S.plan!=='loon';
   let h='<div class="bk-card">';
-  if(caf&&v!=='asis') return h+'<h4>Je leaseprijs</h4><div class="bk-row"><span>Leasebedrag uit je cafetariabudget / jaar<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar)+'</span></div>'+btn+'</div>';
+  if(caf&&v!=='asis'){ const vk=v==='b'?vork(b):null; return h+'<h4>Je leaseprijs</h4><div class="bk-row"><span>Leasebedrag uit je '+PLAN_LBL[S.plan]+' / jaar<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar)+'</span></div>'+(vk?'<div class="bk-fv">'+(vk.hi>0?'Rekening houdend met je '+(S.plan==='caf'?'cafetariaplan':'eindejaarspremie')+' win je tussen <b>'+vk.pLo+'% en '+vk.pHi+'%</b> tegenover zelf kopen.':'Naar schatting niet goedkoper dan zelf kopen.')+'</div>':'')+btn+'</div>'; }
   if(v==='asis'){
     h+='<h4>Je leaseprijs</h4>';
     h+=caf?'<div class="bk-row"><span>Leasebedrag voor je werkgever / jaar<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar)+'</span></div>'
@@ -1199,24 +1209,49 @@ function fvCard(live){
   let h='<div class="bk-card"><h4 style="text-align:center">Fietsvergoeding door je werkgever</h4><div class="bk-sub" style="text-align:center">Kijk na hoeveel cent per kilometer jij krijgt en bekijk je netto voordeel.</div>'
     +'<div class="bk-lab">Aantal kilometer</div>'+inp('km',live?S.km:20,'km per dag','km / dag')
     +'<div class="bk-lab">Aantal dagen op het werk</div>'+inp('dagen',live?S.dagen:3,'dagen per week','/ week')
-    +'<div class="bk-lab">Kilometervergoeding</div>'+inp('vg',live?String(S.vg).replace('.',','):0,'vergoeding per km','€ / km');
+    +'<div class="bk-lab">Kilometervergoeding</div>'+(live?'<div class="bk-vgq">'+[0,0.21,0.36].map(v=>'<button type="button" data-bk-vg="'+v+'" aria-pressed="'+(S.vg===v)+'">'+eur(v)+'</button>').join('')+'</div>':'')+inp('vg',live?String(S.vg).replace('.',','):0,'vergoeding per km','€ / km');
   if(live){ const m=S.km*S.dagen*WEEKS/12*S.vg; h+='<div class="bk-fv">'+(m>0?'Je krijgt <b>'+eur(m)+' per maand</b> fietsvergoeding, belastingvrij. Dat is '+eur(m*12)+' per jaar.':'Vul je kilometervergoeding in en zie wat je per maand terugkrijgt.')+'</div>'; }
   return h+'</div>';
 }
+function vork(b){
+  const T=[[2950,40.7,47.5],[4050,40.7,46.9],[5650,38.9,46.0]], x=Math.min(Math.max(b.prive,T[0][0]),T[2][0]);
+  let i=x<=T[1][0]?0:1; const t=(x-T[i][0])/(T[i+1][0]-T[i][0]), pl=T[i][1]+t*(T[i+1][1]-T[i][1]), ph=T[i][2]+t*(T[i+1][2]-T[i][2]);
+  let lo=b.prive*pl/100, hi=b.prive*ph/100;
+  if(S.sector==='np') hi=(lo+hi)/2;
+  if(!S.woon){ lo-=750; hi-=400; }
+  const r=n=>Math.round(n/50)*50; return {pLo:Math.round(Math.max(lo,0)/b.prive*100),pHi:Math.round(Math.max(hi,0)/b.prive*100),lo:r(lo),hi:r(hi),leaseLo:r(b.prive-hi),leaseHi:r(b.prive-lo)};
+}
+const typeSel=()=>'<label class="bk-type"><span>Type loonruil</span><select class="bk-sel" data-bk="plan" aria-label="Type loonruil">'+[['loon','Bruto loonruil via o2o'],['caf','Cafetariaplan'],['ejp','Eindejaarspremie (13e maand)']].map(([k,l])=>'<option value="'+k+'"'+(S.plan===k?' selected':'')+'>'+l+'</option>').join('')+'</select></label>';
+const rng=(a,z)=>eur(a,0)+' – '+eur(z,0);
+function vorkCard(b){
+  const k=vork(b), mid=(k.lo+k.hi)/2, seg=(nm,val,cur)=>'<span class="bk-pt">'+val.map(([v,l])=>'<button type="button" data-bk-'+nm+'="'+v+'" aria-pressed="'+(String(cur)===String(v))+'">'+l+'</button>').join('')+'</span>';
+  const cta=S.plan==='caf'?'<div class="bk-pf"><svg class="pf-logo" viewBox="0 0 64 64" aria-label="Payflip"><circle cx="32" cy="32" r="32" fill="#2B0A3D"/><path fill-rule="evenodd" d="M21 14h14a12 12 0 0 1 0 24h-5v12h-9zM30 22v8h5a4 4 0 0 0 0-8z" fill="#FF8DBA"/><path d="M21 50V32c0-4 4-7 9-7v25z" fill="#FF4F93" opacity=".9"/></svg><div><b>Weten wat je concreet bespaart?</b>Stuur je leaseaanvraag door naar Payflip.</div></div>':'<div class="bk-add">Je exacte bedrag staat in je addendum, na je lease-aanvraag.</div>';
+  return '<div class="bk-card">'+typeSel()+'<h4 style="text-align:center">Hoe komen we aan die cijfers?</h4>'
+    +'<div class="bk-vk"><small>Rekening houdend met je '+(S.plan==='caf'?'cafetariaplan':'eindejaarspremie')+' win je tussen</small><b>'+(k.hi>0?k.pLo+'% en '+k.pHi+'%':'0%')+'</b><small>'+(k.hi>0?'of '+rng(Math.max(k.lo,0),k.hi)+' netto over 36 maanden':'Zelf kopen is hier niet duurder')+'</small>'+(k.lo<0&&k.hi>0?'<small>Onderaan de vork kan het ook iets duurder uitvallen.</small>':'')+'</div>'
+    +'<div class="bk-sub" style="text-align:center">Met overname, onderhoud en verzekering, voor een brutoloon tussen € 2.800 en € 4.200. Je hoeft je loonbrief niet te delen.</div>'
+    +'<div class="bk-tg"><span>Je werkgever</span>'+seg('sector',[['prive','Privésector'],['np','Non-profit']],S.sector)+'</div>'
+    +'<div class="bk-tg"><span>Woon-werk met de fiets</span>'+seg('woon',[['1','Ja'],['0','Nee']],S.woon?1:0)+'</div>'
+    +'<div class="bk-ch-h"><span>VIA O2O BICYCLE LEASING</span><span>PRIVÉ-AANKOOP</span></div><div class="bk-chart v2"><div>'
+    +(mid>0?'<span class="a vk" style="flex:'+mid+' 1 0">'+rng(Math.max(k.lo,0),k.hi)+'<br>winst</span>':'')
+    +'<span class="c" style="flex:'+(b.prive-Math.max(mid,0))+' 1 0">'+rng(k.leaseLo,k.leaseHi)+'<br>3j lease, netto</span></div><div><span class="p" style="flex:1 1 0">± '+eur(b.prive,0)+'</span></div></div>'
+    +'<ul class="bk-why"><li><b>Onderkant</b>: lager brutoloon, of een werkgever die geen btw recupereert (zorg, onderwijs, non-profit).</li><li><b>Bovenkant</b>: hogere belastingschijf, werkgever trekt btw af en stopt de bespaarde patronale RSZ in je leasebudget.</li><li><b>Geen woon-werk</b>: ca. € 400 tot € 750 minder, je betaalt dan belasting en RSZ op een voordeel alle aard.</li></ul>'
+    +cta+'</div>';
+}
 function compare(c,caf,hl){
-  if(caf) return '<div class="bk-card"><h4 style="text-align:center">Hoe komen we aan die cijfers?</h4><div class="bk-sub" style="text-align:center">Bij een cafetariaplan doen we geen loonruil. We kennen je loon niet, dus ook niet wat de fiets je netto kost of hoeveel je bespaart.</div><div class="bk-pf"><svg class="pf-logo" viewBox="0 0 64 64" aria-label="Payflip"><defs><linearGradient id="pfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2DB"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="#2B0A3D"/><path d="M22 50V22a8 8 0 0 1 8-8h6a11 11 0 0 1 0 22h-6v-8h6a3 3 0 0 0 0-6h-6v20z" fill="url(#pfg)"/><path d="M22 50V36c0-5 4-8 8-8v22z" fill="#FF5C9A" opacity=".85"/></svg><div><b>Weten wat je concreet bespaart?</b>Stuur je leaseaanvraag door naar Payflip.</div></div></div>';
+  if(caf&&!hl&&S.vB) return vorkCard(c.b);
+  if(caf) return '<div class="bk-card"><h4 style="text-align:center">Hoe komen we aan die cijfers?</h4><div class="bk-sub" style="text-align:center">Bij een '+(S.plan==='caf'?'cafetariaplan':'fietsplan via je eindejaarspremie')+' doen we geen loonruil. We kennen je loon niet, dus ook niet wat de fiets je netto kost of hoeveel je bespaart.</div>'+(S.plan==='caf'?'<div class="bk-pf"><svg class="pf-logo" viewBox="0 0 64 64" aria-label="Payflip"><circle cx="32" cy="32" r="32" fill="#2B0A3D"/><path fill-rule="evenodd" d="M21 14h14a12 12 0 0 1 0 24h-5v12h-9zM30 22v8h5a4 4 0 0 0 0-8z" fill="#FF8DBA"/><path d="M21 50V32c0-4 4-7 9-7v25z" fill="#FF4F93" opacity=".9"/></svg><div><b>Weten wat je concreet bespaart?</b>Stuur je leaseaanvraag door naar Payflip.</div></div>':'<div class="bk-add">Je exacte bedrag staat in je addendum, na je lease-aanvraag.</div>')+'</div>';
   const b=c.b, lease=c.leaseNet, tot=Math.max(c.leaseTot,b.prive), pc=n=>Math.max(n,tot*0.001).toFixed(0)+' 1 0';
   let L=(c.save>0?'<span class="a'+(hl?' hl':'')+'" style="flex:'+pc(c.save)+'">'+(hl?'<b>Je bespaart</b>':'')+eur(c.save)+(hl?'':'<br>besparing')+'</span>':'')
     +'<span class="b" style="flex:'+pc(b.overname)+'">'+eur(b.overname)+'<br>overnameprijs</span>'
     +'<span class="c" style="flex:'+pc(Math.max(lease,1))+'">'+eur(lease)+'<br>3j o2o leasing'+(caf?', netto':'')+'</span>';
   let R=(c.save<0?'<span class="x" style="flex:'+pc(-c.save)+'">'+eur(-c.save)+'<br>goedkoper</span>':'')+'<span class="p" style="flex:'+pc(b.prive)+'">'+eur(b.prive)+'</span>';
-  return '<div class="bk-card"><h4 style="text-align:center">Hoe komen we aan die cijfers?</h4>'+(hl?(c.save>0?'<div class="bk-save">Je bespaart <b>'+eur(c.save,0)+'</b> tegenover zelf kopen</div>':'<div class="bk-nosave">Voor deze fiets is zelf kopen '+eur(-c.save,0)+' goedkoper</div>'):'')+'<div class="bk-ch-h"><span>VIA O2O BICYCLE LEASING</span><span>PRIVÉ-AANKOOP</span></div><div class="bk-chart v2"><div>'+L+'</div><div>'+R+'</div></div>'
+  return '<div class="bk-card">'+(S.vB?typeSel():'')+'<h4 style="text-align:center">Hoe komen we aan die cijfers?</h4>'+(hl?(c.save>0?'<div class="bk-save">Je bespaart <b>'+eur(c.save,0)+'</b> tegenover zelf kopen</div>':'<div class="bk-nosave">Voor deze fiets is zelf kopen '+eur(-c.save,0)+' goedkoper</div>'):'')+'<div class="bk-ch-h"><span>VIA O2O BICYCLE LEASING</span><span>PRIVÉ-AANKOOP</span></div><div class="bk-chart v2"><div>'+L+'</div><div>'+R+'</div></div>'
     +'<table class="bk-cmp"><tr><th></th><th>Leasen</th><th>Zelf kopen</th></tr><tr><td>Per maand</td><td>'+eur(c.netto)+'</td><td>'+eur(c.privM)+'</td></tr><tr><td>Overname na 3 jaar</td><td>'+eur(b.overname)+'</td><td>—</td></tr><tr class="t"><td>Totaal over 3 jaar</td><td>'+eur(c.leaseTot)+'</td><td>'+eur(b.prive)+'</td></tr></table>'
-    +(caf?'<div class="bk-fine">Netto geschat met 13,07% RSZ en 45% belasting.</div><div class="bk-pf"><svg class="pf-logo" viewBox="0 0 64 64" aria-label="Payflip"><defs><linearGradient id="pfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2DB"/><stop offset="1" stop-color="#FF2E7E"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="#2B0A3D"/><path d="M22 50V22a8 8 0 0 1 8-8h6a11 11 0 0 1 0 22h-6v-8h6a3 3 0 0 0 0-6h-6v20z" fill="url(#pfg)"/><path d="M22 50V36c0-5 4-8 8-8v22z" fill="#FF5C9A" opacity=".85"/></svg><div><b>Weten wat je concreet bespaart?</b>Stuur je leaseaanvraag door naar Payflip.</div></div>':'')+'</div>';
+    +(caf?'<div class="bk-fine">Netto geschat met 13,07% RSZ en 45% belasting.</div><div class="bk-pf"><svg class="pf-logo" viewBox="0 0 64 64" aria-label="Payflip"><circle cx="32" cy="32" r="32" fill="#2B0A3D"/><path fill-rule="evenodd" d="M21 14h14a12 12 0 0 1 0 24h-5v12h-9zM30 22v8h5a4 4 0 0 0 0-8z" fill="#FF8DBA"/><path d="M21 50V32c0-4 4-7 9-7v25z" fill="#FF4F93" opacity=".9"/></svg><div><b>Weten wat je concreet bespaart?</b>Stuur je leaseaanvraag door naar Payflip.</div></div>':'')+'</div>';
 }
 function detail(v){
-  const c=calc(45), b=c.b, caf=S.plan==='caf';
-  if(v!=='asis') return '<div class="bk-detail cmp"><div><h3>Detailberekening leaseprijs</h3><p class="bk-p">Wat de fiets je kost via je werkgever, naast wat hij kost als je hem zelf koopt.</p></div><div>'+compare(c,caf,v==='c')+'</div>'+fvCard(true)+'</div>';
+  const c=calc(45), b=c.b, caf=S.plan!=='loon';
+  if(v!=='asis') return '<div class="bk-detail cmp"><div><h3>Detailberekening leaseprijs</h3><p class="bk-p">Wat de fiets je kost via je werkgever, naast wat hij kost als je hem zelf koopt.</p></div><div>'+(S.vB=v==='b',compare(c,caf,v==='c'))+'</div>'+fvCard(true)+'</div>';
   const per=S.per||(caf?'jaar':'maand'), k=per==='jaar'?12:1, pl=per==='jaar'?'jaar':'maand';
   let bij='<div class="bk-card"><div class="bk-hd"><h4>Je bijdrage</h4><span class="bk-pt">'+['maand','jaar'].map(x=>'<button type="button" data-bk-per="'+x+'" aria-pressed="'+(per===x)+'">'+x+'</button>').join('')+'</span></div>';
   bij+=caf?'<div class="bk-row"><span>Leasebedrag voor je werkgever / '+pl+'<span class="q">?</span></span><span class="bk-big">'+big(b.cafJaar/12*k)+'</span></div></div>'
@@ -1229,7 +1264,7 @@ function render(el){
   const v=el.dataset.v;
   const crumb=S.src==='dealer'?'<div class="bk-crumb"><u>Home</u> → Offertes vergelijken</div><div class="bk-tabs"><span><b>Brompton brompton p line m4 bolt blue</b><b>Brompton p line m4 bolt blue</b></span></div>'
      :'<div class="bk-crumb"><u>Lease een fiets</u> → <u>Via de o2o webshop</u> → Stromer ST1</div>';
-  const note=S.plan==='caf'?'<div>Ben je tevreden? Vervolledig dan de lease-aanvraag. Wij gaan na of je gegevens correct zijn en je ontvangt je lease-offerte met het finale leasebedrag.<br><br>Hierna kan je jouw fietslease finaal bevestigen door je keuzes in te dienen in de <u>Payflip tool</u>.</div>'
+  const note=S.plan==='ejp'?'Ben je tevreden? Vervolledig dan de lease-aanvraag. Wij gaan na of je gegevens correct zijn. Je exacte bedrag uit je eindejaarspremie staat in je addendum.':S.plan==='caf'?'<div>Ben je tevreden? Vervolledig dan de lease-aanvraag. Wij gaan na of je gegevens correct zijn en je ontvangt je lease-offerte met het finale leasebedrag.<br><br>Hierna kan je jouw fietslease finaal bevestigen door je keuzes in te dienen in de <u>Payflip tool</u>.</div>'
      :'Deze brutobijdrage is een inschatting op basis van de gegevens die je zonet ingaf. Na je lease aanvraag controleert o2o de gegevens en ontvang je een addendum met de exacte loonruil.';
   el.innerHTML=nav+crumb+'<div class="bk-main"><div>'+left()+'</div><div>'+planCard()+priceCard(v)+steps()+'<div class="bk-note">'+note+'</div></div></div>'+detail(v);
 }
@@ -1244,12 +1279,15 @@ document.addEventListener('change',e=>{ const t=e.target; if(t.dataset&&t.datase
 document.addEventListener('input',e=>{ const t=e.target, k=t.dataset&&t.dataset.bkIn; if(!k) return; const n=parseFloat(t.value.replace(',','.')); S[k]=isNaN(n)?0:n; const keep=t.value; renderAll(); const m=document.activeElement; if(m&&m.dataset.bkIn===k){ m.value=keep; } });
 document.addEventListener('click',e=>{ const s=e.target.closest('[data-src]'); if(s){ S.src=s.dataset.src; renderAll(); return; }
   const pl=e.target.closest('[data-plan]'); if(pl){ S.plan=pl.dataset.plan; S.per=null; renderAll(); return; }
+  const vq=e.target.closest('[data-bk-vg]'); if(vq){ S.vg=parseFloat(vq.dataset.bkVg); renderAll(); return; }
+  const sc=e.target.closest('[data-bk-sector]'); if(sc){ S.sector=sc.dataset.bkSector; renderAll(); return; }
+  const wo=e.target.closest('[data-bk-woon]'); if(wo){ S.woon=wo.dataset.bkWoon==='1'; renderAll(); return; }
   const pr=e.target.closest('[data-bk-per]'); if(pr){ S.per=pr.dataset.bkPer; renderAll(); return; }
   const b=e.target.closest('[data-bk="schijf"]'); if(b){ S.schijf=+b.dataset.val; renderAll(); } });
 window.ptReset=()=>{ S=Object.assign({},S0); renderAll(); };
 window.OTTO_TRY={
   'a-loon':()=>{S.plan='loon';renderAll();}, 'a-caf':()=>{S.plan='caf';renderAll();},
-  'b-loon':()=>{S.plan='loon';renderAll();}, 'b-caf':()=>{S.plan='caf';S.src='dealer';renderAll();},
+  'b-loon':()=>{S.plan='loon';renderAll();}, 'b-caf':()=>{S.plan='caf';S.src='shop';S.sector='prive';S.woon=true;renderAll();}, 'b-ejp':()=>{S.plan='ejp';S.src='shop';S.sector='np';S.woon=false;renderAll();},
   'c-loon':()=>{S.src='dealer';S.plan='loon';renderAll();}, 'c-shop':()=>{S.src='shop';S.plan='loon';renderAll();}, 'c-caf':()=>{S.src='dealer';S.plan='caf';renderAll();}
 };
 document.querySelectorAll('.ctx2 [data-try]').forEach(b=>b.addEventListener('click',()=>{ const f=window.OTTO_TRY[b.dataset.try]; if(f) f(); }));
