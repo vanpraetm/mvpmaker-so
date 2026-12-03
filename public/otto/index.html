@@ -1026,6 +1026,7 @@ body{background:#fff}
 .bk-why{margin:12px 0 0;padding-left:16px;font-size:10px;color:var(--t2);line-height:1.45}.bk-why li{margin-bottom:4px}.bk-why b{font-weight:600;color:var(--t)}
 .bk-vgq{display:flex;gap:6px;margin:0 0 6px}.bk-vgq button{flex:1;height:30px;border:1px solid var(--g80);border-radius:6px;background:#fff;color:var(--b);font:500 11px Roboto,sans-serif;cursor:pointer}.bk-vgq button[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:#fff}
 .bk-in.pre{grid-template-columns:auto 1fr auto}.bk-in.pre span:first-child{border-left:0;border-right:1px solid var(--g80);background:var(--b95)}.bk-in span:last-child{background:var(--b95)}
+.bk[data-v="b"]>.bk-detail{margin:0;border-radius:8px}
 .bk-fvr{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding:16px 20px;border-radius:12px;background:#43803E;color:#fff}.bk-fvr span{font:800 26px Poppins,sans-serif}.bk-fvr sup{font-size:13px;vertical-align:baseline}.bk-fvr small{font-size:11px}
 .bk-fv{margin-top:12px;padding:10px 12px;border-radius:6px;background:#DDF3E4;color:#14532D;font-size:11px}.bk-fv b{font-weight:700}
 .bk-pf{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:8px;background:#FFF0F6;color:#2B0A3D;font-size:11px}.bk-pf b{display:block;font-weight:600;font-size:12px}.pf-logo{width:32px;height:32px;flex:none}
@@ -1226,6 +1227,7 @@ function render(el){
      :'<div class="bk-crumb"><u>Lease een fiets</u> → <u>Via de o2o webshop</u> → Stromer ST1</div>';
   const note=S.plan==='ejp'?'Ben je tevreden? Vervolledig dan de lease-aanvraag. Wij gaan na of je gegevens correct zijn. Je exacte bedrag uit je eindejaarspremie staat in je addendum.':S.plan==='caf'?'<div>Ben je tevreden? Vervolledig dan de lease-aanvraag. Wij gaan na of je gegevens correct zijn en je ontvangt je lease-offerte met het finale leasebedrag.<br><br>Hierna kan je jouw fietslease finaal bevestigen door je keuzes in te dienen in de <u>Payflip tool</u>.</div>'
      :'Deze brutobijdrage is een inschatting op basis van de gegevens die je zonet ingaf. Na je lease aanvraag controleert o2o de gegevens en ontvang je een addendum met de exacte loonruil.';
+  if(v==='b'){ el.innerHTML=detail(v); return; }
   el.innerHTML=nav+crumb+'<div class="bk-main"><div>'+left()+'</div><div>'+planCard()+priceCard(v)+steps()+'<div class="bk-note">'+note+'</div></div></div>'+detail(v);
 }
 function renderAll(){
