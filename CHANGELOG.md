@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/eprocurement`: onderzoek naar welke diensten Belgische overheden steeds opnieuw aanbesteden en die AI grotendeels kan doen. Verhaal, Kansen, Optie A, Concurrentie, Open vragen en Bronnen, op basis van de open TED-API. Zonder pincode, op `noindex`
 - `/otto`: shaping-artefact over de eerste prijssimulatie van een biker in o2o Biker. Briefing, AS-IS als klikbaar prototype (fietshandelaar of webshop, loonruil of cafetariaplan), Open vragen, JTBD en drie versies om te testen. Achter een pincode (`OTTO_PIN`) en op `noindex`
 
 ### Opgelost

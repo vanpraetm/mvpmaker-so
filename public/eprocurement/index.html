@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EProcurement · Shaping</title>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff;--blue:#0029D6;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+.pt-screen{min-height:420px;display:grid;place-items:center;padding:40px;font:15px/1.5 Roboto,system-ui,sans-serif;color:#595959;text-align:center}
+.logo-img{display:inline-block;background-repeat:no-repeat;background-position:left center;background-size:contain;flex:none}
+.logo-o2o{background-image:url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAxIiBoZWlnaHQ9IjIzMiIgdmlld0JveD0iMCAwIDgwMSAyMzIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF80MTZfNTA1KSI+CjxjaXJjbGUgY3g9IjExNS45IiBjeT0iMTE1LjkiIHI9IjExNS45IiBmaWxsPSIjOTlBREZGIi8+CjxjaXJjbGUgY3g9IjExNS41MiIgY3k9IjExNS41MiIgcj0iOTguNTE5OCIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTExNS41MiAxN0MxNjkuOTMgMTcgMjE0LjA0IDYxLjEwODcgMjE0LjA0IDExNS41MkMyMTQuMDQgMTY5LjkzMSAxNjkuOTMxIDIxNC4wNCAxMTUuNTIgMjE0LjA0QzYxLjEwODcgMjE0LjA0IDE3IDE2OS45MyAxNyAxMTUuNTJDMTcuMDAwMSA2MS4xMDg4IDYxLjEwODggMTcuMDAwMSAxMTUuNTIgMTdaTTc5LjA2NjQgMTA0LjY1OUM2Ni44Nzk3IDEwNC42NTkgNTcuMDAwNCAxMTQuNTM5IDU3IDEyNi43MjZDNTcgMTM4LjcyMiA2Ni41NzMzIDE0OC40ODQgNzguNDk3MSAxNDguNzg2TDc5LjA2NjQgMTQ4Ljc5M0M5MS4wNjMxIDE0OC43OTMgMTAwLjgyNSAxMzkuMjIgMTAxLjEyNyAxMjcuMjk2TDEwMS4xMzQgMTI2LjcyNkMxMDEuMTMzIDExNC41MzkgOTEuMjUzNCAxMDQuNjU5IDc5LjA2NjQgMTA0LjY1OVpNMTE5Ljc4MiA4NC45Mzk1QzExNi4zMjYgODQuOTM5NiAxMTIuOTg4IDg1Ljc5NjggMTA5LjcyNiA4Ny45NDA0QzEwNi41NTIgOTAuMDI2IDEwMy42MzUgOTMuMjA3IDEwMC43MzQgOTcuNTU4NkM5OS41MDkzIDk5LjM5NjYgMTAwLjAwNiAxMDEuODggMTAxLjg0NCAxMDMuMTA1QzEwMy42ODIgMTA0LjMzMSAxMDYuMTY1IDEwMy44MzQgMTA3LjM5MSAxMDEuOTk2QzEwOS45NTcgOTguMTQ2OCAxMTIuMTY3IDk1LjkwOSAxMTQuMTE5IDk0LjYyNkMxMTUuOTgzIDkzLjQwMTMgMTE3Ljc3MSA5Mi45Mzk2IDExOS43ODIgOTIuOTM5NUMxMjIuNDQzIDkyLjkzOTUgMTIzLjkzNCA5My41NDM0IDEyNC43MjMgOTQuMjI0NkMxMjUuNDAzIDk0LjgxMjYgMTI2LjEzMyA5NS45NTIxIDEyNi4xMzMgOTguNTA3OEMxMjYuMTMzIDk4LjQxNTIgMTI2LjEyIDk4LjgxNjUgMTI1LjU4NyA5OS45MDUzQzEyNS4xMDMgMTAwLjg5MyAxMjQuMzU4IDEwMi4xMTUgMTIzLjM3MyAxMDMuNTM1QzEyMS40MDcgMTA2LjM3MSAxMTguNzI3IDEwOS42NTUgMTE1LjkzOSAxMTIuOTA4QzExMy4xMjQgMTE2LjE5NSAxMTAuNDA1IDExOS4yMTcgMTA4LjE2NSAxMjEuNzk0QzEwNy4wOCAxMjMuMDQyIDEwNi4xMDggMTI0LjE4NiAxMDUuMzc4IDEyNS4xMTlDMTA1LjAxNiAxMjUuNTgyIDEwNC42NjcgMTI2LjA1MiAxMDQuMzgxIDEyNi40OTFDMTA0LjE4NSAxMjYuNzkzIDEwMy42OTUgMTI3LjU0OSAxMDMuNDg0IDEyOC40NjRMMTAzLjQ2MiAxMjguNTYyTDEwMy40NDQgMTI4LjY2M0MxMDMuMTUgMTMwLjMyMSAxMDMuNjYzIDEzMi4wODIgMTA1LjAxNCAxMzMuMzdDMTA2LjIyNSAxMzQuNTI1IDEwNy43OTMgMTM1LjAxMSAxMDkuMjMgMTM1LjE5N0MxMTIuMDgyIDEzNS41NjcgMTE2LjE5MSAxMzQuOTg3IDEyMi4wMzUgMTMzLjE4NkMxMjYuNTE0IDEzMS44MDUgMTI5LjQ0NCAxMzAuOSAxMzEuMzA2IDEzMC4zMjVDMTMyLjk5NCAxNDAuNjE4IDE0MS44MDMgMTQ4LjUxNSAxNTIuNTA5IDE0OC43ODZMMTUzLjA3OCAxNDguNzkzQzE2NS4wNzUgMTQ4Ljc5MyAxNzQuODM2IDEzOS4yMiAxNzUuMTM5IDEyNy4yOTZMMTc1LjE0NiAxMjYuNzI2QzE3NS4xNDUgMTE0LjUzOSAxNjUuMjY1IDEwNC42NTkgMTUzLjA3OCAxMDQuNjU5QzE0Mi41NTggMTA0LjY2IDEzMy43NTggMTEyLjAyMiAxMzEuNTQ4IDEyMS44NzVDMTMxLjMwNSAxMjEuOTUxIDEzMC44ODggMTIyLjA4MSAxMzAuMjM3IDEyMi4yODJDMTI4LjU2OSAxMjIuNzk4IDEyNS4zOCAxMjMuNzgzIDExOS42NzkgMTI1LjU0QzExNy40NzIgMTI2LjIyIDExNS43MDUgMTI2LjY1MyAxMTQuMzEgMTI2LjkyQzExNi4zODMgMTI0LjUzOCAxMTkuMjYzIDEyMS4zMjQgMTIyLjAxNSAxMTguMTEyQzEyNC44NDIgMTE0LjgxMiAxMjcuNzQgMTExLjI3OCAxMjkuOTQ3IDEwOC4wOTRDMTMxLjA0OSAxMDYuNTA1IDEzMi4wNDEgMTA0LjkxNSAxMzIuNzcxIDEwMy40MjRDMTMzLjQ1MiAxMDIuMDM1IDEzNC4xMzMgMTAwLjI4NiAxMzQuMTMzIDk4LjUwNzhDMTM0LjEzMyA5NC4zMjczIDEzMi44NiA5MC42ODI5IDEyOS45NTMgODguMTcwOUMxMjcuMTUzIDg1Ljc1MjEgMTIzLjQ2OCA4NC45Mzk1IDExOS43ODIgODQuOTM5NVpNNzkuMDY2NCAxMTIuNjU5Qzg2LjgzNTEgMTEyLjY1OSA5My4xMzM0IDExOC45NTcgOTMuMTMzOCAxMjYuNzI2QzkzLjEzMzggMTM0LjQ5NSA4Ni44MzUzIDE0MC43OTMgNzkuMDY2NCAxNDAuNzkzQzcxLjI5NzggMTQwLjc5MyA2NSAxMzQuNDk0IDY1IDEyNi43MjZDNjUuMDAwNCAxMTguOTU3IDcxLjI5OCAxMTIuNjU5IDc5LjA2NjQgMTEyLjY1OVpNMTUzLjA3OCAxMTIuNjU5QzE2MC44NDcgMTEyLjY1OSAxNjcuMTQ1IDExOC45NTcgMTY3LjE0NiAxMjYuNzI2QzE2Ny4xNDYgMTM0LjQ5NSAxNjAuODQ3IDE0MC43OTMgMTUzLjA3OCAxNDAuNzkzQzE0NS4zMSAxNDAuNzkzIDEzOS4wMTIgMTM0LjQ5NCAxMzkuMDEyIDEyNi43MjZDMTM5LjAxMiAxMTguOTU3IDE0NS4zMSAxMTIuNjYgMTUzLjA3OCAxMTIuNjU5Wk05OC41OTQ3IDc0Qzk0LjcxMjIgNzQuMDAwMiA5MS41NjQ1IDc3LjE0NzcgOTEuNTY0NSA4MS4wMzAzQzkxLjU2NDUgODQuOTEyOCA5NC43MTIyIDg4LjA2MDQgOTguNTk0NyA4OC4wNjA1QzEwMi40NzcgODguMDYwNSAxMDUuNjI1IDg0LjkxMjkgMTA1LjYyNSA4MS4wMzAzQzEwNS42MjUgNzcuMTQ3NiAxMDIuNDc3IDc0IDk4LjU5NDcgNzRaIiBmaWxsPSIjMDAyOUQ2Ii8+CjxwYXRoIGQ9Ik01OTkuNDU3IDEzMy43MDlDNjAzLjMxMyAxMzMuNzA5IDYwNi43MDMgMTM0LjQ4NiA2MDkuNjI3IDEzNi4wNDJDNjEyLjU1MSAxMzcuNTM0IDYxNC44NTIgMTM5LjQ5NCA2MTYuNTMxIDE0MS45MlYxMzQuNTQ5SDYyOS42ODdWMTg2LjYxMkM2MjkuNjg3IDE5MS40MDIgNjI4LjcyMyAxOTUuNjYzIDYyNi43OTUgMTk5LjM5NUM2MjQuODY3IDIwMy4xODkgNjIxLjk3NCAyMDYuMTc1IDYxOC4xMTggMjA4LjM1MkM2MTQuMjYxIDIxMC41OTEgNjA5LjU5NiAyMTEuNzExIDYwNC4xMjIgMjExLjcxMUM1OTYuNzgyIDIxMS43MTEgNTkwLjc0OCAyMTAgNTg2LjAyMSAyMDYuNTc5QzU4MS4zNTYgMjAzLjE1OCA1NzguNzEyIDE5OC40OTMgNTc4LjA5IDE5Mi41ODRINTkxLjA1OUM1OTEuNzQ0IDE5NC45NDcgNTkzLjIwNSAxOTYuODE0IDU5NS40NDUgMTk4LjE4MkM1OTcuNzQ2IDE5OS42MTMgNjAwLjUxNCAyMDAuMzI4IDYwMy43NDkgMjAwLjMyOEM2MDcuNTQzIDIwMC4zMjggNjEwLjYyMiAxOTkuMTc3IDYxMi45ODYgMTk2Ljg3NkM2MTUuMzUgMTk0LjYzNiA2MTYuNTMxIDE5MS4yMTUgNjE2LjUzMSAxODYuNjEyVjE3OC41ODhDNjE0Ljg1MiAxODEuMDE0IDYxMi41MTkgMTgzLjAzNiA2MDkuNTM0IDE4NC42NTNDNjA2LjYxIDE4Ni4yNyA2MDMuMjUxIDE4Ny4wNzkgNTk5LjQ1NyAxODcuMDc5QzU5NS4xMDMgMTg3LjA3OSA1OTEuMTIyIDE4NS45NTkgNTg3LjUxNCAxODMuNzJDNTgzLjkwNiAxODEuNDgxIDU4MS4wNDUgMTc4LjMzOSA1NzguOTMgMTc0LjI5NkM1NzYuODc3IDE3MC4xOTEgNTc1Ljg1MSAxNjUuNDk0IDU3NS44NTEgMTYwLjIwN0M1NzUuODUxIDE1NC45ODIgNTc2Ljg3NyAxNTAuMzQ4IDU3OC45MyAxNDYuMzA1QzU4MS4wNDUgMTQyLjI2MiA1ODMuODc1IDEzOS4xNTIgNTg3LjQyMSAxMzYuOTc1QzU5MS4wMjggMTM0Ljc5NyA1OTUuMDQgMTMzLjcwOSA1OTkuNDU3IDEzMy43MDlaTTYxNi41MzEgMTYwLjM5NEM2MTYuNTMxIDE1Ny4yMjIgNjE1LjkwOSAxNTQuNTE2IDYxNC42NjUgMTUyLjI3NkM2MTMuNDIxIDE0OS45NzUgNjExLjc0MiAxNDguMjMzIDYwOS42MjcgMTQ3LjA1MUM2MDcuNTEyIDE0NS44MDcgNjA1LjI0MiAxNDUuMTg1IDYwMi44MTYgMTQ1LjE4NUM2MDAuMzkgMTQ1LjE4NSA1OTguMTUxIDE0NS43NzYgNTk2LjA5OCAxNDYuOTU4QzU5NC4wNDUgMTQ4LjE0IDU5Mi4zNjYgMTQ5Ljg4MiA1OTEuMDU5IDE1Mi4xODNDNTg5LjgxNSAxNTQuNDIyIDU4OS4xOTMgMTU3LjA5NyA1ODkuMTkzIDE2MC4yMDdDNTg5LjE5MyAxNjMuMzE3IDU4OS44MTUgMTY2LjA1NCA1OTEuMDU5IDE2OC40MThDNTkyLjM2NiAxNzAuNzE5IDU5NC4wNDUgMTcyLjQ5MiA1OTYuMDk4IDE3My43MzZDNTk4LjIxMyAxNzQuOTggNjAwLjQ1MiAxNzUuNjAyIDYwMi44MTYgMTc1LjYwMkM2MDUuMjQyIDE3NS42MDIgNjA3LjUxMiAxNzUuMDExIDYwOS42MjcgMTczLjgzQzYxMS43NDIgMTcyLjU4NiA2MTMuNDIxIDE3MC44NDQgNjE0LjY2NSAxNjguNjA1QzYxNS45MDkgMTY2LjMwMyA2MTYuNTMxIDE2My41NjYgNjE2LjUzMSAxNjAuMzk0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTU0Ni4xNjggMTMzLjgwMkM1NTIuMzI2IDEzMy44MDIgNTU3LjMwMiAxMzUuNzYyIDU2MS4wOTcgMTM5LjY4QzU2NC44OTEgMTQzLjUzNyA1NjYuNzg4IDE0OC45NDkgNTY2Ljc4OCAxNTUuOTE1VjE4Ni4yMzlINTUzLjcyNlYxNTcuNjg4QzU1My43MjYgMTUzLjU4MyA1NTIuNjk5IDE1MC40NDEgNTUwLjY0NiAxNDguMjY0QzU0OC41OTQgMTQ2LjAyNSA1NDUuNzk1IDE0NC45MDUgNTQyLjI0OSAxNDQuOTA1QzUzOC42NDEgMTQ0LjkwNSA1MzUuNzggMTQ2LjAyNSA1MzMuNjY1IDE0OC4yNjRDNTMxLjYxMiAxNTAuNDQxIDUzMC41ODYgMTUzLjU4MyA1MzAuNTg2IDE1Ny42ODhWMTg2LjIzOUg1MTcuNTI0VjEzNC41NDlINTMwLjU4NlYxNDAuOTg3QzUzMi4zMjggMTM4Ljc0NyA1MzQuNTM2IDEzNy4wMDYgNTM3LjIxMSAxMzUuNzYyQzUzOS45NDggMTM0LjQ1NSA1NDIuOTMzIDEzMy44MDIgNTQ2LjE2OCAxMzMuODAyWiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTQ5OC4xOCAxMjguMzkxQzQ5NS44NzggMTI4LjM5MSA0OTMuOTUgMTI3LjY3NSA0OTIuMzk1IDEyNi4yNDVDNDkwLjkwMiAxMjQuNzUyIDQ5MC4xNTYgMTIyLjkxNyA0OTAuMTU2IDEyMC43NEM0OTAuMTU2IDExOC41NjMgNDkwLjkwMiAxMTYuNzU5IDQ5Mi4zOTUgMTE1LjMyOEM0OTMuOTUgMTEzLjgzNSA0OTUuODc4IDExMy4wODkgNDk4LjE4IDExMy4wODlDNTAwLjQ4MSAxMTMuMDg5IDUwMi4zNzggMTEzLjgzNSA1MDMuODcxIDExNS4zMjhDNTA1LjQyNiAxMTYuNzU5IDUwNi4yMDQgMTE4LjU2MyA1MDYuMjA0IDEyMC43NEM1MDYuMjA0IDEyMi45MTcgNTA1LjQyNiAxMjQuNzUyIDUwMy44NzEgMTI2LjI0NUM1MDIuMzc4IDEyNy42NzUgNTAwLjQ4MSAxMjguMzkxIDQ5OC4xOCAxMjguMzkxWk01MDQuNjE4IDEzNC41NDlWMTg2LjIzOUg0OTEuNTU1VjEzNC41NDlINTA0LjYxOFoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik00NjAuNDkyIDE4Ny4wNzlDNDU2LjI2MiAxODcuMDc5IDQ1Mi40NjggMTg2LjMzMiA0NDkuMTA5IDE4NC44MzlDNDQ1Ljc1IDE4My4yODQgNDQzLjA3NiAxODEuMjAxIDQ0MS4wODUgMTc4LjU4OEM0MzkuMTU3IDE3NS45NzYgNDM4LjA5OSAxNzMuMDgzIDQzNy45MTMgMTY5LjkxMUg0NTEuMDY5QzQ1MS4zMTcgMTcxLjkwMSA0NTIuMjgyIDE3My41NSA0NTMuOTYxIDE3NC44NTZDNDU1LjcwMyAxNzYuMTYyIDQ1Ny44NDkgMTc2LjgxNSA0NjAuMzk5IDE3Ni44MTVDNDYyLjg4NyAxNzYuODE1IDQ2NC44MTUgMTc2LjMxOCA0NjYuMTg0IDE3NS4zMjJDNDY3LjYxNCAxNzQuMzI3IDQ2OC4zMyAxNzMuMDUyIDQ2OC4zMyAxNzEuNDk3QzQ2OC4zMyAxNjkuODE4IDQ2Ny40NTkgMTY4LjU3NCA0NjUuNzE3IDE2Ny43NjVDNDY0LjAzOCAxNjYuODk0IDQ2MS4zMzIgMTY1Ljk2MSA0NTcuNiAxNjQuOTY2QzQ1My43NDMgMTY0LjAzMyA0NTAuNTcxIDE2My4wNjkgNDQ4LjA4MyAxNjIuMDczQzQ0NS42NTcgMTYxLjA3OCA0NDMuNTQyIDE1OS41NTQgNDQxLjczOCAxNTcuNTAxQzQzOS45OTcgMTU1LjQ0OSA0MzkuMTI2IDE1Mi42ODEgNDM5LjEyNiAxNDkuMTk3QzQzOS4xMjYgMTQ2LjMzNiA0MzkuOTM0IDE0My43MjQgNDQxLjU1MiAxNDEuMzZDNDQzLjIzMSAxMzguOTk2IDQ0NS41OTUgMTM3LjEzIDQ0OC42NDMgMTM1Ljc2MkM0NTEuNzUzIDEzNC4zOTMgNDU1LjM5MiAxMzMuNzA5IDQ1OS41NTkgMTMzLjcwOUM0NjUuNzE3IDEzMy43MDkgNDcwLjYzMSAxMzUuMjY0IDQ3NC4zMDEgMTM4LjM3NEM0NzcuOTcxIDE0MS40MjIgNDc5Ljk5MyAxNDUuNTU5IDQ4MC4zNjYgMTUwLjc4NEg0NjcuODYzQzQ2Ny42NzcgMTQ4LjczMSA0NjYuODA2IDE0Ny4xMTQgNDY1LjI1MSAxNDUuOTMyQzQ2My43NTggMTQ0LjY4OCA0NjEuNzM2IDE0NC4wNjYgNDU5LjE4NiAxNDQuMDY2QzQ1Ni44MjIgMTQ0LjA2NiA0NTQuOTg3IDE0NC41MDEgNDUzLjY4MSAxNDUuMzcyQzQ1Mi40MzcgMTQ2LjI0MyA0NTEuODE1IDE0Ny40NTYgNDUxLjgxNSAxNDkuMDExQzQ1MS44MTUgMTUwLjc1MiA0NTIuNjg2IDE1Mi4wOSA0NTQuNDI4IDE1My4wMjNDNDU2LjE2OSAxNTMuODk0IDQ1OC44NzUgMTU0Ljc5NiA0NjIuNTQ1IDE1NS43MjlDNDY2LjI3NyAxNTYuNjYyIDQ2OS4zNTYgMTU3LjYyNiA0NzEuNzgyIDE1OC42MjFDNDc0LjIwOCAxNTkuNjE2IDQ3Ni4yOTIgMTYxLjE3MSA0NzguMDMzIDE2My4yODZDNDc5LjgzNyAxNjUuMzM5IDQ4MC43NyAxNjguMDc2IDQ4MC44MzMgMTcxLjQ5N0M0ODAuODMzIDE3NC40ODMgNDc5Ljk5MyAxNzcuMTU3IDQ3OC4zMTMgMTc5LjUyMUM0NzYuNjk2IDE4MS44ODUgNDc0LjMzMiAxODMuNzUxIDQ3MS4yMjIgMTg1LjExOUM0NjguMTc0IDE4Ni40MjYgNDY0LjU5OCAxODcuMDc5IDQ2MC40OTIgMTg3LjA3OVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zNzQuMTE4IDE2MC4yMDdDMzc0LjExOCAxNTQuOTgyIDM3NS4xNDQgMTUwLjM0OCAzNzcuMTk3IDE0Ni4zMDVDMzc5LjMxMSAxNDIuMjYyIDM4Mi4xNDIgMTM5LjE1MiAzODUuNjg3IDEzNi45NzVDMzg5LjI5NSAxMzQuNzk3IDM5My4zMDcgMTMzLjcwOSAzOTcuNzIzIDEzMy43MDlDNDAxLjU4IDEzMy43MDkgNDA0LjkzOSAxMzQuNDg2IDQwNy44IDEzNi4wNDJDNDEwLjcyNCAxMzcuNTk3IDQxMy4wNTYgMTM5LjU1NiA0MTQuNzk4IDE0MS45MlYxMzQuNTQ5SDQyNy45NTRWMTg2LjIzOUg0MTQuNzk4VjE3OC42ODFDNDEzLjExOSAxODEuMTA3IDQxMC43ODYgMTgzLjEyOSA0MDcuOCAxODQuNzQ2QzQwNC44NzcgMTg2LjMwMSA0MDEuNDg3IDE4Ny4wNzkgMzk3LjYzIDE4Ny4wNzlDMzkzLjI3NiAxODcuMDc5IDM4OS4yOTUgMTg1Ljk1OSAzODUuNjg3IDE4My43MkMzODIuMTQyIDE4MS40ODEgMzc5LjMxMSAxNzguMzM5IDM3Ny4xOTcgMTc0LjI5NkMzNzUuMTQ0IDE3MC4xOTEgMzc0LjExOCAxNjUuNDk0IDM3NC4xMTggMTYwLjIwN1pNNDE0Ljc5OCAxNjAuMzk0QzQxNC43OTggMTU3LjIyMiA0MTQuMTc2IDE1NC41MTYgNDEyLjkzMiAxNTIuMjc2QzQxMS42ODggMTQ5Ljk3NSA0MTAuMDA5IDE0OC4yMzMgNDA3Ljg5NCAxNDcuMDUxQzQwNS43NzkgMTQ1LjgwNyA0MDMuNTA4IDE0NS4xODUgNDAxLjA4MiAxNDUuMTg1QzM5OC42NTcgMTQ1LjE4NSAzOTYuNDE3IDE0NS43NzYgMzk0LjM2NSAxNDYuOTU4QzM5Mi4zMTIgMTQ4LjE0IDM5MC42MzIgMTQ5Ljg4MiAzODkuMzI2IDE1Mi4xODNDMzg4LjA4MiAxNTQuNDIyIDM4Ny40NiAxNTcuMDk3IDM4Ny40NiAxNjAuMjA3QzM4Ny40NiAxNjMuMzE3IDM4OC4wODIgMTY2LjA1NCAzODkuMzI2IDE2OC40MThDMzkwLjYzMiAxNzAuNzE5IDM5Mi4zMTIgMTcyLjQ5MiAzOTQuMzY1IDE3My43MzZDMzk2LjQ3OSAxNzQuOTggMzk4LjcxOSAxNzUuNjAyIDQwMS4wODIgMTc1LjYwMkM0MDMuNTA4IDE3NS42MDIgNDA1Ljc3OSAxNzUuMDExIDQwNy44OTQgMTczLjgzQzQxMC4wMDkgMTcyLjU4NiA0MTEuNjg4IDE3MC44NDQgNDEyLjkzMiAxNjguNjA1QzQxNC4xNzYgMTY2LjMwMyA0MTQuNzk4IDE2My41NjYgNDE0Ljc5OCAxNjAuMzk0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2Ny45NDIgMTU5LjI3NEMzNjcuOTQyIDE2MS4xNCAzNjcuODE4IDE2Mi44MiAzNjcuNTY5IDE2NC4zMTNIMzI5Ljc4MUMzMzAuMDkyIDE2OC4wNDUgMzMxLjM5OCAxNzAuOTY4IDMzMy42OTkgMTczLjA4M0MzMzYuMDAxIDE3NS4xOTggMzM4LjgzMSAxNzYuMjU2IDM0Mi4xOSAxNzYuMjU2QzM0Ny4wNDIgMTc2LjI1NiAzNTAuNDk0IDE3NC4xNzIgMzUyLjU0NyAxNzAuMDA0SDM2Ni42MzZDMzY1LjE0MyAxNzQuOTggMzYyLjI4MiAxNzkuMDg2IDM1OC4wNTIgMTgyLjMyQzM1My44MjIgMTg1LjQ5MyAzNDguNjI4IDE4Ny4wNzkgMzQyLjQ3IDE4Ny4wNzlDMzM3LjQ5NCAxODcuMDc5IDMzMy4wMTUgMTg1Ljk5IDMyOS4wMzQgMTgzLjgxM0MzMjUuMTE1IDE4MS41NzQgMzIyLjAzNiAxNzguNDMzIDMxOS43OTcgMTc0LjM4OUMzMTcuNjIgMTcwLjM0NiAzMTYuNTMyIDE2NS42ODEgMzE2LjUzMiAxNjAuMzk0QzMxNi41MzIgMTU1LjA0NCAzMTcuNjIgMTUwLjM0OCAzMTkuNzk3IDE0Ni4zMDVDMzIxLjk3NCAxNDIuMjYyIDMyNS4wMjIgMTM5LjE1MiAzMjguOTQxIDEzNi45NzVDMzMyLjg2IDEzNC43OTcgMzM3LjM2OSAxMzMuNzA5IDM0Mi40NyAxMzMuNzA5QzM0Ny4zODQgMTMzLjcwOSAzNTEuNzY5IDEzNC43NjYgMzU1LjYyNiAxMzYuODgxQzM1OS41NDUgMTM4Ljk5NiAzNjIuNTYxIDE0Mi4wMTMgMzY0LjY3NiAxNDUuOTMyQzM2Ni44NTMgMTQ5Ljc4OCAzNjcuOTQyIDE1NC4yMzYgMzY3Ljk0MiAxNTkuMjc0Wk0zNTQuNDEzIDE1NS41NDJDMzU0LjM1MSAxNTIuMTgzIDM1My4xMzggMTQ5LjUwOCAzNTAuNzc0IDE0Ny41MThDMzQ4LjQxIDE0NS40NjUgMzQ1LjUxOCAxNDQuNDM5IDM0Mi4wOTcgMTQ0LjQzOUMzMzguODYyIDE0NC40MzkgMzM2LjEyNSAxNDUuNDM0IDMzMy44ODYgMTQ3LjQyNUMzMzEuNzA5IDE0OS4zNTMgMzMwLjM3MiAxNTIuMDU5IDMyOS44NzQgMTU1LjU0MkgzNTQuNDEzWiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTI5MC4xMjggMTc1Ljg4MkgzMTEuNTg4VjE4Ni4yMzlIMjc3LjA2NVYxMjEuMTEzSDI5MC4xMjhWMTc1Ljg4MloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik04MDAuNTY2IDY2LjI3NDJDODAwLjU2NiA2OC4xNDAzIDgwMC40NDIgNjkuODE5OCA4MDAuMTkzIDcxLjMxMjZINzYyLjQwNUM3NjIuNzE2IDc1LjA0NDggNzY0LjAyMiA3Ny45NjgzIDc2Ni4zMjQgODAuMDgzMkM3NjguNjI1IDgyLjE5ODEgNzcxLjQ1NSA4My4yNTU1IDc3NC44MTQgODMuMjU1NUM3NzkuNjY2IDgzLjI1NTUgNzgzLjExOCA4MS4xNzE3IDc4NS4xNzEgNzcuMDA0Mkg3OTkuMjZDNzk3Ljc2NyA4MS45ODA0IDc5NC45MDYgODYuMDg1NyA3OTAuNjc2IDg5LjMyMDNDNzg2LjQ0NiA5Mi40OTI2IDc4MS4yNTIgOTQuMDc4OCA3NzUuMDk0IDk0LjA3ODhDNzcwLjExOCA5NC4wNzg4IDc2NS42MzkgOTIuOTkwMiA3NjEuNjU4IDkwLjgxMzJDNzU3Ljc0IDg4LjU3MzkgNzU0LjY2MSA4NS40MzI2IDc1Mi40MjEgODEuMzg5NUM3NTAuMjQ0IDc3LjM0NjMgNzQ5LjE1NiA3Mi42ODExIDc0OS4xNTYgNjcuMzkzOUM3NDkuMTU2IDYyLjA0NDQgNzUwLjI0NCA1Ny4zNDgxIDc1Mi40MjEgNTMuMzA1Qzc1NC41OTggNDkuMjYxOCA3NTcuNjQ2IDQ2LjE1MTcgNzYxLjU2NSA0My45NzQ2Qzc2NS40ODQgNDEuNzk3NSA3NjkuOTk0IDQwLjcwODkgNzc1LjA5NCA0MC43MDg5Qzc4MC4wMDggNDAuNzA4OSA3ODQuMzk0IDQxLjc2NjQgNzg4LjI1IDQzLjg4MTNDNzkyLjE2OSA0NS45OTYxIDc5NS4xODYgNDkuMDEzIDc5Ny4zMDEgNTIuOTMxN0M3OTkuNDc4IDU2Ljc4ODMgODAwLjU2NiA2MS4yMzU4IDgwMC41NjYgNjYuMjc0MlpNNzg3LjAzNyA2Mi41NDJDNzg2Ljk3NSA1OS4xODMxIDc4NS43NjIgNTYuNTA4NCA3ODMuMzk4IDU0LjUxNzlDNzgxLjAzNSA1Mi40NjUyIDc3OC4xNDIgNTEuNDM4OSA3NzQuNzIxIDUxLjQzODlDNzcxLjQ4NyA1MS40Mzg5IDc2OC43NSA1Mi40MzQxIDc2Ni41MSA1NC40MjQ2Qzc2NC4zMzMgNTYuMzUyOSA3NjIuOTk2IDU5LjA1ODcgNzYyLjQ5OCA2Mi41NDJINzg3LjAzN1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik03MzkuNjA5IDI0LjE5NDFWOTMuMjM5MUg3MjYuNTQ2VjI0LjE5NDFINzM5LjYwOVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik02NjcuMDU5IDY3LjM5MzlDNjY3LjA1OSA2Mi4wNDQ0IDY2OC4xNDggNTcuMzc5MiA2NzAuMzI1IDUzLjM5ODNDNjcyLjUwMiA0OS4zNTUxIDY3NS41MTkgNDYuMjQ1IDY3OS4zNzUgNDQuMDY3OUM2ODMuMjMyIDQxLjgyODYgNjg3LjY0OCA0MC43MDg5IDY5Mi42MjQgNDAuNzA4OUM2OTkuMDMxIDQwLjcwODkgNzA0LjMxOSA0Mi4zMjYyIDcwOC40ODYgNDUuNTYwN0M3MTIuNzE2IDQ4LjczMzEgNzE1LjU0NiA1My4yMTE3IDcxNi45NzcgNTguOTk2NUg3MDIuODg4QzcwMi4xNDEgNTYuNzU3MiA3MDAuODY2IDU1LjAxNTUgNjk5LjA2MiA1My43NzE1QzY5Ny4zMjEgNTIuNDY1MiA2OTUuMTQ0IDUxLjgxMjEgNjkyLjUzMSA1MS44MTIxQzY4OC43OTkgNTEuODEyMSA2ODUuODQ0IDUzLjE4MDYgNjgzLjY2NyA1NS45MTc1QzY4MS40OSA1OC41OTIyIDY4MC40MDIgNjIuNDE3NiA2ODAuNDAyIDY3LjM5MzlDNjgwLjQwMiA3Mi4zMDc5IDY4MS40OSA3Ni4xMzMzIDY4My42NjcgNzguODcwMkM2ODUuODQ0IDgxLjU0NSA2ODguNzk5IDgyLjg4MjMgNjkyLjUzMSA4Mi44ODIzQzY5Ny44MTggODIuODgyMyA3MDEuMjcxIDgwLjUxODYgNzAyLjg4OCA3NS43OTEySDcxNi45NzdDNzE1LjU0NiA4MS4zODk1IDcxMi43MTYgODUuODM2OSA3MDguNDg2IDg5LjEzMzdDNzA0LjI1NiA5Mi40MzA0IDY5OC45NjkgOTQuMDc4OCA2OTIuNjI0IDk0LjA3ODhDNjg3LjY0OCA5NC4wNzg4IDY4My4yMzIgOTIuOTkwMiA2NzkuMzc1IDkwLjgxMzJDNjc1LjUxOSA4OC41NzM5IDY3Mi41MDIgODUuNDYzNyA2NzAuMzI1IDgxLjQ4MjhDNjY4LjE0OCA3Ny40Mzk2IDY2Ny4wNTkgNzIuNzQzMyA2NjcuMDU5IDY3LjM5MzlaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNjYzLjM3NyA0MS41NDg3TDYzMS4zNzMgMTE3LjY4NUg2MTcuNDcxTDYyOC42NjggOTEuOTMyOEw2MDcuOTU0IDQxLjU0ODdINjIyLjYwM0w2MzUuOTQ1IDc3LjY1NzNMNjQ5LjQ3NCA0MS41NDg3SDY2My4zNzdaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNTU0LjQzOCA2Ny4zOTM5QzU1NC40MzggNjIuMDQ0NCA1NTUuNTI3IDU3LjM3OTIgNTU3LjcwNCA1My4zOTgzQzU1OS44ODEgNDkuMzU1MSA1NjIuODk4IDQ2LjI0NSA1NjYuNzU1IDQ0LjA2NzlDNTcwLjYxMSA0MS44Mjg2IDU3NS4wMjcgNDAuNzA4OSA1ODAuMDA0IDQwLjcwODlDNTg2LjQxMSA0MC43MDg5IDU5MS42OTggNDIuMzI2MiA1OTUuODY1IDQ1LjU2MDdDNjAwLjA5NSA0OC43MzMxIDYwMi45MjUgNTMuMjExNyA2MDQuMzU2IDU4Ljk5NjVINTkwLjI2N0M1ODkuNTIxIDU2Ljc1NzIgNTg4LjI0NiA1NS4wMTU1IDU4Ni40NDIgNTMuNzcxNUM1ODQuNyA1Mi40NjUyIDU4Mi41MjMgNTEuODEyMSA1NzkuOTEgNTEuODEyMUM1NzYuMTc4IDUxLjgxMjEgNTczLjIyNCA1My4xODA2IDU3MS4wNDcgNTUuOTE3NUM1NjguODY5IDU4LjU5MjIgNTY3Ljc4MSA2Mi40MTc2IDU2Ny43ODEgNjcuMzkzOUM1NjcuNzgxIDcyLjMwNzkgNTY4Ljg2OSA3Ni4xMzMzIDU3MS4wNDcgNzguODcwMkM1NzMuMjI0IDgxLjU0NSA1NzYuMTc4IDgyLjg4MjMgNTc5LjkxIDgyLjg4MjNDNTg1LjE5OCA4Mi44ODIzIDU4OC42NSA4MC41MTg2IDU5MC4yNjcgNzUuNzkxMkg2MDQuMzU2QzYwMi45MjUgODEuMzg5NSA2MDAuMDk1IDg1LjgzNjkgNTk1Ljg2NSA4OS4xMzM3QzU5MS42MzYgOTIuNDMwNCA1ODYuMzQ4IDk0LjA3ODggNTgwLjAwNCA5NC4wNzg4QzU3NS4wMjcgOTQuMDc4OCA1NzAuNjExIDkyLjk5MDIgNTY2Ljc1NSA5MC44MTMyQzU2Mi44OTggODguNTczOSA1NTkuODgxIDg1LjQ2MzcgNTU3LjcwNCA4MS40ODI4QzU1NS41MjcgNzcuNDM5NiA1NTQuNDM4IDcyLjc0MzMgNTU0LjQzOCA2Ny4zOTM5WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTUzOC40NTQgMzUuMzkwNkM1MzYuMTUyIDM1LjM5MDYgNTM0LjIyNCAzNC42NzUzIDUzMi42NjkgMzMuMjQ0NkM1MzEuMTc2IDMxLjc1MTcgNTMwLjQyOSAyOS45MTY4IDUzMC40MjkgMjcuNzM5N0M1MzAuNDI5IDI1LjU2MjYgNTMxLjE3NiAyMy43NTg3IDUzMi42NjkgMjIuMzI4QzUzNC4yMjQgMjAuODM1MiA1MzYuMTUyIDIwLjA4ODcgNTM4LjQ1NCAyMC4wODg3QzU0MC43NTUgMjAuMDg4NyA1NDIuNjUyIDIwLjgzNTIgNTQ0LjE0NSAyMi4zMjhDNTQ1LjcgMjMuNzU4NyA1NDYuNDc4IDI1LjU2MjYgNTQ2LjQ3OCAyNy43Mzk3QzU0Ni40NzggMjkuOTE2OCA1NDUuNyAzMS43NTE3IDU0NC4xNDUgMzMuMjQ0NkM1NDIuNjUyIDM0LjY3NTMgNTQwLjc1NSAzNS4zOTA2IDUzOC40NTQgMzUuMzkwNlpNNTQ0Ljg5MiA0MS41NDg3VjkzLjIzOTFINTMxLjgyOVY0MS41NDg3SDU0NC44OTJaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNTA4LjgyMiA1OS44MzYyQzUxMi40OTIgNjAuNTIwNSA1MTUuNTA5IDYyLjM1NTQgNTE3Ljg3MyA2NS4zNDEyQzUyMC4yMzYgNjguMzI2OSA1MjEuNDE4IDcxLjc0OCA1MjEuNDE4IDc1LjYwNDZDNTIxLjQxOCA3OS4wODggNTIwLjU0NyA4Mi4xNjcgNTE4LjgwNiA4NC44NDE3QzUxNy4xMjYgODcuNDU0MiA1MTQuNjY5IDg5LjUwNjkgNTExLjQzNSA5MC45OTk4QzUwOC4yIDkyLjQ5MjYgNTA0LjM3NSA5My4yMzkxIDQ5OS45NTggOTMuMjM5MUg0NzEuODc0VjI4LjExMjlINDk4Ljc0NUM1MDMuMTYyIDI4LjExMjkgNTA2Ljk1NiAyOC44MjgyIDUxMC4xMjkgMzAuMjU4OUM1MTMuMzYzIDMxLjY4OTUgNTE1Ljc4OSAzMy42OCA1MTcuNDA2IDM2LjIzMDNDNTE5LjA4NiAzOC43ODA2IDUxOS45MjUgNDEuNjczMSA1MTkuOTI1IDQ0LjkwNzZDNTE5LjkyNSA0OC43MDIgNTE4Ljg5OSA1MS44NzQzIDUxNi44NDYgNTQuNDI0NkM1MTQuODU2IDU2Ljk3NDkgNTEyLjE4MSA1OC43Nzg4IDUwOC44MjIgNTkuODM2MlpNNDg0LjkzNiA1NC45ODQ0SDQ5Ni44NzlDNDk5Ljk4OSA1NC45ODQ0IDUwMi4zODQgNTQuMzAwMiA1MDQuMDY0IDUyLjkzMTdDNTA1Ljc0MyA1MS41MDExIDUwNi41ODMgNDkuNDc5NSA1MDYuNTgzIDQ2Ljg2N0M1MDYuNTgzIDQ0LjI1NDUgNTA1Ljc0MyA0Mi4yMzI5IDUwNC4wNjQgNDAuODAyMkM1MDIuMzg0IDM5LjM3MTYgNDk5Ljk4OSAzOC42NTYyIDQ5Ni44NzkgMzguNjU2Mkg0ODQuOTM2VjU0Ljk4NDRaTTQ5OC4wOTIgODIuNjAyNEM1MDEuMjY1IDgyLjYwMjQgNTAzLjcyMiA4MS44NTYgNTA1LjQ2MyA4MC4zNjMxQzUwNy4yNjcgNzguODcwMyA1MDguMTY5IDc2Ljc1NTQgNTA4LjE2OSA3NC4wMTg0QzUwOC4xNjkgNzEuMjE5MyA1MDcuMjM2IDY5LjA0MjIgNTA1LjM3IDY3LjQ4NzJDNTAzLjUwNCA2NS44Njk5IDUwMC45ODUgNjUuMDYxMyA0OTcuODEyIDY1LjA2MTNINDg0LjkzNlY4Mi42MDI0SDQ5OC4wOTJaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNDEzLjA5NSA5NC4wNzg4QzQwOC4xMTggOTQuMDc4OCA0MDMuNjQgOTIuOTkwMiAzOTkuNjU5IDkwLjgxMzJDMzk1LjY3OCA4OC41NzM5IDM5Mi41MzcgODUuNDMyNiAzOTAuMjM1IDgxLjM4OTVDMzg3Ljk5NiA3Ny4zNDYzIDM4Ni44NzYgNzIuNjgxMSAzODYuODc2IDY3LjM5MzlDMzg2Ljg3NiA2Mi4xMDY2IDM4OC4wMjcgNTcuNDQxNCAzOTAuMzI4IDUzLjM5ODNDMzkyLjY5MiA0OS4zNTUxIDM5NS44OTYgNDYuMjQ1IDM5OS45MzkgNDQuMDY3OUM0MDMuOTgyIDQxLjgyODYgNDA4LjQ5MiA0MC43MDg5IDQxMy40NjggNDAuNzA4OUM0MTguNDQ0IDQwLjcwODkgNDIyLjk1NCA0MS44Mjg2IDQyNi45OTcgNDQuMDY3OUM0MzEuMDQgNDYuMjQ1IDQzNC4yMTIgNDkuMzU1MSA0MzYuNTE0IDUzLjM5ODNDNDM4Ljg3OCA1Ny40NDE0IDQ0MC4wNTkgNjIuMTA2NiA0NDAuMDU5IDY3LjM5MzlDNDQwLjA1OSA3Mi42ODExIDQzOC44NDYgNzcuMzQ2MyA0MzYuNDIxIDgxLjM4OTVDNDM0LjA1NyA4NS40MzI2IDQzMC44MjIgODguNTczOSA0MjYuNzE3IDkwLjgxMzJDNDIyLjY3NCA5Mi45OTAyIDQxOC4xMzMgOTQuMDc4OCA0MTMuMDk1IDk0LjA3ODhaTTQxMy4wOTUgODIuNjk1N0M0MTUuNDU4IDgyLjY5NTcgNDE3LjY2NiA4Mi4xMzU5IDQxOS43MTkgODEuMDE2MkM0MjEuODM0IDc5LjgzNDQgNDIzLjUxNCA3OC4wOTI3IDQyNC43NTggNzUuNzkxMkM0MjYuMDAyIDczLjQ4OTcgNDI2LjYyNCA3MC42OTA2IDQyNi42MjQgNjcuMzkzOUM0MjYuNjI0IDYyLjQ3OTggNDI1LjMxNyA1OC43MTY2IDQyMi43MDUgNTYuMTA0MUM0MjAuMTU1IDUzLjQyOTQgNDE3LjAxMyA1Mi4wOTIgNDEzLjI4MSA1Mi4wOTJDNDA5LjU0OSA1Mi4wOTIgNDA2LjQwOCA1My40Mjk0IDQwMy44NTcgNTYuMTA0MUM0MDEuMzY5IDU4LjcxNjYgNDAwLjEyNSA2Mi40Nzk4IDQwMC4xMjUgNjcuMzkzOUM0MDAuMTI1IDcyLjMwNzkgNDAxLjMzOCA3Ni4xMDIyIDQwMy43NjQgNzguNzc2OUM0MDYuMjUyIDgxLjM4OTUgNDA5LjM2MiA4Mi42OTU3IDQxMy4wOTUgODIuNjk1N1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zMzkuMTc3IDc4LjQ5N0MzNDUuMTQ5IDczLjUyMDggMzQ5LjkwNyA2OS4zODQzIDM1My40NTMgNjYuMDg3NkMzNTYuOTk4IDYyLjcyODcgMzU5Ljk1MyA1OS4yNDUzIDM2Mi4zMTcgNTUuNjM3NkMzNjQuNjggNTIuMDI5OCAzNjUuODYyIDQ4LjQ4NDMgMzY1Ljg2MiA0NS4wMDA5QzM2NS44NjIgNDEuODI4NiAzNjUuMTE2IDM5LjM0MDUgMzYzLjYyMyAzNy41MzY2QzM2Mi4xMyAzNS43MzI3IDM1OS44MjkgMzQuODMwOCAzNTYuNzE5IDM0LjgzMDhDMzUzLjYwOCAzNC44MzA4IDM1MS4yMTQgMzUuODg4MiAzNDkuNTM0IDM4LjAwMzFDMzQ3Ljg1NSA0MC4wNTU4IDM0Ni45ODQgNDIuODg2IDM0Ni45MjIgNDYuNDkzOEgzMzQuMjMyQzMzNC40ODEgMzkuMDI5NSAzMzYuNjg5IDMzLjM2OSAzNDAuODU3IDI5LjUxMjRDMzQ1LjA4NyAyNS42NTU5IDM1MC40MzYgMjMuNzI3NiAzNTYuOTA1IDIzLjcyNzZDMzYzLjk5NiAyMy43Mjc2IDM2OS40MzkgMjUuNjI0OCAzNzMuMjMzIDI5LjQxOTFDMzc3LjAyOCAzMy4xNTEzIDM3OC45MjUgMzguMDk2NCAzNzguOTI1IDQ0LjI1NDVDMzc4LjkyNSA0OS4xMDYzIDM3Ny42MTkgNTMuNzQwNCAzNzUuMDA2IDU4LjE1NjhDMzcyLjM5NCA2Mi41NzMyIDM2OS40MDggNjYuNDI5NyAzNjYuMDQ5IDY5LjcyNjVDMzYyLjY5IDcyLjk2MSAzNTguMzA1IDc2Ljg3OTggMzUyLjg5MyA4MS40ODI4SDM4MC40MThWOTIuMzA2SDMzNC4zMjZWODIuNjAyNEwzMzkuMTc3IDc4LjQ5N1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zMDAuMDE4IDk0LjA3ODhDMjk1LjA0MiA5NC4wNzg4IDI5MC41NjMgOTIuOTkwMiAyODYuNTgyIDkwLjgxMzJDMjgyLjYwMSA4OC41NzM5IDI3OS40NiA4NS40MzI2IDI3Ny4xNTkgODEuMzg5NUMyNzQuOTE5IDc3LjM0NjMgMjczLjggNzIuNjgxMSAyNzMuOCA2Ny4zOTM5QzI3My44IDYyLjEwNjYgMjc0Ljk1MSA1Ny40NDE0IDI3Ny4yNTIgNTMuMzk4M0MyNzkuNjE2IDQ5LjM1NTEgMjgyLjgxOSA0Ni4yNDUgMjg2Ljg2MiA0NC4wNjc5QzI5MC45MDYgNDEuODI4NiAyOTUuNDE1IDQwLjcwODkgMzAwLjM5MSA0MC43MDg5QzMwNS4zNjggNDAuNzA4OSAzMDkuODc3IDQxLjgyODYgMzEzLjkyIDQ0LjA2NzlDMzE3Ljk2NCA0Ni4yNDUgMzIxLjEzNiA0OS4zNTUxIDMyMy40MzcgNTMuMzk4M0MzMjUuODAxIDU3LjQ0MTQgMzI2Ljk4MyA2Mi4xMDY2IDMyNi45ODMgNjcuMzkzOUMzMjYuOTgzIDcyLjY4MTEgMzI1Ljc3IDc3LjM0NjMgMzIzLjM0NCA4MS4zODk1QzMyMC45OCA4NS40MzI2IDMxNy43NDYgODguNTczOSAzMTMuNjQxIDkwLjgxMzJDMzA5LjU5NyA5Mi45OTAyIDMwNS4wNTcgOTQuMDc4OCAzMDAuMDE4IDk0LjA3ODhaTTMwMC4wMTggODIuNjk1N0MzMDIuMzgyIDgyLjY5NTcgMzA0LjU5IDgyLjEzNTkgMzA2LjY0MyA4MS4wMTYyQzMwOC43NTggNzkuODM0NCAzMTAuNDM3IDc4LjA5MjcgMzExLjY4MSA3NS43OTEyQzMxMi45MjUgNzMuNDg5NyAzMTMuNTQ3IDcwLjY5MDYgMzEzLjU0NyA2Ny4zOTM5QzMxMy41NDcgNjIuNDc5OCAzMTIuMjQxIDU4LjcxNjYgMzA5LjYyOCA1Ni4xMDQxQzMwNy4wNzggNTMuNDI5NCAzMDMuOTM3IDUyLjA5MiAzMDAuMjA1IDUyLjA5MkMyOTYuNDczIDUyLjA5MiAyOTMuMzMxIDUzLjQyOTQgMjkwLjc4MSA1Ni4xMDQxQzI4OC4yOTMgNTguNzE2NiAyODcuMDQ5IDYyLjQ3OTggMjg3LjA0OSA2Ny4zOTM5QzI4Ny4wNDkgNzIuMzA3OSAyODguMjYyIDc2LjEwMjIgMjkwLjY4OCA3OC43NzY5QzI5My4xNzYgODEuMzg5NSAyOTYuMjg2IDgyLjY5NTcgMzAwLjAxOCA4Mi42OTU3WiIgZmlsbD0iYmxhY2siLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF80MTZfNTA1Ij4KPHJlY3Qgd2lkdGg9IjgwMC41NjYiIGhlaWdodD0iMjMxLjgiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==);aspect-ratio:801/232}
+/* Shaping shell in the Notion look of the Product Marketing tool; the prototype keeps o2o's style */
+body{background:#fff}
+.lc-page{--ink:#37352f;--ink2:#787774;--ink3:#9b9a97;--line:#e9e9e7;--hov:#f1f1ef;--acc:#2383e2;--sel:#e7f0fb;--selink:#1f6fbf;
+  --g-bg:#dbeddb;--g-ink:#1c3829;--o-bg:#fadec9;--o-ink:#49290e;--r-bg:#ffe2dd;--r-ink:#5d1715;--gr-bg:rgb(227 226 224 / .6);--gr-ink:#73726e;
+  color:var(--ink);font:400 15px/1.5 Roboto,-apple-system,system-ui,sans-serif;max-width:1480px;margin:0 auto;padding:48px 40px 80px}
+.lc-page h1,.lc-page h2,.lc-page h3{font-family:Poppins,system-ui,sans-serif;color:var(--ink)}
+.lc-logo{display:block;height:28px;width:97px;margin-bottom:18px}
+.lc-head{margin-bottom:28px}
+.lc-head h1{margin:0;font-weight:700;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+.lead{margin:8px 0 0;max-width:68ch;color:var(--ink2);font-size:17px}
+.tabs{display:flex;gap:2px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabs button{height:34px;padding:0 10px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.lc-view{max-width:900px}
+#lc-proto,#lc-fp{max-width:none}
+.jb-g{margin:22px 0 0}
+/* Begrippen: a plain list inside a Briefing moment, no box and no heading */
+.def-l{margin:0;max-width:900px;border-top:1px solid var(--line)}
+.def-l>div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.def-l dt{font-weight:500;font-size:14px}
+.def-l dd{margin:0;font-size:14px;color:var(--ink2);line-height:1.5}
+@media (max-width:600px){.def-l>div{grid-template-columns:1fr;gap:2px}}
+.fp-work{margin-top:4px;font-size:12.5px}.fp-work a{color:var(--ink2)}
+.fp-work button{border:0;background:none;padding:0 0 0 8px;color:var(--ink2);font:inherit;cursor:pointer}.fp-work button:hover{color:var(--ink);text-decoration:underline}
+.jb-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.jb-h h3{margin:0;font-size:15px;font-weight:600}
+.jb-h span{font-size:13px;color:var(--ink2)}
+.jb-t{width:100%;border-collapse:collapse;font-size:14px}
+.jb-t tr:first-child{display:none}
+.jb-t td{padding:7px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.jb-t tr:hover td{background:var(--hov)}
+.jb-t td:last-child{width:1%;white-space:nowrap;text-align:right}
+.jb-t code,.fps code,.sl-b code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgb(135 131 120 / .15);color:#eb5757;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.jb-go{border:0;background:none;padding:2px 6px;border-radius:4px;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
+.src-a{color:var(--ink);text-decoration:underline;text-decoration-color:#d3d1cb;text-underline-offset:3px}
+.src-a:hover{text-decoration-color:currentColor}
+.src-t td.src-w{color:var(--ink3);font-size:13px;white-space:nowrap;text-align:right}
+.jb-go:hover{background:var(--line);color:var(--ink)}
+.jb-go{opacity:0;transition:opacity .12s}
+.jb-t tr:hover .jb-go,.jb-go:focus-visible{opacity:1}
+@media (hover:none){.jb-go{opacity:1}}
+.sl-phase{margin:26px 0 0}
+.sl-ph{display:flex;gap:8px;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sl-k{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:4px;background:var(--hov);color:var(--ink2);font:600 12px Roboto,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.sl-ph h3{margin:0;font-size:15px;font-weight:600}
+.sl-ph p{margin:0;font-size:13px;color:var(--ink2)}
+.sl-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:9px 8px;border-bottom:1px solid var(--line);border-radius:0}
+.sl-step:hover{background:var(--hov)}
+.sl-n{color:var(--ink3);font-size:13px;padding-top:1px}
+.sl-b b{font-size:14px;font-weight:500}
+.sl-b p{margin:2px 0 6px;font-size:13.5px;color:var(--ink2)}
+.sl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--ink2)}
+.sl-meta em{font-style:normal;color:var(--ink3);margin-right:6px}
+.sl-st{display:inline-block;padding:0 6px;border-radius:3px;font:500 12px/1.6 Roboto,system-ui,sans-serif;background:var(--gr-bg);color:var(--gr-ink)}
+.sl-st.done{background:var(--g-bg);color:var(--g-ink)}
+.sl-st.fm{background:var(--o-bg);color:var(--o-ink)}
+.sl-st.sh{background:#e8deee;color:#412454}
+.sl-st.rev{background:#fbf3db;color:#5c4100}
+.sl-st.todo{background:#e7f0fb;color:#183347}
+.sl-st.filem{background:#eee0da;color:#442a1e}
+.sl-st.des{background:#f9e2ef;color:#4c2337}
+.sl-st.new{background:#d3e5ef;color:#183347}
+.sl-st.pain{background:var(--r-bg);color:var(--r-ink)}
+.sl-st.gone{background:var(--gr-bg);color:var(--gr-ink)}
+.pt-sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-items:center}
+.pt-sub button{height:30px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.pt-sub button:hover{background:var(--hov);color:var(--ink)}
+.pt-sub button[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+.pt-sub .reset{width:30px;padding:0;border-radius:999px;display:inline-grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.pt-sub .reset:hover svg{transform:rotate(-60deg)}
+.pt-sub .reset svg{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.pt-sub .reset svg{transition:none}}
+.pt-row{display:grid;grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+#lc-proto{margin-inline:calc(50% - 50vw + 24px);max-width:none}
+.pt-frame{position:relative;margin-right:28px;border-radius:4px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 4px 18px rgb(15 15 15 / .06)}
+.pt-sub .push{margin-left:auto}
+.pt-lbl{font:600 12px Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-right:4px}
+.pt-rel{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding-left:12px;border-left:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pt-rel select{height:28px;border:0;border-radius:6px;background:var(--hov);color:var(--ink);font:500 13px Roboto,system-ui,sans-serif;padding:0 6px;cursor:pointer}
+.pt-status{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:3px;font:500 12px Roboto,system-ui,sans-serif;background:var(--gr-bg);color:var(--gr-ink)}
+.pt-status.ready{background:var(--g-bg);color:var(--g-ink)}
+.pt-status:empty{display:none}
+[data-rel].rel-off{display:none!important}
+.pt-sub .ghost{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;font-size:13px}
+.pt-sub .ghost svg{color:var(--ink3)}
+.pt-frame.zoomed{position:fixed;inset:40px 48px;z-index:90;margin:0;overflow:auto;border-radius:12px;box-shadow:0 0 0 100vmax rgb(15 15 15 / .62),0 24px 80px rgb(0 0 0 / .35)}
+.pt-close{position:fixed;top:16px;right:16px;z-index:95;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:999px;background:#fff;color:#37352f;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0 / .25)}
+.pt-close[hidden]{display:none}
+@media (max-width:640px){.pt-frame.zoomed{inset:8px}.pt-sub .ghost{padding:0 6px}}
+.pt-frame .pt-overlay{position:absolute;inset:0}
+.ctx2{position:sticky;top:0;padding:4px 0 24px 28px;border-left:2px dashed #d3d1cb;font-size:14px}
+.ctx2 [data-ctx][hidden]{display:none}
+.ctx2 .ey{font:600 13px Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.ctx2 hr{border:0;border-top:1px solid var(--line);margin:18px 0 0}
+.ctx2 .ctx-t{margin:0;font:600 16px Poppins,system-ui,sans-serif}
+.ctx2 .ctx-s{margin:4px 0 0;color:var(--ink2);line-height:1.45}
+.ctx2 .ctx-sec{margin-top:18px}
+.ctx2 .pi-box{margin-top:18px}
+.tabs button{white-space:nowrap;flex:none}
+.ctx2 .try-r{display:flex;align-items:center;gap:6px}
+.ctx2 .try-r > button:first-child{flex:1;min-width:0}
+.rel-tag{flex:none;border:0;padding:0 6px;border-radius:3px;background:var(--gr-bg);color:var(--gr-ink);font:500 12px/1.6 Roboto,system-ui,sans-serif;cursor:pointer}
+.rel-tag:hover{background:var(--sel);color:var(--selink)}
+.ctx2 .later{list-style:none;padding:0;margin:6px 0 0}
+.ctx2 .later li{padding:5px 6px;color:var(--ink2);line-height:1.45}
+.ctx2 .try{display:flex;flex-direction:column;align-items:stretch;gap:1px;margin-top:6px}
+.ctx2 .try button:not(.rel-tag){border:0;background:none;padding:5px 6px;border-radius:4px;color:var(--ink);font:400 14px Roboto,system-ui,sans-serif;text-align:left;cursor:pointer}
+.ctx2 .try button:not(.rel-tag):hover{background:var(--hov)}
+.ctx2 .try button:not(.rel-tag)::before{content:"→ ";color:var(--ink3)}
+@media (max-width:1560px){
+.pt-row{grid-template-columns:1fr}
+.pt-frame{margin-right:0}
+.ctx2{position:static;order:-1;margin:0 0 16px;padding:0 0 14px;border-left:0;border-bottom:2px dashed #d3d1cb;display:block}
+.ctx2 [data-ctx]:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px;align-items:start}
+.ctx2 [data-ctx] > :is(.ctx-t,.ctx-s,.pi-box){grid-column:1 / -1}
+}
+@media (max-width:860px){.ctx2 [data-ctx]:not([hidden]){grid-template-columns:1fr}}
+@media (max-width:640px){
+.sr-box:focus-within input,.sr-box input:not(:placeholder-shown){width:120px}
+.lc-page{padding:24px 16px 48px}
+.lc-head h1{font-size:30px}
+.lead{font-size:15px}
+.tabs{overflow-x:auto}
+.jb-t tr{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+.jb-t td{display:block;border-bottom:0;padding:2px 0;text-align:left!important;width:auto!important}
+}
+#lc-fp{--n-text:#37352F;--n-muted:rgba(55,53,47,.65);--n-faint:rgba(55,53,47,.45);--n-line:rgba(55,53,47,.09);--n-line2:rgba(55,53,47,.16);--n-hover:rgba(55,53,47,.06);--n-bg2:#F7F6F3;--n-blue:#337EA9;--n-purple:#9065B0;--n-orange:#D9730D;--n-gray:#787774;--n-green:#448361;
+  max-width:1240px;margin:0 auto;color:var(--n-text);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.55}
+#lc-fp code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:85%;background:rgba(135,131,120,.15);color:#EB5757;padding:.15em .4em;border-radius:4px}
+.fp-page{padding:8px 4px 60px}
+.fp-st{display:inline-block;font-size:12px;line-height:18px;padding:0 6px;border-radius:3px;white-space:nowrap;font-weight:500}
+.fp-st.built{background:#DBEDDB;color:#1C3829}
+.fp-st.part{background:#FDECC8;color:#402C1B}
+.fp-st.todo{background:#E3E2E0;color:#32302C}
+.fp-st.fp-lt{background:#E8DEEE;color:#412454}
+.fp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.fp-map{position:relative}
+.fp-cols{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.fp-col h4{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;margin:0 0 10px;color:var(--n-text)}
+.fp-col h4 small{display:block}
+.fp-node{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:#fff;border-radius:6px;padding:9px 10px;margin:0 0 8px;box-shadow:rgba(15,15,15,.06) 0 0 0 1px,rgba(15,15,15,.05) 0 2px 4px;transition:background .12s,opacity .15s,box-shadow .12s}
+.fp-node:hover{background:#FBFBFA}
+.fp-node:focus-visible{box-shadow:0 0 0 2px var(--n-blue)}
+.fp-node b{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;line-height:1.3}
+.fp-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%}
+.fp-node small{display:block;font-size:12.5px;color:var(--n-muted);line-height:1.4;margin-top:3px}
+.fp-node .fp-st{margin-top:6px}
+.fp-node.todo,.fp-node.fp-lt{background:transparent;box-shadow:none;outline:1px dashed var(--n-line2);outline-offset:-1px}
+.fp-node.todo b,.fp-node.fp-lt b{color:var(--n-muted)}
+.fp-node.sel{box-shadow:0 0 0 2px var(--n-text)}
+.fp-map.focus .fp-node:not(.on){opacity:.3}
+.fp-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.fp-svg path{fill:none;stroke:rgba(55,53,47,.18);stroke-width:1.2}
+.fp-svg path.todo{stroke-dasharray:3 4}
+.fp-map.focus .fp-svg path{opacity:.15}
+.fp-map.focus .fp-svg path.on{opacity:1;stroke:var(--n-text);stroke-width:1.6}
+.fp-side{position:sticky;top:12px;border-left:1px solid var(--n-line);padding:2px 0 2px 20px;font-size:14px;max-height:calc(100vh - 24px);overflow:auto}
+.fp-side h3{font-family:inherit;font-size:22px;font-weight:700;margin:0 0 10px;line-height:1.2}
+.fp-side p{margin:0 0 10px}
+.fp-side .fp-k{font-size:12px;color:var(--n-faint);margin:16px 0 6px}
+.fp-side ul{margin:0;padding-left:18px}
+.fp-side li{margin:2px 0}
+.fp-side .fp-note{color:var(--n-muted);font-size:13.5px}
+#lc-fp a{color:inherit;text-decoration:underline;text-decoration-color:var(--n-line2);text-underline-offset:3px}
+#lc-fp a:hover{text-decoration-color:var(--n-text)}
+.fp-rt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.fp-m{display:inline-block;min-width:48px;font-weight:600;font-size:11.5px}
+.fp-m.GET{color:var(--n-blue)}
+.fp-m.POST{color:var(--n-green)}
+.fp-m.PUT{color:var(--n-purple)}
+.fp-m.PATCH{color:var(--n-orange)}
+.fp-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.fp-tbl th{text-align:left;font-size:13px;font-weight:400;color:var(--n-muted);padding:7px 8px;border-top:1px solid var(--n-line);border-bottom:1px solid var(--n-line)}
+.fp-tbl th+th,.fp-tbl td+td{border-left:1px solid var(--n-line)}
+.fp-tbl td{padding:7px 8px;border-bottom:1px solid var(--n-line);vertical-align:top}
+.fp-tbl tr.todo td:first-child{color:var(--n-muted)}
+#fp-routes td:last-child,#fp-routes td:nth-child(4),#fp-jtbd td:last-child{white-space:nowrap}
+@media (max-width:1040px){.fp-wrap{grid-template-columns:1fr}
+.fp-side{position:static;max-height:none;border-left:0;border-top:1px solid var(--n-line);padding:16px 0 0}}
+@media (max-width:760px){.fp-cols{grid-template-columns:1fr;gap:14px}
+.fp-svg{display:none}}
+/* canvas,after the Floorplan viewer: dot grid,pan and zoom,orthogonal bundled edges,flowing dots,glass panels */
+#lc-fp{--fp-ease:cubic-bezier(.16,1,.3,1);--fp-card:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05),0 12px 28px -18px rgba(0,0,0,.28);--fp-lift:0 0 0 1px rgba(0,0,0,.1),0 18px 34px -18px rgba(0,0,0,.4);--fp-float:0 0 0 1px rgba(0,0,0,.08),0 20px 48px -22px rgba(0,0,0,.4)}
+.fp-wrap{grid-template-columns:minmax(0,1fr) 320px}
+.fp-map{position:relative;height:clamp(560px,76vh,820px);border-radius:14px;overflow:hidden;background:#F3F3F1 radial-gradient(#D2D2CE 1px,transparent 1px) 0 0/24px 24px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);cursor:grab;touch-action:none;user-select:none}
+.fp-map.drag{cursor:grabbing}
+.fp-world{position:absolute;left:0;top:0;width:1200px;padding:96px 48px 48px;transform-origin:0 0;will-change:transform}
+.fp-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:104px}
+.fp-col h4{font-size:13px;color:rgba(55,53,47,.75);text-transform:none}
+.fp-node{border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:var(--fp-card);transition:transform .25s var(--fp-ease),box-shadow .25s var(--fp-ease),opacity .25s var(--fp-ease),background .25s;animation:fpIn .55s var(--fp-ease) both}
+.fp-node:hover{transform:translateY(-2px);box-shadow:var(--fp-lift);background:#fff}
+.fp-node.sel{box-shadow:0 0 0 1.5px rgba(0,0,0,.6),0 0 0 6px rgba(0,0,0,.05),var(--fp-lift)}
+.fp-node.fp-lt,.fp-node.todo{background:rgba(255,255,255,.55);box-shadow:none;outline:1.5px dashed rgba(55,53,47,.22);outline-offset:-1.5px}
+.fp-map.focus .fp-node:not(.on){opacity:.22}
+@keyframes fpIn{from{opacity:0;transform:translateY(8px) scale(.985)}}
+.fp-svg{overflow:visible}
+.fp-svg .tr{fill:none;stroke:#50555C;stroke-opacity:.32;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:stroke-opacity .25s var(--fp-ease),stroke-width .25s var(--fp-ease)}
+.fp-svg .tr.todo{stroke-dasharray:3 5}
+.fp-svg .fl{fill:none;stroke:#161616;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;opacity:0;transition:opacity .25s var(--fp-ease)}
+.fp-svg .pt{fill:#F3F3F1;stroke:#50555C;stroke-opacity:.5;stroke-width:1.4}
+.fp-map.focus .fp-svg .tr{stroke-opacity:.08}
+.fp-map.focus .fp-svg .pt{opacity:.15}
+.fp-map.focus .fp-svg g.on .tr{stroke-opacity:.55;stroke-width:1.6}
+.fp-map.focus .fp-svg g.on .pt{opacity:1;stroke:#161616}
+.fp-svg g.on .fl{opacity:.9;animation:fpFlow 1.1s linear infinite}
+@keyframes fpFlow{to{stroke-dashoffset:-24}}
+.fp-glass{position:absolute;z-index:3;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);box-shadow:var(--fp-float);border-radius:14px}
+.fp-zoom{right:14px;bottom:14px;display:flex;padding:4px;gap:2px;cursor:default}
+.fp-zoom button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:10px;color:#3F3F3F}
+.fp-zoom button:hover{background:rgba(0,0,0,.06)}
+.fp-zoom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fp-hint{position:absolute;left:16px;bottom:18px;z-index:2;font-size:12px;color:rgba(55,53,47,.55);pointer-events:none}
+@media (max-width:1040px){.fp-wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.fp-cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:104px}
+.fp-svg{display:block}
+.fp-map{height:70vh}
+.fp-hint{display:none}}
+.fp-wrap{display:block}
+.fp-map{height:clamp(600px,80vh,860px);--pw:330px}
+.fp-side{position:absolute;top:14px;right:14px;bottom:14px;width:300px;max-height:none;border-left:0;padding:16px 18px;overflow:auto;cursor:default;font-size:13.5px}
+.fp-side h3{font-size:19px}
+.fp-side .fp-rt{overflow-wrap:anywhere}
+.fp-side ul{padding-left:0;list-style:none}
+.fp-side li{margin:3px 0}
+.fp-zoom{right:calc(var(--pw) + 14px)}
+@media (max-width:760px){.fp-map{--pw:0px;height:78vh}
+.fp-side{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:42%}
+.fp-zoom{right:auto;left:10px;top:auto;bottom:calc(42% + 20px)}}
+/* five steps,after the AS-IS chain */
+/* Floorplan steps: Notion view tabs (number + title only, no cards, no arrows) */
+.fp-chain{display:flex;gap:2px;margin:4px 0 18px;border-bottom:1px solid var(--n-line);overflow-x:auto;scrollbar-width:none}
+.fp-chain::-webkit-scrollbar{display:none}
+.fp-ck{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px 8px;margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:4px 4px 0 0;font-size:14px;color:var(--n-muted);white-space:nowrap;transition:background .15s ease-out,color .15s ease-out}
+.fp-ck:hover{background:var(--n-hover);color:var(--n-text)}
+.fp-ck[aria-selected=true]{color:var(--n-text);font-weight:500;border-bottom-color:var(--n-text)}
+.fp-ck:focus-visible{outline:2px solid #2383e2;outline-offset:-2px}
+.fp-cn{font-size:12px;color:var(--n-faint);font-variant-numeric:tabular-nums}
+/* Selected step: heading + status tag, story, a database table, gaps as a callout */
+.fp-step{margin:0 0 28px;max-width:900px}
+.fp-sh{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.fp-sh h3{font-size:18px;font-weight:600;margin:0;color:var(--n-text)}
+.fp-story{font-size:14.5px;line-height:1.6;margin:0 0 16px;max-width:760px}
+.fp-who{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500;color:var(--n-text)}
+.fp-who-t{width:100%;border-collapse:collapse;font-size:14px}
+.fp-who-t th{text-align:left;font-weight:400;font-size:12.5px;color:var(--n-faint);padding:6px 8px;border-top:1px solid var(--n-line);border-bottom:1px solid var(--n-line)}
+.fp-who-t td{border:0!important;border-bottom:1px solid var(--n-line)!important;padding:8px;vertical-align:top}
+.fp-who-t td:first-child{width:140px}
+.fp-who-t td.fp-rt{width:38%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--n-muted)}
+.fp-who-t tr{cursor:pointer}
+.fp-who-t tr:hover td,.fp-who-t tr.hl td{background:var(--n-hover)}
+.fp-who-t tr:focus-visible{outline:2px solid #2383e2;outline-offset:-2px}
+.fp-who-t .fp-work{font-family:ui-sans-serif,-apple-system,system-ui,sans-serif;color:var(--n-faint)}
+.fp-who-t .fp-work a{color:var(--n-faint);text-decoration:none}.fp-who-t .fp-work a:hover{color:var(--n-text);text-decoration:underline}
+.fp-who-t .fp-work button{opacity:0;transition:opacity .15s ease-out}
+.fp-who-t tr:hover .fp-work button,.fp-who-t tr.hl .fp-work button,.fp-who-t tr:focus-within .fp-work button{opacity:1}
+@media (hover:none){.fp-who-t .fp-work button{opacity:1}}
+.fp-miss{display:flex;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:4px;background:#f1f1ef;font-size:14px;color:var(--n-text)}
+.fp-miss::before{content:"💡";flex:none}
+.fp-miss b{font-weight:600}
+@media (max-width:760px){.fp-who-t thead{display:none}.fp-who-t td{display:block;width:auto!important;border-bottom:0!important;padding:2px 0}.fp-who-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--n-line)}}
+.fp-map{height:clamp(520px,68vh,720px)}
+.fp-world{padding:28px 48px 40px}
+.fp-side .fp-st{margin:0 0 8px}
+.fp-svg g.on .fl{animation:none;opacity:0}
+.fp-svg g.hot .fl{opacity:.9;animation:fpFlow 1.1s linear infinite}
+.fp-map.focus .fp-svg g.hot .tr{stroke-opacity:.75;stroke-width:1.8}
+.fp-node.sel{box-shadow:0 0 0 2px #0029D6,var(--fp-lift)}
+#lc-fp{max-width:none}
+.fp-st.todo{background:#e8deee;color:#412454}
+
+/* Motion: quiet, 120–200 ms, ease-out; off for reduced motion */
+.lc-page{--ease:cubic-bezier(.2,.8,.2,1)}
+@keyframes lcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes lcFade{from{opacity:0}to{opacity:1}}
+@keyframes lcPulse{0%{box-shadow:0 0 0 0 rgb(35 131 226 / .45),0 0 0 1px var(--line)}100%{box-shadow:0 0 0 10px rgb(35 131 226 / 0),0 0 0 1px var(--line)}}
+@keyframes lcDim{from{box-shadow:0 0 0 100vmax rgb(15 15 15 / 0)}}
+.tabs{position:relative}
+.tabs button[aria-selected="true"]{border-bottom-color:transparent}
+.tabs .lc-ind{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ink);transition:transform .2s var(--ease),width .2s var(--ease);pointer-events:none}
+.lc-view:not([hidden]){animation:lcIn .18s var(--ease)}
+.ctx2 [data-ctx]:not([hidden]){animation:lcFade .16s ease-out}
+.pt-frame.zoomed{animation:lcDim .2s ease-out}
+.pt-frame.pulse{animation:lcPulse .7s ease-out}
+.fp-side.sw > *{animation:lcIn .16s var(--ease)}
+.pt-sub button,.fpc button,.jb-go,.ctx2 .try button{transition:background .12s,color .12s,opacity .12s}
+@media (prefers-reduced-motion:reduce){
+.lc-page *,.lc-page *::before{animation:none!important;transition:none!important}
+}
+
+/* Comments on the prototype: anchored to the clicked element, saved in the vibers collection "postits" */
+.pt-sub .pi-btn[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+.pi-cnt{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#e9e9e7;color:#37352f;font-size:11px;font-weight:600}
+.pi-cnt:empty{display:none}
+.pt-frame.pi-on{cursor:crosshair}
+.pt-frame.pi-on *{cursor:crosshair!important}
+.pi-layer{position:absolute;inset:0;z-index:85;pointer-events:none}
+.pi-layer > *{pointer-events:auto}
+.pt-frame.pi-on .pi-layer *{cursor:default!important}
+.pt-frame.pi-on .pi-layer .pi-pin,.pt-frame.pi-on .pi-layer button{cursor:pointer!important}
+.pi-pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;border-radius:50% 50% 50% 2px;background:#2383e2;color:#fff;font:600 11.5px/24px Roboto,system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgb(15 15 15 / .25);cursor:pointer!important;animation:lcIn .16s ease-out}
+.pi-pin.done{background:#dbeddb;color:#1c3829}
+.pi-pin.hot{outline:2px solid #2383e2;outline-offset:2px}
+.pi-card{position:absolute;width:260px;padding:12px;border-radius:8px;background:#fff;color:#37352f;font:14px/1.45 Roboto,system-ui,sans-serif;box-shadow:0 0 0 1px rgb(15 15 15 / .06),0 8px 24px rgb(15 15 15 / .18);animation:lcIn .16s ease-out}
+.pi-card textarea{width:100%;min-height:72px;resize:vertical;border:0;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #e3e2e0;padding:8px;font:inherit;color:inherit;outline:none}
+.pi-card textarea:focus{box-shadow:inset 0 0 0 2px #9cc6f0}
+.pi-card p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pi-who{font-size:12px;color:#787774;margin:0 0 6px}
+.pi-acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.pi-acts button{height:28px;padding:0 10px;border:0;border-radius:6px;background:none;color:#37352f;font:500 13px Roboto,system-ui,sans-serif;cursor:pointer!important}
+.pi-acts button:hover{background:rgb(55 53 47 / .08)}
+.pi-acts .pi-save{background:#2383e2;color:#fff}
+.pi-acts .pi-save:hover{background:#1f6fbf}
+.pi-err{color:#c8321e;font-size:12.5px;margin-top:6px}
+.ctx2 .pi-list{list-style:none;padding:0;margin:6px 0 0}
+.ctx2 .pi-list li{display:flex;gap:8px;padding:6px;border-radius:4px;cursor:pointer;font-size:13px;line-height:1.4}
+.ctx2 .pi-list li:hover{background:rgb(55 53 47 / .06)}
+.ctx2 .pi-list li b{flex:none;width:20px;height:20px;border-radius:50% 50% 50% 2px;background:#2383e2;color:#fff;font-size:11px;display:grid;place-items:center}
+.ctx2 .pi-list li.done b{background:#dbeddb;color:#1c3829}
+.ctx2 .pi-list li span{min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ctx2 .pi-list li small{display:block;color:#9b9a97}
+.pi-empty{font-size:13px;color:#9b9a97;margin:6px 0 0}
+/* Search across the artefact: tabs, prototype screens and comments */
+.tabrow{display:flex;align-items:center;gap:4px;margin-top:28px;border-bottom:1px solid var(--line)}
+.tabrow .tabs{margin-top:0;border-bottom:0;min-width:0}
+.sr{position:relative;flex:none}
+.sr-box{display:flex;align-items:center;gap:6px;height:28px;padding:0 6px;border-radius:6px;cursor:pointer;transition:background .12s,box-shadow .12s}
+.sr-box:hover{background:rgb(55 53 47 / .06)}
+.sr-box:focus-within,.sr-box:has(input:not(:placeholder-shown)){background:#fff;box-shadow:inset 0 0 0 1px #e3e2e0;cursor:text}
+.sr-box svg{flex:none;color:#9b9a97}
+.sr-box input{width:0;height:100%;padding:0;border:0;background:none;outline:none;font:400 14px Roboto,system-ui,sans-serif;color:#37352f;transition:width .18s var(--ease,ease)}
+.sr-box:focus-within input,.sr-box input:not(:placeholder-shown){width:200px}
+.sr-box input::placeholder{color:#9b9a97}
+.sr-box kbd{display:none}
+.sr-list{position:absolute;right:0;width:min(440px,calc(100vw - 32px));top:calc(100% + 6px);z-index:60;max-height:min(420px,60vh);overflow-y:auto;padding:6px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgb(15 15 15 / .05),0 3px 6px rgb(15 15 15 / .1),0 9px 24px rgb(15 15 15 / .2);animation:lcIn .14s ease-out}
+.sr-list[hidden]{display:none}
+.sr-item{display:flex;gap:10px;align-items:baseline;width:100%;padding:7px 8px;border:0;border-radius:6px;background:none;text-align:left;font:400 14px/1.4 Roboto,system-ui,sans-serif;color:#37352f;cursor:pointer}
+.sr-item[aria-selected="true"],.sr-item:hover{background:rgb(55 53 47 / .06)}
+.sr-tab{flex:none;min-width:74px;font-size:12px;color:#9b9a97}
+.sr-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-txt mark{background:#fbf3db;color:inherit;border-radius:2px;padding:0 1px}
+.sr-none{padding:8px;font-size:13.5px;color:#9b9a97}
+@keyframes srHit{0%,40%{box-shadow:0 0 0 3px #f5c443;background-color:#fbf3db}100%{box-shadow:0 0 0 3px rgb(245 196 67 / 0);background-color:transparent}}
+.sr-hit{animation:srHit 1.6s ease-out;border-radius:4px}
+
+/* Steps as Notion view tabs: grey number, title, a tag; the active step light blue */
+.st-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.st-tabs button{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer;transition:background .12s,color .12s}
+.st-tabs button i{font-style:normal;font-weight:400;color:var(--ink3);font-variant-numeric:tabular-nums}
+.st-tabs button:hover{background:var(--hov);color:var(--ink)}
+.st-tabs button[aria-selected="true"]{background:var(--sel);color:var(--selink)}
+.st-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-h h3{margin:0;font-size:17px;font-weight:600}
+.st-panel > p{margin:6px 0 12px;color:var(--ink2)}
+.st-panel:not([hidden]){animation:lcFade .16s ease-out}
+.st-panel .jb-t tr:first-child,.oq tr:first-child,.dlog tr:first-child,.wg tr:first-child{display:table-row}
+@media (max-width:640px){.st-panel .jb-t tr:first-child,.oq tr:first-child,.dlog tr:first-child,.wg tr:first-child{display:none}}
+.jb-t th{padding:6px 8px;text-align:left;font-weight:500;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+.lc-h2{margin:34px 0 8px;font-size:15px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+.callout{display:flex;gap:10px;padding:12px 14px;margin:14px 0 0;border-radius:4px;background:rgb(241 241 239);font-size:14px;line-height:1.5}
+.dlog tr.old td{color:var(--ink3)}
+.dlog tr.old s{text-decoration-color:var(--ink3)}
+.dlog .by{display:block;font-size:12.5px;color:var(--ink3)}
+.dlog td:first-child{white-space:nowrap;width:1%;color:var(--ink2);font-variant-numeric:tabular-nums}
+/* Flowchart: tools or parties as lanes; manual work red and dashed */
+.fc{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.fc-grid{position:relative;display:grid;grid-template-columns:130px repeat(var(--cols),minmax(150px,1fr));min-width:calc(130px + var(--cols)*170px)}
+.fc-lane{grid-column:1;position:sticky;left:0;z-index:2;background:#fff;padding:14px 10px;font-size:13px;font-weight:500;border-bottom:1px solid var(--line)}
+.fc-row{grid-column:2 / -1;border-bottom:1px solid var(--line)}
+.fc-grid > :nth-last-child(-n+2 of .fc-lane,.fc-row){border-bottom:0}
+.fc-n{position:relative;z-index:1;align-self:center;justify-self:center;max-width:150px;margin:12px 8px;padding:6px 10px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #d3d1cb;font-size:12.5px;line-height:1.4;text-align:center}
+.fc-n.manual{box-shadow:none;outline:1.5px dashed #e16f64;outline-offset:-1.5px;color:#5d1715}
+.fc-n.new{box-shadow:inset 0 0 0 1px #9cc6f0}
+.fc-n small{display:block;color:var(--ink3);font-size:11.5px}
+.fc svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.fc svg path{fill:none;stroke:#b4b2ad;stroke-width:1.2}
+.fc svg text{font:11px Roboto,system-ui,sans-serif;fill:#787774}
+.fc svg .lbl-bg{fill:#fff}
+/* Briefing: one case as a scroll story; the window shows the real screen of each moment */
+#lc-brief{max-width:1200px}
+.bf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:48px;align-items:start}
+.bf-m{min-height:62vh;padding:6px 0 40px;border-top:1px solid var(--line)}
+.bf-m:first-child{border-top:0}
+.bf-k{font-size:12.5px;color:var(--ink3);margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.bf-m h3{margin:0 0 8px;font-size:20px;font-weight:600;line-height:1.3}
+.bf-m > p{margin:0 0 10px;line-height:1.6}
+.bf-m .bf-pol{color:var(--ink2);font-size:14px}
+.bf-m .bf-pol b{font-weight:500;color:var(--ink)}
+.bf-m .def-l{margin:14px 0 0}
+.bf-m .def-l>div{grid-template-columns:150px 1fr}
+.bf-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:13.5px}
+.bf-links a{color:var(--ink2);text-decoration:none}
+.bf-links a:hover{color:var(--ink);text-decoration:underline}
+.bf-win{position:sticky;top:20px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 32px rgb(15 15 15 / .08);background:#fff}
+.bf-bar{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:#f7f7f5}
+.bf-bar button{height:26px;padding:0 10px;border:0;border-radius:5px;background:none;color:var(--ink2);font:500 13px Roboto,system-ui,sans-serif;cursor:pointer}
+.bf-bar button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.bf-bar span{margin-left:auto;font-size:12px;color:var(--ink3)}
+.bf-view{position:relative;aspect-ratio:16/10;background:#fbfbfa}
+.bf-view img,.bf-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.bf-ph{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:var(--ink3);font-size:13.5px;text-align:center}
+.bf-view img:not([src]),.bf-view img[src=""]{display:none}
+.bf-view.sw{animation:lcFade .18s ease-out}
+.bf-fig{display:none;margin:14px 0 0;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);aspect-ratio:16/10;background:#fbfbfa;position:relative}
+.bf-choice{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.bf-choice button{height:32px;padding:0 12px;border:0;border-radius:6px;background:var(--hov);color:var(--ink);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.bf-choice button[aria-pressed="true"]{background:var(--sel);color:var(--selink)}
+.bf-stop{margin:10px 0 0;color:var(--ink2);font-size:14px}
+@media (max-width:960px){.bf{grid-template-columns:1fr}.bf-win{display:none}.bf-fig{display:block}.bf-m{min-height:0}}
+/* To Build: the old plan collapsed */
+.tb-old{margin:0 0 8px;border-bottom:1px solid var(--line)}
+.tb-old summary{padding:8px 2px;cursor:pointer;color:var(--ink2);font-size:14px}
+.tb-old summary:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="lc-page">
+<div class="lc-head">
+  <div>
+    <h1>EProcurement</h1>
+    <p class="lead">Belgische overheden kopen elk jaar duizenden diensten in. Een deel daarvan is werk dat AI grotendeels kan doen: lezen, samenvatten, analyseren, rapporteren. Hier staat welk werk dat is, welk werk een nieuw bedrijf kan winnen, en wat er in de weg staat.</p>
+  </div>
+  <div class="tabrow">
+  <div class="tabs" role="tablist" aria-label="EProcurement">
+    <button role="tab" data-lc="verhaal" aria-selected="true">Verhaal</button>
+    <button role="tab" data-lc="kansen" aria-selected="false">Kansen</button>
+    <button role="tab" data-lc="optiea" aria-selected="false">Optie A</button>
+    <button role="tab" data-lc="markt" aria-selected="false">Concurrentie</button>
+    <button role="tab" data-lc="open" aria-selected="false">Open vragen</button>
+    <button role="tab" data-lc="src" aria-selected="false">Bronnen</button>
+  </div>
+  <div class="sr" role="search"><label class="sr-box" title="Zoek (⌘K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srIn" type="search" placeholder="Zoek" aria-label="Zoek" autocomplete="off" aria-controls="srList"><kbd>⌘K</kbd></label><div class="sr-list" id="srList" role="listbox" hidden></div></div>
+  </div>
+</div>
+
+<!-- ============ VERHAAL ============ -->
+<section id="lc-verhaal" class="lc-view" role="tabpanel">
+<div class="vh">
+  <ol class="vh-list" id="vhList"></ol>
+  <div class="vh-stage">
+    <article class="vh-s">
+      <h2>Overheden besteden diensten uit. Een deel daarvan is werk dat AI kan doen.</h2>
+      <p>Een gemeente die 3.000 antwoorden op een bewonersbevraging laat analyseren, betaalt nu een bureau per uur. Hetzelfde geldt voor een dagelijks persoverzicht of een rapport over tevredenheid. Lezen, sorteren en samenvatten is precies wat taalmodellen nu goed kunnen.</p>
+      <p>De vraag is: welk werk komt steeds terug, en kan een nieuw bedrijf het winnen?</p>
+    </article>
+    <article class="vh-s">
+      <h2>We bekeken 20.858 Belgische opdrachten voor diensten.</h2>
+      <p>Bron: de open API van TED, de Europese databank voor overheidsopdrachten. Periode: januari 2025 tot december 2026. Alles waar een Belgische koper diensten zocht.</p>
+      <div class="callout"><span>💡</span><span>TED bevat alleen opdrachten boven de Europese drempel, voor diensten ruwweg vanaf €140.000. Kleinere opdrachten staan op publicprocurement.be, achter een login. Het echte volume ligt dus hoger.</span></div>
+    </article>
+    <article class="vh-s">
+      <h2>Wat het vaakst terugkomt, is niet wat je verwacht.</h2>
+      <table class="dt"><tr><th>Dienst</th><th>Opdrachten</th><th>Verschillende kopers</th></tr>
+      <tr><td>Verzekeringen</td><td>735</td><td><b>360</b></td></tr>
+      <tr><td>IT-diensten</td><td>1.456</td><td>259</td></tr>
+      <tr><td>Architectuur en ingenieurs</td><td>891</td><td>257</td></tr>
+      <tr><td>Groenonderhoud</td><td>466</td><td>145</td></tr>
+      <tr><td>Onderhoud technische installaties</td><td>369</td><td>122</td></tr></table>
+      <p class="note">Gesorteerd op het aantal verschillende kopers: 300 gemeenten die elk één keer kopen is een markt. Eén ministerie dat 300 keer koopt, is één klant.</p>
+    </article>
+    <article class="vh-s">
+      <h2>Tien soorten werk die AI grotendeels kan overnemen.</h2>
+      <p>Verzekeringsdossiers, inventarissen, keuringsrapporten, communicatie, payroll, selectie, enquêtes, mediamonitoring, subsidiecontrole en bestekken analyseren. Elk komt bij tientallen tot honderden Belgische kopers terug.</p>
+      <p class="bf-links"><a href="#kansen">Kansen →</a></p>
+    </article>
+    <article class="vh-s">
+      <h2>Zes vallen af: je hebt er een erkenning voor nodig.</h2>
+      <p>Een verzekeringsmakelaar moet bij de FSMA ingeschreven zijn. Een asbestinventaris vraagt een gecertificeerde deskundige, een keuring een geaccrediteerde instelling, payroll een erkend sociaal secretariaat. Een AI-bedrijf krijgt die niet zomaar.</p>
+      <p>Bestekken analyseren valt ook af, om een andere reden: de overheid koopt dat niet, de leverancier wel.</p>
+    </article>
+    <article class="vh-s">
+      <h2>Vier blijven over. Eén springt eruit: mediamonitoring.</h2>
+      <table class="dt"><tr><th>Categorie</th><th>Offertes per lot</th><th>Loten met 1 offerte</th></tr>
+      <tr><td><b>Media- en persmonitoring</b></td><td>3,2</td><td>35%</td></tr>
+      <tr><td>Enquêtes en participatie</td><td>3,8</td><td>18%</td></tr>
+      <tr><td>Communicatie en content</td><td>4,2</td><td>18%</td></tr>
+      <tr><td>Data-analyse</td><td>2,1</td><td>56%</td></tr></table>
+      <p>Defensie, de Nationale Bank, Buitenlandse Zaken, Wegen en Verkeer en het Europees Parlement kopen allemaal persoverzichten en monitoring. Het Parlement koopt het per lidstaat, in de taal van dat land. Weinig concurrentie, geen erkenning, en meertalig lezen en samenvatten is waar AI het sterkst is.</p>
+      <p class="bf-links"><a href="#optiea">Optie A →</a></p>
+    </article>
+    <article class="vh-s">
+      <h2>De muur is niet de prijs, maar de selectie.</h2>
+      <p>Voor je prijs bekeken wordt, moet je door de selectiecriteria. In de bestekken waar ze in de aankondiging staan:</p>
+      <table class="dt"><tr><th>Categorie</th><th>Vraagt referenties</th><th>Vraagt omzet of financiële eisen</th></tr>
+      <tr><td>Enquêtes en participatie</td><td>86%</td><td>79%</td></tr>
+      <tr><td>Communicatie en content</td><td>84%</td><td>60%</td></tr></table>
+      <p>Een voorbeeld: de FSMA vraagt voor haar communicatie twee referenties per lot en €750.000 omzet per jaar, drie jaar na elkaar. De Waalse Agence du Numérique vraagt €2,5 miljoen omzet.</p>
+    </article>
+    <article class="vh-s">
+      <h2>Drie manieren om erlangs te komen.</h2>
+      <ol class="vh-ol">
+        <li><b>Begin klein.</b> Opdrachten onder de drempel hebben lichte of geen selectie-eisen. Na drie à vijf heb je referenties.</li>
+        <li><b>Steun op een partner.</b> De EU-richtlijn laat toe dat je je beroept op de referenties en omzet van een ander bedrijf (artikel 63, Richtlijn 2014/24/EU).</li>
+        <li><b>Word onderaannemer</b> van een bureau dat al wint, en lever het werk sneller en goedkoper.</li>
+      </ol>
+    </article>
+    <article class="vh-s">
+      <h2>Wat we nog niet weten.</h2>
+      <p>Welke referenties en omzet de monitoringbestekken vragen: die staan niet in de aankondiging maar in het bestek zelf. Hoe groot de markt onder de drempel is. En of de erkenningen die we aannamen ook kloppen.</p>
+      <p class="bf-links"><a href="#open">Open vragen →</a></p>
+    </article>
+    <article class="vh-s">
+      <h2>Volgende stap: drie monitoringbestekken lezen.</h2>
+      <p>Open de bestekken van Defensie, de Nationale Bank en Buitenlandse Zaken. Noteer per bestek de selectie-eisen, de looptijd en welk deel van het werk een mens moet doen. Als twee van de drie haalbaar zijn met een partner, bel je een monitoringbureau dat nu wint.</p>
+    </article>
+    <div class="vh-nav"><span id="vhN">1 / 10</span><button type="button" id="vhPrev">← Vorige</button><button type="button" id="vhNext">Volgende →</button></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ KANSEN ============ -->
+<section id="lc-kansen" class="lc-view" role="tabpanel" hidden>
+<p class="intro">Tien soorten werk die steeds terugkomen bij Belgische kopers en die AI grotendeels kan doen.</p>
+<table class="dt"><tr><th>#</th><th>Kans</th><th>Kopers</th><th>Wat AI doet</th><th>Drempel</th></tr>
+<tr><td>1</td><td>Bestekken analyseren voor leveranciers</td><td>34.555 offertes in 2025</td><td>Eisen, criteria en deadlines eruit halen, eerste versie van het antwoord</td><td><span class="sl-st todo">Optie B</span></td></tr>
+<tr><td>2</td><td>Verzekeringen van lokale besturen</td><td>360</td><td>Polissen vergelijken, hernieuwing voorbereiden</td><td><span class="sl-st pain">FSMA-inschrijving</span></td></tr>
+<tr><td>3</td><td>Asbest- en patrimoniuminventarissen</td><td>~130</td><td>Rapporten omzetten naar data, foto's labelen</td><td><span class="sl-st pain">Certificaat</span></td></tr>
+<tr><td>4</td><td>Keuringen en plaatsbeschrijvingen</td><td>~55</td><td>Rapport uit foto's, spraak en checklist</td><td><span class="sl-st pain">Accreditatie</span></td></tr>
+<tr><td>5</td><td>Communicatie en content</td><td>65</td><td>Eerste versies, varianten, NL en FR</td><td><span class="sl-st fm">Referenties</span></td></tr>
+<tr><td>6</td><td>Sociaal secretariaat en payroll</td><td>36</td><td>Loonfiches controleren, vragen beantwoorden</td><td><span class="sl-st pain">Erkenning</span></td></tr>
+<tr><td>7</td><td>Selectie en rekrutering</td><td>26</td><td>Cv's screenen, testen scoren</td><td><span class="sl-st pain">Erkenning, AI Act</span></td></tr>
+<tr><td>8</td><td>Enquêtes en participatie</td><td>24+</td><td>Open antwoorden clusteren en samenvatten</td><td><span class="sl-st fm">Referenties</span></td></tr>
+<tr><td>9</td><td>Media- en persmonitoring</td><td>~50</td><td>Berichten volgen, samenvatten, weekrapport</td><td><span class="sl-st done">Geen erkenning</span></td></tr>
+<tr><td>10</td><td>Controle van subsidiedossiers</td><td>~110</td><td>Bewijsstukken toetsen aan de regels</td><td><span class="sl-st pain">Revisor</span></td></tr></table>
+<p class="note">Kopers zonder ~ komen uit de CPV-code (betrouwbaar). Met ~ komen ze uit trefwoorden in titel en beschrijving (grof). De drempels komen uit kennis van de regelgeving en zijn nog niet bij de bron nagekeken.</p>
+</section>
+
+<!-- ============ OPTIE A ============ -->
+<section id="lc-optiea" class="lc-view" role="tabpanel" hidden>
+<p class="intro">Zelf inschrijven bij overheden en het werk met AI leveren. Vier categorieën zonder erkenning, van sterk naar zwak.</p>
+<div class="st">
+  <div class="st-tabs" role="tablist" aria-label="Categorieën">
+    <button type="button" role="tab" aria-selected="true"><i>1</i>Media- en persmonitoring</button>
+    <button type="button" role="tab" aria-selected="false"><i>2</i>Enquêtes en participatie</button>
+    <button type="button" role="tab" aria-selected="false"><i>3</i>Communicatie</button>
+    <button type="button" role="tab" aria-selected="false"><i>4</i>Data-analyse</button>
+  </div>
+
+  <div class="st-panel">
+    <div class="st-h"><h3>Media- en persmonitoring</h3><span class="sl-st done">Beste kans</span></div>
+    <p>Dagelijks of wekelijks lezen wat de pers en sociale media over een organisatie schrijven, selecteren, samenvatten en rapporteren. Vaak meertalig.</p>
+    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+    <tr><td>Aankondigingen 2025–2026</td><td>32</td></tr>
+    <tr><td>Offertes per lot (gunningen 2025)</td><td>3,2</td></tr>
+    <tr><td>Loten met maar 1 offerte</td><td>35%</td></tr>
+    <tr><td>Mediane raming</td><td>€300.000</td></tr>
+    <tr><td>Procedure</td><td>allemaal open</td></tr>
+    <tr><td>Selectie-eisen in de aankondiging</td><td>bij 1 van 32: de rest staat in het bestek</td></tr></table>
+    <h4 class="sub">AI-deel</h4>
+    <p>Groot. Selecteren, vertalen, samenvatten en sentiment bepalen zijn taalwerk. Een mens blijft nodig voor de eindredactie en voor het oordeel over wat gevoelig ligt.</p>
+    <h4 class="sub">Wie koopt</h4>
+    <table class="dt" id="exMon"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
+  </div>
+
+  <div class="st-panel" hidden>
+    <div class="st-h"><h3>Enquêtes en participatie</h3><span class="sl-st todo">Kans</span></div>
+    <p>Bevragingen opzetten, afnemen en analyseren: tevredenheid, welzijn, bewonersbevragingen, participatietrajecten.</p>
+    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+    <tr><td>Aankondigingen 2025–2026</td><td>58</td></tr>
+    <tr><td>Offertes per lot (gunningen 2025)</td><td>3,8</td></tr>
+    <tr><td>Loten met maar 1 offerte</td><td>18%</td></tr>
+    <tr><td>Winnaar is een kmo</td><td>47%</td></tr>
+    <tr><td>Vraagt referenties / financiële eisen</td><td>86% / 79%</td></tr></table>
+    <h4 class="sub">AI-deel</h4>
+    <p>Groot voor de analyse: open antwoorden clusteren, citaten kiezen, rapport schrijven. Klein voor wat er rond zit: workshops leiden, mensen op straat bevragen, met een schepen vergaderen.</p>
+    <div class="callout"><span>💡</span><span>Lokale participatie bij gemeenten blijft meestal onder de Europese drempel en staat dus niet in deze cijfers. Daar zit waarschijnlijk het grootste volume.</span></div>
+    <h4 class="sub">Wie koopt</h4>
+    <table class="dt" id="exPar"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
+  </div>
+
+  <div class="st-panel" hidden>
+    <div class="st-h"><h3>Communicatie en content</h3><span class="sl-st fm">Zwaar</span></div>
+    <p>Campagnes, teksten, nieuwsbrieven, magazines, omgevingscommunicatie.</p>
+    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+    <tr><td>Aankondigingen 2025–2026</td><td>162</td></tr>
+    <tr><td>Offertes per lot (gunningen 2025)</td><td>4,2</td></tr>
+    <tr><td>Winnaar is een kmo</td><td>63%</td></tr>
+    <tr><td>Vraagt referenties / financiële eisen</td><td>84% / 60%</td></tr>
+    <tr><td>Voorbeeld van een eis</td><td>FSMA: €750.000 omzet per jaar. Agence du Numérique: €2,5 miljoen.</td></tr></table>
+    <h4 class="sub">AI-deel</h4>
+    <p>Middel. Eerste versies en vertalingen wel, maar de koper kiest op creatief concept en strategie. Daar win je niet op prijs, en alle bureaus gebruiken al AI.</p>
+    <h4 class="sub">Wie koopt</h4>
+    <table class="dt" id="exCom"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
+  </div>
+
+  <div class="st-panel" hidden>
+    <div class="st-h"><h3>Data-analyse</h3><span class="sl-st gone">Valt af</span></div>
+    <p>Wat overheden onder data kopen, zijn vooral IT-projecten: een dataplatform bouwen, BI-licenties, dashboards onderhouden. Geen analysewerk dat je als dienst levert.</p>
+    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+    <tr><td>Aankondigingen die echt over analyse gaan</td><td>4</td></tr>
+    <tr><td>Loten met maar 1 offerte</td><td>56%, maar op 18 loten</td></tr>
+    <tr><td>Winnaar is een kmo</td><td>18%</td></tr></table>
+    <h4 class="sub">Wie koopt</h4>
+    <table class="dt" id="exDat"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
+  </div>
+</div>
+<h2 class="lc-h2">Hoe je zonder referenties binnenkomt</h2>
+<table class="dt"><tr><th>Manier</th><th>Hoe</th><th>Nadeel</th></tr>
+<tr><td>Klein beginnen</td><td>Opdrachten onder de drempel: lichte of geen selectie-eisen</td><td>Je moet de koper kennen. Ze staan niet op TED.</td></tr>
+<tr><td>Steunen op een partner</td><td>Artikel 63, Richtlijn 2014/24/EU: je beroept je op de referenties en omzet van een ander bedrijf</td><td>De partner wil een deel van de marge</td></tr>
+<tr><td>Onderaannemer worden</td><td>Een bureau dat al wint, levert via jou sneller en goedkoper</td><td>Jij bent onzichtbaar voor de koper</td></tr></table>
+</section>
+
+<!-- ============ CONCURRENTIE ============ -->
+<section id="lc-markt" class="lc-view" role="tabpanel" hidden>
+<p class="intro">Wie helpt leveranciers vandaag met overheidsopdrachten. Dit is de markt voor optie B, en de concurrentie waar je bij optie A als leverancier zelf mee werkt.</p>
+<table class="dt"><tr><th>Speler</th><th>Land</th><th>Wat</th><th>Belgisch NL+FR</th><th>Prijs</th></tr>
+<tr><td>e-Notification (BOSA)</td><td>BE</td><td>Alerts</td><td>ja</td><td>gratis</td></tr>
+<tr><td>TenderWolf</td><td>BE</td><td>Alerts, AI-samenvatting. Schrijven staat op "gepland".</td><td>ja</td><td>€0–149/m</td></tr>
+<tr><td>Govex</td><td>BE</td><td>Alerts die experts nakijken, AI-chatbot, CRM</td><td>ja</td><td>op aanvraag</td></tr>
+<tr><td>Altura</td><td>NL</td><td>Eisen eruit halen, risico's, antwoorden schrijven</td><td>België niet vermeld</td><td>op aanvraag</td></tr>
+<tr><td>Brainial</td><td>NL</td><td>Analyse, red flags, voorstellen genereren</td><td>België niet vermeld</td><td>op aanvraag</td></tr>
+<tr><td>Tendium</td><td>SE</td><td>Matching, schrijven</td><td>"heel Europa"</td><td>op aanvraag</td></tr>
+<tr><td>Stotles</td><td>UK</td><td>Alerts, bid/no-bid, schrijven</td><td>nee</td><td>£0–873+/m</td></tr>
+<tr><td>AutogenAI</td><td>UK</td><td>Voorstellen schrijven</td><td>niet vermeld</td><td>enterprise</td></tr></table>
+<h2 class="lc-h2">De pijn bij leveranciers</h2>
+<table class="dt"><tr><th>Cijfer</th><th>België</th><th>EU</th></tr>
+<tr><td>Opdrachten met maar één inschrijver (2024)</td><td>22%</td><td>28%</td></tr>
+<tr><td>Inschrijvingen door kmo's (2024)</td><td>50%</td><td>72%</td></tr>
+<tr><td>Offertes ingediend in 2025, boven de EU-drempel</td><td>34.555</td><td></td></tr>
+<tr><td>Gemiddeld aantal offertes per lot (2025)</td><td>3,6</td><td></td></tr></table>
+<p class="note">Bron: EU Single Market Scoreboard 2024, en eigen telling op TED. Unizo noemt complexe procedures (36%) en administratie (33%) als grootste drempels voor kmo's.</p>
+</section>
+
+<!-- ============ OPEN VRAGEN ============ -->
+<section id="lc-open" class="lc-view" role="tabpanel" hidden>
+<table class="dt oq"><tr><th>Vraag</th><th>Hoe uitzoeken</th><th>Stand</th></tr>
+<tr><td>Welke referenties en omzet vragen de monitoringbestekken?</td><td>Bestekken van Defensie, NBB en Buitenlandse Zaken lezen</td><td><span class="sl-st fm">Open</span></td></tr>
+<tr><td>Wie wint nu de monitoringopdrachten, en tegen welke prijs?</td><td>Gunningsberichten op TED</td><td><span class="sl-st fm">Open</span></td></tr>
+<tr><td>Hoe groot is de markt onder de Europese drempel?</td><td>publicprocurement.be, met login, zonder te scrapen</td><td><span class="sl-st pain">Gat</span></td></tr>
+<tr><td>Kloppen de erkenningen bij verzekeringen, asbest, keuringen, payroll, selectie en subsidiecontrole?</td><td>FSMA, OVAM, BELAC, FOD Sociale Zekerheid</td><td><span class="sl-st fm">Open</span></td></tr>
+<tr><td>Welke drempelbedragen gelden voor kleine opdrachten in België?</td><td>Wet van 17 juni 2016 en KB plaatsing</td><td><span class="sl-st fm">Open</span></td></tr>
+</table>
+<h2 class="lc-h2">Decision log</h2>
+<table class="dt dlog"><tr><th>Datum</th><th>Keuze</th><th>Wie</th></tr>
+<tr><td>18/12</td><td>Optie A: zelf inschrijven bij overheden en met AI leveren.</td><td>Michiel</td></tr>
+<tr><td>18/12</td><td>Data-analyse valt af: overheden kopen daar IT-projecten, geen analysewerk.</td><td>Claude</td></tr>
+<tr class="old"><td>18/12</td><td><s>Begin met enquêtes en participatie.</s><span class="by">Vervangen door: begin met mediamonitoring, na het opschonen van de data.</span></td><td>Claude</td></tr>
+<tr><td>18/12</td><td>Alle diensten bekijken, niet één sector.</td><td>Michiel</td></tr>
+<tr><td>18/12</td><td>Data uit de open TED-API, niet scrapen van publicprocurement.be.</td><td>Claude</td></tr></table>
+</section>
+
+<!-- ============ BRONNEN ============ -->
+<section id="lc-src" class="lc-view" role="tabpanel" hidden>
+<div class="jb-g"><div class="jb-h"><h3>Data</h3></div><table class="dt src-t"><tr><th>Bron</th><th>Wat</th></tr>
+<tr><td><a class="src-a" href="https://docs.ted.europa.eu/api/latest/index.html" target="_blank" rel="noopener">TED Search API</a></td><td>20.858 aankondigingen voor diensten (2025–2026) en 6.040 gunningsberichten (2025), Belgische kopers</td></tr>
+<tr><td><a class="src-a" href="https://single-market-scoreboard.ec.europa.eu/index.php/countries/belgium_en" target="_blank" rel="noopener">EU Single Market Scoreboard: België</a></td><td>Eén inschrijver, kmo-deelname</td></tr>
+<tr><td><a class="src-a" href="https://www.unizo.be/berichten/nieuws/unizo-vecht-voor-een-betere-kmo-toegang-tot-overheidsopdrachten" target="_blank" rel="noopener">Unizo, KMO-barometer Q1 2025</a></td><td>Drempels voor kmo's</td></tr>
+<tr><td><a class="src-a" href="https://eur-lex.europa.eu/eli/dir/2014/24/oj" target="_blank" rel="noopener">Richtlijn 2014/24/EU</a></td><td>Artikel 63: beroep op draagkracht van derden</td></tr></table></div>
+<div class="jb-g"><div class="jb-h"><h3>Concurrenten</h3></div><table class="dt src-t"><tr><th>Bron</th><th>Wat</th></tr>
+<tr><td><a class="src-a" href="https://tenderwolf.com/en/pricing" target="_blank" rel="noopener">TenderWolf, prijzen</a></td><td>BE</td></tr>
+<tr><td><a class="src-a" href="https://www.govex.be/nl" target="_blank" rel="noopener">Govex</a></td><td>BE</td></tr>
+<tr><td><a class="src-a" href="https://www.altura.io" target="_blank" rel="noopener">Altura</a></td><td>NL</td></tr>
+<tr><td><a class="src-a" href="https://www.brainial.com" target="_blank" rel="noopener">Brainial</a></td><td>NL</td></tr>
+<tr><td><a class="src-a" href="https://www.stotles.com/pricing" target="_blank" rel="noopener">Stotles, prijzen</a></td><td>UK</td></tr>
+<tr><td><a class="src-a" href="https://bosa.belgium.be/en/public-procurement" target="_blank" rel="noopener">BOSA, overheidsopdrachten</a></td><td>Wat de overheid zelf aanbiedt</td></tr></table></div>
+<div class="jb-g"><div class="jb-h"><h3>In de map</h3></div><table class="dt src-t"><tr><th>Bestand</th><th>Wat</th></tr>
+<tr><td><code>kansen.md</code>, <code>optie-a.md</code>, <code>bestek-analyse.md</code></td><td>Uitgeschreven analyses</td></tr>
+<tr><td><code>research/concurrenten.md</code></td><td>Concurrentieonderzoek met alle bronnen</td></tr>
+<tr><td><code>data/</code>, <code>scripts/</code></td><td>Ruwe data en de scripts om alles opnieuw te draaien</td></tr></table></div>
+</section>
+</div>
+
+<style>
+/* EProcurement: tables with a visible header, story stepper */
+.intro{margin:22px 0 14px;color:var(--ink2);font-size:15px;max-width:68ch}
+.dt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 0}
+.dt th{text-align:left;font:500 12.5px Roboto,system-ui,sans-serif;color:var(--ink2);padding:6px 8px;border-bottom:1px solid var(--line)}
+.dt td{padding:7px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.dt tr:hover td{background:var(--hov)}
+.dt td a{color:var(--ink2)}
+.dt .old td{color:var(--ink3)}
+.dt .by{display:block;font-size:12.5px;color:var(--ink2)}
+.sub{margin:22px 0 4px;font:600 14px Poppins,system-ui,sans-serif;color:var(--ink)}
+.st-panel>p{max-width:68ch}
+.vh{display:grid;grid-template-columns:280px minmax(0,1fr);gap:40px;margin-top:22px}
+.vh-list{list-style:none;margin:0;padding:0;position:sticky;top:16px;align-self:start}
+.vh-list button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:4px;color:var(--ink2);font:400 13.5px/1.4 Roboto,system-ui,sans-serif;cursor:pointer;transition:background .12s,color .12s}
+.vh-list button i{font-style:normal;color:var(--ink3);min-width:18px;font-variant-numeric:tabular-nums}
+.vh-list button:hover{background:var(--hov);color:var(--ink)}
+.vh-list button[aria-current="true"]{background:var(--sel);color:var(--selink)}
+.vh-stage{max-width:720px;min-height:420px}
+.vh-s h2{margin:0 0 14px;font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.vh-s p{font-size:16px;line-height:1.6;margin:0 0 12px}
+.vh-s .dt{margin:6px 0 12px}
+.vh-ol{padding-left:20px;font-size:16px;line-height:1.6}
+.vh-ol li{margin-bottom:8px}
+.vh-s{animation:vhIn .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes vhIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.vh-nav{display:flex;align-items:center;gap:6px;margin-top:28px;padding-top:12px;border-top:1px solid var(--line)}
+.vh-nav span{margin-right:auto;color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums}
+.vh-nav button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:5px 10px;font:500 13px Roboto,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.vh-nav button:hover{background:var(--hov)}
+.vh-nav button:disabled{opacity:.4;cursor:default}
+@media (max-width:820px){
+  .vh{grid-template-columns:1fr;gap:16px}
+  .vh-list{position:static;display:flex;overflow-x:auto;gap:2px}
+  .vh-list button{white-space:nowrap}
+  .vh-list button span{display:none}
+  .vh-s h2{font-size:21px}
+  .dt th:nth-child(n+4),.dt td:nth-child(n+4){display:none}
+  #lc-markt .dt th:nth-child(n+4),#lc-markt .dt td:nth-child(n+4){display:table-cell}
+  .dt{table-layout:fixed;font-size:13px}
+  .dt td,.dt th{padding:6px 4px;overflow-wrap:anywhere}
+  .dt td:first-child{width:auto}
+}
+@media (prefers-reduced-motion:reduce){.vh-s{animation:none}}
+</style>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const chips=[...document.querySelectorAll('.tabs [data-lc]')], tabBar=document.querySelector('.tabs');
+  const ind=document.createElement('span'); ind.className='lc-ind'; tabBar.appendChild(ind);
+  const moveInd=()=>{ const b=tabBar.querySelector('[aria-selected="true"]'); if(!b) return; ind.style.width=b.offsetWidth+'px'; ind.style.transform='translateX('+b.offsetLeft+'px)'; };
+  addEventListener('resize',moveInd); if(document.fonts) document.fonts.ready.then(moveInd);
+  function show(k){ chips.forEach(c=>{ c.setAttribute('aria-selected',String(c.dataset.lc===k)); $('lc-'+c.dataset.lc).hidden=c.dataset.lc!==k; }); moveInd(); }
+  chips.forEach(c=>c.addEventListener('click',()=>{ show(c.dataset.lc); history.replaceState(null,'','#'+c.dataset.lc); }));
+  window.lcShow=show;
+  window.stOpen=el=>{ const p=el.closest('.st-panel'); if(!p||!p.hidden) return; const st=p.closest('.st'); const k=[...st.querySelectorAll(':scope > .st-panel')].indexOf(p); st.querySelectorAll('.st-tabs [role=tab]')[k].click(); };
+  document.querySelectorAll('.st').forEach(st=>{
+    const tabs=[...st.querySelectorAll('.st-tabs [role=tab]')], panels=[...st.querySelectorAll(':scope > .st-panel')];
+    tabs.forEach((t,k)=>t.addEventListener('click',()=>{ tabs.forEach((x,j)=>x.setAttribute('aria-selected',String(j===k))); panels.forEach((p,j)=>p.hidden=j!==k); }));
+  });
+
+  // Verhaal: numbered list of statements, one slide at a time
+  const slides=[...document.querySelectorAll('.vh-s')], list=$('vhList'); let cur=0;
+  slides.forEach((s,i)=>{ const li=document.createElement('li'), b=document.createElement('button'); b.type='button';
+    const n=document.createElement('i'); n.textContent=i+1; const t=document.createElement('span'); t.textContent=s.querySelector('h2').textContent;
+    b.append(n,t); b.addEventListener('click',()=>go(i)); li.append(b); list.append(li); });
+  const btns=[...list.querySelectorAll('button')];
+  function go(i){ cur=Math.max(0,Math.min(slides.length-1,i)); slides.forEach((s,j)=>s.hidden=j!==cur); btns.forEach((b,j)=>b.setAttribute('aria-current',String(j===cur)));
+    $('vhN').textContent=(cur+1)+' / '+slides.length; $('vhPrev').disabled=cur===0; $('vhNext').disabled=cur===slides.length-1; }
+  $('vhPrev').addEventListener('click',()=>go(cur-1)); $('vhNext').addEventListener('click',()=>go(cur+1));
+  addEventListener('keydown',e=>{ if($('lc-verhaal').hidden||/input|textarea/i.test(e.target.tagName)) return; if(e.key==='ArrowRight') go(cur+1); if(e.key==='ArrowLeft') go(cur-1); });
+  go(0);
+
+  // Example tenders per category (from data/optie_a_voorbeelden.json)
+  const EX={"participatie": [{"nr": "44396-2025", "koper": "bpost", "titel": "“Organisatie, analyse en rapportering van meerdere wereldwijde enquêtes per jaar betreffende het welzijn (en b", "waarde": null, "proc": "neg-w-call", "datum": "2025-01-22"}, {"nr": "67473-2025", "koper": "Interrand", "titel": "terreinwerkzaamheden en bevraging containergebruik voor de opstart van diftar huis aan huis", "waarde": null, "proc": "open", "datum": "2025-01-31"}, {"nr": "163088-2025", "koper": "European Commission, DG MOVE - Mobility and Transport", "titel": "Socio-economic and technical assistance in the fields of energy and mobility and transport", "waarde": 36000000, "proc": "open", "datum": "2025-03-13"}, {"nr": "212365-2025", "koper": "European Parliament, INLO - Directorate-General for Infrastr", "titel": "Mise en place d’un service visant à collecter, analyser et reporter la satisfaction des clients de divers serv", "waarde": 195000, "proc": "open", "datum": "2025-04-02"}, {"nr": "286071-2025", "koper": "NMBS", "titel": "Enquêtes Diabolo Brussels Airport", "waarde": null, "proc": "neg-w-call", "datum": "2025-05-05"}, {"nr": "287418-2025", "koper": "GAL Nov'Ardenne Fédération Touristique de la Province de Lux", "titel": "Réalisation d’une étude sur l’intégration des habitants dans la stratégie touristique", "waarde": null, "proc": "oth-single", "datum": "2025-05-05"}, {"nr": "341665-2025", "koper": "European Commission, DG COMM - Communication EP - European P", "titel": "Flash Eurobarometer Surveys", "waarde": 43000000, "proc": "open", "datum": "2025-05-27"}, {"nr": "383959-2025", "koper": "Stad Mechelen", "titel": "Communicatie- en participatie voor deelmobiliteit in sociale woonwijken in Mechelen in het kader van Interreg ", "waarde": null, "proc": "oth-single", "datum": "2025-06-13"}, {"nr": "384682-2025", "koper": "Service public de wallonie", "titel": "Elaboration des RIE, enquêtes publiques et déclaration environnementale du « Plan d’actions de lutte contre le", "waarde": null, "proc": "open", "datum": "2025-06-16"}, {"nr": "398872-2025", "koper": "Memisa-België VZW", "titel": "AANSTELLING VAN EEN COMMUNICATIEBUREAU OM EEN \"FACE-TO-FACE\" FONDSENWERVINGSCAMPAGNE UIT TE VOEREN IN OPDRACHT", "waarde": null, "proc": "open", "datum": "2025-06-19"}, {"nr": "410912-2025", "koper": "Brussels Hoofdstedelijk Gewest", "titel": "Tevredenheidsbarometer van de reizigers van MIVB in 2025", "waarde": null, "proc": "open", "datum": "2025-06-25"}, {"nr": "426011-2025", "koper": "European Commission, DG EMPL - Employment, Social Affairs an", "titel": "European survey on work in the twin transition", "waarde": 2400000, "proc": "open", "datum": "2025-07-02"}, {"nr": "441543-2025", "koper": "Enabel", "titel": "Overheidsopdracht voor aanneming van expertisediensten op het gebied van innovatieve burgerparticipatie en inc", "waarde": null, "proc": "open", "datum": "2025-07-08"}, {"nr": "489569-2025", "koper": "Enabel", "titel": "Markt voor adviesdiensten ter versterking van de capaciteiten van lokale actoren op het gebied van participati", "waarde": null, "proc": "open", "datum": "2025-07-25"}, {"nr": "496938-2025", "koper": "European Commission, DG REGIO - Regional and Urban Policy", "titel": "SETTING UP THE JUST TRANSITION PARTICIPATORY PROCESSES IN CZECHIA (2025CE160AT008)", "waarde": 120000, "proc": "open", "datum": "2025-07-30"}, {"nr": "562635-2025", "koper": "FOD Volksgezondheid Veiligheid van de Voedselketen en Leefmi", "titel": "Gradiometrische/magnetometrische detailsurvey ter hoogte van de Paardenmarkt", "waarde": null, "proc": "open", "datum": "2025-08-28"}, {"nr": "680306-2025", "koper": "Université Libre de Bruxelles", "titel": "Mission d'assistance économique (Cost et Quantity Surveyor)", "waarde": null, "proc": "open", "datum": "2025-10-16"}, {"nr": "695105-2025", "koper": "European Defence Agency", "titel": "Industry Database Subscription", "waarde": 1000000, "proc": "open", "datum": "2025-10-22"}, {"nr": "710274-2025", "koper": "Service public de Wallonie", "titel": "Accord-cadre de services pour l’appui à l’acquisition de données relatives aux déchets via l’Enquête intégrée ", "waarde": null, "proc": "open", "datum": "2025-10-28"}, {"nr": "711625-2025", "koper": "FOD Mobiliteit en Vervoer", "titel": "De organisatie van gerichte enquêtes inzake mobiliteit en de innovaties op dit gebied, in het kader van het pr", "waarde": null, "proc": "open", "datum": "2025-10-28"}, {"nr": "731947-2025", "koper": "European Environment Agency (EEA) AMLA - Authority for Anti-", "titel": "EEA/RES/25/006 - PROVISION OF BENCHMARKED STAFF ENGAGEMENT SURVEYS", "waarde": 2800000, "proc": "open", "datum": "2025-11-05"}, {"nr": "49253-2026", "koper": "Vivalia", "titel": "Marché public de services relatif à la souscription à un outil d’analyse et de benchmarking d’indicateurs de l", "waarde": null, "proc": "open", "datum": "2026-01-22"}, {"nr": "153115-2026", "koper": "FOD Economie, KMO, Middenstand en Energie", "titel": "Uitvoering van de enquêtes “Bouwnijverheid” voor de berekening van de koopkrachtpariteiten", "waarde": null, "proc": "open", "datum": "2026-03-05"}, {"nr": "179057-2026", "koper": "European Commission, DG REGIO - Regional and Urban Policy", "titel": "Capacity-building for the Implementation of Interreg and Cohesion Policy (BiH-MNE)", "waarde": 200000, "proc": "open", "datum": "2026-03-16"}, {"nr": "184219-2026", "koper": "Antwerpen", "titel": "Raamovereenkomst voor ondersteuning bij marktonderzoek", "waarde": null, "proc": "neg-w-call", "datum": "2026-03-17"}, {"nr": "233159-2026", "koper": "EV - ILVO", "titel": "Huur van een commercieel vissersvaartuig voor de Beam Trawl Survey (BTS) campagne", "waarde": null, "proc": "open", "datum": "2026-04-03"}, {"nr": "307665-2026", "koper": "European Commission, DG COMM - Communication EP - European P", "titel": "Standard Eurobarometer Surveys", "waarde": 82500000, "proc": "open", "datum": "2026-05-05"}, {"nr": "376527-2026", "koper": "FOD Economie, KMO, Middenstand en Energie", "titel": "Uitvoering van de enquêtes ‘Uitrustingsgoederen’ voor de berekening van de koopkrachtpariteiten", "waarde": null, "proc": "open", "datum": "2026-06-02"}, {"nr": "377028-2026", "koper": "FOD Economie, KMO, Middenstand en Energie", "titel": "Uitvoering van een onderzoek in het kader van de herziening van de VoLL", "waarde": null, "proc": "open", "datum": "2026-06-02"}, {"nr": "551524-2026", "koper": "European Commission, DG CNECT - Communications Networks, Con", "titel": "European 5G Observatory \"Path to the Digital Decade\" (Phase V)", "waarde": 600000, "proc": "open", "datum": "2026-08-10"}, {"nr": "585691-2026", "koper": "Aankoopcentrale Groep CM-MC vzw", "titel": "Onderzoeksdiensten & Enquêtetool voor Leden- en Marktonderzoek", "waarde": null, "proc": "neg-w-call", "datum": "2026-08-25"}, {"nr": "594494-2026", "koper": "Katholieke Universiteit te Leuven", "titel": "QMMO26-4312: Occasioneel gezamenlijke opdracht voor de uitvoering van rekrutering van panelleden en afname van", "waarde": null, "proc": "neg-w-call", "datum": "2026-08-28"}, {"nr": "672221-2026", "koper": "Maatschappij voor het Intercommunaal Vervoer te Brussel", "titel": "Mystery client surveys", "waarde": null, "proc": "neg-w-call", "datum": "2026-09-30"}, {"nr": "674029-2026", "koper": "Provincie Antwerpen", "titel": "Ondersteuning van lokaal verkeersveiligheidsbeleid in 4 percelen: - Advies - Studies - Ontwerp - Participatie", "waarde": null, "proc": "open", "datum": "2026-09-30"}, {"nr": "675251-2026", "koper": "European Parliament, SG - Directorate-General for Logistics ", "titel": "Provision of support services to enable Multilingual Remote Participation and/or Remote/Distant Simultaneous I", "waarde": 19500000, "proc": "open", "datum": "2026-10-01"}, {"nr": "688110-2026", "koper": "Katholieke Universiteit te Leuven", "titel": "QMMO26-4380 - Occasioneel gezamenlijke opdracht voor de uitvoering van rekrutering van panelleden en afname va", "waarde": null, "proc": "neg-w-call", "datum": "2026-10-06"}, {"nr": "702592-2026", "koper": "European Commission, DG GROW - Internal Market, Industry, En", "titel": "Study to support the evaluation of Regulation 2019/933", "waarde": 149000, "proc": "open", "datum": "2026-10-12"}, {"nr": "810372-2026", "koper": "Katholieke Universiteit te Leuven", "titel": "QMMO26-4473 - Occasioneel gezamenlijke opdracht voor de uitvoering van rekrutering van panelleden en afname va", "waarde": null, "proc": "neg-w-call", "datum": "2026-11-20"}], "monitoring": [{"nr": "403822-2026", "koper": "Ministerie van Defensie", "titel": "Meerjarige overeenkomst (48 maanden) van diensten tegen prijslijst voor het verstrekken van media monitoring e", "waarde": null, "proc": "open", "datum": "2026-06-12"}, {"nr": "58654-2025", "koper": "Nationale Bank van België", "titel": "Selectie van persartikelen voor het persoverzicht - Belgische pers", "waarde": 450000, "proc": "open", "datum": "2025-01-28"}, {"nr": "320413-2025", "koper": "FOD Buitenlandse Zaken", "titel": "Overheidsopdracht van diensten voor de aanmaak van dagelijkse digitale gepersonaliseerde persoverzichten", "waarde": null, "proc": "open", "datum": "2025-05-19"}, {"nr": "363699-2025", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Monitoring and analysis services of the Slovenian media", "waarde": 180000, "proc": "open", "datum": "2025-06-05"}, {"nr": "547639-2025", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Monitoring & analysis services of Romanian media", "waarde": 210000, "proc": "open", "datum": "2025-08-21"}, {"nr": "618844-2025", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Monitoring & analysis services of Austrian media", "waarde": 450000, "proc": "open", "datum": "2025-09-22"}, {"nr": "731508-2025", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Monitoring and analysis services of Danish media", "waarde": 480000, "proc": "open", "datum": "2025-11-05"}, {"nr": "808880-2025", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Monitoring and analysis services of Estonian media", "waarde": 200000, "proc": "open", "datum": "2025-12-05"}, {"nr": "103322-2026", "koper": "Vlaamse Overheid", "titel": "SB/2025/3 Persmonitoring voor het Agentschap Wegen en Verkeer", "waarde": null, "proc": "open", "datum": "2026-02-12"}, {"nr": "149862-2026", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Monitoring & analysis services of Danish media", "waarde": 480000, "proc": "open", "datum": "2026-03-04"}, {"nr": "447632-2026", "koper": "Vlaamse Overheid", "titel": "SB/2026/2 Persmonitoring", "waarde": null, "proc": "open", "datum": "2026-06-30"}, {"nr": "605337-2026", "koper": "European Parliament, SG - Directorate-General for Communicat", "titel": "Monitoring and analysis services of the Greek media", "waarde": 250000, "proc": "open", "datum": "2026-09-02"}], "data": [{"nr": "662903-2025", "koper": "European Commission, DG GROW - Internal Market, Industry, En", "titel": "Business Intelligence Services", "waarde": 1550000, "proc": "open", "datum": "2025-10-09"}, {"nr": "565189-2025", "koper": "EIT Digital IVZW", "titel": "Training Development Services in AI and Data Science for National Competition Authorities in EU Member States", "waarde": 700000, "proc": "open", "datum": "2025-08-29"}, {"nr": "45076-2026", "koper": "Zorgband Leie & Schelde", "titel": "Raamovereenkomst voor dataproject", "waarde": null, "proc": "neg-w-call", "datum": "2026-01-21"}], "communicatie": [{"nr": "311235-2025", "koper": "European Commission, MENA - Middle East, North Africa, Gulf", "titel": "MedBridge: EU Regional communication programme in the Middle East, North Africa.", "waarde": 4000000, "proc": "restricted", "datum": "2025-05-14"}, {"nr": "456664-2025", "koper": "European Commission, DG ENEST - Enlargement and Eastern Neig", "titel": "Communication and outreach and engagement on EU enlargement and Eastern neighbourhood policy", "waarde": 2500000, "proc": "restricted", "datum": "2025-07-14"}, {"nr": "732850-2025", "koper": "De Vlaamse Waterweg nv", "titel": "Ondersteuning communicatie, participatie en bemiddeling voor het Uitvoeringsprogramma Strategisch Plan Ruimte ", "waarde": null, "proc": "open", "datum": "2025-11-05"}, {"nr": "130425-2026", "koper": "European Commission, DG MENA - Middle East, North Africa, Gu", "titel": "Communication, outreach and engagement on EU policies in North Africa, the Middle East and the Gulf", "waarde": 2200000, "proc": "restricted", "datum": "2026-02-24"}, {"nr": "627722-2026", "koper": "European Commission, ENEST - Enlargement and Eastern Neighbo", "titel": "ENEST regional communication programme (2027-2031)", "waarde": 12000000, "proc": "restricted", "datum": "2026-09-11"}, {"nr": "693071-2026", "koper": "Stad Hasselt", "titel": "Raamovereenkomst omgevingscommunicatie", "waarde": null, "proc": "neg-w-call", "datum": "2026-10-08"}, {"nr": "92170-2026", "koper": "Memisa Belgique ASBL", "titel": "LA DESIGNATION D’AGENCE(S) DE COMMUNICATION POUR DIVERSES IMPRESSIONS, POUR L’ORGANISATION ET LA PROMOTION DES", "waarde": null, "proc": "neg-w-call", "datum": "2026-02-09"}, {"nr": "168611-2025", "koper": "FSMA", "titel": "Ontwikkeling van een communicatieaanpak en -projecten voor de FSMA (onder de naam FSMA en Wikifin)", "waarde": null, "proc": "neg-w-call", "datum": "2025-03-14"}, {"nr": "12615-2025", "koper": "Agence wallonne de la santé, de la protection sociale, du ha", "titel": "Accord-cadre relatif à des services de conception et de réalisation de diverses campagnes de communication.", "waarde": null, "proc": "open", "datum": "2025-01-09"}, {"nr": "38716-2025", "koper": "Agence du Numérique", "titel": "Marché public de services ayant pour objet la communication de la stratégie Digital Wallonia, la communication", "waarde": null, "proc": "open", "datum": "2025-01-20"}, {"nr": "39287-2025", "koper": "Service public de wallonie", "titel": "Marché de services relatif à l’élaboration d’une stratégie et d’outils de communication pour une campagne de g", "waarde": null, "proc": "open", "datum": "2025-01-20"}, {"nr": "47180-2025", "koper": "Instituut voor de gelijkheid van vrouwen en mannen", "titel": "Realisatie van een informatie- en sensibiliseringscampagne over de gendergelijkheid op de Belgische arbeidsmar", "waarde": null, "proc": "neg-w-call", "datum": "2025-01-23"}, {"nr": "50328-2025", "koper": "Circular Bio-based Europe Joint Undertaking Chips Joint Unde", "titel": "Thematic Communication Services", "waarde": 3402850, "proc": "open", "datum": "2025-01-24"}, {"nr": "124407-2025", "koper": "Actiris", "titel": "Selectie van een communicatiebureau", "waarde": null, "proc": "open", "datum": "2025-02-25"}, {"nr": "139225-2025", "koper": "Provincie West-Vlaanderen", "titel": "een impactvolle communicatiecampagne die het installeren van zonnepanelen bevordert", "waarde": null, "proc": "neg-w-call", "datum": "2025-03-03"}, {"nr": "142258-2025", "koper": "Université Libre de Bruxelles", "titel": "La désignation de prestataire de service pour des campagnes de communication pour les réseaux sociaux, les méd", "waarde": null, "proc": "open", "datum": "2025-03-04"}, {"nr": "154106-2025", "koper": "Kinderrechtencommissariaat", "titel": "Raamovereenkomst voor communicatiediensten en de ontwikkeling van communicatieproducten voor het Kinderrechten", "waarde": null, "proc": "open", "datum": "2025-03-10"}, {"nr": "157372-2025", "koper": "Havenwereld vzw", "titel": "Raamovereenkomst voor een marketing- en communicatiebureau voor Havenwereld", "waarde": null, "proc": "neg-w-call", "datum": "2025-03-11"}, {"nr": "158910-2025", "koper": "Erasmushogeschool Brussel", "titel": "en communicatiebureau", "waarde": null, "proc": "open", "datum": "2025-03-12"}, {"nr": "159179-2025", "koper": "Erasmushogeschool Brussel", "titel": "Raamovereenkomst PR bureau: externe communicatie ter bevordering van de reputatie en de merkbekendheid van Era", "waarde": null, "proc": "open", "datum": "2025-03-12"}, {"nr": "174915-2025", "koper": "Vlaamse Stichting Verkeerskunde", "titel": "Raamovereenkomst voor het ontwikkelen van effectieve campagnes die de Vlaamse weggebruiker aanzetten tot verke", "waarde": null, "proc": "restricted", "datum": "2025-03-18"}, {"nr": "199670-2025", "koper": "Vlaamse Overheid", "titel": "Communicatie Technologiefestival", "waarde": null, "proc": "neg-w-call", "datum": "2025-03-28"}, {"nr": "207366-2025", "koper": "European Commission, DG COMM - Communication EP - European P", "titel": "Multiple Framework Contract for provision of services linked to the organisation of information and communicat", "waarde": 180000000, "proc": "open", "datum": "2025-04-01"}, {"nr": "208899-2025", "koper": "Stad Bree", "titel": "Opmaak, druk en bedeling stadsmagazine Bree", "waarde": null, "proc": "open", "datum": "2025-04-01"}, {"nr": "214379-2025", "koper": "Bio Base Europe Pilot Plant vzw", "titel": "Raamovereenkomst aanstelling communicatiebureau BBEPP", "waarde": null, "proc": "neg-w-call", "datum": "2025-04-03"}, {"nr": "234298-2025", "koper": "European Research Executive Agency (REA), REA - European Res", "titel": "Information, promotion and marketing campaigns or stand-alone actions related to the agri-food sector", "waarde": 30000000, "proc": "open", "datum": "2025-04-10"}, {"nr": "243813-2025", "koper": "FOD Volksgezondheid Veiligheid van de Voedselketen en Leefmi", "titel": "Sensibiliseringscampagne gericht op de beperking van de blootstelling aan hormoonverstoorders", "waarde": null, "proc": "open", "datum": "2025-04-15"}, {"nr": "247397-2025", "koper": "visit.brussels", "titel": "OVERHEIDSOPDRACHT VOOR DIENSTEN VOOR HET ONTWERP EN DE PRODUCTIE VAN PROMOTIECAMPAGNES VOOR DE CULTURELE EN DE", "waarde": null, "proc": "open", "datum": "2025-04-16"}, {"nr": "259957-2025", "koper": "Vlaamse Overheid", "titel": "Ontwikkelen en uitvoeren van een communicatiestrategie en een -plan voor ‘Oog voor Lekkers’ - schooljaar 2025-", "waarde": null, "proc": "open", "datum": "2025-04-22"}, {"nr": "282869-2025", "koper": "European Travel Commission", "titel": "Roadshow, B2B Communication & Education Campaign for the Nordics in North America", "waarde": 255610, "proc": "open", "datum": "2025-05-02"}, {"nr": "304747-2025", "koper": "APB Toerisme Provincie Antwerpen", "titel": "Communicatiebureau Kempen", "waarde": null, "proc": "neg-w-call", "datum": "2025-05-13"}, {"nr": "342103-2025", "koper": "FOD Kanselarij van de Eerste Minister", "titel": "Mediaplan en contentcreatie voor het NCC-BE", "waarde": null, "proc": "open", "datum": "2025-05-27"}, {"nr": "343761-2025", "koper": "Toerisme Vlaanderen", "titel": "Raamovereenkomst voor marketingopdrachten", "waarde": null, "proc": "open", "datum": "2025-05-28"}, {"nr": "344614-2025", "koper": "Vlaamse Vervoermaatschappij De Lijn", "titel": "Raamovereenkomst voor het leveren van communicatiediensten voor marketing", "waarde": null, "proc": "neg-w-call", "datum": "2025-05-28"}, {"nr": "374797-2025", "koper": "Wallonie Belgique Tourisme", "titel": "Marché de services ayant pour objet la sélection d’une agence centrale de communication en vue de la promotion", "waarde": null, "proc": "restricted", "datum": "2025-06-11"}, {"nr": "396692-2025", "koper": "Nationale Loterij N.V. van publiek recht", "titel": "Digitale marketing- en communicatiediensten voor alle spelen van de Nationale Loterij", "waarde": null, "proc": "neg-w-call", "datum": "2025-06-19"}, {"nr": "424676-2025", "koper": "IVAGO", "titel": "Communicatiebureau", "waarde": null, "proc": "neg-w-call", "datum": "2025-07-01"}, {"nr": "432169-2025", "koper": "Gemeenschappelijke Gemeenschapscommissie te Brussel", "titel": "Overheidsopdracht voor diensten voor de ontwikkeling, uitvoering en uitrol van communicatie- en bewustmakingsc", "waarde": null, "proc": "open", "datum": "2025-07-03"}, {"nr": "434296-2025", "koper": "i-mens vzw", "titel": "Aanstellen van een externe communicatie- en marketingpartner", "waarde": null, "proc": "neg-w-call", "datum": "2025-07-04"}, {"nr": "442134-2025", "koper": "Agence Wallonne pour la Promotion d'une Agriculture de Quali", "titel": "Marché de services relatif à : La conception et réalisation de campagnes annuelles de communication et marketi", "waarde": null, "proc": "open", "datum": "2025-07-08"}, {"nr": "453583-2025", "koper": "F.R.S.- FNRS", "titel": "Marché public de services portant sur la conception, la réalisation, la production et l'impression de supports", "waarde": null, "proc": "open", "datum": "2025-07-11"}, {"nr": "465633-2025", "koper": "Universitair Ziekenhuis Gent", "titel": "Raamovereenkomst voor het uitvoeren van communicatieondersteuning", "waarde": null, "proc": "neg-w-call", "datum": "2025-07-16"}, {"nr": "507000-2025", "koper": "FOD Kanselarij van de Eerste Minister", "titel": "Realisatie van een communicatiecampagne over desinformatie in België", "waarde": null, "proc": "neg-w-call", "datum": "2025-08-04"}, {"nr": "518467-2025", "koper": "Stadsbestuur Lier", "titel": "Vormgeving, druk en bedeling van het stadsmagazine ‘de peperbus’ en de nieuwsbrief ‘de peperbus kort’", "waarde": null, "proc": "open", "datum": "2025-08-07"}, {"nr": "633962-2025", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Duurzaamheidscampagne verse groenten in Vlaanderen en Duitsland", "waarde": null, "proc": "open", "datum": "2025-09-29"}, {"nr": "652468-2025", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Creatie communicatiemateriaal en concept voor duurzaamheidscampagne rood vlees in Vlaanderen en Duitsland", "waarde": null, "proc": "open", "datum": "2025-10-06"}, {"nr": "653029-2025", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Nationale publieksgerichte biocampagne met steun van Europa", "waarde": null, "proc": "open", "datum": "2025-10-06"}, {"nr": "653233-2025", "koper": "FOD Kanselarij van de Eerste Minister", "titel": "Realisatie van een campagne ter bevordering van het merkimago van België in het buitenland", "waarde": null, "proc": "neg-w-call", "datum": "2025-10-06"}, {"nr": "702530-2025", "koper": "Brugge", "titel": "Raamovereenkomst voor het aanstellen van een poule ondersteunende communicatiebureaus voor integrale campagneo", "waarde": null, "proc": "neg-w-call", "datum": "2025-10-24"}, {"nr": "710905-2025", "koper": "Gemeentebestuur Merelbeke-Melle", "titel": "Raamovereenkomst voor opmaak, redactie, druk en postbedeling van gemeentelijk infomagazine voor periode 2026-2", "waarde": null, "proc": "open", "datum": "2025-10-28"}, {"nr": "740940-2025", "koper": "Haven van Antwerpen-Brugge, NV van publiek recht", "titel": "Raamovereenkomst magazines en grafische opdrachten", "waarde": null, "proc": "neg-w-call", "datum": "2025-11-07"}, {"nr": "775614-2025", "koper": "Rijksinstituut voor Ziekte - en Invaliditeitsverzekering", "titel": "Overheidsopdracht voor de voortzetting van de informatie- en sensibiliseringscampagne “Spreekerover” over de m", "waarde": null, "proc": "open", "datum": "2025-11-21"}, {"nr": "818106-2025", "koper": "European Commission, DG JUST - Justice and Consumers", "titel": "Framework service contract, Administrative and logistical support for the organisation of network meetings, ex", "waarde": 45000000, "proc": "open", "datum": "2025-12-10"}, {"nr": "847066-2025", "koper": "European External Action Service (EEAS)", "titel": "Communication and Events Services", "waarde": 50000000, "proc": "open", "datum": "2025-12-19"}, {"nr": "3582-2026", "koper": "Vlaamse Overheid", "titel": "Raamcontract voor bedenken en uitvoeren van communicatiestrategieën, - campagnes en -producten over vaccinatie", "waarde": null, "proc": "open", "datum": "2026-01-06"}, {"nr": "25849-2026", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Ontwikkelen van een PR- en promotiecampagne in Vlaanderen voor de frietjes van de frituur.", "waarde": null, "proc": "restricted", "datum": "2026-01-14"}, {"nr": "35240-2026", "koper": "Ministère de la Communauté française", "titel": "Marchés publics de services portant sur la conception et la diffusion d’une campagne de promotion de l’Enseign", "waarde": null, "proc": "open", "datum": "2026-01-19"}, {"nr": "91651-2026", "koper": "Agence Wallonne pour la Promotion d'une Agriculture de Quali", "titel": "Marché de services relatif à la conception et la réalisation de campagnes annuelles de communication et market", "waarde": null, "proc": "open", "datum": "2026-02-09"}, {"nr": "153989-2026", "koper": "European Parliament, COMM - Directorate-General for Communic", "titel": "Support for the organisation of events and other communication and information activities of the European Parl", "waarde": 1350000, "proc": "open", "datum": "2026-03-05"}, {"nr": "162316-2026", "koper": "Instituut voor Tropische Geneeskunde", "titel": "Raamovereenkomst voor strategische communicatiediensten", "waarde": 900000, "proc": "neg-w-call", "datum": "2026-03-09"}, {"nr": "192319-2026", "koper": "Vlaamse Overheid", "titel": "AWV/INV/2025/3 Communicatie en omgevingsmanagement bij infrastructuurprojecten", "waarde": null, "proc": "open", "datum": "2026-03-19"}, {"nr": "193467-2026", "koper": "Gemeentebestuur Knokke-Heist", "titel": "Raamovereenkomst communicatie: (merk-)strategische en operationele ondersteuning", "waarde": null, "proc": "open", "datum": "2026-03-20"}, {"nr": "205438-2026", "koper": "Vlaams Parlement", "titel": "Raamovereenkomst voor de creatie, productie, distributie en promotie van een actuele contentprogrammatie over ", "waarde": null, "proc": "oth-single", "datum": "2026-03-25"}, {"nr": "223233-2026", "koper": "Smals", "titel": "Communicatie en Marketing", "waarde": null, "proc": "neg-w-call", "datum": "2026-04-01"}, {"nr": "233344-2026", "koper": "UC Limburg Vzw", "titel": "Aanstelling reclamepartner UCLL voor offline en online ondersteuning", "waarde": null, "proc": "open", "datum": "2026-04-03"}, {"nr": "254844-2026", "koper": "Vlaams Socialistisch Gezondheidsfonds vzw", "titel": "Multi-channel content-ecosysteem", "waarde": null, "proc": "neg-w-call", "datum": "2026-04-15"}, {"nr": "283948-2026", "koper": "European Free Trade Organisation, Financial Mechanism Office", "titel": "Multiple Framework Agreements for digital communication services for the EEA and Norway Grants", "waarde": 4500000, "proc": "oth-single", "datum": "2026-04-24"}, {"nr": "287438-2026", "koper": "Office Wallon de la formation professionnelle et de l'emploi", "titel": "Marché DNSH de services relatif aux prestations d’une agence de communication", "waarde": null, "proc": "open", "datum": "2026-04-27"}, {"nr": "344817-2026", "koper": "Vlaams Socialistisch Gezondheidsfonds vzw", "titel": "Communicatiebureau", "waarde": 6900000, "proc": "open", "datum": "2026-05-20"}, {"nr": "351822-2026", "koper": "European Research Executive Agency (REA), REA - European Res", "titel": "Organisation of agri-food events and EU pavilions in third countries, market intelligence research and related", "waarde": 45000000, "proc": "open", "datum": "2026-05-22"}, {"nr": "354020-2026", "koper": "Aankoopcentrale Groep CM-MC vzw", "titel": "De selectie van een communicatiebureau voor alle merken en submerken van de Christelijke Mutualiteit", "waarde": null, "proc": "neg-w-call", "datum": "2026-05-26"}, {"nr": "354400-2026", "koper": "Instituut voor de gelijkheid van vrouwen en mannen", "titel": "Overheidsopdracht betreffende de uitvoering en verspreiding van een informatiecampagne over de taken van het I", "waarde": null, "proc": "neg-w-call", "datum": "2026-05-26"}, {"nr": "383483-2026", "koper": "FOD Volksgezondheid Veiligheid van de Voedselketen en Leefmi", "titel": "het ontwikkelen en verspreiden van een sensibiliseringscampagne over fast fashion voor rekening van de FOD Vol", "waarde": null, "proc": "open", "datum": "2026-06-04"}, {"nr": "406767-2026", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Raamovereenkomst full-service communicatiebureau", "waarde": null, "proc": "neg-w-call", "datum": "2026-06-15"}, {"nr": "429446-2026", "koper": "Université de Mons", "titel": "Accord-cadre : Campagne d'affichage UMONS DNSH", "waarde": null, "proc": "open", "datum": "2026-06-24"}, {"nr": "432050-2026", "koper": "Opérateur de Transport de Wallonie", "titel": "Prestations de services d’accompagnement en communication de chantiers et de projets d’infrastructures", "waarde": null, "proc": "neg-w-call", "datum": "2026-06-25"}, {"nr": "434478-2026", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Strategie, creatie en uitvoering van een B2C-campagne rond bloemen en planten in Vlaanderen", "waarde": null, "proc": "restricted", "datum": "2026-06-25"}, {"nr": "461755-2026", "koper": "European Commission, DG COMM - Communication European Parlia", "titel": "Complexe communicatieactiviteiten", "waarde": 47000000, "proc": "restricted", "datum": "2026-07-06"}, {"nr": "502330-2026", "koper": "FOD Financiën", "titel": "en rekruteringscampagne via een multimediale aanpak (print, digitaal, radio en events), gericht op de promotie", "waarde": null, "proc": "open", "datum": "2026-07-21"}, {"nr": "502963-2026", "koper": "Ecole Pratique des Hautes Etudes Commerciales ASBL", "titel": "Marché public de services ayant pour objet la désignation d’une agence de communication", "waarde": null, "proc": "neg-w-call", "datum": "2026-07-21"}, {"nr": "511453-2026", "koper": "Agence Wallonne pour la Promotion d'une Agriculture de Quali", "titel": "Marché de services pour la conception & le développement d’une campagne de communication sur la filière laitiè", "waarde": null, "proc": "restricted", "datum": "2026-07-23"}, {"nr": "516120-2026", "koper": "EIT Food ivzw", "titel": "Senior Communications Support Services for EIT Community Initiatives Led by EIT Food", "waarde": 420000, "proc": "open", "datum": "2026-07-27"}, {"nr": "561924-2026", "koper": "De Vlaamse Waterweg nv", "titel": "ARC-26-0018 Ondersteuning bij de procesbegeleiding en de communicatie voor het Sigmaplan", "waarde": null, "proc": "open", "datum": "2026-08-13"}, {"nr": "564142-2026", "koper": "European Parliament, SG - Directorate-General for Communicat", "titel": "Support for the organisation of events and other communication and information activities of the European Parl", "waarde": 2000000, "proc": "open", "datum": "2026-08-14"}, {"nr": "619427-2026", "koper": "Ministerie van Defensie", "titel": "Meerjarige overeenkomst tegen prijslijst voor de realisatie en uitvoering van cross-mediale publiciteitscampag", "waarde": null, "proc": "neg-w-call", "datum": "2026-09-09"}, {"nr": "645239-2026", "koper": "Rijksinstituut voor Ziekte - en Invaliditeitsverzekering", "titel": "OVERHEIDSOPDRACHT VOOR DE VOORTZETTING VAN DE INFORMATIE- EN SENSIBILISERINGSCAMPAGNE “SPREEK EROVER” OVER DE ", "waarde": null, "proc": "neg-w-call", "datum": "2026-09-18"}, {"nr": "657955-2026", "koper": "Vlaamse Stichting Verkeerskunde", "titel": "Raamovereenkomst voor strategisch advies, ontwikkeling en uitvoering van de promotie- en communicatiecampagnes", "waarde": null, "proc": "restricted", "datum": "2026-09-24"}, {"nr": "674550-2026", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "zuivelexport naar China, Vietnam en de VAE", "waarde": null, "proc": "open", "datum": "2026-10-01"}, {"nr": "694656-2026", "koper": "Opérateur de Transport de Wallonie", "titel": "Prestations à fournir par une agence de communication en faveur de LETEC (OTW)", "waarde": null, "proc": "neg-w-call", "datum": "2026-10-08"}, {"nr": "714365-2026", "koper": "Rijksinstituut voor Ziekte - en Invaliditeitsverzekering", "titel": "Overheidsopdracht voor het ontwerp, de uitvoering en de evaluatie van de informatie- en sensibiliseringscampag", "waarde": null, "proc": "open", "datum": "2026-10-15"}, {"nr": "762192-2026", "koper": "VZW Vlaams Centrum voor Agro- en Visserijmarketing", "titel": "Europese promotiecampagne voor aardappelen", "waarde": null, "proc": "restricted", "datum": "2026-11-03"}, {"nr": "816172-2026", "koper": "Wit-Gele Kruis van Vlaanderen VZW", "titel": "Raamovereenkomst voor communicatie- en marketingdiensten", "waarde": null, "proc": "restricted", "datum": "2026-11-24"}, {"nr": "850698-2026", "koper": "Gemeenschappelijke Gemeenschapscommissie te Brussel", "titel": "Overheidsopdracht voor diensten in de vorm van een raamovereenkomst voor advies inzake communicatiestrategie, ", "waarde": null, "proc": "open", "datum": "2026-12-08"}]};
+  const fmt=v=>v?'€'+Math.round(v).toLocaleString('nl-BE'):'';
+  [['exMon','monitoring',10],['exPar','participatie',8],['exCom','communicatie',8],['exDat','data',3]].forEach(([id,k,max])=>{
+    const tb=$(id); if(!tb) return;
+    (EX[k]||[]).slice(0,max).forEach(e=>{ const tr=document.createElement('tr');
+      const a=document.createElement('a'); a.href='https://ted.europa.eu/nl/notice/-/detail/'+e.nr; a.target='_blank'; a.rel='noopener'; a.textContent='TED →';
+      [e.koper,e.titel,fmt(e.waarde)].forEach(x=>{ const td=document.createElement('td'); td.textContent=x; tr.append(td); });
+      const td=document.createElement('td'); td.append(a); tr.append(td); tb.append(tr); });
+  });
+
+  function route(){ const t=decodeURIComponent(location.hash.slice(1)).split('/')[0]; if(chips.some(c=>c.dataset.lc===t)){ show(t); return true; } return false; }
+  addEventListener('hashchange',route);
+  if(!route()) show('verhaal');
+})();
+</script>
+
+<script>
+// Search: every query word must match (any order, accents and case ignored, word starts count).
+// Results jump to the tab, switch the prototype to the right product and flash the spot.
+(function(){
+  const input=document.getElementById('srIn'), list=document.getElementById('srList'); if(!input) return;
+  const TABS={verhaal:'Verhaal',kansen:'Kansen',optiea:'Optie A',markt:'Concurrentie',open:'Open vragen',src:'Bronnen'};
+  const SEL={verhaal:'.vh-s h2,.vh-s > p,.vh-s .dt tr:not(:first-child)',kansen:'.dt tr:not(:first-child)',optiea:'.st-h h3,.st-panel > p,.st-panel .dt tr:not(:first-child)',markt:'.dt tr:not(:first-child)',open:'.dt tr:not(:first-child)',src:'.dt tr:not(:first-child)'};
+  const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const clean=t=>t.replace(/\s+/g,' ').trim();
+  const textOf=el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), parts=[]; while(w.nextNode()) parts.push(w.currentNode.nodeValue); return clean(parts.join(' ')); };
+  function index(){
+    const out=[];
+    Object.keys(SEL).forEach(tab=>{ const sec=document.getElementById('lc-'+tab); if(!sec) return;
+      const seen=new Set();
+      sec.querySelectorAll(SEL[tab]).forEach(el=>{ const t=textOf(el); if(t.length<3||seen.has(t)) return; seen.add(t);
+        const scr=el.closest('[data-screen]'); out.push({tab,el,text:t,app:scr?scr.dataset.screen:null}); }); });
+    if(window.piApi) window.piApi.list().forEach(n=>out.push({tab:'proto',note:n.id,app:n.app,text:'Comment: '+n.text}));
+    return out;
+  }
+  function score(item,words){
+    const h=norm(item.text); let s=0;
+    for(const w of words){ const i=h.indexOf(w); if(i<0) return -1; s+=(i===0||/\W/.test(h[i-1]))?2:1; }
+    return s-(item.text.length/400);
+  }
+  function snippet(text,words){
+    const h=norm(text), i=Math.max(0,h.indexOf(words[0])-40), part=(i?'…':'')+text.slice(i,i+120);
+    const frag=document.createDocumentFragment(), hp=norm(part); let pos=0;
+    const hits=[]; words.forEach(w=>{ let k=hp.indexOf(w); if(k>-1) hits.push([k,k+w.length]); });
+    hits.sort((a,b)=>a[0]-b[0]).forEach(([a,b])=>{ if(a<pos) return; frag.append(part.slice(pos,a)); const m=document.createElement('mark'); m.textContent=part.slice(a,b); frag.append(m); pos=b; });
+    frag.append(part.slice(pos)); return frag;
+  }
+  let results=[], sel=0;
+  function run(){
+    const words=norm(input.value).split(/\s+/).filter(w=>w.length>1);
+    list.replaceChildren(); if(!words.length){ list.hidden=true; return; }
+    results=index().map(it=>({it,s:score(it,words)})).filter(r=>r.s>=0).sort((a,b)=>b.s-a.s).slice(0,10).map(r=>r.it);
+    sel=0; list.hidden=false;
+    if(!results.length){ const d=document.createElement('div'); d.className='sr-none'; d.textContent='Niets gevonden.'; list.append(d); return; }
+    results.forEach((r,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='sr-item'; b.setAttribute('role','option'); b.setAttribute('aria-selected',String(i===sel));
+      const t=document.createElement('span'); t.className='sr-tab'; t.textContent=TABS[r.tab]; const x=document.createElement('span'); x.className='sr-txt'; x.append(snippet(r.text,words));
+      b.append(t,x); b.addEventListener('mousedown',e=>e.preventDefault()); b.addEventListener('click',()=>go(r)); list.append(b); });
+  }
+  function mark(i){ sel=i; list.querySelectorAll('.sr-item').forEach((b,k)=>{ b.setAttribute('aria-selected',String(k===i)); if(k===i) b.scrollIntoView({block:'nearest'}); }); }
+  function go(r){
+    list.hidden=true; input.blur();
+    const tab=document.querySelector('.tabs [data-lc="'+r.tab+'"]'); if(tab) tab.click();
+    if(r.app){ const a=document.querySelector('.pt-sub [data-app="'+r.app+'"]'); if(a&&a.getAttribute('aria-pressed')!=='true') a.click(); }
+    setTimeout(()=>{
+      if(r.note&&window.piApi){ window.piApi.open(r.note); return; }
+      const el=r.el; if(el&&window.stOpen) window.stOpen(el); if(!el||!el.getClientRects().length){ document.getElementById('lc-'+r.tab).scrollIntoView({behavior:'smooth',block:'start'}); return; }
+      if(el.matches('.fp-node,.fp-ck')) el.click();
+      if(window.stOpen) window.stOpen(el);
+      el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('sr-hit'); void el.offsetWidth; el.classList.add('sr-hit');
+      el.addEventListener('animationend',()=>el.classList.remove('sr-hit'),{once:true});
+    },60);
+  }
+  input.addEventListener('input',run);
+  input.addEventListener('focus',()=>{ if(input.value.trim()) run(); });
+  input.addEventListener('blur',()=>setTimeout(()=>{ list.hidden=true; },120));
+  input.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'&&results.length){ e.preventDefault(); mark((sel+1)%results.length); }
+    else if(e.key==='ArrowUp'&&results.length){ e.preventDefault(); mark((sel-1+results.length)%results.length); }
+    else if(e.key==='Enter'&&results[sel]){ e.preventDefault(); go(results[sel]); }
+    else if(e.key==='Escape'){ input.value=''; list.hidden=true; input.blur(); }
+  });
+  addEventListener('keydown',e=>{
+    const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||document.activeElement.isContentEditable;
+    if((e.key==='k'&&(e.metaKey||e.ctrlKey))||(e.key==='/'&&!typing)){ e.preventDefault(); input.focus(); input.select(); }
+  });
+})();
+</script>
+</body>
+</html>

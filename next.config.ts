@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/elveda", destination: "/elveda/index.html" },
       { source: "/otto", destination: "/otto/index.html" },
+      { source: "/eprocurement", destination: "/eprocurement/index.html" },
     ];
   },
   async headers() {
@@ -14,6 +15,8 @@ const nextConfig: NextConfig = {
       { source: "/elveda/:path*", headers: noindex },
       { source: "/otto", headers: noindex },
       { source: "/otto/:path*", headers: noindex },
+      { source: "/eprocurement", headers: noindex },
+      { source: "/eprocurement/:path*", headers: noindex },
     ];
   },
 };
