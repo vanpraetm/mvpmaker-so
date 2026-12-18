@@ -434,15 +434,14 @@ body{background:#fff}
 <div class="lc-head">
   <div>
     <h1>EProcurement</h1>
-    <p class="lead">Belgische overheden kopen elk jaar duizenden diensten in. Een deel daarvan is werk dat AI grotendeels kan doen: lezen, samenvatten, analyseren, rapporteren. Hier staat welk werk dat is, welk werk een nieuw bedrijf kan winnen, en wat er in de weg staat.</p>
+    <p class="lead">Belgische overheden kopen elk jaar duizenden diensten in. Een deel daarvan is werk dat AI grotendeels kan doen: lezen, analyseren, samenvatten, schrijven in twee talen. Hier staat welk werk dat is, hoeveel geld erachter zit, en hoe een nieuw bedrijf binnenraakt.</p>
   </div>
   <div class="tabrow">
   <div class="tabs" role="tablist" aria-label="EProcurement">
     <button role="tab" data-lc="verhaal" aria-selected="true">Verhaal</button>
-    <button role="tab" data-lc="kansen" aria-selected="false">Kansen</button>
+    <button role="tab" data-lc="cat" aria-selected="false">Soorten werk</button>
     <button role="tab" data-lc="kader" aria-selected="false">Framework</button>
-    <button role="tab" data-lc="optiea" aria-selected="false">Optie A</button>
-    <button role="tab" data-lc="markt" aria-selected="false">Concurrentie</button>
+    <button role="tab" data-lc="in" aria-selected="false">Binnenkomen</button>
     <button role="tab" data-lc="open" aria-selected="false">Open vragen</button>
     <button role="tab" data-lc="src" aria-selected="false">Bronnen</button>
   </div>
@@ -450,258 +449,172 @@ body{background:#fff}
   </div>
 </div>
 
-<!-- ============ VERHAAL ============ -->
 <section id="lc-verhaal" class="lc-view" role="tabpanel">
 <div class="vh">
   <ol class="vh-list" id="vhList"></ol>
   <div class="vh-stage">
-    <article class="vh-s">
-      <h2>Overheden besteden diensten uit. Een deel daarvan is werk dat AI kan doen.</h2>
-      <p>Een gemeente die 3.000 antwoorden op een bewonersbevraging laat analyseren, betaalt nu een bureau per uur. Hetzelfde geldt voor een dagelijks persoverzicht of een rapport over tevredenheid. Lezen, sorteren en samenvatten is precies wat taalmodellen nu goed kunnen.</p>
-      <p>De vraag is: welk werk komt steeds terug, en kan een nieuw bedrijf het winnen?</p>
-    </article>
-    <article class="vh-s">
-      <h2>We bekeken 20.858 Belgische opdrachten voor diensten.</h2>
-      <p>Bron: de open API van TED, de Europese databank voor overheidsopdrachten. Periode: januari 2025 tot december 2026. Alles waar een Belgische koper diensten zocht.</p>
-      <div class="callout"><span>💡</span><span>TED bevat alleen opdrachten boven de Europese drempel, voor diensten ruwweg vanaf €140.000. Kleinere opdrachten staan op publicprocurement.be, achter een login. Het echte volume ligt dus hoger.</span></div>
-    </article>
-    <article class="vh-s">
-      <h2>Wat het vaakst terugkomt, is niet wat je verwacht.</h2>
-      <table class="dt"><tr><th>Dienst</th><th>Opdrachten</th><th>Verschillende kopers</th></tr>
-      <tr><td>Verzekeringen</td><td>735</td><td><b>360</b></td></tr>
-      <tr><td>IT-diensten</td><td>1.456</td><td>259</td></tr>
-      <tr><td>Architectuur en ingenieurs</td><td>891</td><td>257</td></tr>
-      <tr><td>Groenonderhoud</td><td>466</td><td>145</td></tr>
-      <tr><td>Onderhoud technische installaties</td><td>369</td><td>122</td></tr></table>
-      <p class="note">Gesorteerd op het aantal verschillende kopers: 300 gemeenten die elk één keer kopen is een markt. Eén ministerie dat 300 keer koopt, is één klant.</p>
-    </article>
-    <article class="vh-s">
-      <h2>Tien soorten werk die AI grotendeels kan overnemen.</h2>
-      <p>Verzekeringsdossiers, inventarissen, keuringsrapporten, communicatie, payroll, selectie, enquêtes, mediamonitoring, subsidiecontrole en bestekken analyseren. Elk komt bij tientallen tot honderden Belgische kopers terug.</p>
-      <p class="bf-links"><a href="#kansen">Kansen →</a></p>
-    </article>
-    <article class="vh-s">
-      <h2>Zes vallen af: je hebt er een erkenning voor nodig.</h2>
-      <p>Een verzekeringsmakelaar moet bij de FSMA ingeschreven zijn. Een asbestinventaris vraagt een gecertificeerde deskundige, een keuring een geaccrediteerde instelling, payroll een erkend sociaal secretariaat. Een AI-bedrijf krijgt die niet zomaar.</p>
-      <p>Bestekken analyseren valt ook af, om een andere reden: de overheid koopt dat niet, de leverancier wel.</p>
-    </article>
-    <article class="vh-s">
-      <h2>Vier blijven over. Eén springt eruit: mediamonitoring.</h2>
-      <table class="dt"><tr><th>Categorie</th><th>Offertes per lot</th><th>Loten met 1 offerte</th></tr>
-      <tr><td><b>Media- en persmonitoring</b></td><td>3,2</td><td>35%</td></tr>
-      <tr><td>Enquêtes en participatie</td><td>3,8</td><td>18%</td></tr>
-      <tr><td>Communicatie en content</td><td>4,2</td><td>18%</td></tr>
-      <tr><td>Data-analyse</td><td>2,1</td><td>56%</td></tr></table>
-      <p>Defensie, de Nationale Bank, Buitenlandse Zaken, Wegen en Verkeer en het Europees Parlement kopen allemaal persoverzichten en monitoring. Het Parlement koopt het per lidstaat, in de taal van dat land. Weinig concurrentie, geen erkenning, en meertalig lezen en samenvatten is waar AI het sterkst is.</p>
-      <p class="note">Bijgewerkt na publicprocurement.be: in een jaar kochten maar 7 overheden mediamonitoring. Archief en bevraging hebben veel meer kopers.</p>
-      <p class="bf-links"><a href="#kader">Framework →</a> <a href="#optiea">Optie A →</a></p>
-    </article>
-    <article class="vh-s">
-      <h2>De muur is niet de prijs, maar de selectie.</h2>
-      <p>Voor je prijs bekeken wordt, moet je door de selectiecriteria. In de bestekken waar ze in de aankondiging staan:</p>
-      <table class="dt"><tr><th>Categorie</th><th>Vraagt referenties</th><th>Vraagt omzet of financiële eisen</th></tr>
-      <tr><td>Enquêtes en participatie</td><td>86%</td><td>79%</td></tr>
-      <tr><td>Communicatie en content</td><td>84%</td><td>60%</td></tr></table>
-      <p>Een voorbeeld: de FSMA vraagt voor haar communicatie twee referenties per lot en €750.000 omzet per jaar, drie jaar na elkaar. De Waalse Agence du Numérique vraagt €2,5 miljoen omzet.</p>
-    </article>
-    <article class="vh-s">
-      <h2>Drie manieren om erlangs te komen.</h2>
-      <ol class="vh-ol">
-        <li><b>Begin klein.</b> Opdrachten onder de drempel hebben lichte of geen selectie-eisen. Na drie à vijf heb je referenties.</li>
-        <li><b>Steun op een partner.</b> De EU-richtlijn laat toe dat je je beroept op de referenties en omzet van een ander bedrijf (artikel 63, Richtlijn 2014/24/EU).</li>
-        <li><b>Word onderaannemer</b> van een bureau dat al wint, en lever het werk sneller en goedkoper.</li>
-      </ol>
-    </article>
-    <article class="vh-s">
-      <h2>Wat we nog niet weten.</h2>
-      <p>Welke referenties en omzet de monitoringbestekken vragen: die staan niet in de aankondiging maar in het bestek zelf. Hoe groot de markt onder de drempel is. En of de erkenningen die we aannamen ook kloppen.</p>
-      <p class="bf-links"><a href="#open">Open vragen →</a></p>
-    </article>
-    <article class="vh-s">
-      <h2>Volgende stap: drie monitoringbestekken lezen.</h2>
-      <p>Open de bestekken van Defensie, de Nationale Bank en Buitenlandse Zaken. Noteer per bestek de selectie-eisen, de looptijd en welk deel van het werk een mens moet doen. Als twee van de drie haalbaar zijn met een partner, bel je een monitoringbureau dat nu wint.</p>
-    </article>
-    <div class="vh-nav"><span id="vhN">1 / 10</span><button type="button" id="vhPrev">← Vorige</button><button type="button" id="vhNext">Volgende →</button></div>
+    <article class="vh-s"><h2>Overheden betalen bureaus voor werk dat AI grotendeels kan.</h2><p>Een stad die 3.000 antwoorden op een bewonersbevraging laat analyseren, betaalt een bureau per dag. Hetzelfde geldt voor een raamcontract voor vertalingen of een dagelijks persoverzicht. Lezen, sorteren, samenvatten en schrijven in twee talen is precies wat taalmodellen nu goed doen.</p><p>De vraag: welk werk komt steeds terug, hoeveel geld zit erachter, en kan een nieuw bedrijf het winnen?</p></article><article class="vh-s"><h2>We bekeken twee bronnen, samen meer dan 23.000 opdrachten.</h2><table class='dt'><tr><th>Bron</th><th>Wat</th></tr><tr><td>TED, de Europese databank</td><td>20.858 Belgische opdrachten voor diensten boven de Europese drempel, 2025–2026, met bedragen</td></tr><tr><td>publicprocurement.be</td><td>3.157 publicaties van het laatste jaar, ook de kleine opdrachten</td></tr></table><p>60% van de diensten die we op publicprocurement.be vonden, staat niet op TED. Daar zitten de kleine opdrachten, en daar begint een nieuw bedrijf.</p><p class='bf-links'><a href='#kader'>Verschil tussen de bronnen →</a></p></article><article class="vh-s"><h2>Zeven soorten werk komen steeds terug.</h2><table class='dt'><tr><th>Soort werk</th><th>Kopers per jaar</th><th>Markt per jaar</th></tr><tr><td>Communicatie &amp; content</td><td>84</td><td>€15–36 miljoen</td></tr><tr><td>Bevraging &amp; participatie</td><td>65</td><td>€4–17 miljoen</td></tr><tr><td>Advies &amp; plannen</td><td>43</td><td>€8–17 miljoen</td></tr><tr><td>Vertalen &amp; tolken</td><td>35</td><td>€6–14 miljoen</td></tr><tr><td>Archief &amp; documenten</td><td>25</td><td>€4–7 miljoen</td></tr><tr><td>Klantcontact</td><td>7</td><td>€17–23 miljoen*</td></tr><tr><td>Mediamonitoring</td><td>4</td><td>€1–1,5 miljoen</td></tr></table><p class='note'>Markt per jaar: ruwe ordegrootte voor Belgische kopers. Zie Framework voor de berekening.</p><p class='bf-links'><a href='#cat'>Wat elke soort inhoudt →</a></p></article><article class="vh-s"><h2>Bevraging en participatie springt eruit.</h2><p>65 verschillende Belgische overheden kochten het in een jaar: steden, FOD's, universiteiten, Toerisme Vlaanderen. 77 van de 96 opdrachten liggen onder de Europese drempel, waar de selectie-eisen lichter zijn. AI doet het grootste deel: open antwoorden coderen, clusteren en rapporteren. Een mens blijft nodig voor veldwerk en workshops.</p><p class='bf-links'><a href='#cat/bevraging'>Voorbeelden met links →</a></p></article><article class="vh-s"><h2>Mediamonitoring is een Europese markt, geen Belgische.</h2><p>AI kan bijna al het werk doen, maar in een jaar kochten maar 4 Belgische overheden het. De Europese instellingen in Brussel daarentegen sloten voor €164 miljoen aan raamcontracten af, in 2025 en 2026. Het Europees Parlement koopt het per lidstaat, in de taal van dat land.</p><p>Wie hier wil spelen, schrijft in bij de EU, niet bij België. Dat is een ander spel, met zwaardere eisen.</p></article><article class="vh-s"><h2>De muur is niet de prijs, maar de selectie.</h2><p>Voor je prijs bekeken wordt, moet je door de selectiecriteria. Bij bevraging en participatie boven de drempel vraagt 86% referenties en 79% een minimale omzet. Bij communicatie is dat 84% en 60%.</p><p>Een voorbeeld: de FSMA vraagt voor haar communicatie twee referenties per lot en €750.000 omzet per jaar, drie jaar na elkaar.</p></article><article class="vh-s"><h2>Drie manieren om erlangs te komen.</h2><ol class='vh-ol'><li><b>Begin klein.</b> Onder de drempel zijn de eisen licht. Na drie à vijf opdrachten heb je referenties.</li><li><b>Steun op een partner.</b> Je mag je beroepen op de referenties en omzet van een ander bedrijf (artikel 63, Richtlijn 2014/24/EU).</li><li><b>Word onderaannemer</b> van een bureau dat al wint, en lever het werk sneller en goedkoper.</li></ol><p class='bf-links'><a href='#in'>Binnenkomen →</a></p></article><article class="vh-s"><h2>Wat we zoeken: een partner die al wint.</h2><p>Een bureau dat vandaag bevragingen, participatie of vertaalwerk levert aan overheden. Jullie brengen referenties, omzet en de relatie met de koper. Wij leveren de analyse en de teksten met AI, sneller en goedkoper. Samen schrijven we in op opdrachten die jullie nu laten liggen omdat de marge te klein is.</p><p>Eerste stap: samen drie lopende opdrachten bekijken en kiezen waar we op inschrijven.</p></article>
+    <div class="vh-nav"><span id="vhN">1 / 8</span><button type="button" id="vhPrev">← Vorige</button><button type="button" id="vhNext">Volgende →</button></div>
   </div>
 </div>
 </section>
 
-<!-- ============ KANSEN ============ -->
-<section id="lc-kansen" class="lc-view" role="tabpanel" hidden>
-<p class="intro">Tien soorten werk die steeds terugkomen bij Belgische kopers en die AI grotendeels kan doen.</p>
-<table class="dt"><tr><th>#</th><th>Kans</th><th>Kopers</th><th>Wat AI doet</th><th>Drempel</th></tr>
-<tr><td>1</td><td>Bestekken analyseren voor leveranciers</td><td>34.555 offertes in 2025</td><td>Eisen, criteria en deadlines eruit halen, eerste versie van het antwoord</td><td><span class="sl-st todo">Optie B</span></td></tr>
-<tr><td>2</td><td>Verzekeringen van lokale besturen</td><td>360</td><td>Polissen vergelijken, hernieuwing voorbereiden</td><td><span class="sl-st pain">FSMA-inschrijving</span></td></tr>
-<tr><td>3</td><td>Asbest- en patrimoniuminventarissen</td><td>~130</td><td>Rapporten omzetten naar data, foto's labelen</td><td><span class="sl-st pain">Certificaat</span></td></tr>
-<tr><td>4</td><td>Keuringen en plaatsbeschrijvingen</td><td>~55</td><td>Rapport uit foto's, spraak en checklist</td><td><span class="sl-st pain">Accreditatie</span></td></tr>
-<tr><td>5</td><td>Communicatie en content</td><td>65</td><td>Eerste versies, varianten, NL en FR</td><td><span class="sl-st fm">Referenties</span></td></tr>
-<tr><td>6</td><td>Sociaal secretariaat en payroll</td><td>36</td><td>Loonfiches controleren, vragen beantwoorden</td><td><span class="sl-st pain">Erkenning</span></td></tr>
-<tr><td>7</td><td>Selectie en rekrutering</td><td>26</td><td>Cv's screenen, testen scoren</td><td><span class="sl-st pain">Erkenning, AI Act</span></td></tr>
-<tr><td>8</td><td>Enquêtes en participatie</td><td>24+</td><td>Open antwoorden clusteren en samenvatten</td><td><span class="sl-st fm">Referenties</span></td></tr>
-<tr><td>9</td><td>Media- en persmonitoring</td><td>~50</td><td>Berichten volgen, samenvatten, weekrapport</td><td><span class="sl-st done">Geen erkenning</span></td></tr>
-<tr><td>10</td><td>Controle van subsidiedossiers</td><td>~110</td><td>Bewijsstukken toetsen aan de regels</td><td><span class="sl-st pain">Revisor</span></td></tr></table>
-<p class="note">Kopers zonder ~ komen uit de CPV-code (betrouwbaar). Met ~ komen ze uit trefwoorden in titel en beschrijving (grof). De drempels komen uit kennis van de regelgeving en zijn nog niet bij de bron nagekeken.</p>
+<section id="lc-cat" class="lc-view" role="tabpanel" hidden>
+<p class="intro">Zeven soorten werk die Belgische overheden steeds opnieuw aankopen. Per soort: wat de overheid koopt, hoeveel geld erachter zit, wat AI doet, en echte opdrachten om aan te klikken.</p>
+<div class="st">
+  <div class="st-tabs" role="tablist" aria-label="Soorten werk"><button type="button" role="tab" aria-selected="true" data-cat="bevraging"><i>1</i>Bevraging &amp; participatie</button><button type="button" role="tab" aria-selected="false" data-cat="content"><i>2</i>Communicatie &amp; content</button><button type="button" role="tab" aria-selected="false" data-cat="vertalen"><i>3</i>Vertalen &amp; tolken</button><button type="button" role="tab" aria-selected="false" data-cat="archief"><i>4</i>Archief &amp; documenten</button><button type="button" role="tab" aria-selected="false" data-cat="advies"><i>5</i>Advies &amp; plannen</button><button type="button" role="tab" aria-selected="false" data-cat="klant"><i>6</i>Klantcontact</button><button type="button" role="tab" aria-selected="false" data-cat="monitoring"><i>7</i>Mediamonitoring</button></div>
+  <div class="st-panel" id="cat-bevraging">
+<div class="st-h"><h3>Bevraging &amp; participatie</h3><span class="sl-st done">Beste kans</span></div>
+<p>Een overheid wil weten wat burgers, klanten of personeel denken. Ze koopt een bureau dat een enquête opzet, afneemt en analyseert, of een participatietraject begeleidt bij een nieuw plan.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>65</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>96, waarvan 77 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€308.000</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€4–17 miljoen</td></tr>
+</table>
+<h4 class="sub">Wat AI doet</h4><p>Vragenlijsten opstellen, duizenden open antwoorden coderen en clusteren, citaten kiezen, het rapport in het Nederlands en het Frans schrijven.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Veldwerk, workshops leiden, het resultaat voorstellen aan een college of directie.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Stad Antwerpen</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/0c3125a2-fbae-46ef-8f91-2c375a85506e/general" target="_blank" rel="noopener">Participatietraject voor de nieuwe inrichting van het Rubenshuis</a> <span class="ex-b">publicprocurement.be</span></td><td>onder drempel</td></tr><tr><td>FOD Economie (DGEM)</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/07f698e1-48be-4047-9490-ab62cc668a6d/general" target="_blank" rel="noopener">Nationale enquête of barometer bij bedrijven over biodiversiteit</a> <span class="ex-b">publicprocurement.be</span></td><td>onder drempel</td></tr><tr><td>Toerisme Vlaanderen</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/880231-2026" target="_blank" rel="noopener">Onderzoek naar de reputatie van Vlaanderen als congresbestemming</a> <span class="ex-b">TED</span></td><td>€43.480 gegund</td></tr><tr><td>Europese Commissie, DG COMM</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/341665-2025" target="_blank" rel="noopener">Flash Eurobarometer Surveys</a> <span class="ex-b">TED</span></td><td>€43 miljoen raamcontract</td></tr></table>
+</div><div class="st-panel" hidden id="cat-content">
+<div class="st-h"><h3>Communicatie &amp; content</h3><span class="sl-st fm">Groot, maar zwaar</span></div>
+<p>Campagnes, sensibilisering, nieuwsbrieven, magazines en teksten voor websites. Vaak een raamcontract met een bureau voor meerdere jaren.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>84</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>120, waarvan 68 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€499.000</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€15–36 miljoen</td></tr>
+</table>
+<h4 class="sub">Wat AI doet</h4><p>Eerste versies, varianten per doelgroep, vertalingen, nieuwsbrieven en teksten voor sociale media.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Het creatieve concept, de strategie, het ontwerp en de mediaplanning. Daar kiest de koper op, en elk bureau gebruikt al AI.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Departement Welzijn, Volksgezondheid en Gezin</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/bd225f6d-3079-462b-813c-03246158d7b7/general" target="_blank" rel="noopener">De campagne ‘Wees niet gek. Doe de tekencheck’ evalueren, actualiseren en uitrollen</a> <span class="ex-b">publicprocurement.be</span></td><td>onder drempel</td></tr><tr><td>FOD Volksgezondheid</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/849617-2026" target="_blank" rel="noopener">Sensibiliseringscampagne ontwikkelen en verspreiden</a> <span class="ex-b">TED</span></td><td>€211.911 gegund</td></tr><tr><td>Vlaams Centrum voor Agro- en Visserijmarketing</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/870699-2026" target="_blank" rel="noopener">B2B-promotiecampagne voor zuivelexport naar Azië</a> <span class="ex-b">TED</span></td><td>€973.522 gegund</td></tr></table>
+</div><div class="st-panel" hidden id="cat-vertalen">
+<div class="st-h"><h3>Vertalen &amp; tolken</h3><span class="sl-st todo">Kans</span></div>
+<p>Raamcontracten voor schriftelijke vertaling en revisie (NL, FR, DE, EN), ondertiteling, en tolken bij vergaderingen of in gebarentaal.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>35</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>46, waarvan 33 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€724.000</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€6–14 miljoen</td></tr>
+</table>
+<h4 class="sub">Wat AI doet</h4><p>Schriftelijk vertalen en reviseren, terminologie bewaken, ondertitels maken.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Eindrevisie, beëdigde vertalingen, tolken ter plaatse en gebarentaal.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Associatie KU Leuven</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/78b96710-be5e-48b7-8b5f-860f8f4946b2/general" target="_blank" rel="noopener">Raamovereenkomst voor vertalen en reviseren van het Nederlands naar het Engels, Frans en Duits</a> <span class="ex-b">publicprocurement.be</span></td><td>onder drempel</td></tr><tr><td>NMBS</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/850498-2026" target="_blank" rel="noopener">Vertaaldiensten</a> <span class="ex-b">TED</span></td><td>€673.000 geraamd</td></tr><tr><td>VRT</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/804453-2026" target="_blank" rel="noopener">Ondertitels aanleveren voor VRT-producties</a> <span class="ex-b">TED</span></td><td>€500.000 geraamd</td></tr><tr><td>FOD Sociale Zekerheid</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/79208396-d859-42cf-8df9-85441c6df898/general" target="_blank" rel="noopener">Tolken in Franstalige Belgische gebarentaal (LSFB)</a> <span class="ex-b">publicprocurement.be</span></td><td>onder drempel</td></tr></table>
+</div><div class="st-panel" hidden id="cat-archief">
+<div class="st-h"><h3>Archief &amp; documenten</h3><span class="sl-st fm">Klein</span></div>
+<p>Gemeenten en diensten die hun archief willen ordenen, beschrijven en doorzoekbaar maken. Vaak samen met scannen of fysieke opslag.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>25</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>27, waarvan 18 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€443.000</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€4–7 miljoen</td></tr>
+</table>
+<h4 class="sub">Wat AI doet</h4><p>Documenten beschrijven en classificeren, metadata toevoegen, een archief doorzoekbaar maken.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Scannen, dozen verhuizen, fysieke bewaring. Bij ongeveer de helft van de opdrachten is dat het grootste deel.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Ville de Bastogne</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/965c3d24-2bad-4e0e-98cc-37bd67fbc8bd/general" target="_blank" rel="noopener">Documenten reorganiseren, klasseren en archiveren</a> <span class="ex-b">publicprocurement.be</span></td><td>onder drempel</td></tr><tr><td>RESA</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/600284-2026" target="_blank" rel="noopener">Externe printshop en scannen van indexkaarten</a> <span class="ex-b">TED</span></td><td>€387.536 gegund</td></tr><tr><td>Europese Commissie, OIB</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/696123-2025" target="_blank" rel="noopener">Beheer van documenten en archieven</a> <span class="ex-b">TED</span></td><td>€26,7 miljoen raamcontract</td></tr></table>
+</div><div class="st-panel" hidden id="cat-advies">
+<div class="st-h"><h3>Advies &amp; plannen</h3><span class="sl-st gone">Vooral mensenwerk</span></div>
+<p>Vooral ruimtelijke planning: een gemeentelijk beleidsplan ruimte, een masterplan voor een centrum, een strategisch plan.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>43</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>61, waarvan 39 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€539.000</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€8–17 miljoen</td></tr>
+</table>
+<h4 class="sub">Wat AI doet</h4><p>Bestaande plannen, studies en inspraakreacties lezen en samenvatten, teksten ordenen.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Terreinwerk, ontwerp, overleg met bewoners en bestuur, en de verantwoordelijkheid voor het plan.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Gemeente Laakdal</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/810724-2026" target="_blank" rel="noopener">Gemeentelijk Beleidsplan Ruimte inclusief plan-MER</a> <span class="ex-b">TED</span></td><td>€225.325 gegund</td></tr><tr><td>Stad Aalst</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/643617-2026" target="_blank" rel="noopener">Opmaak van een gemeentelijk beleidsplan ruimte</a> <span class="ex-b">TED</span></td><td>€429.939 gegund</td></tr></table>
+</div><div class="st-panel" hidden id="cat-klant">
+<div class="st-h"><h3>Klantcontact</h3><span class="sl-st fm">Weinig kopers, grote contracten</span></div>
+<p>Callcenters, helpdesks en contactcenters die burgers of klanten te woord staan, vaak meertalig en buiten de kantooruren.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>7</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>8, waarvan 4 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€5,6 miljoen*</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€17–23 miljoen*</td></tr>
+</table><p class="note">* Gebaseerd op een handvol grote contracten, zoals het contactcenter van Smals (€16 miljoen). Onzeker.</p>
+<h4 class="sub">Wat AI doet</h4><p>Eerstelijnsvragen beantwoorden, chat en e-mail, oproepen sorteren en doorsturen.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Telefoon, moeilijke gevallen, 24/7-bezetting. De contracten zijn groot en vragen veel personeel.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Brusselse Wachtdienst</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/2250de8c-b842-49d8-8026-876fb15128a5/general" target="_blank" rel="noopener">Meertalig callcenter dat bellers doorverwijst volgens een protocol</a> <span class="ex-b">publicprocurement.be</span></td><td>boven drempel</td></tr><tr><td>Smals</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/749137-2026" target="_blank" rel="noopener">Overflow-contactcenter</a> <span class="ex-b">TED</span></td><td>€16 miljoen geraamd</td></tr><tr><td>Europese Commissie, DG COMM</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/622382-2025" target="_blank" rel="noopener">Europe Direct Contact Centre</a> <span class="ex-b">TED</span></td><td>€18,9 miljoen raamcontract</td></tr></table>
+</div><div class="st-panel" hidden id="cat-monitoring">
+<div class="st-h"><h3>Mediamonitoring</h3><span class="sl-st todo">Andere markt: EU</span></div>
+<p>Dagelijks of wekelijks volgen wat pers en sociale media schrijven, selecteren, samenvatten en rapporteren. Vaak in meerdere talen.</p>
+<table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
+<tr><td>Verschillende Belgische kopers, laatste jaar</td><td>4</td></tr>
+<tr><td>Publicaties, laatste jaar</td><td>6, waarvan 2 onder de Europese drempel</td></tr>
+<tr><td>Typische opdracht boven de drempel</td><td>€315.000</td></tr>
+<tr><td>Markt per jaar, Belgische kopers</td><td>€1–1,5 miljoen</td></tr>
+<tr><td>Europese instellingen in Brussel, raamcontracten 2025–2026</td><td>€164 miljoen</td></tr></table>
+<h4 class="sub">Wat AI doet</h4><p>Bijna alles: selecteren, samenvatten, vertalen, sentiment bepalen, het rapport opmaken.</p>
+<h4 class="sub">Wat een mens blijft doen</h4><p>Eindredactie en het oordeel over wat gevoelig ligt.</p>
+<h4 class="sub">Echte opdrachten</h4>
+<table class="dt ex"><tr><th>Koper</th><th>Opdracht</th><th>Bedrag</th></tr><tr><td>Defensie</td><td><a class="src-a" href="https://www.publicprocurement.be/publication-workspaces/543c02e8-f8e4-4d26-be7c-6567be5ea957/general" target="_blank" rel="noopener">Media monitoring, meerjarig (48 maanden)</a> <span class="ex-b">publicprocurement.be</span></td><td>boven drempel</td></tr><tr><td>FOD Buitenlandse Zaken</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/566315-2025" target="_blank" rel="noopener">Dagelijkse digitale gepersonaliseerde persoverzichten</a> <span class="ex-b">TED</span></td><td>€315.186 gegund</td></tr><tr><td>Europese Commissie, DG COMM</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/241871-2026" target="_blank" rel="noopener">Media monitoring and analysis services</a> <span class="ex-b">TED</span></td><td>€27,5 miljoen raamcontract</td></tr><tr><td>Europees Parlement</td><td><a class="src-a" href="https://ted.europa.eu/nl/notice/-/detail/539599-2025" target="_blank" rel="noopener">Monitoring and analysis services of the German media</a> <span class="ex-b">TED</span></td><td>€800.000</td></tr></table>
+</div>
+</div>
 </section>
 
-<!-- ============ FRAMEWORK ============ -->
 <section id="lc-kader" class="lc-view" role="tabpanel" hidden>
-<p class="intro">Elke soort werk op twee assen: hoeveel verschillende overheden het kopen, en hoeveel van het werk AI kan doen. De bol is het aantal opdrachten onder de Europese drempel.</p>
-<div class="ax"><svg class="ax-svg" viewBox="0 0 640 400" role="img" aria-label="Kansen op twee assen: aantal kopers en AI-deel van het werk"><line x1="197.5" y1="30" x2="197.5" y2="360" class="ax-mid"/><line x1="60" y1="190" x2="610" y2="190" class="ax-mid"/><line x1="60" y1="360" x2="610" y2="360" class="ax-line"/><line x1="60" y1="30" x2="60" y2="360" class="ax-line"/><text x="604" y="180" class="ax-q" text-anchor="end">Hier bouwen</text><text x="66" y="180" class="ax-q">Goed product, kleine markt</text><text x="66" y="350" class="ax-q">Laten liggen</text><text x="604" y="350" class="ax-q" text-anchor="end">Grote markt, vooral mensenwerk</text><text x="60.0" y="377" class="ax-t" text-anchor="middle">0</text><text x="197.5" y="377" class="ax-t" text-anchor="middle">25</text><text x="335.0" y="377" class="ax-t" text-anchor="middle">50</text><text x="472.5" y="377" class="ax-t" text-anchor="middle">75</text><text x="610.0" y="377" class="ax-t" text-anchor="middle">100</text><text x="54" y="44" class="ax-t" text-anchor="end">bijna alles</text><text x="54" y="194" class="ax-t" text-anchor="end">de helft</text><text x="54" y="344" class="ax-t" text-anchor="end">weinig</text><text x="335" y="396" class="ax-l" text-anchor="middle">Verschillende kopers in een jaar (publicprocurement.be) →</text><text x="60" y="16" class="ax-l">↑ Deel van het werk dat AI doet</text><circle cx="98.5" cy="40" r="6.9" fill="#9b9a97" fill-opacity=".75"><title>Mediamonitoring: 7 kopers, 6 onder de drempel</title></circle><text x="110" y="44" class="ax-n" text-anchor="start">Mediamonitoring</text><circle cx="82.0" cy="77.5" r="5.7" fill="#9b9a97" fill-opacity=".75"><title>Verslag &amp; ondertiteling: 4 kopers, 2 onder de drempel</title></circle><text x="93" y="81" class="ax-n" text-anchor="start">Verslag &amp; ondertiteling</text><circle cx="126.0" cy="115" r="7.4" fill="#9b9a97" fill-opacity=".75"><title>Dossierwerk: 12 kopers, 8 onder de drempel</title></circle><text x="138" y="119" class="ax-n" text-anchor="start">Dossierwerk</text><circle cx="230.5" cy="115" r="9.4" fill="#448361" fill-opacity=".75"><title>Content &amp; redactie: 31 kopers, 20 onder de drempel</title></circle><text x="230" y="96" class="ax-n ax-b" text-anchor="middle">Content &amp; redactie</text><circle cx="307.5" cy="115" r="12.2" fill="#448361" fill-opacity=".75"><title>Bevraging &amp; participatie: 45 kopers, 47 onder de drempel</title></circle><text x="325" y="119" class="ax-n ax-b" text-anchor="start">Bevraging &amp; participatie</text><circle cx="247.0" cy="152.5" r="10.7" fill="#448361" fill-opacity=".75"><title>Vertalen &amp; tolken: 34 kopers, 31 onder de drempel</title></circle><text x="262" y="156" class="ax-n ax-b" text-anchor="start">Vertalen &amp; tolken</text><circle cx="560.5" cy="152.5" r="14.5" fill="#448361" fill-opacity=".75"><title>Archief &amp; digitalisering: 91 kopers, 77 onder de drempel</title></circle><text x="560" y="128" class="ax-n ax-b" text-anchor="middle">Archief &amp; digitalisering</text><circle cx="313.0" cy="227.5" r="11.2" fill="#9b9a97" fill-opacity=".75"><title>Data &amp; rapportering: 46 kopers, 36 onder de drempel</title></circle><text x="330" y="231" class="ax-n" text-anchor="start">Data &amp; rapportering</text><circle cx="269.0" cy="265" r="10.7" fill="#9b9a97" fill-opacity=".75"><title>Klantcontact: 38 kopers, 31 onder de drempel</title></circle><text x="285" y="269" class="ax-n" text-anchor="start">Klantcontact</text><circle cx="390.0" cy="302.5" r="12.7" fill="#9b9a97" fill-opacity=".75"><title>Advies &amp; plannen: 60 kopers, 53 onder de drempel</title></circle><text x="408" y="306" class="ax-n" text-anchor="start">Advies &amp; plannen</text></svg></div>
-<div class="callout"><span>💡</span><span>Rechtsboven zit wat veel kopers vragen en wat AI grotendeels doet: archief en digitalisering, bevraging en participatie, vertalen, content. Mediamonitoring staat linksboven: AI doet bijna alles, maar in een jaar kochten maar 7 overheden het.</span></div>
-<h2 class="lc-h2">De cijfers achter de kaart</h2>
-<table class="dt"><tr><th>Categorie</th><th>Kopers</th><th>Publicaties jaar</th><th>Half jaar</th><th>Onder drempel</th><th>AI-deel (1–5)</th><th>Waarom</th></tr><tr><td>Archief &amp; digitalisering</td><td>91</td><td>120</td><td>63</td><td>77</td><td>3,5</td><td>Ontsluiten, beschrijven en inventariseren wel. Het scannen zelf blijft handwerk.</td></tr><tr><td>Bevraging &amp; participatie</td><td>45</td><td>61</td><td>30</td><td>47</td><td>4</td><td>Open antwoorden clusteren en rapporteren. Workshops en vergaderen blijven mensenwerk.</td></tr><tr><td>Vertalen &amp; tolken</td><td>34</td><td>44</td><td>22</td><td>31</td><td>3,5</td><td>Schriftelijk vertalen grotendeels. Tolken is live en menselijk.</td></tr><tr><td>Content &amp; redactie</td><td>31</td><td>38</td><td>15</td><td>20</td><td>4</td><td>Eerste versies en varianten. De koper kiest op concept.</td></tr><tr><td>Advies &amp; plannen</td><td>60</td><td>87</td><td>51</td><td>53</td><td>1,5</td><td>Vooral ruimtelijke planning: terrein, overleg, verantwoordelijkheid.</td></tr><tr><td>Data &amp; rapportering</td><td>46</td><td>68</td><td>31</td><td>36</td><td>2,5</td><td>Veel is labo-analyse of IT-bouw, geen analysewerk.</td></tr><tr><td>Klantcontact</td><td>38</td><td>48</td><td>23</td><td>31</td><td>2</td><td>Onthaal is vaak fysiek. Helpdesk deels.</td></tr><tr><td>Dossierwerk</td><td>12</td><td>14</td><td>8</td><td>8</td><td>4</td><td>Facturen en dossiers toetsen, maar weinig kopers.</td></tr><tr><td>Mediamonitoring</td><td>7</td><td>11</td><td>6</td><td>6</td><td>5</td><td>AI doet bijna alles, maar er zijn amper kopers.</td></tr><tr><td>Verslag &amp; ondertiteling</td><td>4</td><td>5</td><td>2</td><td>2</td><td>4,5</td><td>Transcriberen en ondertitelen, te weinig opdrachten.</td></tr></table>
-<p class="note">Kopers en publicaties: diensten op publicprocurement.be van 18/12/2025 tot 18/12/2026, waar de zoekterm in de beschrijving staat. Half jaar: vanaf 18/06/2026. Het AI-deel is onze schatting, geen meting. HR en rekrutering laten we weg: "recrutement d'un opérateur" is standaardtaal in Franstalige bestekken en vervuilt de telling.</p>
+<p class="intro">Elke soort werk op twee assen: hoeveel verschillende Belgische overheden het kopen, en hoeveel van het werk AI kan doen. De bol is de geschatte markt per jaar.</p>
+<div class="ax"><svg class="ax-svg" viewBox="0 0 640 400" role="img" aria-label="Soorten werk op twee assen: aantal kopers en deel van het werk dat AI doet"><line x1="170" y1="30" x2="170" y2="360" class="ax-mid"/><line x1="60" y1="208" x2="610" y2="208" class="ax-mid"/><line x1="60" y1="360" x2="610" y2="360" class="ax-line"/><line x1="60" y1="30" x2="60" y2="360" class="ax-line"/><text x="604" y="30" class="ax-q" text-anchor="end">Hier bouwen</text><text x="66" y="128" class="ax-q">Goed product, kleine markt</text><text x="66" y="350" class="ax-q">Laten liggen</text><text x="604" y="350" class="ax-q" text-anchor="end">Grote markt, vooral mensenwerk</text><text x="60" y="16" class="ax-l">↑ Deel van het werk dat AI doet</text><text x="335" y="396" class="ax-l" text-anchor="middle">Verschillende Belgische kopers in een jaar →</text><text x="60.0" y="377" class="ax-t" text-anchor="middle">0</text><text x="197.5" y="377" class="ax-t" text-anchor="middle">25</text><text x="335.0" y="377" class="ax-t" text-anchor="middle">50</text><text x="472.5" y="377" class="ax-t" text-anchor="middle">75</text><text x="610.0" y="377" class="ax-t" text-anchor="middle">100</text><text x="54" y="44" class="ax-t" text-anchor="end">bijna alles</text><text x="54" y="194" class="ax-t" text-anchor="end">de helft</text><text x="54" y="344" class="ax-t" text-anchor="end">weinig</text><circle cx="417.5" cy="115" r="14.6" fill="#448361" fill-opacity=".75"><title>Bevraging &amp; participatie: 65 kopers, €4–17 miljoen per jaar</title></circle><text x="417" y="92" class="ax-n ax-b" text-anchor="middle">Bevraging &amp; participatie <tspan class="ax-t">€4–17 mln</tspan></text><circle cx="522.0" cy="190" r="20.0" fill="#448361" fill-opacity=".75"><title>Communicatie &amp; content: 84 kopers, €15–36 miljoen per jaar</title></circle><text x="606" y="230" class="ax-n ax-b" text-anchor="end">Communicatie &amp; content <tspan class="ax-t">€15–36 mln</tspan></text><circle cx="252.5" cy="152.5" r="14.5" fill="#448361" fill-opacity=".75"><title>Vertalen &amp; tolken: 35 kopers, €6–14 miljoen per jaar</title></circle><text x="234" y="157" class="ax-n ax-b" text-anchor="end">Vertalen &amp; tolken <tspan class="ax-t">€6–14 mln</tspan></text><circle cx="197.5" cy="190" r="11.8" fill="#448361" fill-opacity=".75"><title>Archief &amp; documenten: 25 kopers, €4–7 miljoen per jaar</title></circle><text x="214" y="186" class="ax-n ax-b" text-anchor="start">Archief &amp; documenten <tspan class="ax-t">€4–7 mln</tspan></text><circle cx="296.5" cy="302.5" r="15.6" fill="#9b9a97" fill-opacity=".75"><title>Advies &amp; plannen: 43 kopers, €8–17 miljoen per jaar</title></circle><text x="318" y="307" class="ax-n" text-anchor="start">Advies &amp; plannen <tspan class="ax-t">€8–17 mln</tspan></text><circle cx="98.5" cy="227.5" r="18.4" fill="#9b9a97" fill-opacity=".75"><title>Klantcontact: 7 kopers, €17–23 miljoen* per jaar</title></circle><text x="99" y="262" class="ax-n" text-anchor="middle">Klantcontact <tspan class="ax-t">€17–23 mln</tspan></text><circle cx="82.0" cy="40" r="8.3" fill="#9b9a97" fill-opacity=".75"><title>Mediamonitoring: 4 kopers, €1–1,5 miljoen per jaar</title></circle><text x="96" y="44" class="ax-n" text-anchor="start">Mediamonitoring <tspan class="ax-t">€1–1,5 mln, plus EU</tspan></text></svg></div>
+<div class="callout"><span>💡</span><span>Rechtsboven staat werk dat veel overheden kopen en dat AI grotendeels kan: bevraging en participatie, communicatie, vertalen, archief. Bevraging scoort het best op beide assen. Communicatie is groter, maar daar kiest de koper op het creatieve concept, niet op het werk dat AI doet.</span></div>
+<h2 class="lc-h2">Hoe we rekenden</h2>
+<table class="dt"><tr><th>Wat</th><th>Hoe</th></tr>
+<tr><td>Kopers</td><td>Verschillende Belgische overheden met een publicatie over dit werk op publicprocurement.be, 18/12/2025 tot 18/12/2026</td></tr>
+<tr><td>Markt per jaar</td><td>Ondergrens: oproepen onder de drempel × €30.000 plus oproepen erboven × de mediaan op TED. Bovengrens: alle publicaties onder de drempel × €140.000 plus die erboven × de mediaan. Een ordegrootte, geen meting.</td></tr>
+<tr><td>Typische opdracht</td><td>Mediaan van de gegunde bedragen op TED, Belgische kopers, 2025–2026</td></tr>
+<tr><td>Europese instellingen</td><td>Alleen bij mediamonitoring: maximumwaarde van de raamcontracten van de Commissie en het Parlement op TED, vaak meerjarig. Bij de andere soorten werk vingen onze zoektermen te veel ander werk mee.</td></tr>
+<tr><td>Deel dat AI doet</td><td>Onze inschatting per soort werk, geen meting</td></tr></table>
+<p class="note">Onze zoektermen vinden niet alles, dus de aantallen zijn een ondergrens. HR en rekrutering laten we weg: Franstalige bestekken gebruiken "recrutement d'un opérateur" als standaardzin, en dat vervuilt de telling.</p>
 
 <h2 class="lc-h2">Twee bronnen, twee stukken van de markt</h2>
-<table class="dt"><tr><th></th><th>TED (open API)</th><th>publicprocurement.be</th></tr>
+<table class="dt"><tr><th></th><th>TED</th><th>publicprocurement.be</th></tr>
 <tr><td>Wat erin staat</td><td>Opdrachten boven de Europese drempel, uit heel de EU</td><td>Alle Belgische opdrachten, ook onder de drempel</td></tr>
-<tr><td>Toegang</td><td>Open API, geen login, vrij te hergebruiken</td><td>Login nodig, geen API en geen export</td></tr>
-<tr><td>Wat we ophaalden</td><td>20.858 aankondigingen voor diensten en 6.040 gunningen, Belgische kopers, 2025–2026</td><td>3.157 publicaties via 88 zoektermen, laatste jaar</td></tr>
-<tr><td>Hoe</td><td>Script tegen de API, alle velden</td><td>Het zoekveld in een ingelogde browser, 25 per pagina</td></tr>
-<tr><td>Sterk in</td><td>Gunningen: wie won, hoeveel offertes, kmo of niet</td><td>De kleine opdrachten: 60% van de diensten die we vonden (1.290 van 2.138) staat alleen hier</td></tr>
-<tr><td>Zwak in</td><td>Mist alles onder de drempel, waar een nieuw bedrijf begint</td><td>Geen bulk, titels zitten niet in het zoekresultaat, BOSA claimt rechten op de data</td></tr>
-<tr><td>Gebruikt voor</td><td>Concurrentie per categorie, selectie-eisen</td><td>Kopers per categorie, volume onder de drempel</td></tr></table>
+<tr><td>Toegang</td><td>Open API, geen login, vrij te hergebruiken</td><td>Zoeken met login, geen API, geen export</td></tr>
+<tr><td>Bedragen</td><td>Ja, bij geraamde en gegunde opdrachten</td><td>Niet in de zoekresultaten</td></tr>
+<tr><td>Wat we ophaalden</td><td>20.858 aankondigingen en 6.040 gunningen voor diensten, Belgische kopers, 2025–2026</td><td>3.157 publicaties van het laatste jaar, via 88 zoektermen in het Nederlands en het Frans</td></tr>
+<tr><td>Sterk in</td><td>Wie won, hoeveel offertes, hoeveel geld</td><td>De kleine opdrachten: 60% van de diensten die we vonden (1.290 van 2.138) staat alleen hier</td></tr>
+<tr><td>Zwak in</td><td>Mist alles onder de drempel</td><td>Geen bulk, geen bedragen</td></tr></table>
 </section>
 
-<!-- ============ OPTIE A ============ -->
-<section id="lc-optiea" class="lc-view" role="tabpanel" hidden>
-<p class="intro">Zelf inschrijven bij overheden en het werk met AI leveren. Vier categorieën zonder erkenning, van sterk naar zwak.</p>
-<div class="st">
-  <div class="st-tabs" role="tablist" aria-label="Categorieën">
-    <button type="button" role="tab" aria-selected="true"><i>1</i>Media- en persmonitoring</button>
-    <button type="button" role="tab" aria-selected="false"><i>2</i>Enquêtes en participatie</button>
-    <button type="button" role="tab" aria-selected="false"><i>3</i>Communicatie</button>
-    <button type="button" role="tab" aria-selected="false"><i>4</i>Data-analyse</button>
-  </div>
-
-  <div class="st-panel">
-    <div class="st-h"><h3>Media- en persmonitoring</h3><span class="sl-st done">Beste kans</span></div>
-    <p>Dagelijks of wekelijks lezen wat de pers en sociale media over een organisatie schrijven, selecteren, samenvatten en rapporteren. Vaak meertalig.</p>
-    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
-    <tr><td>Aankondigingen 2025–2026</td><td>32</td></tr>
-    <tr><td>Offertes per lot (gunningen 2025)</td><td>3,2</td></tr>
-    <tr><td>Loten met maar 1 offerte</td><td>35%</td></tr>
-    <tr><td>Mediane raming</td><td>€300.000</td></tr>
-    <tr><td>Procedure</td><td>allemaal open</td></tr>
-    <tr><td>Selectie-eisen in de aankondiging</td><td>bij 1 van 32: de rest staat in het bestek</td></tr></table>
-    <h4 class="sub">AI-deel</h4>
-    <p>Groot. Selecteren, vertalen, samenvatten en sentiment bepalen zijn taalwerk. Een mens blijft nodig voor de eindredactie en voor het oordeel over wat gevoelig ligt.</p>
-    <h4 class="sub">Wie koopt</h4>
-    <table class="dt" id="exMon"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
-  </div>
-
-  <div class="st-panel" hidden>
-    <div class="st-h"><h3>Enquêtes en participatie</h3><span class="sl-st todo">Kans</span></div>
-    <p>Bevragingen opzetten, afnemen en analyseren: tevredenheid, welzijn, bewonersbevragingen, participatietrajecten.</p>
-    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
-    <tr><td>Aankondigingen 2025–2026</td><td>58</td></tr>
-    <tr><td>Offertes per lot (gunningen 2025)</td><td>3,8</td></tr>
-    <tr><td>Loten met maar 1 offerte</td><td>18%</td></tr>
-    <tr><td>Winnaar is een kmo</td><td>47%</td></tr>
-    <tr><td>Vraagt referenties / financiële eisen</td><td>86% / 79%</td></tr></table>
-    <h4 class="sub">AI-deel</h4>
-    <p>Groot voor de analyse: open antwoorden clusteren, citaten kiezen, rapport schrijven. Klein voor wat er rond zit: workshops leiden, mensen op straat bevragen, met een schepen vergaderen.</p>
-    <div class="callout"><span>💡</span><span>Lokale participatie bij gemeenten blijft meestal onder de Europese drempel en staat dus niet in deze cijfers. Daar zit waarschijnlijk het grootste volume.</span></div>
-    <h4 class="sub">Wie koopt</h4>
-    <table class="dt" id="exPar"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
-  </div>
-
-  <div class="st-panel" hidden>
-    <div class="st-h"><h3>Communicatie en content</h3><span class="sl-st fm">Zwaar</span></div>
-    <p>Campagnes, teksten, nieuwsbrieven, magazines, omgevingscommunicatie.</p>
-    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
-    <tr><td>Aankondigingen 2025–2026</td><td>162</td></tr>
-    <tr><td>Offertes per lot (gunningen 2025)</td><td>4,2</td></tr>
-    <tr><td>Winnaar is een kmo</td><td>63%</td></tr>
-    <tr><td>Vraagt referenties / financiële eisen</td><td>84% / 60%</td></tr>
-    <tr><td>Voorbeeld van een eis</td><td>FSMA: €750.000 omzet per jaar. Agence du Numérique: €2,5 miljoen.</td></tr></table>
-    <h4 class="sub">AI-deel</h4>
-    <p>Middel. Eerste versies en vertalingen wel, maar de koper kiest op creatief concept en strategie. Daar win je niet op prijs, en alle bureaus gebruiken al AI.</p>
-    <h4 class="sub">Wie koopt</h4>
-    <table class="dt" id="exCom"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
-  </div>
-
-  <div class="st-panel" hidden>
-    <div class="st-h"><h3>Data-analyse</h3><span class="sl-st gone">Valt af</span></div>
-    <p>Wat overheden onder data kopen, zijn vooral IT-projecten: een dataplatform bouwen, BI-licenties, dashboards onderhouden. Geen analysewerk dat je als dienst levert.</p>
-    <table class="dt"><tr><th>Cijfer</th><th>Waarde</th></tr>
-    <tr><td>Aankondigingen die echt over analyse gaan</td><td>4</td></tr>
-    <tr><td>Loten met maar 1 offerte</td><td>56%, maar op 18 loten</td></tr>
-    <tr><td>Winnaar is een kmo</td><td>18%</td></tr></table>
-    <h4 class="sub">Wie koopt</h4>
-    <table class="dt" id="exDat"><tr><th>Koper</th><th>Opdracht</th><th>Raming</th><th></th></tr></table>
-  </div>
-</div>
-<h2 class="lc-h2">Hoe je zonder referenties binnenkomt</h2>
+<section id="lc-in" class="lc-view" role="tabpanel" hidden>
+<p class="intro">Wie wil inschrijven, moet eerst door de selectie: referenties en omzet. Dat is voor een nieuw bedrijf de echte drempel.</p>
+<table class="dt"><tr><th>Soort werk</th><th>Vraagt referenties</th><th>Vraagt omzet</th></tr>
+<tr><td>Bevraging &amp; participatie</td><td>86%</td><td>79%</td></tr>
+<tr><td>Communicatie &amp; content</td><td>84%</td><td>60%</td></tr></table>
+<p class="note">Opdrachten boven de drempel op TED, waar de eisen in de aankondiging staan. Onder de drempel zijn de eisen meestal lichter of afwezig.</p>
+<h2 class="lc-h2">Drie manieren om erlangs te komen</h2>
 <table class="dt"><tr><th>Manier</th><th>Hoe</th><th>Nadeel</th></tr>
-<tr><td>Klein beginnen</td><td>Opdrachten onder de drempel: lichte of geen selectie-eisen</td><td>Je moet de koper kennen. Ze staan niet op TED.</td></tr>
-<tr><td>Steunen op een partner</td><td>Artikel 63, Richtlijn 2014/24/EU: je beroept je op de referenties en omzet van een ander bedrijf</td><td>De partner wil een deel van de marge</td></tr>
-<tr><td>Onderaannemer worden</td><td>Een bureau dat al wint, levert via jou sneller en goedkoper</td><td>Jij bent onzichtbaar voor de koper</td></tr></table>
+<tr><td>Klein beginnen</td><td>Opdrachten onder de drempel, met lichte of geen eisen</td><td>Kleine bedragen, en je moet de koper kennen</td></tr>
+<tr><td>Steunen op een partner</td><td>Je beroepen op de referenties en omzet van een ander bedrijf (artikel 63, Richtlijn 2014/24/EU)</td><td>De partner wil een deel van de marge</td></tr>
+<tr><td>Onderaannemer worden</td><td>Een bureau dat al wint, levert het werk via jou</td><td>De koper ziet jou niet</td></tr></table>
+<div class="callout"><span>💡</span><span>De tweede manier is waarom we een partner zoeken: een bureau dat al referenties heeft, en opdrachten laat liggen omdat het werk te arbeidsintensief is voor de prijs.</span></div>
 </section>
 
-<!-- ============ CONCURRENTIE ============ -->
-<section id="lc-markt" class="lc-view" role="tabpanel" hidden>
-<p class="intro">Wie helpt leveranciers vandaag met overheidsopdrachten. Dit is de markt voor optie B, en de concurrentie waar je bij optie A als leverancier zelf mee werkt.</p>
-<table class="dt"><tr><th>Speler</th><th>Land</th><th>Wat</th><th>Belgisch NL+FR</th><th>Prijs</th></tr>
-<tr><td>e-Notification (BOSA)</td><td>BE</td><td>Alerts</td><td>ja</td><td>gratis</td></tr>
-<tr><td>TenderWolf</td><td>BE</td><td>Alerts, AI-samenvatting. Schrijven staat op "gepland".</td><td>ja</td><td>€0–149/m</td></tr>
-<tr><td>Govex</td><td>BE</td><td>Alerts die experts nakijken, AI-chatbot, CRM</td><td>ja</td><td>op aanvraag</td></tr>
-<tr><td>Altura</td><td>NL</td><td>Eisen eruit halen, risico's, antwoorden schrijven</td><td>België niet vermeld</td><td>op aanvraag</td></tr>
-<tr><td>Brainial</td><td>NL</td><td>Analyse, red flags, voorstellen genereren</td><td>België niet vermeld</td><td>op aanvraag</td></tr>
-<tr><td>Tendium</td><td>SE</td><td>Matching, schrijven</td><td>"heel Europa"</td><td>op aanvraag</td></tr>
-<tr><td>Stotles</td><td>UK</td><td>Alerts, bid/no-bid, schrijven</td><td>nee</td><td>£0–873+/m</td></tr>
-<tr><td>AutogenAI</td><td>UK</td><td>Voorstellen schrijven</td><td>niet vermeld</td><td>enterprise</td></tr></table>
-<h2 class="lc-h2">De pijn bij leveranciers</h2>
-<table class="dt"><tr><th>Cijfer</th><th>België</th><th>EU</th></tr>
-<tr><td>Opdrachten met maar één inschrijver (2024)</td><td>22%</td><td>28%</td></tr>
-<tr><td>Inschrijvingen door kmo's (2024)</td><td>50%</td><td>72%</td></tr>
-<tr><td>Offertes ingediend in 2025, boven de EU-drempel</td><td>34.555</td><td></td></tr>
-<tr><td>Gemiddeld aantal offertes per lot (2025)</td><td>3,6</td><td></td></tr></table>
-<p class="note">Bron: EU Single Market Scoreboard 2024, en eigen telling op TED. Unizo noemt complexe procedures (36%) en administratie (33%) als grootste drempels voor kmo's.</p>
-</section>
-
-<!-- ============ OPEN VRAGEN ============ -->
 <section id="lc-open" class="lc-view" role="tabpanel" hidden>
-<table class="dt oq"><tr><th>Vraag</th><th>Hoe uitzoeken</th><th>Stand</th></tr>
-<tr><td>Welke referenties en omzet vragen de monitoringbestekken?</td><td>Bestekken van Defensie, NBB en Buitenlandse Zaken lezen</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Wie wint nu de monitoringopdrachten, en tegen welke prijs?</td><td>Gunningsberichten op TED</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Hoe groot is de markt onder de Europese drempel?</td><td>publicprocurement.be, zoekveld in de ingelogde browser</td><td><span class="sl-st done">Deels: zie Framework</span></td></tr>
-<tr><td>Kloppen de erkenningen bij verzekeringen, asbest, keuringen, payroll, selectie en subsidiecontrole?</td><td>FSMA, OVAM, BELAC, FOD Sociale Zekerheid</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Welke drempelbedragen gelden voor kleine opdrachten in België?</td><td>Wet van 17 juni 2016 en KB plaatsing</td><td><span class="sl-st fm">Open</span></td></tr>
-</table>
-<h2 class="lc-h2">Decision log</h2>
-<table class="dt dlog"><tr><th>Datum</th><th>Keuze</th><th>Wie</th></tr>
-<tr><td>18/12</td><td>Optie A: zelf inschrijven bij overheden en met AI leveren.</td><td>Michiel</td></tr>
-<tr><td>18/12</td><td>Data-analyse valt af: overheden kopen daar IT-projecten, geen analysewerk.</td><td>Claude</td></tr>
-<tr class="old"><td>18/12</td><td><s>Begin met enquêtes en participatie.</s><span class="by">Vervangen door: begin met mediamonitoring, na het opschonen van de data.</span></td><td>Claude</td></tr>
-<tr><td>18/12</td><td>Alle diensten bekijken, niet één sector.</td><td>Michiel</td></tr>
-<tr class="old"><td>18/12</td><td><s>Data uit de open TED-API, niet scrapen van publicprocurement.be.</s><span class="by">Vervangen door: ook publicprocurement.be, via gerichte zoektermen in de ingelogde browser.</span></td><td>Claude</td></tr>
-<tr><td>18/12</td><td>Mediamonitoring is te dun: 7 kopers in een jaar. Archief en bevraging komen bovenaan.</td><td>Claude</td></tr></table>
+<table class="dt oq"><tr><th>Vraag</th><th>Hoe uitzoeken</th></tr>
+<tr><td>Hoeveel betalen overheden onder de drempel? publicprocurement.be toont geen bedragen.</td><td>Gunningsberichten en bestekken van tien opdrachten lezen</td></tr>
+<tr><td>Welk deel van een bevraging is analyse, en welk deel veldwerk?</td><td>Vijf bestekken lezen, met een bureau dat ze uitvoert</td></tr>
+<tr><td>Welke eisen gelden onder de drempel?</td><td>De bestekken van de voorbeelden openen</td></tr>
+<tr><td>Is inschrijven bij de Europese instellingen haalbaar, voor monitoring en vertalen?</td><td>Twee EU-bestekken lezen</td></tr>
+<tr><td>Kloppen de drempelbedragen?</td><td>Wet van 17 juni 2016 en het KB plaatsing</td></tr></table>
 </section>
 
-<!-- ============ BRONNEN ============ -->
 <section id="lc-src" class="lc-view" role="tabpanel" hidden>
-<div class="jb-g"><div class="jb-h"><h3>Data</h3></div><table class="dt src-t"><tr><th>Bron</th><th>Wat</th></tr>
-<tr><td><a class="src-a" href="https://docs.ted.europa.eu/api/latest/index.html" target="_blank" rel="noopener">TED Search API</a></td><td>20.858 aankondigingen voor diensten (2025–2026) en 6.040 gunningsberichten (2025), Belgische kopers</td></tr>
-<tr><td><a class="src-a" href="https://www.publicprocurement.be" target="_blank" rel="noopener">publicprocurement.be</a></td><td>3.157 publicaties, laatste jaar, via 88 zoektermen (Bulletin of Tenders, met login)</td></tr>
-<tr><td><a class="src-a" href="https://single-market-scoreboard.ec.europa.eu/index.php/countries/belgium_en" target="_blank" rel="noopener">EU Single Market Scoreboard: België</a></td><td>Eén inschrijver, kmo-deelname</td></tr>
-<tr><td><a class="src-a" href="https://www.unizo.be/berichten/nieuws/unizo-vecht-voor-een-betere-kmo-toegang-tot-overheidsopdrachten" target="_blank" rel="noopener">Unizo, KMO-barometer Q1 2025</a></td><td>Drempels voor kmo's</td></tr>
-<tr><td><a class="src-a" href="https://eur-lex.europa.eu/eli/dir/2014/24/oj" target="_blank" rel="noopener">Richtlijn 2014/24/EU</a></td><td>Artikel 63: beroep op draagkracht van derden</td></tr></table></div>
-<div class="jb-g"><div class="jb-h"><h3>Concurrenten</h3></div><table class="dt src-t"><tr><th>Bron</th><th>Wat</th></tr>
-<tr><td><a class="src-a" href="https://tenderwolf.com/en/pricing" target="_blank" rel="noopener">TenderWolf, prijzen</a></td><td>BE</td></tr>
-<tr><td><a class="src-a" href="https://www.govex.be/nl" target="_blank" rel="noopener">Govex</a></td><td>BE</td></tr>
-<tr><td><a class="src-a" href="https://www.altura.io" target="_blank" rel="noopener">Altura</a></td><td>NL</td></tr>
-<tr><td><a class="src-a" href="https://www.brainial.com" target="_blank" rel="noopener">Brainial</a></td><td>NL</td></tr>
-<tr><td><a class="src-a" href="https://www.stotles.com/pricing" target="_blank" rel="noopener">Stotles, prijzen</a></td><td>UK</td></tr>
-<tr><td><a class="src-a" href="https://bosa.belgium.be/en/public-procurement" target="_blank" rel="noopener">BOSA, overheidsopdrachten</a></td><td>Wat de overheid zelf aanbiedt</td></tr></table></div>
-<div class="jb-g"><div class="jb-h"><h3>In de map</h3></div><table class="dt src-t"><tr><th>Bestand</th><th>Wat</th></tr>
-<tr><td><code>kansen.md</code>, <code>optie-a.md</code>, <code>bestek-analyse.md</code></td><td>Uitgeschreven analyses</td></tr>
-<tr><td><code>research/concurrenten.md</code></td><td>Concurrentieonderzoek met alle bronnen</td></tr>
-<tr><td><code>data/</code>, <code>scripts/</code></td><td>Ruwe data en de scripts om alles opnieuw te draaien</td></tr></table></div>
+<table class="dt src-t"><tr><th>Bron</th><th>Wat</th></tr>
+<tr><td><a class="src-a" href="https://docs.ted.europa.eu/api/latest/index.html" target="_blank" rel="noopener">TED Search API</a></td><td>20.858 aankondigingen en 6.040 gunningen voor diensten, Belgische kopers, 2025–2026</td></tr>
+<tr><td><a class="src-a" href="https://www.publicprocurement.be" target="_blank" rel="noopener">publicprocurement.be</a></td><td>3.157 publicaties, 18/12/2025 tot 18/12/2026, via 88 zoektermen</td></tr>
+<tr><td><a class="src-a" href="https://single-market-scoreboard.ec.europa.eu/index.php/countries/belgium_en" target="_blank" rel="noopener">EU Single Market Scoreboard: België</a></td><td>Aandeel opdrachten met één inschrijver, deelname van kmo's</td></tr>
+<tr><td><a class="src-a" href="https://eur-lex.europa.eu/eli/dir/2014/24/oj" target="_blank" rel="noopener">Richtlijn 2014/24/EU</a></td><td>Artikel 63: beroep op de draagkracht van een ander bedrijf</td></tr></table>
 </section>
 </div>
 
 <style>
+.ex-b{font-size:11px;color:#9b9a97;white-space:nowrap}@media (min-width:700px){.dt.ex td:nth-child(3){white-space:nowrap}}
 .ax{overflow-x:auto;margin:8px 0 16px}.ax-svg{width:100%;min-width:560px;height:auto;display:block;font-family:Inter,system-ui,sans-serif}.ax-line{stroke:#37352f;stroke-opacity:.35}.ax-mid{stroke:#37352f;stroke-opacity:.16;stroke-dasharray:4 4}.ax-t{font-size:11px;fill:#9b9a97}.ax-l{font-size:12px;fill:#787774}.ax-q{font-size:11px;fill:#9b9a97;letter-spacing:.02em;text-transform:uppercase}.ax-n{font-size:12px;fill:#37352f}.ax-b{font-weight:600}
 
 /* EProcurement: tables with a visible header, story stepper */
@@ -787,7 +700,7 @@ body{background:#fff}
       const td=document.createElement('td'); td.append(a); tr.append(td); tb.append(tr); });
   });
 
-  function route(){ const t=decodeURIComponent(location.hash.slice(1)).split('/')[0]; if(chips.some(c=>c.dataset.lc===t)){ show(t); return true; } return false; }
+  function route(){ const [t,sub]=decodeURIComponent(location.hash.slice(1)).split('/'); if(chips.some(c=>c.dataset.lc===t)){ show(t); if(sub){ const b=document.querySelector('[data-cat="'+sub+'"]'); if(b) b.click(); } return true; } return false; }
   addEventListener('hashchange',route);
   if(!route()) show('verhaal');
 })();
@@ -798,8 +711,8 @@ body{background:#fff}
 // Results jump to the tab, switch the prototype to the right product and flash the spot.
 (function(){
   const input=document.getElementById('srIn'), list=document.getElementById('srList'); if(!input) return;
-  const TABS={verhaal:'Verhaal',kansen:'Kansen',kader:'Framework',optiea:'Optie A',markt:'Concurrentie',open:'Open vragen',src:'Bronnen'};
-  const SEL={verhaal:'.vh-s h2,.vh-s > p,.vh-s .dt tr:not(:first-child)',kansen:'.dt tr:not(:first-child)',kader:'.dt tr:not(:first-child),.callout',optiea:'.st-h h3,.st-panel > p,.st-panel .dt tr:not(:first-child)',markt:'.dt tr:not(:first-child)',open:'.dt tr:not(:first-child)',src:'.dt tr:not(:first-child)'};
+  const TABS={verhaal:'Verhaal',cat:'Soorten werk',kader:'Framework',in:'Binnenkomen',open:'Open vragen',src:'Bronnen'};
+  const SEL={verhaal:'.vh-s h2,.vh-s > p,.vh-s .dt tr:not(:first-child)',cat:'.st-h h3,.st-panel > p,.st-panel .dt tr:not(:first-child)',kader:'.dt tr:not(:first-child),.callout',in:'.dt tr:not(:first-child),.callout',open:'.dt tr:not(:first-child)',src:'.dt tr:not(:first-child)'};
   const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const clean=t=>t.replace(/\s+/g,' ').trim();
   const textOf=el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), parts=[]; while(w.nextNode()) parts.push(w.currentNode.nodeValue); return clean(parts.join(' ')); };
