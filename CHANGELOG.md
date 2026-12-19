@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: monogram C&I in Tango blijft op elk scherm naast elkaar staan.
 - `/ilona-christophe`: ringen in Tango als echte 3D-render (three.js, gouden metaal, camera loodrecht erboven); getekende ringen als terugval zonder WebGL.
 - `/ilona-christophe`: ringen in Tango getekend in CSS, echt loodrecht van bovenaf, met meedraaiende glans en stilliggende schaduw.
 - `/ilona-christophe`: ringen in Tango loodrecht van bovenaf, uitgeknipt en rond hun eigen middelpunt draaiend (10 s per toer); de schaduw blijft liggen.
