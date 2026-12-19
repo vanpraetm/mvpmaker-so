@@ -13,6 +13,7 @@ Live op https://www.mvpmaker.so
 | `/proposals/Borro1_26` | Voorstelpagina voor Borro, met drie tracks |
 | `/elveda` | Prototype van Elveda, achter een slot van vier cijfers |
 | `/otto` | Shaping-artefact voor o2o: de eerste prijssimulatie van een biker, achter een slot van vier cijfers |
+| `/ilona-christophe` | Werkpagina trouwsite Christophe & Ilona met gedeelde post-its, achter een slot van vier cijfers (`ILONA_PIN`). Post-its in Vercel Blob via `/api/ilona-notes` |
 | `/eprocurement` | Onderzoek: welke overheidsdiensten AI grotendeels kan doen, en welke een nieuw bedrijf kan winnen. Open, op `noindex` |
 
 ## Hoe het werkt

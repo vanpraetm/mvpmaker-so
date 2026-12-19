@@ -25,7 +25,7 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 - **Geen pincodes, sleutels of mailadressen in de code of in deze documenten.**
   `ELVEDA_PIN` en `RESEND_API_KEY` leven in Vercel en in `.env.local`.
 - **`/otto` bevat geen o2o-codepaden en geen klant- of bikergegevens.** De repo is publiek; namen in het prototype zijn nep.
-- **`/elveda`, `/otto` en `/eprocurement` blijven op `noindex`.** De headers staan in `next.config.ts`.
+- **`/elveda`, `/otto`, `/eprocurement` en `/ilona-christophe` blijven op `noindex`.** De headers staan in `next.config.ts`.
 - **Elke wijziging krijgt een regel in `CHANGELOG.md`.** Raakt ze de opzet, de
   routes, de env vars of deze regels, werk dan ook `README.md` en dit bestand
   bij in dezelfde commit.
@@ -41,6 +41,8 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 | Otto-artefact (o2o) | `public/otto/index.html`, screenshots in `public/otto/shots/` |
 | Pincode van Otto | `src/app/api/otto-unlock/route.ts` (`OTTO_PIN`) |
 | EProcurement-onderzoek | `public/eprocurement/index.html`, één bestand, geen pincode. Gebouwd buiten deze repo (`~/eprocurement`, `scripts/build_site.py`) en hierheen gekopieerd |
+| Trouwsite-werkpagina | `public/ilona-christophe/index.html` en `insp/`. Gebouwd in `~/Code/trouwilona&christophe/shaping` (`python3 build.py` schrijft hierheen); niet hier bewerken |
+| Pincode en post-its trouwsite | `src/lib/ilona-pin.ts` (`ILONA_PIN`), `src/app/api/ilona-unlock`, `src/app/api/ilona-notes` (Vercel Blob, `BLOB_READ_WRITE_TOKEN`) |
 | Formulier homepage | `src/app/api/resources-signup/route.ts` |
 | Rewrite en noindex | `next.config.ts` |
 
