@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: Tango opent met een video van twee draaiende gouden ringen; de namen staan eronder als tekst.
 - `/ilona-christophe`: meer witruimte in Tango en Carolle (één ruimteschaal, 120px tussen secties, uitgelijnde randen).
 - `/ilona-christophe`: getekende haken bij de krabbels in Carolle verwijderd.
 - `/ilona-christophe`: krabbels in Carolle in Dawning of a New Day, een dunne, realistische pen-letter.

@@ -653,6 +653,14 @@ body{background:#fff}
 .va .hint{bottom:24px}
 @media (max-width:640px){.va .tn{padding:20px 24px}.va .mono{top:64px}}
 @media (max-width:640px){.va .nm{font-size:27px}}
+/* Centraal beeld Tango: de video draait zelf, dus geen kanteling of schaduw */
+.va video.img{display:block;width:min(340px,62vw);height:auto;aspect-ratio:auto;object-fit:contain;background:none;animation:none;box-shadow:none}
+/* Namen onder het beeld, niet erover */
+.va .nm{position:static;transform:none;margin:40px 0 0;white-space:normal;text-align:center;font-size:clamp(34px,5vw,60px)}
+.va .dt{margin-top:24px}
+.va video.img{width:min(300px,52vw);max-height:42vh}
+@media (max-width:640px){.va .nm{font-size:30px;margin-top:32px}}
+.va video.img{width:min(420px,70vw);filter:brightness(1.1) contrast(1.05);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
 
 </style>
 </head>
@@ -796,7 +804,7 @@ body{background:#fff}
     </nav>
     <div class="slides">
       <div class="slide s1">
-        <div class="ctr"><div class="obj"><div class="img ph">centraal beeld volgt</div></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
+        <div class="ctr"><div class="obj"><video class="img" src="/ilona-christophe/insp/ringen.mp4" autoplay muted loop playsinline aria-label="Twee gouden ringen die draaien"></video></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
       </div>
       <div class="slide s2"><p class="tw">we trouwen in guéthary, aan de baskische kust. een weekend lang: vrijdag 24 en zaterdag 25 september.</p><div class="three"><div class="ph">foto 1</div><div class="ph">foto 2</div><div class="ph">foto 3</div></div></div>
       <div class="slide s3"><div class="acc">
@@ -833,7 +841,7 @@ body{background:#fff}
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld dat traag draait, zoals het glas bij Tango. De namen lopen eroverheen, zoals op de kaart. Het beeld volgt nog.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen die draaien, zoals het glas bij Tango. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
