@@ -694,6 +694,34 @@ body{background:#fff}
 .vc .pg.l .ph{left:22%;top:32%}
 .vc .pg.r .ph{left:20%;top:28%;width:56%;aspect-ratio:3/4}
 
+/* Hyperrealistisch open boek */
+.vc .spread{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position:relative;gap:0;background:none;box-shadow:none;padding:0 6px;isolation:isolate}
+/* schaduw van het boek op tafel: breder aan de buitenranden, waar de pagina's opbollen */
+.vc .spread::before{content:"";position:absolute;inset:3% 1% -2.5%;z-index:-1;border-radius:2px;background:rgb(40 30 20 / .22);filter:blur(14px)}
+/* paginastapel aan de buitenkant */
+.vc .spread::after{content:"";position:absolute;inset:.6% 0;z-index:-1;background:
+  repeating-linear-gradient(to bottom,#e9e5dc 0 1px,#fbfaf6 1px 2.4px) left/6px 100% no-repeat,
+  repeating-linear-gradient(to bottom,#e9e5dc 0 1px,#fbfaf6 1px 2.4px) right/6px 100% no-repeat}
+.vc .pg{overflow:hidden;background-color:#f8f6f1}
+.vc .pg::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.32;mix-blend-mode:multiply;pointer-events:none;z-index:2}
+/* buiging: licht valt op het bolle deel, de rug zakt weg in schaduw, met een dun lichtrandje op de vouw */
+.vc .pg.l{background-image:linear-gradient(to right,#e9e6df 0,#f9f7f2 6%,#fbf9f5 40%,#f4f1eb 70%,#e4e0d7 86%,#c9c3b7 95%,#a9a296 99%,#d8d3c9 100%)}
+.vc .pg.r{background-image:linear-gradient(to left,#e6e3dc 0,#f7f5f0 6%,#faf8f4 40%,#f2efe8 70%,#e1ddd3 86%,#c5bfb2 95%,#a39c90 99%,#d5d0c6 100%)}
+.vc .pg.l{border-radius:3px 0 0 3px}.vc .pg.r{border-radius:0 3px 3px 0}
+/* lichte kromming bovenaan en onderaan bij de rug */
+.vc .pg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 6% at 100% 0,rgb(60 50 35 / .10),transparent 70%),radial-gradient(120% 6% at 100% 100%,rgb(60 50 35 / .10),transparent 70%)}
+.vc .pg.r::after{background:radial-gradient(120% 6% at 0 0,rgb(60 50 35 / .10),transparent 70%),radial-gradient(120% 6% at 0 100%,rgb(60 50 35 / .10),transparent 70%)}
+/* foto's gedrukt op het papier: korrel erdoor, minimaal reliëf, naar de rug iets donkerder */
+.vc .pg .ph{z-index:1;mix-blend-mode:multiply;box-shadow:0 0 0 .5px rgb(0 0 0 / .05)}
+.vc .pg.l .ph{-webkit-mask-image:linear-gradient(to right,#000 80%,rgb(0 0 0 / .85));mask-image:linear-gradient(to right,#000 80%,rgb(0 0 0 / .85))}
+.vc .spread::after{background:
+  repeating-linear-gradient(to bottom,#efebe3 0 1px,#faf8f3 1px 3px) left/5px 100% no-repeat,
+  repeating-linear-gradient(to bottom,#efebe3 0 1px,#faf8f3 1px 3px) right/5px 100% no-repeat}
+.vc .spread::before{inset:4% 0 -3%;background:rgb(40 30 20 / .32);filter:blur(18px)}
+.vc .pg.l{background-image:linear-gradient(to right,#e7e4dc 0,#f9f7f2 5%,#fbf9f5 38%,#f2efe8 66%,#dfdad0 82%,#bfb8ab 93%,#958d80 99%,#b4ada1 100%)}
+.vc .pg.r{background-image:linear-gradient(to left,#e4e1d9 0,#f7f5f0 5%,#faf8f4 38%,#f0ede6 66%,#dcd7cd 82%,#bbb4a7 93%,#90887b 99%,#afa89c 100%)}
+
 </style>
 </head>
 <body>
