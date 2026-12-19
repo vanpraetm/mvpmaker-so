@@ -579,28 +579,14 @@ body{background:#fff}
 
 .pt-frame .vs > .sn,.pt-frame .slide > .sn{width:168px!important}
 
-/* Pincode-scherm (alleen op mvpmaker.so) */
+/* Pincode-scherm (alleen op mvpmaker.so): kaal, in de stijl van de werkpagina */
 .ic-locked body > :not(.ic-gate){visibility:hidden}
-.ic-gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#fff;--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ic-card{display:grid;gap:12px;justify-items:center;padding:48px 40px;border:1px solid #8C3B52;color:#8C3B52;font-family:"Libre Baskerville",Baskerville,Georgia,serif;text-align:center}
-.ic-n{margin:0;font-size:28px}
-.ic-s{margin:0 0 8px;font-style:italic;font-size:14px;opacity:.85}
-.ic-card input{width:150px;padding:10px;border:1px solid #8C3B52;background:transparent;color:#8C3B52;font:18px/1 inherit;letter-spacing:.3em;text-align:center}
-.ic-card input::placeholder{color:rgba(140,59,82,.55);letter-spacing:0;font-style:italic}
-.ic-card button{padding:9px 26px;border:1px solid #8C3B52;background:#8C3B52;color:#fff;font:14px inherit;cursor:pointer}
-.ic-card button:focus-visible,.ic-card input:focus-visible{outline:2px solid #8C3B52;outline-offset:2px}
-.ic-e{margin:0;font-size:13px}
-
-/* Twee letters: Baskerville voor namen, koppen en citaten; Inter voor de rest */
-.va .mono,.va .tw,.va .s3 summary,.va .card,.va .btn,.va .hint,.vc summary,.vc .hd,.vs h2,.vs h3,.ic-n,.ic-s{font-family:var(--bask)}
-.va .tn a{font-family:var(--sans);font-size:12px;letter-spacing:.02em}
-
-/* Branding-tabellen: kop tonen, laatste kolom gewoon links */
-.br-t tr:first-child{display:table-row}
-.br-t th{text-align:left;font-weight:500;font-size:12px;color:#787774;padding:6px 8px;border-bottom:1px solid var(--line)}
-.br-t td:last-child{width:auto;white-space:normal;text-align:left}
-.br-t td:first-child{white-space:nowrap}
-@media (max-width:760px){.br-t tr:first-child{display:none}}
+.ic-gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#fff}
+.ic-card{margin:0}
+.ic-card input{width:180px;padding:9px 12px;border:1px solid #e3e2e0;border-radius:6px;background:#fff;color:#37352f;font:16px/1.4 Inter,system-ui,sans-serif;text-align:center;letter-spacing:.2em;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.ic-card input::placeholder{color:#9b9a97;letter-spacing:0}
+.ic-card input:focus{border-color:#2383e2;box-shadow:0 0 0 3px rgb(35 131 226 / .15)}
+.ic-card input.bad{border-color:#eb5757;box-shadow:0 0 0 3px rgb(235 87 87 / .15)}
 
 </style>
 </head>
@@ -1333,15 +1319,16 @@ body{background:#fff}
 (function(){
   const root = document.documentElement; if (!root.dataset.remote) return;
   const g = document.createElement('div'); g.className = 'ic-gate';
-  g.innerHTML = '<form class="ic-card"><p class="ic-n">Christophe &amp; Ilona</p><p class="ic-s">Werkpagina trouwsite</p><input id="icPin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Pincode" aria-label="Pincode"><button type="submit">Open</button><p class="ic-e" hidden>Die code klopt niet.</p></form>';
+  g.innerHTML = '<form class="ic-card"><input id="icPin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Pincode" aria-label="Pincode"></form>';
   document.body.appendChild(g); root.classList.add('ic-locked');
-  const f = g.querySelector('form'), inp = g.querySelector('input'), err = g.querySelector('.ic-e');
+  const f = g.querySelector('form'), inp = g.querySelector('input');
   const tryPin = async (pin, silent) => {
     let ok = false; try { const r = await fetch('/api/ilona-unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin }) }); ok = (await r.json()).ok; } catch (e) {}
     if (ok) { try { localStorage.setItem('ic-pin', pin); } catch (e) {} g.remove(); root.classList.remove('ic-locked'); dispatchEvent(new Event('ic-unlocked')); }
-    else if (!silent) { err.hidden = false; inp.select(); }
+    else if (!silent) { inp.classList.add('bad'); inp.select(); }
   };
   f.addEventListener('submit', e => { e.preventDefault(); tryPin(inp.value.trim()); });
+  inp.addEventListener('input', () => { inp.classList.remove('bad'); if (/^\d{4}$/.test(inp.value)) tryPin(inp.value); });
   let saved = ''; try { saved = localStorage.getItem('ic-pin') || ''; } catch (e) {}
   if (saved) tryPin(saved, true); else inp.focus();
 })();

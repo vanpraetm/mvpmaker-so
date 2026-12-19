@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: pincodescherm is kaal en wit, alleen een veld "Pincode" dat opent na vier cijfers.
 - `/ilona-christophe`: Tango toont de namen groot op het eerste scherm; Carolle heeft één grote foto in plaats van een diavoorstelling en een volledig RSVP-formulier (dagen, dieetwensen).
 - `/ilona-christophe`: versie Leo × Dribbble weg, Carolle is nu versie 2.
 
