@@ -579,14 +579,17 @@ body{background:#fff}
 
 .pt-frame .vs > .sn,.pt-frame .slide > .sn{width:168px!important}
 
-/* Pincode-scherm (alleen op mvpmaker.so): kaal, in de stijl van de werkpagina */
-.ic-locked body > :not(.ic-gate){visibility:hidden}
-.ic-gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#fff}
-.ic-card{margin:0}
-.ic-card input{width:180px;padding:9px 12px;border:1px solid #e3e2e0;border-radius:6px;background:#fff;color:#37352f;font:16px/1.4 Inter,system-ui,sans-serif;text-align:center;letter-spacing:.2em;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
-.ic-card input::placeholder{color:#9b9a97;letter-spacing:0}
-.ic-card input:focus{border-color:#2383e2;box-shadow:0 0 0 3px rgb(35 131 226 / .15)}
-.ic-card input.bad{border-color:#eb5757;box-shadow:0 0 0 3px rgb(235 87 87 / .15)}
+/* Pincode-scherm (alleen op mvpmaker.so), zoals Elveda: wazig glas over de pagina */
+#lock{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+#lock form{display:flex;flex-direction:column;align-items:center;gap:18px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 50px -24px rgba(55,53,47,.35);border-radius:24px;padding:32px 28px;width:min(360px,100%)}
+#lock h2{margin:0;font:600 22px/1.25 Poppins,system-ui,sans-serif;color:#37352f;text-align:center}
+#lock input{width:100%;text-align:center;font:500 30px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5em;padding:12px 0 12px .5em;border:0;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px #e3e2e0;color:#37352f;outline:none}
+#lock input:focus{box-shadow:inset 0 0 0 2px #37352f}
+#lock button{appearance:none;border:0;width:100%;height:48px;border-radius:14px;background:#37352f;color:#fff;font:500 15px Inter,system-ui,sans-serif;cursor:pointer}
+#lock .err{font:13px Inter,system-ui,sans-serif;color:#eb5757;min-height:16px;margin:-6px 0 0}
+#lock.shake form{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){#lock.shake form{animation:none}}
 
 </style>
 </head>
@@ -1315,22 +1318,23 @@ body{background:#fff}
 })();
 
 
-// Pincode voor mvpmaker.so: de pagina blijft verborgen tot de code klopt (gecontroleerd door /api/ilona-unlock).
+// Pincode voor mvpmaker.so, zoals bij Elveda: wazig glas over de pagina, gecontroleerd door /api/ilona-unlock.
 (function(){
   const root = document.documentElement; if (!root.dataset.remote) return;
-  const g = document.createElement('div'); g.className = 'ic-gate';
-  g.innerHTML = '<form class="ic-card"><input id="icPin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Pincode" aria-label="Pincode"></form>';
-  document.body.appendChild(g); root.classList.add('ic-locked');
-  const f = g.querySelector('form'), inp = g.querySelector('input');
-  const tryPin = async (pin, silent) => {
-    let ok = false; try { const r = await fetch('/api/ilona-unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin }) }); ok = (await r.json()).ok; } catch (e) {}
-    if (ok) { try { localStorage.setItem('ic-pin', pin); } catch (e) {} g.remove(); root.classList.remove('ic-locked'); dispatchEvent(new Event('ic-unlocked')); }
-    else if (!silent) { inp.classList.add('bad'); inp.select(); }
-  };
-  f.addEventListener('submit', e => { e.preventDefault(); tryPin(inp.value.trim()); });
-  inp.addEventListener('input', () => { inp.classList.remove('bad'); if (/^\d{4}$/.test(inp.value)) tryPin(inp.value); });
-  let saved = ''; try { saved = localStorage.getItem('ic-pin') || ''; } catch (e) {}
-  if (saved) tryPin(saved, true); else inp.focus();
+  const L = document.createElement('div'); L.id = 'lock'; L.setAttribute('role', 'dialog'); L.setAttribute('aria-modal', 'true'); L.setAttribute('aria-labelledby', 'lockT');
+  L.innerHTML = '<form autocomplete="off"><h2 id="lockT">Pincode</h2><input id="lockPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Pincode"><p class="err" id="lockErr" role="status"></p><button type="submit">Openen</button></form>';
+  document.body.appendChild(L); root.style.overflow = 'hidden';
+  const f = L.querySelector('form'), p = L.querySelector('#lockPin'), e = L.querySelector('#lockErr');
+  const open = pin => { try { localStorage.setItem('ic-pin', pin); } catch (_) {} root.style.overflow = ''; L.remove(); dispatchEvent(new Event('ic-unlocked')); };
+  const bad = m => { e.textContent = m; L.classList.remove('shake'); void L.offsetWidth; L.classList.add('shake'); p.value = ''; p.focus(); };
+  const check = (pin, silent) => fetch('/api/ilona-unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin }) })
+    .then(r => r.json()).then(d => { if (d && d.ok) open(pin); else if (!silent) bad('Deze code klopt niet.'); })
+    .catch(() => { if (!silent) bad('Er ging iets mis. Probeer opnieuw.'); });
+  f.addEventListener('submit', ev => { ev.preventDefault(); const v = p.value.trim(); if (!/^\d{4}$/.test(v)) { bad('Vul 4 cijfers in.'); return; } check(v); });
+  p.addEventListener('input', () => { p.value = p.value.replace(/\D/g, '').slice(0, 4); if (p.value.length === 4) f.requestSubmit(); });
+  let saved = ''; try { saved = localStorage.getItem('ic-pin') || ''; } catch (_) {}
+  if (saved) check(saved, true);
+  p.focus();
 })();
 
 </script>
