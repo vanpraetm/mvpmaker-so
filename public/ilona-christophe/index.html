@@ -661,6 +661,10 @@ body{background:#fff}
 .va video.img{width:min(300px,52vw);max-height:42vh}
 @media (max-width:640px){.va .nm{font-size:30px;margin-top:32px}}
 .va video.img{width:min(420px,70vw);filter:brightness(1.1) contrast(1.05);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+/* Ringen draaien traag rond hun as, in bovenaanzicht */
+.va video.img{width:min(280px,56vw);aspect-ratio:1/1;max-height:none;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.va video.img{animation:none}}
 
 </style>
 </head>
@@ -841,7 +845,7 @@ body{background:#fff}
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen, stil en van bovenaf. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen van bovenaf die traag rond hun as draaien, zoals de borden bij Tango. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
