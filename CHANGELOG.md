@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: ringen in Tango getekend in CSS, echt loodrecht van bovenaf, met meedraaiende glans en stilliggende schaduw.
 - `/ilona-christophe`: ringen in Tango loodrecht van bovenaf, uitgeknipt en rond hun eigen middelpunt draaiend (10 s per toer); de schaduw blijft liggen.
 - `/ilona-christophe`: ringen in Tango draaien traag rond hun as in bovenaanzicht, zoals de borden bij Tango.
 - `/ilona-christophe`: ringen in Tango staan stil op het bovenaanzicht, ze kantelen niet meer.
