@@ -6,6 +6,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
+### Gewijzigd
+- `/ilona-christophe`: versie Leo × Dribbble weg, Carolle is nu versie 2.
+
 ### Nieuw
 - `/ilona-christophe`: werkpagina voor de trouwsite van Christophe & Ilona (briefing, inspiratie, content, branding, drie versies, open vragen) met post-its zoals in FigJam die iedereen ziet. Achter een pincode (`ILONA_PIN`), op `noindex`. Post-its staan in Vercel Blob (`/api/ilona-notes`, `BLOB_READ_WRITE_TOKEN`). `/ilona&christophe` stuurt door. Gebouwd buiten deze repo (`~/Code/trouwilona&christophe/shaping/build.py`) en hierheen gekopieerd
 - EProcurement: framework-bollen tonen uitleg bij klik, legende in kolommen.

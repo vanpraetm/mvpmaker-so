@@ -510,39 +510,7 @@ body{background:#fff}
 .va.stack .hint{opacity:0}
 @media (max-width:640px){.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
 
-/* ===== 2 · Leo × Dribbble ===== */
-.vb{background:#fff;color:#2a2523;font:16px/1.5 var(--sans)}
-.vb .ln{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 32px}
-.vb .stamp{width:96px;height:96px;border:1.5px solid var(--bx);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--bx);font:11.5px/1.25 var(--bask);transform:rotate(-10deg);flex:none}
-.vb .stamp i{font-style:italic}
-.vb .ln-m{display:flex;gap:40px;font-size:18px;letter-spacing:.5px}
-.vb .ln-m a{cursor:pointer;text-underline-offset:6px;transition:opacity .2s}
-.vb .ln-m a.on{text-decoration:underline}
-.vb .ln-m a:not(.on):hover{opacity:.7}
-.vb .ln-r{min-width:96px;text-align:right;font:italic 15px var(--bask);color:var(--bx)}
-.vb .split{display:grid;grid-template-columns:1fr 1fr;min-height:440px;border-top:1px solid #000}
-.vb .st{display:grid;align-content:center;padding:40px 32px}
-.vb h2{font:italic 400 clamp(40px,5vw,64px)/1.05 var(--bask);color:var(--bx);margin:0 0 20px;letter-spacing:.5px}
-.vb .d{margin:0;font:italic 17px var(--bask)}
-.vb .p{margin:4px 0 24px;color:rgb(116 107 96)}
-.vb .btn{font:700 15px Helvetica,Arial,sans-serif;letter-spacing:.75px;border:1px solid #000;border-radius:2px;padding:14px 30px;background:none;cursor:pointer;justify-self:start;transition:box-shadow .2s ease-in-out}
-.vb .btn:hover{box-shadow:0 0 0 1px currentColor}
-.vb .sq{aspect-ratio:auto;min-height:440px}
-.vb .band{padding:64px 32px;text-align:center}
-.vb .band{background:#fff!important;border-top:1px solid var(--bx);border-bottom:1px solid var(--bx);margin-inline:32px;width:auto!important}
-.vb .band p{margin:0 auto;max-width:640px;font:italic clamp(24px,3vw,36px)/1.3 var(--bask);color:var(--bx)}
-.vb .acc{padding:40px 32px;max-width:760px;margin:0 auto}
-.vb .acc details{border-color:rgb(218 208 202)}
-.vb summary{font:400 24px/1.2 var(--bask)}
-.vb details p,.vb .pd{color:rgb(116 107 96)}
-.vb .lf{border-top:1px solid #000;display:grid;grid-template-columns:1fr 1.4fr auto;gap:32px;padding:40px 32px 56px;align-items:start}
-.vb .lf h3{font:400 28px/1.2 var(--bask);margin:0 0 6px}
-.vb .mut{color:rgb(116 107 96);margin:0}
-.vb .small{font-size:14px}
-.vb .seg button[aria-pressed="true"]{background:#000;color:var(--bx)}
-@media (max-width:760px){.vb .split,.vb .lf{grid-template-columns:1fr}.vb .ln{grid-template-columns:auto 1fr}.vb .ln-m{justify-self:end;gap:18px;font-size:15px}.vb .ln-r{display:none}.vb .sq{min-height:300px}}
-
-/* ===== 3 · Carolle ===== */
+/* ===== 2 · Carolle ===== */
 .vc{background:#fff;color:#2a2523;font:13px/1.5 var(--sans)}
 .vc .cn{display:flex;justify-content:space-between;align-items:center;padding:22px 32px}
 .vc .hand{font:32px/1 "Reenie Beanie",cursive;color:var(--bx)}
@@ -622,7 +590,7 @@ body{background:#fff}
 .ic-e{margin:0;font-size:13px}
 
 /* Twee letters: Baskerville voor namen, koppen en citaten; Inter voor de rest */
-.va .mono,.va .tw,.va .s3 summary,.va .card,.va .btn,.va .hint,.vb summary,.vc summary,.vc .hd,.vs h2,.vs h3,.ic-n,.ic-s{font-family:var(--bask)}
+.va .mono,.va .tw,.va .s3 summary,.va .card,.va .btn,.va .hint,.vc summary,.vc .hd,.vs h2,.vs h3,.ic-n,.ic-s{font-family:var(--bask)}
 .va .tn a{font-family:var(--sans);font-size:12px;letter-spacing:.02em}
 
 /* Branding-tabellen: kop tonen, laatste kolom gewoon links */
@@ -676,9 +644,9 @@ body{background:#fff}
 <section id="lc-insp" class="lc-view" role="tabpanel" hidden>
 <div class="jb-g"><div class="jb-h"><h3>Wat we van elke bron nemen</h3></div><table class="jb-t insp-t"><tr><th>Bron</th><th>Vorm</th><th>Beweging</th><th>In versie</th></tr>
 <tr><td>Tango</td><td>Gebroken wit, Courier 13 px in kleine kaders (1 px zwart), actief kader grijs gevuld. Logo in het midden. Tekst groot, grijs, kleine letters, gecentreerd.</td><td>Geen gewone scroll: 6 schermvullende slides, wisselen verticaal in 1 s. Slide 1 is een video die blijft lopen (5,6 s). Het logo klapt in tot een gestapeld monogram. Tekst verschijnt letter per letter.</td><td>1</td></tr>
-<tr><td>Leo</td><td>Wit, Helvetica 18 px in het menu, titel in Cardo 36 px. Tekst links, één vierkante foto rechts. Rond handgeschreven logo in één kleur. Dunne lijnen, knoppen met 1 px kader.</td><td>Bijna niets. Links worden lichter bij hover, knoppen krijgen een dun kader erbij (0,2 s).</td><td>2</td></tr>
-<tr><td>Dribbble</td><td>Namen groot in schuine serif, links op crème, foto rechts tot de rand. Klein monogram linksboven. Daaronder een donker vlak met een citaat in schuine letter.</td><td>Geen te zien.</td><td>2</td></tr>
-<tr><td>Carolle</td><td>Puur wit, PT Serif 13 px voor alles, menu in kapitalen rechts. Naam handgeschreven. Eén groot beeld in het midden met dunne pijltjes. Een krabbel in potlood onderaan.</td><td>Diavoorstelling die overvloeit (0,6 s). Beelden verschijnen zacht bij het laden.</td><td>3</td></tr>
+<tr><td>Leo</td><td>Wit, Helvetica 18 px in het menu, titel in Cardo 36 px. Tekst links, één vierkante foto rechts. Rond handgeschreven logo in één kleur. Dunne lijnen, knoppen met 1 px kader.</td><td>Bijna niets. Links worden lichter bij hover, knoppen krijgen een dun kader erbij (0,2 s).</td><td>Afgevallen</td></tr>
+<tr><td>Dribbble</td><td>Namen groot in schuine serif, links op crème, foto rechts tot de rand. Klein monogram linksboven. Daaronder een donker vlak met een citaat in schuine letter.</td><td>Geen te zien.</td><td>Afgevallen</td></tr>
+<tr><td>Carolle</td><td>Puur wit, PT Serif 13 px voor alles, menu in kapitalen rechts. Naam handgeschreven. Eén groot beeld in het midden met dunne pijltjes. Een krabbel in potlood onderaan.</td><td>Diavoorstelling die overvloeit (0,6 s). Beelden verschijnen zacht bij het laden.</td><td>2</td></tr>
 </table></div>
 <div class="jb-g insp"><div class="jb-h"><h3><a class="src-a" href="https://tangoantwerp.com/" target="_blank" rel="noopener">Tango Antwerp</a></h3><span>Slide 1 en slide 2</span></div>
 <div class="insp-shots"><figure><img src="/ilona-christophe/insp/tangoantwerp-desktop.png" alt="Tango slide 1" loading="lazy"><figcaption>Slide 1: video</figcaption></figure><figure><img src="/ilona-christophe/insp/tangoantwerp-slide2.png" alt="Tango slide 2" loading="lazy"><figcaption>Slide 2: monogram, tekst typt zichzelf</figcaption></figure></div></div>
@@ -750,8 +718,7 @@ body{background:#fff}
 <h2 class="lc-h2">Wat dit betekent voor de versies</h2>
 <table class="jb-t br-t"><tr><th>Versie</th><th>Hoe de huisstijl erin zit</th></tr>
 <tr><td>1 · Tango</td><td>Witte slides. De kaders van Tango worden bordeaux lijnen. Het eerste scherm is de kaart zelf, het enige bordeaux vlak.</td></tr>
-<tr><td>2 · Leo × Dribbble</td><td>Witte pagina, bordeaux voor namen en logo. Het citaat staat tussen twee dunne bordeaux lijnen.</td></tr>
-<tr><td>3 · Carolle</td><td>Wit en stil. Bordeaux enkel in de handgeschreven namen en het kader rond de diavoorstelling.</td></tr>
+<tr><td>2 · Carolle</td><td>Wit en stil. Bordeaux enkel in de handgeschreven namen en het kader rond de diavoorstelling.</td></tr>
 </table>
 </section>
 
@@ -759,8 +726,7 @@ body{background:#fff}
 <div class="pt-sub" role="tablist" aria-label="Versies">
   <span class="pt-lbl">Versie</span>
   <button type="button" role="tab" data-app="a" aria-pressed="true">1 · Tango</button>
-  <button type="button" role="tab" data-app="b" aria-pressed="false">2 · Leo × Dribbble</button>
-  <button type="button" role="tab" data-app="c" aria-pressed="false">3 · Carolle</button>
+  <button type="button" role="tab" data-app="c" aria-pressed="false">2 · Carolle</button>
   <label class="pt-rel" hidden><select id="ptRel" aria-hidden="true"><option value="99" selected>Alles</option></select></label>
   <span class="pt-status push" id="ptStatus"></span><button type="button" class="ghost pi-btn" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Post-it <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen" hidden></button>
 </div>
@@ -793,24 +759,7 @@ body{background:#fff}
     <p class="hint">scroll of veeg</p>
   </div>
 
-  <!-- 2 · Leo × Dribbble: wit, tekst links, foto rechts, citaat tussen lijnen -->
-  <div data-screen="b" data-status="wireframe" class="pt-screen vs vb" hidden>
-    <nav class="ln"><span class="stamp">Christophe<br><i>&amp;</i> Ilona</span><span class="ln-m"><a class="on">Home</a><a>Info</a><a>RSVP</a></span><span class="ln-r">nog <span data-cd>279</span> dagen</span></nav>
-    <div class="split"><div class="st"><h2>Christophe<br>&amp; Ilona</h2><p class="d"><i>Vrijdag 24 &amp; zaterdag 25 september 2027</i></p><p class="p">Villa Anvers, Guéthary (FR)</p><a class="btn">RSVP</a></div><div class="ph sq">één foto</div></div>
-    <div class="band"><p><i>Een weekend aan zee, met de mensen die we graag zien.</i></p></div>
-    <div class="acc">
-      <details><summary>Programma</summary><div class="pd"><p><b>Vrijdag 24.09</b><br>Uren volgen.</p><p><b>Zaterdag 25.09</b><br>Uren volgen.</p></div></details>
-      <details><summary>Vervoer</summary><p>Vliegen naar Biarritz, de trein naar Saint-Jean-de-Luz, of met de auto. Van daar naar Villa Anvers.</p></details>
-      <details><summary>Verblijf</summary><p>Hotels en B&amp;B's in Guéthary en Biarritz, en tot wanneer je best boekt.</p></details>
-      <details><summary>Kosten en cadeaus</summary><p>Wat je zelf betaalt, en de trouwlijst.</p></details>
-      <details><summary>Tips in de buurt</summary><p>Eten, drinken en de stranden voor wie langer blijft.</p></details>
-    </div>
-    <footer class="lf"><div><h3>Kom je?</h3><p class="mut">Laat het ons weten voor [datum].</p></div>
-      <form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><label>Met hoeveel<input type="number" value="2"></label><label>Dieetwensen<input type="text"></label><button type="submit" class="btn">Verstuur</button></form>
-      <p class="mut small">Villa Anvers<br>Guéthary, Frankrijk</p></footer>
-  </div>
-
-  <!-- 3 · Carolle: wit, klein, één beeld als diavoorstelling -->
+  <!-- 2 · Carolle: wit, klein, één beeld als diavoorstelling -->
   <div data-screen="c" data-status="wireframe" class="pt-screen vs vc" hidden>
     <nav class="cn"><span class="hand">Christophe &amp; Ilona</span><span><a class="on">HOME</a><a>INFO</a><a>RSVP</a></span></nav>
     <header class="ch"><p>24 &amp; 25.09.2027<br>VILLA ANVERS / GUÉTHARY (FR)<br>NOG <span data-cd>279</span> DAGEN</p></header>
@@ -833,14 +782,8 @@ body{background:#fff}
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is de save-the-date die traag draait, zoals het glas bij Tango.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
-<div data-ctx="b" hidden>
-  <h3 class="ctx-t">2 · Leo × Dribbble</h3>
-  <p class="ctx-s">Een gewone pagina om te scrollen. Namen links, foto rechts, één zin tussen twee lijnen, daaronder de uitklapblokken.</p>
-  <div class="ctx-sec"><div class="ey">Van Leo</div><ul class="later"><li>Rond logo in één kleur, menu in het midden.</li><li>Dunne lijnen, knop met 1 px kader die een tweede kader krijgt bij hover.</li></ul></div>
-  <div class="ctx-sec"><div class="ey">Van Dribbble</div><ul class="later"><li>Namen groot in schuine serif naast de foto.</li><li>Een citaat als rustpunt tussen foto en info.</li></ul></div>
-</div>
 <div data-ctx="c" hidden>
-  <h3 class="ctx-t">3 · Carolle</h3>
+  <h3 class="ctx-t">2 · Carolle</h3>
   <p class="ctx-s">De stilste. Alles klein, één beeld in het midden dat met pijltjes overvloeit naar het volgende. Zo krijg je drie foto's zonder ze naast elkaar te zetten.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Klik op ‹ › naast het beeld.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Carolle</div><ul class="later"><li>Handgeschreven naam, menu in kapitalen.</li><li>Een krabbel onderaan.</li></ul></div>
@@ -869,7 +812,8 @@ body{background:#fff}
 <table class="jb-t dlog"><tr><th>Datum</th><th>Keuze</th><th>Wie</th></tr>
 <tr><td>19/12</td><td>De save-the-date is de huisstijl: bordeaux, Baskerville, dun roze kader. Extra tab Branding.</td><td>Michiel</td></tr>
 <tr><td>19/12</td><td>Trouwweekend op 24 en 25.09.2027 in Villa Anvers, Guéthary (FR).</td><td>Save-the-date</td></tr>
-<tr><td>19/12</td><td>Versies volgen hun bron trouwer: 1 Tango, 2 Leo × Dribbble, 3 Carolle.</td><td>Michiel</td></tr>
+<tr><td>19/12</td><td>Twee versies: 1 Tango en 2 Carolle. Leo × Dribbble valt af. De site is wit met bordeaux als tweede kleur; Baskerville voor namen en koppen, Inter voor de rest.</td><td>Michiel</td></tr>
+<tr class="old"><td>19/12</td><td><s>Versies volgen hun bron trouwer: 1 Tango, 2 Leo × Dribbble, 3 Carolle.</s><span class="by">Vervangen door: twee versies, Tango en Carolle.</span></td><td>Michiel</td></tr>
 <tr class="old"><td>19/12</td><td><s>Versie 1 volgt Tango Antwerp. Leo en Carolle zijn versie 2 en 3.</s><span class="by">Vervangen door: versies volgen hun bron trouwer, met Dribbble erbij in versie 2.</span></td><td>Michiel</td></tr>
 <tr><td>19/12</td><td>Op de site: kop, datum en locatie, aftellen, foto, uitklapbare blokken (Programma, Vervoer, Verblijf, Kosten en cadeaus, Tips in de buurt) en een RSVP-formulier.</td><td>Ilona</td></tr>
 <tr><td>19/12</td><td>Eerst design en inhoud vastleggen, pas daarna GitHub, Vercel en domein.</td><td>Michiel</td></tr>
