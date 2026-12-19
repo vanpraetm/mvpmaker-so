@@ -487,6 +487,13 @@ body{background:#fff}
 .va .slides{position:absolute;inset:0;transition:transform 1s ease}
 .va .slide{position:absolute;left:0;right:0;height:100%;display:grid;place-items:center;padding:84px 24px 40px;box-sizing:border-box}
 .va .slide:nth-child(1){top:0}.va .slide:nth-child(2){top:100%}.va .slide:nth-child(3){top:200%}.va .slide:nth-child(4){top:300%}
+.va .s1{grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,72px);align-content:center;justify-content:center;padding-inline:clamp(24px,7vw,96px)}
+.va .hero{align-self:center}
+.va .nm{margin:0 0 18px;font:400 clamp(40px,6vw,76px)/1.02 var(--bask);color:var(--bx);text-transform:none}
+.va .nm i{font-size:.75em}
+.va .dt{margin:0 0 10px;font-size:15px;line-height:1.5;color:#3a3330}
+.va .cd{margin:0;font:italic 16px var(--bask);color:var(--bx)}
+.va .s1 .card{width:min(220px,40vw)}
 .va .s1 .obj{perspective:900px}
 .va .card{width:min(260px,56vw);animation:tilt 5.6s ease-in-out infinite alternate;transform-style:preserve-3d;box-shadow:0 24px 50px rgb(60 20 35 / .22)}
 .va .card::before{content:"";position:absolute;inset:0;background:inherit}
@@ -508,7 +515,7 @@ body{background:#fff}
 .va .btn{font:italic 15px var(--bask);border:1px solid var(--bx);background:none;color:var(--bx);padding:6px 16px;cursor:pointer;justify-self:start}
 .va .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;font-style:italic;color:var(--bx);margin:0;transition:opacity .4s}
 .va.stack .hint{opacity:0}
-@media (max-width:640px){.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
+@media (max-width:640px){.va .s1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;padding-inline:20px}.va .s1 .card{width:150px}.va .nm{font-size:40px;margin-bottom:10px}.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
 
 /* ===== 2 · Carolle ===== */
 .vc{background:#fff;color:#2a2523;font:13px/1.5 var(--sans)}
@@ -519,24 +526,19 @@ body{background:#fff}
 .vc .cn a:not(.on):hover{opacity:.6}
 .vc .ch{padding:28px 32px 24px;text-align:center;letter-spacing:.04em}
 .vc .ch p{margin:0}
-.vc .show{display:grid;grid-template-columns:40px minmax(0,640px) 40px;justify-content:center;align-items:center;padding:0 16px}
-.vc .slides3{position:relative;aspect-ratio:918/675;outline:1px solid var(--bx);outline-offset:6px}
-.vc .slides3 .ph{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility .6s cubic-bezier(.4,0,.2,1)}
-.vc .slides3 .ph.on{opacity:1;visibility:visible}
-.vc .slides3 .ph:nth-child(2){background-color:#eee}.vc .slides3 .ph:nth-child(3){background-color:#e3e3e3}
-.vc .arr{border:0;background:none;font:300 28px/1 var(--bask);cursor:pointer;color:#000;opacity:.8;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
-.vc .arr:hover{opacity:.4}
+.vc .show{max-width:760px;margin:0 auto;padding:0 32px}
+.vc .big{aspect-ratio:3/2;outline:1px solid var(--bx);outline-offset:6px}
 .vc .acc{max-width:640px;margin:56px auto 0;padding:0 32px}
 .vc .acc details{border-color:#e5e5e5}
 .vc summary{letter-spacing:.08em}
 .vc .cr{max-width:640px;margin:48px auto 0;padding:0 32px}
 .vc .cr > p{letter-spacing:.08em;margin:0 0 14px}
 .vc .btn{font:inherit;letter-spacing:.08em;text-transform:uppercase;border:0;border-bottom:1px solid #000;background:none;padding:3px 0;cursor:pointer;justify-self:start}
-.vc .seg button[aria-pressed="true"]{background:#000;color:var(--bx)}
+.vc .seg button[aria-pressed="true"]{background:var(--bx);color:#fff;border-color:var(--bx)}
 .vc .cf{display:grid;grid-template-columns:1fr 1fr 1fr;padding:72px 32px 40px;align-items:end}
 .vc .cf span:nth-child(2){text-align:center}
 .vc .scr{justify-self:end;font:26px/1 "Reenie Beanie",cursive;color:#888;transform:rotate(-8deg)}
-@media (max-width:640px){.vc .cn a{margin-left:18px}.vc .show{grid-template-columns:28px 1fr 28px;padding:0 4px}.vc .cf{grid-template-columns:1fr;gap:8px}.vc .cf span:nth-child(2){text-align:left}}
+@media (max-width:640px){.vc .cn a{margin-left:18px}.vc .show{padding:0 20px}.vc .cf{grid-template-columns:1fr;gap:8px}.vc .cf span:nth-child(2){text-align:left}}
 
 @media (prefers-reduced-motion:reduce){.va .card{animation:none}.va .slides,.va .mono,.va .mono i{transition:none}}
 
@@ -742,7 +744,8 @@ body{background:#fff}
     </nav>
     <div class="slides">
       <div class="slide s1">
-        <div class="obj"><div class="card paper"><div class="std-frame"></div><p class="std-t">Christophe &amp; Ilona<br>24 &amp; 25.09.2027<br>Villa Anvers / Guéthary (FR)<br>Trouwweekend</p><p class="std-s">nog <span data-cd>279</span> dagen</p></div></div>
+        <div class="hero"><h2 class="nm">Christophe<br><i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25 september 2027<br>Villa Anvers, Guéthary</p><p class="cd">nog <span data-cd>279</span> dagen</p></div>
+        <div class="obj"><div class="card paper"><div class="std-frame"></div><p class="std-t">Christophe &amp; Ilona<br>24 &amp; 25.09.2027<br>Villa Anvers / Guéthary (FR)<br>Trouwweekend</p><p class="std-s"><i>save the date</i></p></div></div>
       </div>
       <div class="slide s2"><p class="tw">we trouwen in guéthary, aan de baskische kust. een weekend lang: vrijdag 24 en zaterdag 25 september.</p><div class="three"><div class="ph">foto 1</div><div class="ph">foto 2</div><div class="ph">foto 3</div></div></div>
       <div class="slide s3"><div class="acc">
@@ -759,11 +762,11 @@ body{background:#fff}
     <p class="hint">scroll of veeg</p>
   </div>
 
-  <!-- 2 · Carolle: wit, klein, één beeld als diavoorstelling -->
+  <!-- 2 · Carolle: wit, klein, één grote foto -->
   <div data-screen="c" data-status="wireframe" class="pt-screen vs vc" hidden>
     <nav class="cn"><span class="hand">Christophe &amp; Ilona</span><span><a class="on">HOME</a><a>INFO</a><a>RSVP</a></span></nav>
     <header class="ch"><p>24 &amp; 25.09.2027<br>VILLA ANVERS / GUÉTHARY (FR)<br>NOG <span data-cd>279</span> DAGEN</p></header>
-    <div class="show"><button type="button" class="arr l" aria-label="Vorige">‹</button><div class="slides3"><div class="ph on">foto 1</div><div class="ph">foto 2</div><div class="ph">foto 3</div></div><button type="button" class="arr r" aria-label="Volgende">›</button></div>
+    <div class="show"><div class="big ph">één grote foto</div></div>
     <div class="acc">
       <details><summary>PROGRAMMA</summary><div class="pd"><p>VRIJDAG 24.09<br>Uren volgen.</p><p>ZATERDAG 25.09<br>Uren volgen.</p></div></details>
       <details><summary>VERVOER</summary><p>Vliegen naar Biarritz, de trein naar Saint-Jean-de-Luz, of met de auto. Van daar naar Villa Anvers.</p></details>
@@ -771,7 +774,7 @@ body{background:#fff}
       <details><summary>KOSTEN EN CADEAUS</summary><p>Wat je zelf betaalt, en de trouwlijst.</p></details>
       <details><summary>TIPS IN DE BUURT</summary><p>Eten, drinken en de stranden voor wie langer blijft.</p></details>
     </div>
-    <div class="cr"><p>RSVP</p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><label>Met hoeveel<input type="number" value="2"></label><button type="submit" class="btn">Verstuur</button></form></div>
+    <div class="cr"><p>RSVP</p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><div class="seg multi"><button type="button" aria-pressed="true">Vrijdag</button><button type="button" aria-pressed="true">Zaterdag</button></div><label>Met hoeveel<input type="number" value="2"></label><label>Dieetwensen<input type="text"></label><button type="submit" class="btn">Verstuur</button></form></div>
     <footer class="cf"><span>Guéthary, Frankrijk</span><span>24 &amp; 25.09.2027</span><span class="scr">tot dan →</span></footer>
   </div>
 </div>
@@ -779,13 +782,13 @@ body{background:#fff}
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is de save-the-date die traag draait, zoals het glas bij Tango.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm toont de namen groot, met datum, plaats en aftellen. Ernaast draait de save-the-date traag, zoals het glas bij Tango.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
   <h3 class="ctx-t">2 · Carolle</h3>
-  <p class="ctx-s">De stilste. Alles klein, één beeld in het midden dat met pijltjes overvloeit naar het volgende. Zo krijg je drie foto's zonder ze naast elkaar te zetten.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Klik op ‹ › naast het beeld.</li></ul></div>
+  <p class="ctx-s">De stilste. Alles klein, één grote foto in het midden, daaronder de uitklapblokken en het formulier.</p>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Klap een blok open.</li><li>Kies vrijdag, zaterdag of beide in het formulier.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Carolle</div><ul class="later"><li>Handgeschreven naam, menu in kapitalen.</li><li>Een krabbel onderaan.</li></ul></div>
 </div>
 </aside>
@@ -1175,13 +1178,6 @@ body{background:#fff}
   }
 
   // 3 · Carolle: diavoorstelling die overvloeit
-  const vc = document.querySelector('.vc');
-  if (vc) {
-    const ph = [...vc.querySelectorAll('.slides3 .ph')]; let k = 0;
-    const show = d => { ph[k].classList.remove('on'); k = (k + d + ph.length) % ph.length; ph[k].classList.add('on'); };
-    vc.querySelector('.arr.l').addEventListener('click', () => show(-1));
-    vc.querySelector('.arr.r').addEventListener('click', () => show(1));
-  }
 })();
 
 // Post-its zoals in FigJam: gele briefjes op de versie, versleepbaar, voor iedereen zichtbaar.
