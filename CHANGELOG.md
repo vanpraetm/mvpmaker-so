@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- EProcurement: bedragen voor juridisch advies, boekhoudsteun, plan-MER, DPO en notulen uit de gunningsberichten op publicprocurement.be.
 - EProcurement: vijf nieuwe soorten werk als eigen sub-tabs plus Meer, Verhaal telt twaalf soorten en toont eerder dat gemeenten al AI kopen.
 - EProcurement: acht extra soorten agentwerk uit een tweede zoekronde op publicprocurement.be (juridisch advies, boekhoudsteun, plan-MER, DPO, notulen, selectie, e-learning, evaluaties), 20 overheden die al AI kopen, en een extra Verhaal-slide.
 - `/eprocurement`: schema dat toont hoe publicprocurement.be en TED samenhangen (slide 2 en Framework)
