@@ -685,6 +685,14 @@ body{background:#fff}
 .va .rings3 canvas{display:block;width:100%;height:100%}
 .va .r3d .rings3{display:block}
 .va .r3d .rings2{display:none}
+/* Carolle: open boek, twee pagina's met een vouwlijn, elk met één foto, zoals carolleservayge.com */
+.vc .spread{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:3/2;background:#f7f6f3;box-shadow:0 1px 2px rgb(0 0 0 / .06)}
+.vc .pg{position:relative;display:grid}
+.vc .pg.l{background:linear-gradient(to right,#f7f6f3 0 78%,#ebe9e4 94%,#d9d6cf 100%)}
+.vc .pg.r{background:linear-gradient(to left,#f3f2ee 0 80%,#e6e3dc 95%,#cfccc4 100%)}
+.vc .pg .ph{position:absolute;width:58%;aspect-ratio:4/3;color:#9a8f86;font-size:12px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#ecebe7 0 10px,#e3e1dc 10px 20px)}
+.vc .pg.l .ph{left:22%;top:32%}
+.vc .pg.r .ph{left:20%;top:28%;width:56%;aspect-ratio:3/4}
 
 </style>
 </head>
@@ -845,11 +853,11 @@ body{background:#fff}
     <p class="hint">scroll of veeg</p>
   </div>
 
-  <!-- 2 · Carolle: wit, klein, één grote foto -->
+  <!-- 2 · Carolle: wit, klein, twee foto's als open boek met een vouwlijn -->
   <div data-screen="c" data-status="wireframe" class="pt-screen vs vc" hidden>
     <nav class="cn"><span class="hand">Christophe &amp; Ilona</span><span><a class="on">HOME</a><a>INFO</a><a>RSVP</a></span></nav>
     <header class="ch"><p>24 &amp; 25.09.2027<br>VILLA ANVERS / GUÉTHARY (FR)<br>NOG <span data-cd>279</span> DAGEN</p></header>
-    <div class="show"><div class="big ph">één grote foto</div></div>
+    <div class="show"><div class="spread"><div class="pg l"><div class="ph">foto 1</div></div><div class="pg r"><div class="ph">foto 2</div></div></div></div>
     <div class="nt"><div class="acc">
       <details><summary>PROGRAMMA</summary><div class="pd"><p>VRIJDAG 24.09<br>Uren volgen.</p><p>ZATERDAG 25.09<br>Uren volgen.</p></div></details>
       <details><summary>VERVOER</summary><p>Vliegen naar Biarritz, de trein naar Saint-Jean-de-Luz, of met de auto. Van daar naar Villa Anvers.</p></details>
@@ -870,7 +878,7 @@ body{background:#fff}
 </div>
 <div data-ctx="c" hidden>
   <h3 class="ctx-t">2 · Carolle</h3>
-  <p class="ctx-s">De stilste. Alles klein, één grote foto in het midden, daaronder de uitklapblokken en het formulier.</p>
+  <p class="ctx-s">De stilste. Alles klein, twee foto's als open boek met een vouwlijn in het midden, daaronder de uitklapblokken en het formulier.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Klap een blok open.</li><li>Kies vrijdag, zaterdag of beide in het formulier.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Carolle</div><ul class="later"><li>Handgeschreven naam, menu in kapitalen.</li><li>Een krabbel onderaan.</li></ul></div>
 </div>
