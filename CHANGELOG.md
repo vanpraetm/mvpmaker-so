@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/eprocurement`: schema dat toont hoe publicprocurement.be en TED samenhangen (slide 2 en Framework)
 - `/eprocurement`: per soort werk 10 tot 20 echte opdrachten met links (85 in totaal, eerst 23), met gemeenten en lokale besturen apart en bovenaan
 - `/eprocurement` herschreven als briefing voor een externe partner: tab Soorten werk met zeven categorieën, per categorie wat de overheid koopt, de markt per jaar, wat AI doet en echte opdrachten met links naar TED en publicprocurement.be. Framework met bedragen in de bollen, nieuwe tab Binnenkomen. Concurrentie en de interne decision log zijn weg
 - `/eprocurement`: tab Framework met de kansen op twee assen (kopers en AI-deel), de cijfers van publicprocurement.be (3.157 publicaties, laatste jaar) en het verschil tussen de TED-API en publicprocurement.be. Mediamonitoring blijkt te dun; archief en bevraging staan bovenaan
