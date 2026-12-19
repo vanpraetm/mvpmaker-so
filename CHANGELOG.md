@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: getekende haken bij de krabbels in Carolle verwijderd.
 - `/ilona-christophe`: krabbels in Carolle in Dawning of a New Day, een dunne, realistische pen-letter.
 - `/ilona-christophe`: menu in Tango met gevulde bordeaux knoppen; de actieve knop is lichtbordeaux.
 - `/ilona-christophe`: Tango opent met één centraal beeld met de namen eroverheen; Carolle krijgt krabbels in pen-letter met een getekende haak; menu, koppen en blokken in beide versies in Baskerville.
