@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: meer witruimte in Tango en Carolle (één ruimteschaal, 120px tussen secties, uitgelijnde randen).
 - `/ilona-christophe`: getekende haken bij de krabbels in Carolle verwijderd.
 - `/ilona-christophe`: krabbels in Carolle in Dawning of a New Day, een dunne, realistische pen-letter.
 - `/ilona-christophe`: menu in Tango met gevulde bordeaux knoppen; de actieve knop is lichtbordeaux.
