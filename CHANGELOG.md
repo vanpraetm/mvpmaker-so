@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: licht van het open boek in Carolle opgemeten uit carolleservayge.com (neutraal papier, vouw in de laatste 12%).
 - `/ilona-christophe`: open boek in Carolle hyperrealistisch: papierkorrel, buigende pagina's met diepe vouw, paginastapel, foto's gedrukt op het papier, schaduw op tafel.
 - `/ilona-christophe`: Carolle toont twee foto's als open boek met een vouwlijn, zoals carolleservayge.com.
 - `/ilona-christophe`: monogram C&I in Tango blijft op elk scherm naast elkaar staan.
