@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: Tango opent met één centraal beeld met de namen eroverheen; Carolle krijgt krabbels in pen-letter met een getekende haak; menu, koppen en blokken in beide versies in Baskerville.
 - `/ilona-christophe`: pincodescherm zoals Elveda (wazig glas over de pagina), met als titel enkel "Pincode". Opent vanzelf na vier cijfers.
 - `/ilona-christophe`: Tango toont de namen groot op het eerste scherm; Carolle heeft één grote foto in plaats van een diavoorstelling en een volledig RSVP-formulier (dagen, dieetwensen).
 - `/ilona-christophe`: versie Leo × Dribbble weg, Carolle is nu versie 2.

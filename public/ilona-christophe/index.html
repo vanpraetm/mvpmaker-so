@@ -6,7 +6,7 @@
 <title>Trouwsite Christophe &amp; Ilona · Shaping</title>
 <meta name="claude:search" content="Werkpagina om een trouwwebsite vorm te geven: briefing, inspiratiesites, teksten, huisstijl en drie klikbare ontwerpversies. Bezoekers bekijken de versies en plakken post-its met feedback op de plek zelf. Rustige Notion-achtige opmaak met tabs.">
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Reenie+Beanie&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Nothing+You+Could+Do&display=swap">
 <style>
 :root{--bg:#fff;--blue:#0029D6;color-scheme:light}
 *{box-sizing:border-box}
@@ -487,13 +487,13 @@ body{background:#fff}
 .va .slides{position:absolute;inset:0;transition:transform 1s ease}
 .va .slide{position:absolute;left:0;right:0;height:100%;display:grid;place-items:center;padding:84px 24px 40px;box-sizing:border-box}
 .va .slide:nth-child(1){top:0}.va .slide:nth-child(2){top:100%}.va .slide:nth-child(3){top:200%}.va .slide:nth-child(4){top:300%}
-.va .s1{grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,6vw,72px);align-content:center;justify-content:center;padding-inline:clamp(24px,7vw,96px)}
-.va .hero{align-self:center}
-.va .nm{margin:0 0 18px;font:400 clamp(40px,6vw,76px)/1.02 var(--bask);color:var(--bx);text-transform:none}
+.va .s1{display:grid;place-items:center}
+.va .ctr{position:relative;display:grid;justify-items:center}
+.va .img{width:min(280px,58vw);aspect-ratio:4/5;color:#9a8f86;background:repeating-linear-gradient(45deg,#f3f1ee 0 10px,#ebe8e4 10px 20px);display:grid;place-items:center;font-size:12px;animation:tilt 5.6s ease-in-out infinite alternate;box-shadow:0 24px 50px rgb(60 20 35 / .16)}
+.va .nm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(36px,6vw,72px)/1 var(--bask);color:var(--bx);pointer-events:none}
 .va .nm i{font-size:.75em}
-.va .dt{margin:0 0 10px;font-size:15px;line-height:1.5;color:#3a3330}
-.va .cd{margin:0;font:italic 16px var(--bask);color:var(--bx)}
-.va .s1 .card{width:min(220px,40vw)}
+.va .dt{margin:22px 0 0;font:14px/1.5 var(--bask);color:#3a3330;text-align:center}
+.va .dt i{color:var(--bx)}
 .va .s1 .obj{perspective:900px}
 .va .card{width:min(260px,56vw);animation:tilt 5.6s ease-in-out infinite alternate;transform-style:preserve-3d;box-shadow:0 24px 50px rgb(60 20 35 / .22)}
 .va .card::before{content:"";position:absolute;inset:0;background:inherit}
@@ -515,12 +515,12 @@ body{background:#fff}
 .va .btn{font:italic 15px var(--bask);border:1px solid var(--bx);background:none;color:var(--bx);padding:6px 16px;cursor:pointer;justify-self:start}
 .va .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;font-style:italic;color:var(--bx);margin:0;transition:opacity .4s}
 .va.stack .hint{opacity:0}
-@media (max-width:640px){.va .s1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;padding-inline:20px}.va .s1 .card{width:150px}.va .nm{font-size:40px;margin-bottom:10px}.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
+@media (max-width:640px){.va .nm{font-size:34px}.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
 
 /* ===== 2 · Carolle ===== */
 .vc{background:#fff;color:#2a2523;font:13px/1.5 var(--sans)}
 .vc .cn{display:flex;justify-content:space-between;align-items:center;padding:22px 32px}
-.vc .hand{font:32px/1 "Reenie Beanie",cursive;color:var(--bx)}
+.vc .hand{font:26px/1 "Nothing You Could Do",cursive;color:var(--bx)}
 .vc .cn a{margin-left:56px;cursor:pointer;text-underline-offset:4px;transition:opacity .25s cubic-bezier(.4,0,.2,1)}
 .vc .cn a.on{text-decoration:underline}
 .vc .cn a:not(.on):hover{opacity:.6}
@@ -537,10 +537,25 @@ body{background:#fff}
 .vc .seg button[aria-pressed="true"]{background:var(--bx);color:#fff;border-color:var(--bx)}
 .vc .cf{display:grid;grid-template-columns:1fr 1fr 1fr;padding:72px 32px 40px;align-items:end}
 .vc .cf span:nth-child(2){text-align:center}
-.vc .scr{justify-self:end;font:26px/1 "Reenie Beanie",cursive;color:#888;transform:rotate(-8deg)}
+.vc .scr{justify-self:end;font:19px/1 "Nothing You Could Do",cursive;color:#3d3d3d;transform:rotate(-3deg)}
 @media (max-width:640px){.vc .cn a{margin-left:18px}.vc .show{padding:0 20px}.vc .cf{grid-template-columns:1fr;gap:8px}.vc .cf span:nth-child(2){text-align:left}}
 
-@media (prefers-reduced-motion:reduce){.va .card{animation:none}.va .slides,.va .mono,.va .mono i{transition:none}}
+@media (prefers-reduced-motion:reduce){.va .card,.va .img{animation:none}.va .slides,.va .mono,.va .mono i{transition:none}}
+
+/* Zelfde letter als het kaartje: Baskerville voor menu, kop, blokken en RSVP in beide versies */
+.vc .cn a,.vc .ch,.vc summary,.vc .cr > p:first-child,.vc .cf,.vc .btn,.va .tn a,.va .seg button,.vc .seg button{font-family:var(--bask)}
+.vc .ch{font-size:14px}
+.vc summary{font-size:14px}
+
+/* Krabbels in Carolle: dunne pen, grijze inkt, getekende haak */
+.vc .nt{position:relative;max-width:640px;margin:56px auto 0}
+.vc .nt .acc{margin:0;max-width:none}
+.vc .cr{position:relative}
+.vc .note-h{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;margin:0;width:230px;color:#3d3d3d;font:19px/1.25 "Nothing You Could Do",cursive;pointer-events:none}
+.vc .cr .note-h{top:0;transform:none}
+.vc .brk{flex:none;width:18px;height:110px;fill:none;stroke:#3d3d3d;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.vc .cr .brk{height:70px}
+@media (max-width:1100px){.vc .note-h{position:static;transform:none;width:auto;margin:14px 0 0 32px}.vc .brk{display:none}.vc .cr .note-h{margin:0 0 12px}}
 
 /* ===== Inspiratie ===== */
 .insp-shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
@@ -590,6 +605,16 @@ body{background:#fff}
 #lock.shake form{animation:shk .35s}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){#lock.shake form{animation:none}}
+
+/* Twee letters: Baskerville voor namen, koppen, menu en citaten; Inter alleen voor kleine lopende tekst en velden */
+.va .mono,.va .tw,.va .s3 summary,.va .card,.va .btn,.va .hint,.vc summary,.vc .hd,.vs h2,.vs h3{font-family:var(--bask)}
+
+/* Branding-tabellen: kop tonen, laatste kolom gewoon links */
+.br-t tr:first-child{display:table-row}
+.br-t th{text-align:left;font-weight:500;font-size:12px;color:#787774;padding:6px 8px;border-bottom:1px solid var(--line)}
+.br-t td:last-child{width:auto;white-space:normal;text-align:left}
+.br-t td:first-child{white-space:nowrap}
+@media (max-width:760px){.br-t tr:first-child{display:none}}
 
 </style>
 </head>
@@ -691,7 +716,7 @@ body{background:#fff}
 
 <h2 class="lc-h2">Letter</h2>
 <table class="jb-t br-t"><tr><th>Wat</th><th>Op de kaart</th><th>Op de site</th></tr>
-<tr><td>Lettertype</td><td>Baskerville, regular. Geen vet, geen kapitalen.</td><td>Libre Baskerville voor namen, koppen en citaten. Inter, een rustige schreefloze letter, voor lopende tekst, menu en formulier. Beide gratis voor web.</td></tr>
+<tr><td>Lettertype</td><td>Baskerville, regular. Geen vet, geen kapitalen.</td><td>Libre Baskerville voor namen, koppen, menu en citaten, zoals op de kaart. Inter alleen voor kleine lopende tekst en formuliervelden. Beide gratis voor web.</td></tr>
 <tr><td>Groottes</td><td>Eén grootte voor de vier regels. Geen hiërarchie.</td><td>Hoogstens twee groottes: groot voor de kop, klein voor de rest.</td></tr>
 <tr><td>Cursief</td><td>Enkel "save the date", in kleine letters.</td><td>Cursief is het accent: aftellen, knoppen, citaten.</td></tr>
 <tr><td>Regelafstand</td><td>Krap, ongeveer 1,15.</td><td>Krap in de kop, 1,5 in lopende tekst.</td></tr>
@@ -733,8 +758,7 @@ body{background:#fff}
     </nav>
     <div class="slides">
       <div class="slide s1">
-        <div class="hero"><h2 class="nm">Christophe<br><i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25 september 2027<br>Villa Anvers, Guéthary</p><p class="cd">nog <span data-cd>279</span> dagen</p></div>
-        <div class="obj"><div class="card paper"><div class="std-frame"></div><p class="std-t">Christophe &amp; Ilona<br>24 &amp; 25.09.2027<br>Villa Anvers / Guéthary (FR)<br>Trouwweekend</p><p class="std-s"><i>save the date</i></p></div></div>
+        <div class="ctr"><div class="obj"><div class="img ph">centraal beeld volgt</div></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
       </div>
       <div class="slide s2"><p class="tw">we trouwen in guéthary, aan de baskische kust. een weekend lang: vrijdag 24 en zaterdag 25 september.</p><div class="three"><div class="ph">foto 1</div><div class="ph">foto 2</div><div class="ph">foto 3</div></div></div>
       <div class="slide s3"><div class="acc">
@@ -756,22 +780,22 @@ body{background:#fff}
     <nav class="cn"><span class="hand">Christophe &amp; Ilona</span><span><a class="on">HOME</a><a>INFO</a><a>RSVP</a></span></nav>
     <header class="ch"><p>24 &amp; 25.09.2027<br>VILLA ANVERS / GUÉTHARY (FR)<br>NOG <span data-cd>279</span> DAGEN</p></header>
     <div class="show"><div class="big ph">één grote foto</div></div>
-    <div class="acc">
+    <div class="nt"><div class="acc">
       <details><summary>PROGRAMMA</summary><div class="pd"><p>VRIJDAG 24.09<br>Uren volgen.</p><p>ZATERDAG 25.09<br>Uren volgen.</p></div></details>
       <details><summary>VERVOER</summary><p>Vliegen naar Biarritz, de trein naar Saint-Jean-de-Luz, of met de auto. Van daar naar Villa Anvers.</p></details>
       <details><summary>VERBLIJF</summary><p>Hotels en B&amp;B's in Guéthary en Biarritz, en tot wanneer je best boekt.</p></details>
       <details><summary>KOSTEN EN CADEAUS</summary><p>Wat je zelf betaalt, en de trouwlijst.</p></details>
       <details><summary>TIPS IN DE BUURT</summary><p>Eten, drinken en de stranden voor wie langer blijft.</p></details>
-    </div>
-    <div class="cr"><p>RSVP</p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><div class="seg multi"><button type="button" aria-pressed="true">Vrijdag</button><button type="button" aria-pressed="true">Zaterdag</button></div><label>Met hoeveel<input type="number" value="2"></label><label>Dieetwensen<input type="text"></label><button type="submit" class="btn">Verstuur</button></form></div>
-    <footer class="cf"><span>Guéthary, Frankrijk</span><span>24 &amp; 25.09.2027</span><span class="scr">tot dan →</span></footer>
+    </div><p class="note-h"><svg class="brk" viewBox="0 0 30 120" aria-hidden="true"><path d="M4 3c7 0 13 1 18 2c-1 20 0 44-1 70c0 15 1 28 0 42c-6 0-12 1-19 0"/></svg><span>alles wat je moet weten, echt</span></p></div>
+    <div class="cr"><p>RSVP</p><p class="note-h r"><svg class="brk" viewBox="0 0 30 120" aria-hidden="true"><path d="M4 3c7 0 13 1 18 2c-1 20 0 44-1 70c0 15 1 28 0 42c-6 0-12 1-19 0"/></svg><span>graag op tijd, voor de planning</span></p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><div class="seg multi"><button type="button" aria-pressed="true">Vrijdag</button><button type="button" aria-pressed="true">Zaterdag</button></div><label>Met hoeveel<input type="number" value="2"></label><label>Dieetwensen<input type="text"></label><button type="submit" class="btn">Verstuur</button></form></div>
+    <footer class="cf"><span>Guéthary, Frankrijk</span><span>24 &amp; 25.09.2027</span><span class="scr">tot in Guéthary →</span></footer>
   </div>
 </div>
 <aside class="ctx2" aria-label="Over deze versie">
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm toont de namen groot, met datum, plaats en aftellen. Ernaast draait de save-the-date traag, zoals het glas bij Tango.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld dat traag draait, zoals het glas bij Tango. De namen lopen eroverheen, zoals op de kaart. Het beeld volgt nog.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
