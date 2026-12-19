@@ -662,9 +662,15 @@ body{background:#fff}
 @media (max-width:640px){.va .nm{font-size:30px;margin-top:32px}}
 .va video.img{width:min(420px,70vw);filter:brightness(1.1) contrast(1.05);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
 /* Ringen draaien traag rond hun as, in bovenaanzicht */
-.va video.img{width:min(280px,56vw);aspect-ratio:1/1;max-height:none;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);animation:spin 20s linear infinite}
+.va video.img{width:min(280px,56vw);aspect-ratio:1/1;max-height:none;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);animation:spin 10s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.va video.img{animation:none}}
+/* Ringen: uitgeknipt goud draait, schaduw op het kader blijft stil */
+.va .rings{width:min(240px,48vw);aspect-ratio:1/1;filter:drop-shadow(0 14px 14px rgb(60 40 10 / .22)) drop-shadow(0 2px 3px rgb(60 40 10 / .18))}
+.va .rings video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.va .rings canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s ease;animation:spin 10s linear infinite}
+.va .rings.on canvas{opacity:1}
+@media (prefers-reduced-motion:reduce){.va .rings canvas{animation:none}}
 
 </style>
 </head>
@@ -808,7 +814,7 @@ body{background:#fff}
     </nav>
     <div class="slides">
       <div class="slide s1">
-        <div class="ctr"><div class="obj"><video class="img" src="/ilona-christophe/insp/ringen.mp4#t=0.05" muted playsinline preload="auto" aria-label="Twee gouden ringen, van bovenaf"></video></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
+        <div class="ctr"><div class="obj"><div class="rings"><video src="/ilona-christophe/insp/ringen.mp4#t=0.25" muted playsinline preload="auto" aria-hidden="true"></video><canvas role="img" aria-label="Twee gouden ringen, van bovenaf"></canvas></div></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
       </div>
       <div class="slide s2"><p class="tw">we trouwen in guéthary, aan de baskische kust. een weekend lang: vrijdag 24 en zaterdag 25 september.</p><div class="three"><div class="ph">foto 1</div><div class="ph">foto 2</div><div class="ph">foto 3</div></div></div>
       <div class="slide s3"><div class="acc">
@@ -845,7 +851,7 @@ body{background:#fff}
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen van bovenaf die traag rond hun as draaien, zoals de borden bij Tango. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen loodrecht van bovenaf die rond hun as draaien, zoals de borden bij Tango. De schaduw blijft liggen. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1409,6 +1415,41 @@ body{background:#fff}
   let saved = ''; try { saved = localStorage.getItem('ic-pin') || ''; } catch (_) {}
   if (saved) check(saved, true);
   p.focus();
+})();
+
+// Ringen in Tango: één loodrecht beeld (0,25 s), goud uitgeknipt en gecentreerd op het midden van de ringen.
+// Alleen het goud draait (CSS); de schaduw staat op het kader errond en blijft liggen, zoals bij de borden van Tango.
+(function(){
+  document.querySelectorAll('.rings').forEach(box => {
+    const v = box.querySelector('video'), c = box.querySelector('canvas');
+    const cut = () => {
+      const W = v.videoWidth, H = v.videoHeight; if (!W) return;
+      const t = document.createElement('canvas'); t.width = W; t.height = H;
+      const tx = t.getContext('2d', { willReadFrequently: true }); tx.drawImage(v, 0, 0);
+      const im = tx.getImageData(0, 0, W, H), d = im.data, m = new Float32Array(W * H);
+      let x0 = W, x1 = 0, y0 = H, y1 = 0;
+      for (let p = 0; p < W * H; p++) {
+        const i = p * 4, r = d[i], g = d[i+1], b = d[i+2], sat = Math.max(r, g, b) - Math.min(r, g, b);
+        let a = (sat - 24) / 14; a = a < 0 ? 0 : a > 1 ? 1 : a; m[p] = a;
+        if (a > .6) { const x = p % W, y = (p / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+      // gaatjes in het goud dichten: grootste waarde in een buurt van 2 px, alleen binnen de ringen
+      const out = new Float32Array(m);
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const p = y * W + x; if (m[p] > .95) continue; let mx = m[p], cnt = 0;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const q = m[(y+dy) * W + x + dx]; if (q > .6) cnt++; if (q > mx) mx = q; }
+        if (cnt >= 13) out[p] = mx;
+      }
+      for (let p = 0; p < W * H; p++) d[p*4+3] = out[p] * 255;
+      tx.putImageData(im, 0, 0);
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, s = Math.ceil(Math.max(x1 - x0, y1 - y0) * 1.08);
+      c.width = s; c.height = s;
+      c.getContext('2d').drawImage(t, cx - s / 2, cy - s / 2, s, s, 0, 0, s, s);
+      box.classList.add('on');
+    };
+    if (v.readyState >= 2) cut(); else v.addEventListener('loadeddata', () => { if (v.currentTime < .2) v.currentTime = .25; }, { once: true });
+    v.addEventListener('seeked', cut);
+  });
 })();
 
 </script>
