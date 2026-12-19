@@ -682,6 +682,11 @@ body{background:#fff}
 /* in elkaar: de linkerring ligt bovenaan op één kruispunt */
 .va .rings2 .top{clip-path:inset(0 0 50% 50%)}
 @media (prefers-reduced-motion:reduce){.va .rings2 .spin{animation:none}}
+/* 3D-ringen (three.js); de getekende ringen zijn de terugval */
+.va .rings3{display:none;width:min(280px,56vw);aspect-ratio:1/1}
+.va .rings3 canvas{display:block;width:100%;height:100%}
+.va .r3d .rings3{display:block}
+.va .r3d .rings2{display:none}
 
 </style>
 </head>
@@ -825,7 +830,7 @@ body{background:#fff}
     </nav>
     <div class="slides">
       <div class="slide s1">
-        <div class="ctr"><div class="obj"><div class="rings2" role="img" aria-label="Twee gouden ringen, van bovenaf"><div class="spin"><i class="r r1"></i><i class="r r2"></i><i class="r r1 top"></i></div></div></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
+        <div class="ctr"><div class="obj"><div class="rings3" role="img" aria-label="Twee gouden ringen, van bovenaf"><canvas></canvas></div><div class="rings2" aria-hidden="true" aria-label="Twee gouden ringen, van bovenaf"><div class="spin"><i class="r r1"></i><i class="r r2"></i><i class="r r1 top"></i></div></div></div><h2 class="nm">Christophe <i>&amp;</i> Ilona</h2><p class="dt">24 &amp; 25.09.2027 · Villa Anvers, Guéthary · <i>nog <span data-cd>279</span> dagen</i></p></div>
       </div>
       <div class="slide s2"><p class="tw">we trouwen in guéthary, aan de baskische kust. een weekend lang: vrijdag 24 en zaterdag 25 september.</p><div class="three"><div class="ph">foto 1</div><div class="ph">foto 2</div><div class="ph">foto 3</div></div></div>
       <div class="slide s3"><div class="acc">
@@ -862,7 +867,7 @@ body{background:#fff}
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee getekende gouden ringen, echt loodrecht van bovenaf, die rond hun as draaien zoals de borden bij Tango. De schaduw blijft liggen. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen als 3D-render, echt loodrecht van bovenaf, die rond hun as draaien zoals de borden bij Tango. De schaduw blijft liggen. De namen staan eronder, met ruimte ertussen.</li><li>Kijk naar het monogram: op scherm 1 staat het naast elkaar, daarna klapt het in.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1461,6 +1466,45 @@ body{background:#fff}
     if (v.readyState >= 2) cut(); else v.addEventListener('loadeddata', () => { if (v.currentTime < .2) v.currentTime = .25; }, { once: true });
     v.addEventListener('seeked', cut);
   });
+})();
+
+// Ringen in Tango als echte 3D-render (three.js): orthografische camera recht boven, gouden metaal met studiolicht.
+// De ringen draaien rond hun as; licht en schaduw blijven liggen. Zonder WebGL blijven de getekende ringen staan.
+(async function(){
+  const box = document.querySelector('.va .rings3'); if (!box) return;
+  let THREE, RoomEnvironment;
+  try {
+    THREE = await import('https://esm.sh/three@0.170.0');
+    ({ RoomEnvironment } = await import('https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'));
+  } catch (e) { return; }
+  const canvas = box.querySelector('canvas');
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 20); cam.position.set(0, 0, 8); cam.lookAt(0, 0, 0);
+  // licht schuin van boven, vast: geeft de schaduw die blijft liggen
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.6, 1.2, 6); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 14; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0005;
+  Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.09 }));
+  floor.position.z = -0.2; floor.receiveShadow = true; scene.add(floor);
+  // trouwring: torus met een platte, brede band (comfort fit)
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xd8b070, metalness: 1, roughness: 0.3, clearcoat: 0.3, clearcoatRoughness: 0.2 });
+  const ringGeo = new THREE.TorusGeometry(0.62, 0.075, 48, 200); ringGeo.scale(1, 1, 1.25);
+  const group = new THREE.Group(); scene.add(group);
+  const a = new THREE.Mesh(ringGeo, gold), b = new THREE.Mesh(ringGeo, gold);
+  a.position.set(-0.36, 0, 0); b.position.set(0.36, 0, 0.12); b.rotation.y = 0.12; a.rotation.y = -0.05;
+  [a, b].forEach(m => { m.castShadow = true; m.receiveShadow = true; group.add(m); });
+  box.classList.add('on'); box.parentElement.classList.add('r3d');
+  const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
+  size(); addEventListener('resize', size);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = performance.now();
+  const tick = now => { if (!still) group.rotation.z -= (now - last) / 10000 * Math.PI * 2; last = now; r.render(scene, cam); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
 })();
 
 </script>
