@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- EProcurement: zestien soorten werk met AI als eigen soort, klikbaar framework, nieuwe tabvolgorde.
 - EProcurement: tab Nu open met 31 lopende oproepen en hun deadline.
 - EProcurement: bedragen voor juridisch advies, boekhoudsteun, plan-MER, DPO en notulen uit de gunningsberichten op publicprocurement.be.
 - EProcurement: vijf nieuwe soorten werk als eigen sub-tabs plus Meer, Verhaal telt twaalf soorten en toont eerder dat gemeenten al AI kopen.
