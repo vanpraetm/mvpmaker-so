@@ -967,6 +967,8 @@ body{background:#fff}
 .vc .pg .print.col{font-size:min(10px,2.16cqw)}
 .vc .pg .print.quote{font-size:min(15px,3.12cqw)}
 .vc .pg .pg-note{font-size:min(34px,6.87cqw)}
+/* Versie 1 en 2 staan als tabs bovenaan; de versieknoppen in de werkbalk zijn dan overbodig */
+.pt-sub .pt-lbl,.pt-sub [data-app]{display:none}
 
 </style>
 </head>
@@ -979,35 +981,16 @@ body{background:#fff}
   </div>
   <div class="tabrow">
   <div class="tabs" role="tablist" aria-label="Shaping">
-    <button role="tab" data-lc="brief" aria-selected="true">Briefing</button>
+    <button role="tab" class="vtab" data-v="a" aria-selected="true">Versie 1</button>
+    <button role="tab" class="vtab" data-v="c" aria-selected="false">Versie 2</button>
+    <button role="tab" data-lc="proto" aria-selected="false" hidden>Versies</button>
     <button role="tab" data-lc="insp" aria-selected="false">Inspiratie</button>
-    <button role="tab" data-lc="content" aria-selected="false">Content &amp; tekst</button>
     <button role="tab" data-lc="brand" aria-selected="false">Branding</button>
-    <button role="tab" data-lc="proto" aria-selected="false">Versies</button>
     <button role="tab" data-lc="open" aria-selected="false">Open vragen</button>
   </div>
   <div class="sr" role="search"><label class="sr-box" title="Zoek in dit artefact (⌘K)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="srIn" type="search" placeholder="Zoek" aria-label="Zoek in dit artefact" autocomplete="off" aria-controls="srList"><kbd>⌘K</kbd></label><div class="sr-list" id="srList" role="listbox" hidden></div></div>
   </div>
 </div>
-
-<section id="lc-brief" class="lc-view" role="tabpanel">
-<div class="jb-g"><div class="jb-h"><h3>De vraag</h3><span>Ilona, 19/12</span></div>
-<p class="callout"><span>💬</span><span>Een minimalistische website met bovenaan onze namen als kop, daaronder de datum en de locatie, en dan het aantal dagen te gaan. Eén grote foto of drie foto's naast elkaar die de sfeer weergeven. Dan verschillende hoofdingen die je kan openklikken, zoals bij een FAQ. En een formulier om te RSVP'en.</span></p></div>
-<div class="jb-g"><div class="jb-h"><h3>Wat erop moet</h3></div><table class="jb-t ct"><tr><th>Blok</th><th>Wat erin staat</th><th>Erop?</th></tr>
-<tr><td>Kop</td><td>Ilona &amp; Christophe, met datum en locatie eronder.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Aftellen</td><td>Het aantal dagen tot vrijdag 24 september 2027. Telt elke dag vanzelf af.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Foto</td><td>Eén grote foto, of drie foto's in hetzelfde formaat naast elkaar.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Programma</td><td>Uitklapbaar. Per dag: vrijdag 24 en zaterdag 25 september.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Vervoer</td><td>Uitklapbaar. Guéthary ligt bij Biarritz: vliegen, trein of auto, en hoe je van het station of de luchthaven aan de villa geraakt.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Verblijf</td><td>Uitklapbaar. Het is een weekend in het buitenland: waar slapen gasten, en tot wanneer moeten ze boeken.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Kosten en cadeaus</td><td>Uitklapbaar. Wat betalen gasten zelf (reis, hotel), en de trouwlijst of het rekeningnummer.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Tips in de buurt</td><td>Uitklapbaar. Eten, drinken, strand, voor wie langer blijft in Baskenland.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>RSVP</td><td>Formulier: naam; ik kom, ik kan niet, enkel vrijdag of enkel zaterdag; met hoeveel (1 tot 4); dieetwensen (geen, vegetarisch, veganistisch, allergieën met welke). Met een deadline.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Domeinnaam</td><td>Eigen .be-adres.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>Dresscode</td><td>Kan als extra uitklapblok.</td><td><span class="sl-st fm">Te beslissen</span></td></tr>
-<tr><td>Contact ceremoniemeester</td><td>Voor verrassingen die het koppel niet mag weten.</td><td><span class="sl-st fm">Te beslissen</span></td></tr>
-</table></div>
-</section>
 
 <section id="lc-insp" class="lc-view" role="tabpanel" hidden>
 <div class="jb-g"><div class="jb-h"><h3>Wat we van elke bron nemen</h3></div><table class="jb-t insp-t"><tr><th>Bron</th><th>Vorm</th><th>Beweging</th><th>In versie</th></tr>
@@ -1018,26 +1001,6 @@ body{background:#fff}
 <div class="insp-shots"><figure><img src="/ilona-christophe/insp/tangoantwerp-desktop.png" alt="Tango slide 1" loading="lazy"><figcaption>Slide 1: video</figcaption></figure><figure><img src="/ilona-christophe/insp/tangoantwerp-slide2.png" alt="Tango slide 2" loading="lazy"><figcaption>Slide 2: monogram, tekst typt zichzelf</figcaption></figure></div></div>
 <div class="jb-g insp"><div class="jb-h"><h3><a class="src-a" href="https://www.carolleservayge.com/" target="_blank" rel="noopener">Carolle Servayge</a></h3></div>
 <div class="insp-shots"><figure><img src="/ilona-christophe/insp/carolleservayge-desktop.png" alt="Carolle op desktop" loading="lazy"><figcaption>Desktop</figcaption></figure><figure class="m"><img src="/ilona-christophe/insp/carolleservayge-mobiel.png" alt="Carolle op gsm" loading="lazy"><figcaption>Gsm</figcaption></figure></div></div>
-</section>
-
-<section id="lc-content" class="lc-view" role="tabpanel" hidden>
-<table class="jb-t ct"><tr><th>Blok</th><th>Tekst</th><th>Stand</th></tr>
-<tr><td>Kop</td><td>Ilona &amp; Christophe</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>Datum</td><td>24 &amp; 25.09.2027</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>Locatie</td><td>Villa Anvers / Guéthary (FR)</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>Ondertitel</td><td>Trouwweekend</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>Aftellen</td><td>"nog … dagen", rekent zelf af tot 24.09.2027. Enkel in Carolle.</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>Foto's</td><td>Vijf foto's: ring aan zee, samen, schoenen, tafel, portret. Tango toont er drie in zwart-wit, Carolle alle vijf in het fotoboek. Achter de pincode.</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>Programma</td><td>Vrijdag 24 en zaterdag 25 september. Uren nog niet gekend.</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Vervoer</td><td>Nog niet gekend</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Verblijf</td><td>Nog niet gekend</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Kosten en cadeaus</td><td>Nog niet gekend</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Tips in de buurt</td><td>Nog niet gekend</td><td><span class="sl-st fm">Open</span></td></tr>
-<tr><td>Intro</td><td>"We trouwen in Guéthary, aan de Baskische kust. Eén weekend lang, van 24 tot 25.09.2027."</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>RSVP</td><td>"Kom jij ook?" Ik kom / Ik kan niet / Enkel vrijdag / Enkel zaterdag. Met hoeveel als knoppen 1 tot 4. Dieetwensen als keuzelijst. Deadline nog te kiezen.</td><td><span class="sl-st todo">Voorstel</span></td></tr>
-<tr><td>Slot</td><td>Onderaan enkel "Ilona &amp; Christophe". Bij Carolle rechts handgeschreven "Tot in Guéthary!".</td><td><span class="sl-st done">Klaar</span></td></tr>
-</table>
-<p class="note">Bron voor kop, datum, locatie en ondertitel: de save-the-date.</p>
 </section>
 
 <section id="lc-brand" class="lc-view" role="tabpanel" hidden>
@@ -1156,7 +1119,6 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
 </div>
 </aside>
 </div>
-<p class="note">Klik op Post-it en daarna ergens in een versie om feedback te plakken. Teksten in Programma, Vervoer en Verblijf zijn voorbeelden om de vorm te tonen.</p>
 </section>
 
 <section id="lc-open" class="lc-view" role="tabpanel" hidden>
@@ -1164,7 +1126,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
 <tr><td>Tango of Carolle: welke versie wordt de site? Plak post-its op wat anders moet.</td><td>Ilona &amp; Christophe</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="proto">Versies →</button></td></tr>
 <tr><td>Welke Baskerville precies, en mag die op een website? Libre Baskerville mag gratis, de fonts op 1001fonts hebben elk een eigen licentie.</td><td>Ilona</td><td><span class="sl-st todo">Voorstel</span></td><td><button type="button" class="jb-go" data-goto="brand">Branding →</button></td></tr>
 <tr><td>Exacte bordeaux en roze van de drukker, en het originele bestand van de save-the-date.</td><td>Ilona</td><td><span class="sl-st fm">Open</span></td><td></td></tr>
-<tr><td>Programma per dag, met uren. Ook de deadline voor de RSVP.</td><td>Ilona &amp; Christophe</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="content">Content →</button></td></tr>
+<tr><td>Programma per dag, met uren. Ook de deadline voor de RSVP.</td><td>Ilona &amp; Christophe</td><td><span class="sl-st fm">Open</span></td><td><button type="button" class="jb-go" data-goto="proto">Versies →</button></td></tr>
 <tr><td>Waar komen de RSVP-antwoorden terecht: een eigen formulier dat in een Google Sheet schrijft, of Tally?</td><td>Michiel</td><td><span class="sl-st todo">Voorstel</span></td><td></td></tr>
 <tr><td>Ook in het Frans, voor de villa of Franse gasten?</td><td>Ilona &amp; Christophe</td><td><span class="sl-st fm">Open</span></td><td></td></tr>
 <tr><td>Welke domeinnaam? Een <code>&amp;</code> kan niet in een domein. Kandidaten: ilona-christophe.be, ilonaenchristophe.be.</td><td>Ilona &amp; Christophe</td><td><span class="sl-st fm">Open</span></td><td></td></tr>
@@ -1414,8 +1376,8 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
 // Results jump to the tab, switch the prototype to the right product and flash the spot.
 (function(){
   const input=document.getElementById('srIn'), list=document.getElementById('srList'); if(!input) return;
-  const TABS={brief:'Briefing',insp:'Inspiratie',content:'Content & tekst',brand:'Branding',proto:'Versies',open:'Open vragen'};
-  const SEL={brief:'.callout,.ct tr:not(:first-child)',insp:'.jb-h,.insp-t tr:not(:first-child)',content:'.ct tr:not(:first-child)',brand:'.br-lead,.br-t tr:not(:first-child)',open:'.oq tr:not(:first-child),.dlog tr:not(:first-child)',proto:'#ptFrame [data-screen] :is(h2,h3,summary,p,li,label,button,a,span)'};
+  const TABS={insp:'Inspiratie',brand:'Branding',proto:'Versies',open:'Open vragen'};
+  const SEL={insp:'.jb-h,.insp-t tr:not(:first-child)',brand:'.br-lead,.br-t tr:not(:first-child)',open:'.oq tr:not(:first-child),.dlog tr:not(:first-child)',proto:'#ptFrame [data-screen] :is(h2,h3,summary,p,li,label,button,a,span)'};
   const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const clean=t=>t.replace(/\s+/g,' ').trim();
   const textOf=el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), parts=[]; while(w.nextNode()) parts.push(w.currentNode.nodeValue); return clean(parts.join(' ')); };
@@ -1933,6 +1895,21 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     komst.addEventListener('click', () => setTimeout(sync));
     diet.addEventListener('change', sync); sync();
   });
+})();
+
+// Tabs "Versie 1" en "Versie 2" bovenaan: openen de Versies-weergave met de juiste versie.
+// De pagina start altijd op een versie, ook als eerder een tab openstond die niet meer bestaat.
+(function(){
+  const vt = [...document.querySelectorAll('.tabs .vtab')], proto = document.querySelector('.tabs [data-lc="proto"]'); if (!vt.length || !proto) return;
+  const app = () => { const b = document.querySelector('.pt-sub [data-app][aria-pressed="true"]'); return b ? b.dataset.app : 'a'; };
+  const sync = () => { const on = proto.getAttribute('aria-selected') === 'true';
+    vt.forEach(b => b.setAttribute('aria-selected', String(on && b.dataset.v === app())));
+    if (!on) return; dispatchEvent(new Event('resize')); };
+  vt.forEach(b => b.addEventListener('click', () => { window.lcShow('proto'); const s = document.querySelector('.pt-sub [data-app="' + b.dataset.v + '"]'); if (s) s.click();
+    history.replaceState(null, '', '#proto/' + b.dataset.v); sync(); }));
+  const mo = new MutationObserver(sync);
+  document.querySelectorAll('.tabs [data-lc], .pt-sub [data-app]').forEach(x => mo.observe(x, { attributes: true, attributeFilter: ['aria-selected', 'aria-pressed'] }));
+  if (!location.hash || ![...document.querySelectorAll('.lc-view')].some(v => !v.hidden)) vt[0].click(); else sync();
 })();
 
 </script>
