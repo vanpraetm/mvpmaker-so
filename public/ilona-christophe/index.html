@@ -757,6 +757,11 @@ body{background:#fff}
 /* witte fade bovenaan: tekst verdwijnt onder het menu */
 .va::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;z-index:2;pointer-events:none;background:linear-gradient(#fff 35%,rgb(255 255 255 / 0))}
 @media (prefers-reduced-motion:reduce){.va .fx{opacity:1;transform:none}}
+/* Keuze ringanimatie in het zijpaneel */
+.rg-pick{display:inline-flex;gap:2px;padding:2px;border-radius:6px;background:#f1f1ef;margin:2px 0 8px}
+.rg-pick button{border:0;background:none;padding:4px 10px;border-radius:4px;font:500 12.5px Roboto,system-ui,sans-serif;color:#787774;cursor:pointer;transition:background .15s ease,color .15s ease}
+.rg-pick button[aria-pressed="true"]{background:#fff;color:#37352f;box-shadow:0 1px 2px rgb(0 0 0 / .08)}
+.rg-note{margin:0;font-size:12.5px;color:#787774;line-height:1.5}
 
 </style>
 </head>
@@ -938,6 +943,7 @@ body{background:#fff}
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen als 3D-render, echt loodrecht van bovenaf, die rond hun as draaien zoals de borden bij Tango. De schaduw blijft liggen. De namen staan eronder, met ruimte ertussen.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Ringen</div><div class="rg-pick" role="group" aria-label="Animatie van de ringen"><button type="button" data-rings="spin" aria-pressed="true">1 · Draaien</button><button type="button" data-rings="spot" aria-pressed="false">2 · Lichtspot</button></div><p class="rg-note">1: de ringen draaien rond hun as. 2: de ringen liggen stil naast elkaar, een spot cirkelt erboven en de glans draait mee.</p></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, monogram, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1573,9 +1579,23 @@ body{background:#fff}
   box.classList.add('on'); box.parentElement.classList.add('r3d');
   const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
   size(); addEventListener('resize', size);
+  // versie 2: een spot die boven de ringen in een grote cirkel draait; de omgeving draait mee zodat de glans meeloopt
+  const spot = new THREE.SpotLight(0xfff6e6, 140, 14, 0.42, 0.55, 1.1); spot.position.set(2.4, 0, 2.6); spot.target.position.set(0, 0, 0);
+  scene.add(spot, spot.target); spot.visible = false;
+  let mode = 'spin'; try { mode = localStorage.getItem('ic-rings') || 'spin'; } catch (_) {}
+  const setMode = m => { mode = m; spot.visible = m === 'spot'; sun.intensity = m === 'spot' ? 0.5 : 1.6; scene.environmentIntensity = m === 'spot' ? 0.9 : 1; gold.roughness = m === 'spot' ? 0.16 : 0.3;
+    if (m === 'spot') group.rotation.z = 0; else scene.environmentRotation.set(0, 0, 0);
+    document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
+    try { localStorage.setItem('ic-rings', m); } catch (_) {} };
+  document.querySelectorAll('[data-rings]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.rings)));
+  setMode(mode);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let last = performance.now();
-  const tick = now => { if (!still) group.rotation.z -= (now - last) / 10000 * Math.PI * 2; last = now; r.render(scene, cam); requestAnimationFrame(tick); };
+  let last = performance.now(), ang = 0;
+  const tick = now => {
+    const dt = still ? 0 : (now - last) / 1000; last = now;
+    if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;
+    else { ang += dt / 6 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 2.6); scene.environmentRotation.set(0, 0, ang); }
+    r.render(scene, cam); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();
 

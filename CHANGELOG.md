@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: twee versies van de ringanimatie in Tango (draaien, of stil met een cirkelende lichtspot en meedraaiende glans), te kiezen in het zijpaneel.
 - `/ilona-christophe`: wireframe-toggle bij de versies; in Tango komen letters binnen zoals op tangoantwerp.com (lichte inkt, zachte staart), blokken faden in en uit bij het wisselen van scherm.
 - `/ilona-christophe`: foto's zonder bordeaux randje.
 - `/ilona-christophe`: licht van het open boek in Carolle opgemeten uit carolleservayge.com (neutraal papier, vouw in de laatste 12%).
