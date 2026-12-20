@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: werkpagina bijgewerkt: beslisde vragen naar de decision log, Content & tekst actueel, afgevallen inspiratie en ontwikkelaarsnotities weg.
 - `/ilona-christophe`: lichtspot rond de ringen 20% sneller (10 s per ronde).
 - `/ilona-christophe`: "Tot in Guéthary!" rechts onderaan; citaat in het fotoboek weg.
 - `/ilona-christophe`: "Tot in Guéthary!" handgeschreven terug onderaan bij Carolle.
