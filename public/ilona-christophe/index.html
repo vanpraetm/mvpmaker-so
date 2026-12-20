@@ -1788,7 +1788,8 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
     if (scratch) { x.lineWidth = 1; for (const [sx, sy, a, l, v] of scr) { x.strokeStyle = scratch(v); x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + Math.cos(a) * l, sy + Math.sin(a) * l); x.stroke(); } }
     x.fillStyle = fg; x.textBaseline = 'middle'; x.font = `italic ${ENGR_PX}px "Libre Baskerville", Georgia, serif`; if (blur) x.filter = `blur(${blur}px)`;
-    x.save(); x.translate(c.width * 0.62, c.height * (1 - ENGR_V)); x.scale(1, 1.6); x.fillText('ilona  &  christophe', 0, 0); x.restore();
+    x.textAlign = 'center'; // u = 0 is de onderkant van de ring: tekst rond de naad tekenen, zodat ze onderaan leesbaar staat
+    for (const cx of [0, c.width]) { x.save(); x.translate(cx, c.height * (1 - ENGR_V)); x.scale(1, 1.6); x.fillText('ilona  &  christophe', 0, 0); x.restore(); }
     const tx = new THREE.CanvasTexture(c); tx.anisotropy = 8; return tx; };
   const albedo = tex('#ffffff', '#6e5536', null, 0.6); albedo.colorSpace = THREE.SRGBColorSpace; // donkere bodem in de gravure
   const gold = new THREE.MeshPhysicalMaterial({ color: 0xdcb070, metalness: 1, roughness: 1, clearcoat: 0.25, clearcoatRoughness: 0.25,
