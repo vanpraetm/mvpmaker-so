@@ -7,7 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
-- `/ilona-christophe`: Carolle-boek met vijf foto's van het koppel en een handgeschreven datum; krabbels bij info en RSVP weg, naam in zwart. `/api/ilona-foto` kent nu ook schoenen, tafel en koppel.
+- `/ilona-christophe`: Carolle-boek met vijf foto's van het koppel en een handgeschreven datum; krabbels bij info en RSVP weg, naam in zwart, slotregel "Tot in Guéthary / xoxo Ilona & Christophe". `/api/ilona-foto` kent nu ook schoenen, tafel en koppel.
 - `/ilona-christophe`: Carolle heeft een fotoboek om door te klikken (pijltjes, toetsen, vegen), foto's liggen plat op de spread; handschrift in Zeyada, losse schuine woorden met een getekende pijl.
 - `/ilona-christophe`: lichtspot over de ringen draait trager (12 s per ronde), zachte schaduw onder de ringen.
 - `/ilona-christophe`: realistischer open boek (kaft, paginablok, knik naar de rug), ringen met gravure en zachte schaduw, lichtspot als eerste versie. Nieuw: `/api/ilona-foto` geeft de foto's van het koppel alleen vrij met de pincode; ze staan in Blob, niet in deze repo.

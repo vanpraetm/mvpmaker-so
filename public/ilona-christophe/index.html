@@ -851,6 +851,8 @@ body{background:#fff}
 .vc .pg .pg-note{position:absolute;z-index:5;left:26%;top:44%;margin:0;font:clamp(22px,3.2vw,34px)/1 Zeyada,cursive;color:#555;transform:rotate(-8deg)}
 .vc .spread.warm .pg.l .ph{width:66%;left:17%;top:26%}
 .vc .hand{color:#111}
+.vc .scr{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.vc .scr .scrib.sub{margin-left:2.2em;font-size:.8em;color:#777}
 
 </style>
 </head>
@@ -1024,7 +1026,7 @@ body{background:#fff}
       <details><summary>TIPS IN DE BUURT</summary><p>Eten, drinken en de stranden voor wie langer blijft.</p></details>
     </div></div>
     <div class="cr"><p>RSVP</p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><div class="seg multi"><button type="button" aria-pressed="true">Vrijdag</button><button type="button" aria-pressed="true">Zaterdag</button></div><label>Met hoeveel<input type="number" value="2"></label><label>Dieetwensen<input type="text"></label><button type="submit" class="btn">Verstuur</button></form></div>
-    <footer class="cf"><span>Guéthary, Frankrijk</span><span>24 &amp; 25.09.2027</span><span class="scr">tot in Guéthary →</span></footer>
+    <footer class="cf"><span>Guéthary, Frankrijk</span><span>24 &amp; 25.09.2027</span><span class="scr">Tot in Guéthary | xoxo Ilona &amp; Christophe</span></footer>
   </div>
 </div>
 <aside class="ctx2" aria-label="Over deze versie">
@@ -1741,12 +1743,13 @@ body{background:#fff}
   const arrow = '<svg class="arw" viewBox="0 0 74 30" aria-hidden="true"><path d="M2 26c14-6 34-14 64-20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M55 3.5l12 2.3-9 8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.querySelectorAll('.vc .note-h, .vc .scr').forEach((el, k) => {
     const src = el.querySelector('span') || el; const r = rnd(7 + k * 13);
-    const words = src.textContent.replace('→', '').trim().split(/\s+/);
-    const box = document.createElement('span'); box.className = 'scrib';
-    words.forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
-      s.style.transform = `translateY(${(r() * 14 - 7).toFixed(1)}px) rotate(${(r() * 10 - 6).toFixed(1)}deg)`; box.append(s); });
-    if (el.classList.contains('scr')) box.insertAdjacentHTML('beforeend', arrow);
-    src.replaceChildren(box);
+    const lines = src.textContent.replace('→', '').split('|').map(t => t.trim()).filter(Boolean);
+    const boxes = lines.map((line, n) => {
+      const box = document.createElement('span'); box.className = 'scrib' + (n ? ' sub' : '');
+      line.split(/\s+/).forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
+        s.style.transform = `translateY(${(r() * 14 - 7).toFixed(1)}px) rotate(${(r() * 10 - 6).toFixed(1)}deg)`; box.append(s); });
+      return box; });
+    src.replaceChildren(...boxes);
   });
 })();
 
