@@ -1740,7 +1740,24 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.2;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene();
-  const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  // eigen fotostudio als omgeving: goud toont vooral wat het spiegelt. Een grote softbox (key) in de richting van de spot,
+  // een smalle strip met verloop voor lange glanslijnen over de gravure, een klein hard puntje als glanspunt (catchlight),
+  // zwarte vlakken ernaast (negative fill) voor contrast, en het witte papier eronder dat de flanken zacht oplicht.
+  // De omgeving draait mee met de spot, zodat reflecties, glans en schaduw samen bewegen.
+  const studio = () => { const s = new THREE.Scene(); s.background = new THREE.Color(0xa8a8a8);
+    const lamp = (w, h, i, c, map) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), map, side: THREE.DoubleSide }));
+    const at = (m, x, y, z) => { m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); return m; };
+    at(lamp(4, 4, 7, 0xfff1dc), 5.2, 0, 8);                      // key softbox, zelfde richting als de spot
+    at(lamp(5, 5, 3, 0xffffff), 0, 0, 10);                     // zachte diffuser recht boven, zoals een lichttent
+    const g = document.createElement('canvas'); g.width = 8; g.height = 256; const gx = g.getContext('2d');
+    const lg = gx.createLinearGradient(0, 0, 0, 256); lg.addColorStop(0, '#000'); lg.addColorStop(.5, '#fff'); lg.addColorStop(1, '#000');
+    gx.fillStyle = lg; gx.fillRect(0, 0, 8, 256); const gt = new THREE.CanvasTexture(g); gt.colorSpace = THREE.SRGBColorSpace;
+    at(lamp(0.7, 9, 5, 0xffffff, gt), -6, 2, 5);                  // strip met verloop, schuin tegenover de key
+    at(new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(60) })), 3, 3.5, 9); // glanspunt
+    at(lamp(5, 9, 0, 0x000000), 0, 7, 4); at(lamp(5, 9, 0, 0x000000), 0, -7, 4); // negative fill: zwarte vlakken naast de key
+    at(lamp(30, 30, 0.9, 0xfaf8f4), 0, 0, -6);                   // wit papier onder de ringen
+    return s; };
+  const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(studio(), 0.02).texture;
   const cam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 20); cam.position.set(0, 0, 8); cam.lookAt(0, 0, 0);
   // licht schuin van boven, vast: geeft de schaduw die blijft liggen
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.7, 2.1, 5); sun.castShadow = false;
@@ -1748,8 +1765,9 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(sun);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.14 }));
   floor.position.z = -0.32; floor.receiveShadow = true; scene.add(floor);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(0.3, -0.4, 6); fill.castShadow = false;
-  fill.shadow.mapSize.set(1024, 1024); fill.shadow.radius = 6; fill.shadow.blurSamples = 16; fill.shadow.bias = -0.0005;
+  // fill recht van boven werpt een korte, harde contactschaduw onder de ringen (zoals ambient occlusion): ze liggen op het papier
+  const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(0.3, -0.4, 6); fill.castShadow = true;
+  fill.shadow.mapSize.set(1024, 1024); fill.shadow.radius = 3; fill.shadow.blurSamples = 16; fill.shadow.bias = -0.0005;
   Object.assign(fill.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(fill);
   // trouwring: torus met een platte, brede band (comfort fit)
   // gravure "ilona & christophe" op de schuine binnenrand: mat in gepolijst goud, met reliëf, zodat ze oplicht als het licht erover schuift
@@ -1771,7 +1789,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   box.classList.add('on'); box.parentElement.classList.add('r3d');
   const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
   size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe(box);
-  // versie 2: een spot die boven de ringen in een grote cirkel draait; glans en schaduw lopen mee, de omgeving blijft staan
+  // versie 2: een spot die boven de ringen in een grote cirkel draait; glans, reflecties en schaduw lopen mee
   const spot = new THREE.SpotLight(0xfff6e6, 190, 14, 0.42, 0.55, 1.1); spot.position.set(2.4, 0, 4); spot.target.position.set(0, 0, 0);
   // de spot werpt zelf de schaduw, zodat die meedraait met het licht
   spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 40; spot.shadow.blurSamples = 25; spot.shadow.bias = -0.0005; spot.shadow.camera.near = 0.5; spot.shadow.camera.far = 10;
@@ -1779,7 +1797,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   let mode = 'spot', ang = 0; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {}
   const setMode = m => { mode = m;
     // zelfde look in beide versies: spot, mat-glanzend goud, gedimde omgeving. Alleen wat beweegt verschilt
-    spot.visible = true; sun.intensity = 0.15; fill.intensity = 0.35; scene.environmentIntensity = 1.15; gold.roughness = 0.55;
+    spot.visible = true; sun.intensity = 0.15; fill.intensity = 0.35; scene.environmentIntensity = 1.15; gold.roughness = 0.35;
     if (m === 'spot') group.rotation.z = 0; else { ang = 0; spot.position.set(2.4, 0, 4); scene.environmentRotation.set(0, 0, 0); }
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
     try { localStorage.setItem('ic-rings', m); } catch (_) {} };
@@ -1790,7 +1808,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const tick = now => {
     const dt = still ? 0 : (now - last) / 1000; last = now;
     if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;
-    else { ang += dt / 10 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 4); }
+    else { ang += dt / 10 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 4); scene.environmentRotation.set(0, 0, ang); }
     r.render(scene, cam); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();
