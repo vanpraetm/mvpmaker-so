@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: lichtspot over de ringen draait trager (16 s), zachte schaduw onder de ringen.
 - `/ilona-christophe`: realistischer open boek (kaft, paginablok, knik naar de rug), ringen met gravure en zachte schaduw, lichtspot als eerste versie. Nieuw: `/api/ilona-foto` geeft de foto's van het koppel alleen vrij met de pincode; ze staan in Blob, niet in deze repo.
 - `/ilona-christophe`: twee versies van de ringanimatie in Tango (draaien, of stil met een cirkelende lichtspot en meedraaiende glans), te kiezen in het zijpaneel.
 - `/ilona-christophe`: wireframe-toggle bij de versies; in Tango komen letters binnen zoals op tangoantwerp.com (lichte inkt, zachte staart), blokken faden in en uit bij het wisselen van scherm.

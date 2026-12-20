@@ -1608,11 +1608,11 @@ body{background:#fff}
   const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   const cam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 20); cam.position.set(0, 0, 8); cam.lookAt(0, 0, 0);
   // licht schuin van boven, vast: geeft de schaduw die blijft liggen
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.6, 1.2, 6); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 14; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0005;
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.7, 2.1, 5); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 22; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(sun);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.24 }));
-  floor.position.z = -0.2; floor.receiveShadow = true; scene.add(floor);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.38 }));
+  floor.position.z = -0.32; floor.receiveShadow = true; scene.add(floor);
   const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(0.3, -0.4, 6); fill.castShadow = true;
   fill.shadow.mapSize.set(1024, 1024); fill.shadow.radius = 6; fill.shadow.blurSamples = 16; fill.shadow.bias = -0.0005;
   Object.assign(fill.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(fill);
@@ -1649,7 +1649,7 @@ body{background:#fff}
   const tick = now => {
     const dt = still ? 0 : (now - last) / 1000; last = now;
     if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;
-    else { ang += dt / 6 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 2.6); scene.environmentRotation.set(0, 0, ang); }
+    else { ang += dt / 16 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 2.6); scene.environmentRotation.set(0, 0, ang); }
     r.render(scene, cam); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();
