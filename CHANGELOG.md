@@ -51,6 +51,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/ilona-christophe`: versie Leo × Dribbble weg, Carolle is nu versie 2.
 
 ### Nieuw
+- EProcurement: Nu open toont per oproep de waarde en de moeilijkheid (makkelijk, gemiddeld, moeilijk, gesloten, te laat) met reden, en een blok januari tot maart.
 - `/ilona-christophe`: werkpagina voor de trouwsite van Christophe & Ilona (briefing, inspiratie, content, branding, drie versies, open vragen) met post-its zoals in FigJam die iedereen ziet. Achter een pincode (`ILONA_PIN`), op `noindex`. Post-its staan in Vercel Blob (`/api/ilona-notes`, `BLOB_READ_WRITE_TOKEN`). `/ilona&christophe` stuurt door. Gebouwd buiten deze repo (`~/Code/trouwilona&christophe/shaping/build.py`) en hierheen gekopieerd
 - EProcurement: framework-bollen tonen uitleg bij klik, legende in kolommen.
 - EProcurement: zestien soorten werk met AI als eigen soort, klikbaar framework, nieuwe tabvolgorde.
