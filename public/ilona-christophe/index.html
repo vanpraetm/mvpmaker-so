@@ -6,7 +6,7 @@
 <title>Trouwsite Christophe &amp; Ilona · Shaping</title>
 <meta name="claude:search" content="Werkpagina om een trouwwebsite vorm te geven: briefing, inspiratiesites, teksten, huisstijl en drie klikbare ontwerpversies. Bezoekers bekijken de versies en plakken post-its met feedback op de plek zelf. Rustige Notion-achtige opmaak met tabs.">
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Dawning+of+a+New+Day&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Dawning+of+a+New+Day&family=Zeyada&display=swap">
 <style>
 :root{--bg:#fff;--blue:#0029D6;color-scheme:light}
 *{box-sizing:border-box}
@@ -807,6 +807,44 @@ body{background:#fff}
 .vc .pg .shine{background:linear-gradient(to right,transparent 76%,rgb(255 255 255 / .28) 86%,transparent 93%)}
 .vc .pg.r .shine{background:linear-gradient(to left,transparent 76%,rgb(255 255 255 / .22) 86%,transparent 93%)}
 
+/* Boek v4, zoals bij Carolle: een gescande spread die het kader vult, foto's liggen er plat en scherp bovenop, doorklikken met pijltjes */
+.vc .show{position:relative;padding:0 56px}
+.vc .book{display:grid}
+.vc .book>.spread{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;overflow:hidden}
+.vc .book>.spread.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.vc .spread .cov,.vc .spread .stk{display:none}
+.vc .spread::before{display:none}
+.vc .pg.l,.vc .pg.r{clip-path:none;border-radius:0}
+.vc .pg .ph{z-index:5;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;box-shadow:0 1px 2px rgb(0 0 0 / .12),0 0 0 .5px rgb(0 0 0 / .06);width:62%;aspect-ratio:4/3;top:30%}
+.vc .pg.l .ph{left:20%}
+.vc .pg.r .ph{left:18%}
+.vc .pg .ph img{mix-blend-mode:normal;filter:none}
+.vc .spread.blur .pg{background:transparent!important}
+.vc .spread.blur .bg{position:absolute;inset:0;overflow:hidden}
+.vc .spread.blur .bg img{width:100%;height:100%;object-fit:cover;filter:blur(22px) saturate(1.25) contrast(.9);transform:scale(1.2);opacity:.85}
+.vc .spread.blur .pg .ph{aspect-ratio:4/5;width:52%;top:22%;left:24%}
+.vc .spread.warm .pg{background-color:#efe9df}
+.vc .spread.warm .pg.l{background-image:linear-gradient(to right,#e6dfd3,#f1ece3 6% 100%)}
+.vc .spread.warm .pg.r{background-image:linear-gradient(to left,#e6dfd3,#f2ede4 6% 100%)}
+.vc .bk-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:42px;display:grid;place-items:center;background:none;border:1px solid transparent;color:#111;cursor:pointer;padding:0;transition:border-color .15s ease}
+.vc .bk-nav:hover,.vc .bk-nav:focus-visible{border-color:#111;outline:none}
+.vc .bk-nav.prev{left:6px}.vc .bk-nav.next{right:6px}
+@media (max-width:640px){.vc .show{padding:0 36px}.vc .bk-nav{width:28px}.vc .bk-nav.prev{left:2px}.vc .bk-nav.next{right:2px}}
+.wf .pt-screen .spread.blur .bg{display:none}
+
+/* Handschrift zoals Carolle: Zeyada, dun potlood, losse woorden die elk een eigen hoek en hoogte hebben, schuin op de pagina */
+.vc .hand{font-family:Zeyada,cursive;font-size:34px;display:inline-block;transform:rotate(-4deg);letter-spacing:.02em}
+.vc :is(.note-h,.scr){font-family:Zeyada,cursive;font-size:27px;color:#555;line-height:1}
+.vc .scrib{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 0;transform:rotate(-9deg);transform-origin:left center}
+.vc .scrib .w{display:inline-block;margin-right:.85em;white-space:nowrap}
+.vc .scrib .arw{width:74px;height:30px;margin-left:.2em;color:#666;overflow:visible}
+.vc .scr .scrib{transform:rotate(-6deg)}
+.vc .note-h{margin-top:40px!important}
+.vc .nt,.vc .cr{box-sizing:border-box;max-width:736px;width:100%}
+.vc .scrib{transform:rotate(-6deg);transform-origin:left bottom}
+.vc .note-h{margin-top:64px!important}
+.vc .cr .note-h{margin:16px 0 40px!important}
+
 </style>
 </head>
 <body>
@@ -970,7 +1008,7 @@ body{background:#fff}
   <div data-screen="c" data-status="wireframe" class="pt-screen vs vc" hidden>
     <nav class="cn"><span class="hand">Christophe &amp; Ilona</span><span><a class="on">HOME</a><a>INFO</a><a>RSVP</a></span></nav>
     <header class="ch"><p>24 &amp; 25.09.2027<br>VILLA ANVERS / GUÉTHARY (FR)<br>NOG <span data-cd>279</span> DAGEN</p></header>
-    <div class="show"><div class="spread"><i class="cov" aria-hidden="true"></i><i class="stk" aria-hidden="true"></i><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph">foto 1<img data-foto="ring-zee.webp" alt="Hand met verlovingsring, met de zee op de achtergrond" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph">foto 2<img data-foto="samen.webp" alt="Christophe en Ilona, voorhoofd tegen voorhoofd" onerror="this.remove()"></div></div></div></div>
+    <div class="show"><button type="button" class="bk-nav prev" aria-label="Vorige pagina"><svg viewBox="0 0 12 24" width="9" height="18" aria-hidden="true"><path d="M9 3 3 12l6 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button><div class="book" aria-roledescription="fotoboek"><div class="spread on" aria-label="Pagina 1 van 3"><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph">foto 1<img data-foto="ring-zee.webp" alt="Hand met verlovingsring, met de zee op de achtergrond" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph">foto 2<img data-foto="samen.webp" alt="Christophe en Ilona, voorhoofd tegen voorhoofd" onerror="this.remove()"></div></div></div><div class="spread blur" aria-label="Pagina 2 van 3"><div class="bg"><img data-foto="samen.webp" alt="" onerror="this.remove()"></div><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph">foto 3</div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph">foto 4</div></div></div><div class="spread warm" aria-label="Pagina 3 van 3"><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph">foto 5</div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph">foto 6</div></div></div></div><button type="button" class="bk-nav next" aria-label="Volgende pagina"><svg viewBox="0 0 12 24" width="9" height="18" aria-hidden="true"><path d="M3 3l6 9-6 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></div>
     <div class="nt"><div class="acc">
       <details><summary>PROGRAMMA</summary><div class="pd"><p>VRIJDAG 24.09<br>Uren volgen.</p><p>ZATERDAG 25.09<br>Uren volgen.</p></div></details>
       <details><summary>VERVOER</summary><p>Vliegen naar Biarritz, de trein naar Saint-Jean-de-Luz, of met de auto. Van daar naar Villa Anvers.</p></details>
@@ -1672,6 +1710,37 @@ body{background:#fff}
         if (r.ok) { img.src = URL.createObjectURL(await r.blob()); img.removeAttribute('data-foto'); } else img.remove();
       } catch (_) { img.remove(); } }); };
   addEventListener('ic-unlocked', load);
+})();
+
+/* Carolle: door het fotoboek klikken (pijltjes, toetsen, vegen) */
+(function(){
+  document.querySelectorAll('.vc .show').forEach(show => {
+    const sp = [...show.querySelectorAll('.book>.spread')]; if (sp.length < 2) return;
+    let i = 0;
+    const go = n => { i = (n + sp.length) % sp.length; sp.forEach((s, k) => { s.classList.toggle('on', k === i); s.toggleAttribute('inert', k !== i); }); };
+    go(0);
+    show.querySelector('.prev').addEventListener('click', () => go(i - 1));
+    show.querySelector('.next').addEventListener('click', () => go(i + 1));
+    show.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
+    let x0 = null;
+    show.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+    show.addEventListener('touchend', e => { if (x0 === null) return; const d = x0 - e.changedTouches[0].clientX; if (Math.abs(d) > 40) go(i + (d > 0 ? 1 : -1)); x0 = null; });
+  });
+})();
+
+/* Carolle: handgeschreven regels nonchalant maken. Elk woord los, eigen hoek en hoogte, met een getekende pijl */
+(function(){
+  const rnd = s => () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const arrow = '<svg class="arw" viewBox="0 0 74 30" aria-hidden="true"><path d="M2 26c14-6 34-14 64-20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M55 3.5l12 2.3-9 8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.querySelectorAll('.vc .note-h, .vc .scr').forEach((el, k) => {
+    const src = el.querySelector('span') || el; const r = rnd(7 + k * 13);
+    const words = src.textContent.replace('→', '').trim().split(/\s+/);
+    const box = document.createElement('span'); box.className = 'scrib';
+    words.forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
+      s.style.transform = `translateY(${(r() * 14 - 7).toFixed(1)}px) rotate(${(r() * 10 - 6).toFixed(1)}deg)`; box.append(s); });
+    box.insertAdjacentHTML('beforeend', arrow);
+    src.replaceChildren(box);
+  });
 })();
 
 </script>
