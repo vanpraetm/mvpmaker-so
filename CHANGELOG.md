@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- /ilona-christophe: licht reliëf op de ringen.
 - /ilona-christophe: gravure onderaan de ringen.
 - /ilona-christophe: ringen met ronder profiel.
 - /ilona-christophe: ringen met echt profiel, diepere gravure en fijne krasjes.

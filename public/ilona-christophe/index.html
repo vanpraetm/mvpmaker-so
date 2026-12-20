@@ -1777,7 +1777,19 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     const len = [0]; for (let i = 1; i < d.length; i++) len.push(len[i - 1] + d[i].distanceTo(d[i - 1]));
     const pts = [], n = 180; let k = 0; for (let j = 0; j <= n; j++) { const L = j / n * len[len.length - 1];
       while (k < len.length - 2 && len[k + 1] < L) k++; const f = (L - len[k]) / ((len[k + 1] - len[k]) || 1); pts.push(d[k].clone().lerp(d[k + 1], f)); }
-    const g = new THREE.LatheGeometry(pts, 320); g.rotateX(Math.PI / 2); return g; })();
+    const g = new THREE.LatheGeometry(pts, 320);
+    // micro-displacement: het oppervlak golft heel licht, zoals handgesmeed goud. Som van golven met gehele frequenties,
+    // zodat het rond de naden naadloos aansluit; lage golven geven de vorm, hoge het fijne reliëf
+    const R = (q => () => (q = (q * 48271) % 2147483647) / 2147483647)(11), W = [];
+    for (let i = 0; i < 40; i++) { const hi = i >= 16; W.push([Math.round(hi ? 20 + R() * 50 : 2 + R() * 10) * (R() < 0.5 ? -1 : 1), Math.round(hi ? 1 + R() * 5 : R() * 2), R() * 6.283, (hi ? 0.00006 : 0.00022) * (0.5 + R())]); }
+    const pos = g.attributes.position, nor = g.attributes.normal, S = 320, P = n + 1;
+    for (let i = 0; i <= S; i++) for (let j = 0; j < P; j++) { const id = i * P + j, ph = i / S * 6.2832, th = j / n * 6.2832;
+      let h = 0; for (const [m, k, o, a] of W) h += a * Math.sin(m * ph + k * th + o);
+      pos.setXYZ(id, pos.getX(id) + nor.getX(id) * h, pos.getY(id) + nor.getY(id) * h, pos.getZ(id) + nor.getZ(id) * h); }
+    g.computeVertexNormals();
+    const avg = (p1, p2) => { for (const c of ['X', 'Y', 'Z']) { const v = (nor['get' + c](p1) + nor['get' + c](p2)) / 2; nor['set' + c](p1, v); nor['set' + c](p2, v); } };
+    for (let j = 0; j < P; j++) avg(j, S * P + j); for (let i = 0; i <= S; i++) avg(i * P, i * P + n); nor.needsUpdate = true;
+    g.rotateX(Math.PI / 2); return g; })();
   // oppervlak: één set vaste (geseede) krasjes, vooral in de richting van de band, plus een paar willekeurige.
   // De gravure zit op de binnenkant, als laserwerk: schuine wanden (vervaagd reliëf), een ruwe, donkere bodem.
   const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
