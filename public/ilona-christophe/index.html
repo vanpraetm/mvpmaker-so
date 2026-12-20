@@ -1648,7 +1648,7 @@ body{background:#fff}
   } catch (e) { return; }
   const canvas = box.querySelector('canvas');
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1) * 2, 3)); // supersampling: ook op gewone schermen scherp
   r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene();
@@ -1680,7 +1680,7 @@ body{background:#fff}
   [a, b].forEach(m => { m.castShadow = true; m.receiveShadow = true; group.add(m); });
   box.classList.add('on'); box.parentElement.classList.add('r3d');
   const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
-  size(); addEventListener('resize', size);
+  size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe(box);
   // versie 2: een spot die boven de ringen in een grote cirkel draait; de omgeving draait mee zodat de glans meeloopt
   const spot = new THREE.SpotLight(0xfff6e6, 140, 14, 0.42, 0.55, 1.1); spot.position.set(2.4, 0, 2.6); spot.target.position.set(0, 0, 0);
   scene.add(spot, spot.target); spot.visible = false;
