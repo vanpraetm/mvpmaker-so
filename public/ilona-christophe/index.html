@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trouwsite Ilona &amp; Christophe · Shaping</title>
-<meta name="claude:search" content="Werkpagina om een trouwwebsite vorm te geven: briefing, inspiratiesites, teksten, huisstijl en drie klikbare ontwerpversies. Bezoekers bekijken de versies en plakken post-its met feedback op de plek zelf. Rustige Notion-achtige opmaak met tabs.">
+<meta name="claude:search" content="Werkpagina om een trouwwebsite vorm te geven: briefing, inspiratiesites, teksten, huisstijl en twee klikbare ontwerpversies met fotoboek en draaiende gouden ringen. Bezoekers bekijken de versies en plakken post-its met feedback op de plek zelf. Rustige Notion-achtige opmaak met tabs.">
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Dawning+of+a+New+Day&family=Zeyada&display=swap">
 <style>
@@ -487,16 +487,16 @@ body{background:#fff}
 .va .slide:nth-child(1){top:0}.va .slide:nth-child(2){top:100%}.va .slide:nth-child(3){top:200%}.va .slide:nth-child(4){top:300%}
 .va .s1{display:grid;place-items:center}
 .va .ctr{position:relative;display:grid;justify-items:center}
-.va .img{width:min(280px,58vw);aspect-ratio:4/5;color:#9a8f86;background:repeating-linear-gradient(45deg,#f3f1ee 0 10px,#ebe8e4 10px 20px);display:grid;place-items:center;font-size:12px;animation:tilt 5.6s ease-in-out infinite alternate;box-shadow:0 24px 50px rgb(60 20 35 / .16)}
-.va .nm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(36px,6vw,72px)/1 var(--bask);color:var(--bx);pointer-events:none}
+.va .img{width:min(280px,58cqw);aspect-ratio:4/5;color:#9a8f86;background:repeating-linear-gradient(45deg,#f3f1ee 0 10px,#ebe8e4 10px 20px);display:grid;place-items:center;font-size:12px;animation:tilt 5.6s ease-in-out infinite alternate;box-shadow:0 24px 50px rgb(60 20 35 / .16)}
+.va .nm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 clamp(36px,6cqw,72px)/1 var(--bask);color:var(--bx);pointer-events:none}
 .va .nm i{font-size:.75em}
 .va .dt{margin:22px 0 0;font:14px/1.5 var(--bask);color:#3a3330;text-align:center}
 .va .dt i{color:var(--bx)}
 .va .s1 .obj{perspective:900px}
-.va .card{width:min(260px,56vw);animation:tilt 5.6s ease-in-out infinite alternate;transform-style:preserve-3d;box-shadow:0 24px 50px rgb(60 20 35 / .22)}
+.va .card{width:min(260px,56cqw);animation:tilt 5.6s ease-in-out infinite alternate;transform-style:preserve-3d;box-shadow:0 24px 50px rgb(60 20 35 / .22)}
 .va .card::before{content:"";position:absolute;inset:0;background:inherit}
 @keyframes tilt{0%{transform:rotateY(-16deg) rotateX(4deg) translateY(0)}100%{transform:rotateY(16deg) rotateX(-3deg) translateY(-8px)}}
-.va .tw{max-width:560px;text-align:center;color:var(--bx);font-size:clamp(18px,2.4vw,26px);line-height:1.25;margin:0 0 24px;text-transform:lowercase}
+.va .tw{max-width:560px;text-align:center;color:var(--bx);font-size:clamp(18px,2.4cqw,26px);line-height:1.25;margin:0 0 24px;text-transform:lowercase}
 .va .tw span{opacity:0;transition:opacity .25s}
 .va .tw span.in{opacity:1}
 .va .s2{align-content:center;gap:0}
@@ -513,7 +513,7 @@ body{background:#fff}
 .va .btn{font:italic 15px var(--bask);border:1px solid var(--bx);background:none;color:var(--bx);padding:6px 16px;cursor:pointer;justify-self:start}
 .va .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;font-style:italic;color:var(--bx);margin:0;transition:opacity .4s}
 .va.stack .hint{opacity:0}
-@media (max-width:640px){.va .nm{font-size:34px}.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
+@container pt (max-width:640px){.va .nm{font-size:34px}.va .tn{flex-wrap:wrap}.va .mono{top:56px}.va .slide{padding-top:110px}.va .pd{grid-template-columns:1fr}}
 
 /* ===== 2 · Carolle ===== */
 .vc{background:#fff;color:#2a2523;font:13px/1.5 var(--sans)}
@@ -536,7 +536,7 @@ body{background:#fff}
 .vc .cf{display:grid;grid-template-columns:1fr 1fr 1fr;padding:72px 32px 40px;align-items:end}
 .vc .cf span:nth-child(2){text-align:center}
 .vc .scr{justify-self:end;font:24px/1 "Dawning of a New Day",cursive;color:#4a4a4a;transform:rotate(-2deg)}
-@media (max-width:640px){.vc .cn a{margin-left:18px}.vc .show{padding:0 20px}.vc .cf{grid-template-columns:1fr;gap:8px}.vc .cf span:nth-child(2){text-align:left}}
+@container pt (max-width:640px){.vc .cn a{margin-left:18px}.vc .show{padding:0 20px}.vc .cf{grid-template-columns:1fr;gap:8px}.vc .cf span:nth-child(2){text-align:left}}
 
 @media (prefers-reduced-motion:reduce){.va .card,.va .img{animation:none}.va .slides,.va .mono,.va .mono i{transition:none}}
 
@@ -551,7 +551,7 @@ body{background:#fff}
 .vc .cr{position:relative}
 .vc .note-h{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;margin:0;width:230px;color:#4a4a4a;font:24px/1.2 "Dawning of a New Day",cursive;pointer-events:none}
 .vc .cr .note-h{top:0;transform:none}
-@media (max-width:1100px){.vc .note-h{position:static;transform:none;width:auto;margin:14px 0 0 32px}.vc .cr .note-h{margin:0 0 12px}}
+@container pt (max-width:1100px){.vc .note-h{position:static;transform:none;width:auto;margin:14px 0 0 32px}.vc .cr .note-h{margin:0 0 12px}}
 
 /* ===== Inspiratie ===== */
 .insp-shots{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
@@ -642,35 +642,35 @@ body{background:#fff}
 .va .three{gap:16px}
 .va .s3 .acc summary{padding:18px 0}
 .va .s3 details p,.va .s3 .pd{line-height:1.7}
-@media (max-width:640px){.vc .cn{padding:24px}.vc .ch{padding:40px 24px 32px}.vc .show,.vc .nt,.vc .cr{padding:0 24px}.vc .nt,.vc .cr{margin-top:80px}.vc .cf{padding:80px 24px 32px}.va .slide{padding:110px 24px 48px}}
+@container pt (max-width:640px){.vc .cn{padding:24px}.vc .ch{padding:40px 24px 32px}.vc .show,.vc .nt,.vc .cr{padding:0 24px}.vc .nt,.vc .cr{margin-top:80px}.vc .cf{padding:80px 24px 32px}.va .slide{padding:110px 24px 48px}}
 .vc .nt,.vc .cr{box-sizing:content-box;max-width:640px}
-@media (max-width:1100px){.vc .note-h{margin:24px 0 0}.vc .cr .note-h{margin:0 0 24px}}
+@container pt (max-width:1100px){.vc .note-h{margin:24px 0 0}.vc .cr .note-h{margin:0 0 24px}}
 .va .tn{padding:28px 40px}
 .va .tn nav,.va .tn > div{gap:10px}
 .va .mono{top:26px}
 .va .hint{bottom:24px}
-@media (max-width:640px){.va .tn{padding:20px 24px}.va .mono{top:64px}}
-@media (max-width:640px){.va .nm{font-size:27px}}
+@container pt (max-width:640px){.va .tn{padding:20px 24px}.va .mono{top:64px}}
+@container pt (max-width:640px){.va .nm{font-size:27px}}
 /* Centraal beeld Tango: de video draait zelf, dus geen kanteling of schaduw */
-.va video.img{display:block;width:min(340px,62vw);height:auto;aspect-ratio:auto;object-fit:contain;background:none;animation:none;box-shadow:none}
+.va video.img{display:block;width:min(340px,62cqw);height:auto;aspect-ratio:auto;object-fit:contain;background:none;animation:none;box-shadow:none}
 /* Namen onder het beeld, niet erover */
-.va .nm{position:static;transform:none;margin:40px 0 0;white-space:normal;text-align:center;font-size:clamp(34px,5vw,60px)}
+.va .nm{position:static;transform:none;margin:40px 0 0;white-space:normal;text-align:center;font-size:clamp(34px,5cqw,60px)}
 .va .dt{margin-top:24px}
-.va video.img{width:min(300px,52vw);max-height:42vh}
-@media (max-width:640px){.va .nm{font-size:30px;margin-top:32px}}
-.va video.img{width:min(420px,70vw);filter:brightness(1.1) contrast(1.05);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.va video.img{width:min(300px,52cqw);max-height:42vh}
+@container pt (max-width:640px){.va .nm{font-size:30px;margin-top:32px}}
+.va video.img{width:min(420px,70cqw);filter:brightness(1.1) contrast(1.05);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
 /* Ringen draaien traag rond hun as, in bovenaanzicht */
-.va video.img{width:min(280px,56vw);aspect-ratio:1/1;max-height:none;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);animation:spin 10s linear infinite}
+.va video.img{width:min(280px,56cqw);aspect-ratio:1/1;max-height:none;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 48%,transparent 70%);animation:spin 10s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.va video.img{animation:none}}
 /* Ringen: uitgeknipt goud draait, schaduw op het kader blijft stil */
-.va .rings{width:min(240px,48vw);aspect-ratio:1/1;filter:drop-shadow(0 14px 14px rgb(60 40 10 / .22)) drop-shadow(0 2px 3px rgb(60 40 10 / .18))}
+.va .rings{width:min(240px,48cqw);aspect-ratio:1/1;filter:drop-shadow(0 14px 14px rgb(60 40 10 / .22)) drop-shadow(0 2px 3px rgb(60 40 10 / .18))}
 .va .rings video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .va .rings canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s ease;animation:spin 10s linear infinite}
 .va .rings.on canvas{opacity:1}
 @media (prefers-reduced-motion:reduce){.va .rings canvas{animation:none}}
 /* Ringen getekend, echt loodrecht van bovenaf: twee gouden ringen in elkaar, glans draait mee, schaduw blijft liggen */
-.va .rings2{width:min(250px,50vw);aspect-ratio:1/1;display:grid;place-items:center;filter:drop-shadow(0 10px 10px rgb(70 45 10 / .20)) drop-shadow(0 2px 2px rgb(70 45 10 / .18))}
+.va .rings2{width:min(250px,50cqw);aspect-ratio:1/1;display:grid;place-items:center;filter:drop-shadow(0 10px 10px rgb(70 45 10 / .20)) drop-shadow(0 2px 2px rgb(70 45 10 / .18))}
 .va .rings2 .spin{position:relative;width:100%;aspect-ratio:1/1;animation:spin 10s linear infinite}
 .va .rings2 .r{position:absolute;top:50%;width:62%;aspect-ratio:1/1;border-radius:50%;transform:translateY(-50%);
   background:conic-gradient(from 20deg,#f6e3a6,#c99a3c 12%,#8a6420 22%,#d9b25a 34%,#fbefc4 44%,#b8892f 56%,#7d5a1c 66%,#cfa64e 78%,#f3dd9c 90%,#f6e3a6);
@@ -681,7 +681,7 @@ body{background:#fff}
 .va .rings2 .top{clip-path:inset(0 0 50% 50%)}
 @media (prefers-reduced-motion:reduce){.va .rings2 .spin{animation:none}}
 /* 3D-ringen (three.js); de getekende ringen zijn de terugval */
-.va .rings3{display:none;width:min(280px,56vw);aspect-ratio:1/1}
+.va .rings3{display:none;width:min(280px,56cqw);aspect-ratio:1/1}
 .va .rings3 canvas{display:block;width:100%;height:100%}
 .va .r3d .rings3{display:block}
 .va .r3d .rings2{display:none}
@@ -829,7 +829,7 @@ body{background:#fff}
 .vc .bk-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:42px;display:grid;place-items:center;background:none;border:1px solid transparent;color:#111;cursor:pointer;padding:0;transition:border-color .15s ease}
 .vc .bk-nav:hover,.vc .bk-nav:focus-visible{border-color:#111;outline:none}
 .vc .bk-nav.prev{left:6px}.vc .bk-nav.next{right:6px}
-@media (max-width:640px){.vc .show{padding:0 36px}.vc .bk-nav{width:28px}.vc .bk-nav.prev{left:2px}.vc .bk-nav.next{right:2px}}
+@container pt (max-width:640px){.vc .show{padding:0 36px}.vc .bk-nav{width:28px}.vc .bk-nav.prev{left:2px}.vc .bk-nav.next{right:2px}}
 .wf .pt-screen .spread.blur .bg{display:none}
 
 /* Handschrift zoals Carolle: Zeyada, dun potlood, losse woorden die elk een eigen hoek en hoogte hebben, schuin op de pagina */
@@ -848,7 +848,7 @@ body{background:#fff}
 .vc .spread.blur .pg .ph{aspect-ratio:4/3;width:62%;top:30%}
 .vc .spread.blur .pg.l .ph{left:20%}.vc .spread.blur .pg.r .ph{left:18%}
 .vc .spread.blur .bg img{object-position:40% 45%}
-.vc .pg .pg-note{position:absolute;z-index:5;left:26%;top:44%;margin:0;font:clamp(22px,3.2vw,34px)/1 Zeyada,cursive;color:#555;transform:rotate(-8deg)}
+.vc .pg .pg-note{position:absolute;z-index:5;left:26%;top:44%;margin:0;font:clamp(22px,3.2cqw,34px)/1 Zeyada,cursive;color:#555;transform:rotate(-8deg)}
 .vc .spread.warm .pg.l .ph{width:66%;left:17%;top:26%}
 .vc .hand{color:#111}
 .vc .scr{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -857,8 +857,8 @@ body{background:#fff}
 /* Boek v5: de spread is een gedrukte, gescande magazinepagina; de foto's liggen er als collage bovenop */
 .vc .pg .ph{box-shadow:none}
 .vc .pg .print{position:absolute;z-index:1;color:#a23b4e;font-family:var(--bask);pointer-events:none;mix-blend-mode:multiply;filter:blur(.25px)}
-.vc .pg .print.col{left:6%;top:5%;width:34%;font-size:clamp(7px,1vw,10px);line-height:1.5;text-align:justify;hyphens:auto}
-.vc .pg .print.quote{right:7%;top:6%;width:58%;font-size:clamp(11px,1.75vw,18px);line-height:1.3;text-align:right}
+.vc .pg .print.col{left:6%;top:5%;width:34%;font-size:clamp(7px,1cqw,10px);line-height:1.5;text-align:justify;hyphens:auto}
+.vc .pg .print.quote{right:7%;top:6%;width:58%;font-size:clamp(11px,1.75cqw,18px);line-height:1.3;text-align:right}
 /* scan- en drukruis over de ondergrond, onder de foto's */
 .vc .pg::before{opacity:.42!important;z-index:2}
 /* brede zachte vouw met een smalle donkere kern */
@@ -874,7 +874,7 @@ body{background:#fff}
 .vc .spread.blur .bg img{filter:saturate(.78) contrast(.9) brightness(1.04) sepia(.08)!important;transform:none!important;opacity:1!important;mix-blend-mode:multiply;object-position:50% 55%!important}
 .vc .spread.blur .pg{background:transparent!important}
 .vc .pg.l .ph,.vc .pg.r .ph{aspect-ratio:4/3;width:62%;top:30%}
-.vc .pg .print.quote{font-size:clamp(10px,1.45vw,15px);top:5%}
+.vc .pg .print.quote{font-size:clamp(10px,1.45cqw,15px);top:5%}
 /* Footer: enkel de namen, gecentreerd onderaan, in beide versies */
 .vc .cf.sig-f{display:flex;justify-content:center;padding:120px 24px 48px}
 .sig{font-family:var(--bask);font-size:15px;letter-spacing:.04em;color:#111;margin:0;text-align:center}
@@ -891,6 +891,72 @@ body{background:#fff}
 .vc .cf.sig-f .scr{align-items:center}
 .vc .cf.sig-f{position:relative}
 .vc .cf.sig-f .scr{position:absolute;right:48px;bottom:40px;align-items:flex-end}
+/* Mobiel-toggle: het kader krijgt gsm-breedte; de versies volgen de breedte van het kader */
+.pt-frame{container:pt/inline-size}
+.pt-frame.mob{width:390px;max-width:100%;margin-left:auto;margin-right:auto;transition:width .2s ease-out}
+/* Spread 1: koppel klein links, hand en zee vullen de rechterpagina tot de rand */
+.vc .pg .ph.sm{left:46%;top:50%;width:36%;aspect-ratio:3/4}
+.vc .pg .ph.sm img{object-position:50% 35%}
+.vc .pg .ph.full{inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:1}
+.vc .pg .ph.full img{object-position:50% 55%}
+.vc .pg.r:has(.ph.full)::after{z-index:6}
+.vc .pg.r:has(.ph.full) .shine{z-index:7}
+.vc .pg .ph.full img{object-position:74% 55%}
+/* Spread 2: schoenen en tafel vullen elk hun pagina */
+.vc .pg.l:has(.ph.full)::after{z-index:6}
+.vc .pg.l:has(.ph.full) .shine{z-index:7}
+.vc .pg.l .ph.full img{object-position:50% 50%}
+.vc .pg.r .ph.full img[src*="tafel"]{object-position:50% 50%}
+.vc .pg.l .ph.full img{object-position:0% 100%}
+/* Hakken: hoek van de hak in de hoek rechtsonder van de pagina (beeld 1112×766, pagina 3:4) */
+.vc .pg.l .ph.full img[src*="schoenen"]{object-fit:fill;inset:auto;top:0;left:-68%;width:232%;height:auto}
+.vc .pg.r .ph.full img[src*="tafel"]{object-position:62% 50%}
+.vc .pg.r .ph.full img[src*="tafel"]{object-position:100% 50%}
+.vc .pg.r .ph.full img[src*="tafel"]{object-position:0% 50%}
+/* Spread 3: koppelfoto over beide pagina's, met een dikke witte rand rond */
+.vc .spread.wit .pg{background-color:#fff}
+.vc .pg .ph.half{inset:auto;top:10%;bottom:10%;width:auto;aspect-ratio:auto;z-index:1;overflow:hidden;box-shadow:none}
+.vc .pg.l .ph.half{left:13%;right:0}
+.vc .pg.r .ph.half{left:0;right:13%}
+.vc .pg .ph.half img{inset:auto;top:0;height:100%;width:200%;object-fit:cover;object-position:50% 40%}
+.vc .pg.l .ph.half img{left:0}
+.vc .pg.r .ph.half img{left:-100%}
+.vc .pg:has(.ph.half)::after{z-index:6}
+.vc .pg:has(.ph.half) .shine{z-index:7}
+/* vouw tussen de twee gezichten: foto 125% en zo geschoven dat de ruimte tussen hun hoofden op de vouw valt */
+.vc .pg .ph.half img{width:250%;height:auto;object-fit:fill;top:-14%}
+.vc .pg.r .ph.half img{left:-100%}
+.vc .pg .ph.half img{width:266%;top:-17%}
+/* Tango: zwart-wit als analoge film: diepe zwarten, zachte hooglichten, fijne korrel */
+.va .three .ph img{filter:grayscale(1) contrast(1.32) brightness(1.06) sepia(.08)}
+.va .three .ph::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.va .three .ph img[src*="schoenen"]{object-position:42% 55%}
+.wf .pt-screen .va .three .ph::after{display:none}
+.va .three .ph img{filter:grayscale(1) contrast(1.22) brightness(.98) sepia(.08)}
+/* zachter: mat zwart-wit, zwarten opgetild, weinig korrel */
+.va .three .ph img{filter:grayscale(1) contrast(.86) brightness(1.08) sepia(.1)}
+.va .three .ph::after{opacity:.12}
+@container pt (max-width:640px){.vc .cf.sig-f{padding-bottom:40px}.vc .cf.sig-f .scr{position:static;align-self:flex-end;margin:0 8px -8px 0}}
+/* Carolle op gsm: meer witruimte tussen de blokken */
+@container pt (max-width:640px){.vc .ch{padding:64px 24px 56px}.vc .nt,.vc .cr{margin-top:120px}.vc .cf.sig-f{padding-top:140px}}
+/* RSVP: vier keuzes in een raster, aantal als knoppen (geen cijferpaneel op gsm), dieet als keuzelijst */
+.vs .seg.komst{display:grid;grid-template-columns:1fr 1fr}
+.vs .fld{display:grid;gap:8px;font-size:12px}
+.vs .seg.aantal button{flex:1;padding:8px 0}
+.vs .rsvp select{font:inherit;font-size:15px;padding:10px 22px 10px 0;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 4px center;color:inherit;outline:none;appearance:none;-webkit-appearance:none}
+.va .s4 .rsvp select{border-color:var(--bx);color:var(--bx)}
+.vs .rsvp .als-komt[hidden]{display:none}
+.vs .rsvp :is(input,select,button):focus-visible{outline:1px solid currentColor;outline-offset:3px}
+/* Volledig scherm: de versie vult het hele venster in plaats van 680 px met wit eronder; op gsm-formaat een telefoon in het midden */
+.pt-frame.zoomed{inset:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column}
+.pt-frame.zoomed > .pt-screen.vs:not([hidden]){height:auto;flex:1;min-height:0}
+.pt-frame.zoomed.mob{width:auto;max-width:none;background:#2b2b2b;align-items:center;padding:24px 0}
+.pt-frame.zoomed.mob > .pt-screen.vs:not([hidden]){width:390px;max-width:100%;border-radius:28px;box-shadow:0 0 0 8px #111}
+.pt-frame.zoomed .pt-close{position:fixed;top:14px;right:14px;z-index:95}
+.pt-frame.zoomed.mob{justify-content:center}.pt-frame.zoomed.mob > .pt-screen.vs:not([hidden]){flex:0 1 844px;max-height:844px}
+.pt-frame.zoomed.mob{container:none}.pt-frame.zoomed.mob > .pt-screen.vs:not([hidden]){container:pt/inline-size}
+.pt-frame.zoomed:not(.mob) .pt-close{top:auto;bottom:16px;right:16px}
+.vc .pg .print.col{line-height:1.3;letter-spacing:-.015em;word-spacing:-.06em}
 
 </style>
 </head>
@@ -926,7 +992,7 @@ body{background:#fff}
 <tr><td>Verblijf</td><td>Uitklapbaar. Het is een weekend in het buitenland: waar slapen gasten, en tot wanneer moeten ze boeken.</td><td><span class="sl-st done">Ja</span></td></tr>
 <tr><td>Kosten en cadeaus</td><td>Uitklapbaar. Wat betalen gasten zelf (reis, hotel), en de trouwlijst of het rekeningnummer.</td><td><span class="sl-st done">Ja</span></td></tr>
 <tr><td>Tips in de buurt</td><td>Uitklapbaar. Eten, drinken, strand, voor wie langer blijft in Baskenland.</td><td><span class="sl-st done">Ja</span></td></tr>
-<tr><td>RSVP</td><td>Formulier: naam, komt wel of niet, met hoeveel, dieetwensen. Alles of niets: geen keuze per dag. Met een deadline.</td><td><span class="sl-st done">Ja</span></td></tr>
+<tr><td>RSVP</td><td>Formulier: naam; ik kom, ik kan niet, enkel vrijdag of enkel zaterdag; met hoeveel (1 tot 4); dieetwensen (geen, vegetarisch, veganistisch, allergieën met welke). Met een deadline.</td><td><span class="sl-st done">Ja</span></td></tr>
 <tr><td>Domeinnaam</td><td>Eigen .be-adres.</td><td><span class="sl-st done">Ja</span></td></tr>
 <tr><td>Dresscode</td><td>Kan als extra uitklapblok.</td><td><span class="sl-st fm">Te beslissen</span></td></tr>
 <tr><td>Contact ceremoniemeester</td><td>Voor verrassingen die het koppel niet mag weten.</td><td><span class="sl-st fm">Te beslissen</span></td></tr>
@@ -958,7 +1024,7 @@ body{background:#fff}
 <tr><td>Kosten en cadeaus</td><td>Nog niet gekend</td><td><span class="sl-st fm">Open</span></td></tr>
 <tr><td>Tips in de buurt</td><td>Nog niet gekend</td><td><span class="sl-st fm">Open</span></td></tr>
 <tr><td>Intro</td><td>"We trouwen in Guéthary, aan de Baskische kust. Eén weekend lang, van 24 tot 25.09.2027."</td><td><span class="sl-st done">Klaar</span></td></tr>
-<tr><td>RSVP</td><td>"Kom jij ook?" Ik kom / Ik kan niet. Deadline nog te kiezen.</td><td><span class="sl-st todo">Voorstel</span></td></tr>
+<tr><td>RSVP</td><td>"Kom jij ook?" Ik kom / Ik kan niet / Enkel vrijdag / Enkel zaterdag. Met hoeveel als knoppen 1 tot 4. Dieetwensen als keuzelijst. Deadline nog te kiezen.</td><td><span class="sl-st todo">Voorstel</span></td></tr>
 <tr><td>Slot</td><td>Onderaan enkel "Ilona &amp; Christophe". Bij Carolle rechts handgeschreven "Tot in Guéthary!".</td><td><span class="sl-st done">Klaar</span></td></tr>
 </table>
 <p class="note">Bron voor kop, datum, locatie en ondertitel: de save-the-date.</p>
@@ -1016,7 +1082,7 @@ body{background:#fff}
   <button type="button" role="tab" data-app="a" aria-pressed="true">1 · Tango</button>
   <button type="button" role="tab" data-app="c" aria-pressed="false">2 · Carolle</button>
   <label class="pt-rel" hidden><select id="ptRel" aria-hidden="true"><option value="99" selected>Alles</option></select></label>
-  <span class="pt-status push" id="ptStatus" hidden></span><button type="button" class="ghost wf-btn push" id="wfBtn" aria-pressed="false" title="Toon de versie als wireframe">Wireframe</button><button type="button" class="ghost pi-btn" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Post-it <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen" hidden></button>
+  <span class="pt-status push" id="ptStatus" hidden></span><button type="button" class="ghost pi-btn push" id="piBtn" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> Post-it <span class="pi-cnt" id="piCnt"></span></button><button type="button" class="ghost wf-btn" id="wfBtn" aria-pressed="false" title="Toon de versie als wireframe">Wireframe</button><button type="button" class="ghost wf-btn" id="mobBtn" aria-pressed="false" title="Toon de versie op gsm-formaat">Mobiel</button><button type="button" class="ghost" id="ptZoom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg> Volledig scherm</button><button type="button" class="ghost" id="ptPng"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> PNG</button><button id="btnReset" type="button" class="reset" aria-label="Opnieuw beginnen" title="Opnieuw beginnen" hidden></button>
 </div>
 <div class="pt-row">
 <div class="pt-frame" id="ptFrame"><button type="button" class="pt-close" id="ptClose" aria-label="Sluiten" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -1024,7 +1090,7 @@ body{background:#fff}
   <!-- 1 · Tango: schermvullende slides op wit -->
   <div data-screen="a" data-status="wireframe" class="pt-screen vs va">
     <nav class="tn">
-      <span class="tn-l"><a data-go="0" class="on">home</a><a data-go="1">foto's</a><a data-go="2">info</a></span>
+      <span class="tn-l"><a data-go="0" class="on">home</a><a data-go="2">info</a></span>
       
       <span class="tn-r"><a data-go="3">rsvp</a></span>
     </nav>
@@ -1033,7 +1099,7 @@ body{background:#fff}
         <div class="ctr"><div class="obj"><div class="rings3" role="img" aria-label="Twee gouden ringen, van bovenaf"><canvas></canvas></div><div class="rings2" aria-hidden="true" aria-label="Twee gouden ringen, van bovenaf"><div class="spin"><i class="r r1"></i><i class="r r2"></i><i class="r r1 top"></i></div></div></div><h2 class="nm fx">Ilona <i>&amp;</i> Christophe</h2></div>
       </div>
       <div class="slide s2"><p class="tw">We trouwen in Guéthary, aan de Baskische kust.
-Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="ph">foto 1<img data-foto="ring-zee.webp" alt="Hand met verlovingsring boven zee" onerror="this.remove()"></div><div class="ph">foto 2<img data-foto="samen.webp" alt="Ilona en Christophe samen" onerror="this.remove()"></div><div class="ph">foto 3<img data-foto="koppel.webp" alt="Ilona en Christophe, hoofd tegen hoofd" onerror="this.remove()"></div></div></div>
+Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="ph">foto 1<img data-foto="ring-zee.webp" alt="Hand met verlovingsring boven zee" onerror="this.remove()"></div><div class="ph">foto 2<img data-foto="samen.webp" alt="Ilona en Christophe samen" onerror="this.remove()"></div><div class="ph">foto 3<img data-foto="schoenen.webp" alt="Witte schoenen met een bandje, van bovenaf" onerror="this.remove()"></div></div></div>
       <div class="slide s3"><div class="acc">
         <details><summary>programma</summary><div class="pd"><p><b>vrijdag 24.09</b><br>uren volgen</p><p><b>zaterdag 25.09</b><br>uren volgen</p></div></details>
         <details><summary>vervoer</summary><p>vliegen naar biarritz, de trein naar saint-jean-de-luz, of met de auto. van daar naar villa anvers.</p></details>
@@ -1042,7 +1108,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
         <details><summary>tips in de buurt</summary><p>eten, drinken en de stranden voor wie langer blijft.</p></details>
       </div></div>
       <div class="slide s4"><p class="sig va-sig">Ilona &amp; Christophe</p><p class="tw">Kom jij ook?</p>
-        <form class="rsvp" onsubmit="return false"><label>naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">ik kom</button><button type="button" aria-pressed="false">ik kan niet</button></div><label>met hoeveel<input type="number" value="2"></label><label>dieetwensen<input type="text"></label><button type="submit" class="btn">verstuur</button></form>
+        <form class="rsvp" onsubmit="return false"><label>naam<input type="text" id="va-naam" autocomplete="name"></label><div class="seg komst" role="group"><button type="button" aria-pressed="true">ik kom</button><button type="button" aria-pressed="false">ik kan niet</button><button type="button" aria-pressed="false">enkel vrijdag</button><button type="button" aria-pressed="false">enkel zaterdag</button></div><div class="fld als-komt"><span class="lbl">met hoeveel</span><div class="seg aantal" role="group"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button></div></div><label class="als-komt">dieetwensen<select id="va-dieet"><option>geen</option><option>vegetarisch</option><option>veganistisch</option><option value="allergie">allergieën</option></select></label><label class="welke" hidden>welke allergieën?<input type="text" id="va-allergie"></label><button type="submit" class="btn">verstuur</button></form>
       </div>
     </div>
     
@@ -1050,9 +1116,9 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
 
   <!-- 2 · Carolle: wit, klein, twee foto's als open boek met een vouwlijn -->
   <div data-screen="c" data-status="wireframe" class="pt-screen vs vc" hidden>
-    <nav class="cn"><span class="hand">Ilona &amp; Christophe</span><span><a class="on">HOME</a><a>INFO</a><a>RSVP</a></span></nav>
+    <nav class="cn"><span class="hand">Ilona &amp; Christophe</span><span><a class="on" data-to=".cn">HOME</a><a data-to=".nt">INFO</a><a data-to=".cr">RSVP</a></span></nav>
     <header class="ch"><p>24 &amp; 25.09.2027<br>VILLA ANVERS / GUÉTHARY (FR)<br>NOG <span data-cd>279</span> DAGEN</p></header>
-    <div class="show"><button type="button" class="bk-nav prev" aria-label="Vorige pagina"><svg viewBox="0 0 12 24" width="9" height="18" aria-hidden="true"><path d="M9 3 3 12l6 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button><div class="book" aria-roledescription="fotoboek"><div class="spread on" aria-label="Pagina 1 van 2"><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="print col" aria-hidden="true">een weekend aan zee, vrijdag 24 en zaterdag 25 september 2027. we trouwen in villa anvers, boven het strand van guéthary, aan de baskische kust. kom vrijdag, kom zaterdag, kom allebei. we houden een plek voor je vrij.</div><div class="ph">foto 1<img data-foto="ring-zee.webp" alt="Hand met verlovingsring, met de zee op de achtergrond" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph">foto 2<img data-foto="samen.webp" alt="Ilona en Christophe, voorhoofd tegen voorhoofd" onerror="this.remove()"></div></div></div><div class="spread blur" aria-label="Pagina 2 van 2"><div class="bg"><img data-foto="tafel.webp" alt="" onerror="this.remove()"></div><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph">foto 3<img data-foto="schoenen.webp" alt="Witte schoenen met een bandje, van bovenaf" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph">foto 4<img data-foto="koppel.webp" alt="Ilona en Christophe, hoofd tegen hoofd" onerror="this.remove()"></div></div></div></div><button type="button" class="bk-nav next" aria-label="Volgende pagina"><svg viewBox="0 0 12 24" width="9" height="18" aria-hidden="true"><path d="M3 3l6 9-6 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></div>
+    <div class="show"><button type="button" class="bk-nav prev" aria-label="Vorige pagina"><svg viewBox="0 0 12 24" width="9" height="18" aria-hidden="true"><path d="M9 3 3 12l6 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button><div class="book" aria-roledescription="fotoboek"><div class="spread on" aria-label="Pagina 1 van 3"><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="print col" aria-hidden="true">een weekend aan zee, vrijdag 24 en zaterdag 25 september 2027. we trouwen in villa anvers, boven het strand van guéthary, aan de baskische kust.</div><div class="ph sm">foto 1<img data-foto="samen.webp" alt="Ilona en Christophe, voorhoofd tegen voorhoofd" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph full">foto 2<img data-foto="ring-zee.webp" alt="Hand met verlovingsring, met de zee op de achtergrond" onerror="this.remove()"></div></div></div><div class="spread" aria-label="Pagina 2 van 3"><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph full">foto 3<img data-foto="schoenen.webp" alt="Witte schoenen met een bandje, van bovenaf" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph full">foto 4<img data-foto="tafel.webp" alt="Gedekte tafel met glazen, een bord en roze bloemen" onerror="this.remove()"></div></div></div><div class="spread wit" aria-label="Pagina 3 van 3"><div class="pg l"><i class="shine" aria-hidden="true"></i><div class="ph half">foto 5<img data-foto="koppel.webp" alt="Ilona en Christophe, hoofd tegen hoofd" onerror="this.remove()"></div></div><div class="pg r"><i class="shine" aria-hidden="true"></i><div class="ph half"><img data-foto="koppel.webp" alt="" onerror="this.remove()"></div></div></div></div><button type="button" class="bk-nav next" aria-label="Volgende pagina"><svg viewBox="0 0 12 24" width="9" height="18" aria-hidden="true"><path d="M3 3l6 9-6 9" fill="none" stroke="currentColor" stroke-width="1"/></svg></button></div>
     <div class="nt"><div class="acc">
       <details><summary>PROGRAMMA</summary><div class="pd"><p>VRIJDAG 24.09<br>Uren volgen.</p><p>ZATERDAG 25.09<br>Uren volgen.</p></div></details>
       <details><summary>VERVOER</summary><p>Vliegen naar Biarritz, de trein naar Saint-Jean-de-Luz, of met de auto. Van daar naar Villa Anvers.</p></details>
@@ -1060,7 +1126,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
       <details><summary>KOSTEN EN CADEAUS</summary><p>Wat je zelf betaalt, en de trouwlijst.</p></details>
       <details><summary>TIPS IN DE BUURT</summary><p>Eten, drinken en de stranden voor wie langer blijft.</p></details>
     </div></div>
-    <div class="cr"><p>RSVP</p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text"></label><div class="seg"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button></div><label>Met hoeveel<input type="number" value="2"></label><label>Dieetwensen<input type="text"></label><button type="submit" class="btn">Verstuur</button></form></div>
+    <div class="cr"><p>RSVP</p><form class="rsvp" onsubmit="return false"><label>Naam<input type="text" id="vc-naam" autocomplete="name"></label><div class="seg komst" role="group"><button type="button" aria-pressed="true">Ik kom</button><button type="button" aria-pressed="false">Ik kan niet</button><button type="button" aria-pressed="false">Enkel vrijdag</button><button type="button" aria-pressed="false">Enkel zaterdag</button></div><div class="fld als-komt"><span class="lbl">Met hoeveel</span><div class="seg aantal" role="group"><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button></div></div><label class="als-komt">Dieetwensen<select id="vc-dieet"><option>Geen</option><option>Vegetarisch</option><option>Veganistisch</option><option value="allergie">Allergieën</option></select></label><label class="welke" hidden>Welke allergieën?<input type="text" id="vc-allergie"></label><button type="submit" class="btn">Verstuur</button></form></div>
     <footer class="cf sig-f"><span class="scr">Tot in Guéthary!</span><span class="sig">Ilona &amp; Christophe</span></footer>
   </div>
 </div>
@@ -1075,7 +1141,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
 <div data-ctx="c" hidden>
   <h3 class="ctx-t">2 · Carolle</h3>
   <p class="ctx-s">De stilste. Alles klein, twee foto's als open boek met een vouwlijn in het midden, daaronder de uitklapblokken en het formulier.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Klap een blok open.</li><li>Kies ik kom of ik kan niet: alles of niets.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Klap een blok open.</li><li>Vul het formulier in: kies "Ik kan niet" of "Allergieën" en kijk wat er verandert.</li></ul></div>
   <div class="ctx-sec"><div class="ey">Van Carolle</div><ul class="later"><li>Handgeschreven naam, menu in kapitalen.</li><li>Onderaan enkel jullie namen.</li></ul></div>
 </div>
 </aside>
@@ -1430,7 +1496,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
       slides[cur].querySelectorAll('.fx.in, .tw span.in').forEach(e => e.classList.remove('in'));
       cur = i; track.style.transform = 'translateY(' + (-100 * i) + '%)';
       va.classList.toggle('stack', i > 0);
-      links.forEach(l => l.classList.toggle('on', +l.dataset.go === i));
+      links.forEach(l => l.classList.toggle('on', +l.dataset.go === i || (+l.dataset.go === 0 && i === 1))); // foto's hoort bij home
       type(slides[i]);
     };
     links.forEach(l => l.addEventListener('click', () => go(+l.dataset.go)));
@@ -1661,8 +1727,8 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const box = document.querySelector('.va .rings3'); if (!box) return;
   let THREE, RoomEnvironment;
   try {
-    THREE = await import('https://esm.sh/three@0.170.0');
-    ({ RoomEnvironment } = await import('https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'));
+    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm');
+    ({ RoomEnvironment } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm'));
   } catch (e) { return; }
   const canvas = box.querySelector('canvas');
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -1673,12 +1739,12 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
   const cam = new THREE.OrthographicCamera(-1.75, 1.75, 1.75, -1.75, 0.1, 20); cam.position.set(0, 0, 8); cam.lookAt(0, 0, 0);
   // licht schuin van boven, vast: geeft de schaduw die blijft liggen
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.7, 2.1, 5); sun.castShadow = true;
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-0.7, 2.1, 5); sun.castShadow = false;
   sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 22; sun.shadow.blurSamples = 20; sun.shadow.bias = -0.0005;
   Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(sun);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.38 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.14 }));
   floor.position.z = -0.32; floor.receiveShadow = true; scene.add(floor);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(0.3, -0.4, 6); fill.castShadow = true;
+  const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(0.3, -0.4, 6); fill.castShadow = false;
   fill.shadow.mapSize.set(1024, 1024); fill.shadow.radius = 6; fill.shadow.blurSamples = 16; fill.shadow.bias = -0.0005;
   Object.assign(fill.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(fill);
   // trouwring: torus met een platte, brede band (comfort fit)
@@ -1694,19 +1760,23 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const ringGeo = new THREE.TorusGeometry(0.62, 0.075, 48, 200); ringGeo.scale(1, 1, 1.25);
   const group = new THREE.Group(); scene.add(group);
   const a = new THREE.Mesh(ringGeo, gold), b = new THREE.Mesh(ringGeo, gold);
-  a.position.set(-0.36, 0, 0); b.position.set(0.36, 0, 0.12); b.rotation.y = 0.12; a.rotation.y = -0.05;
+  // in elkaar gehaakt: elke ring kantelt rond de lijn door de twee kruispunten, in tegengestelde zin,
+  // zodat de rechterring boven op het bovenste kruispunt ligt en onder op het onderste
+  a.position.set(-0.36, 0, 0); b.position.set(0.36, 0, 0); a.rotation.x = -0.32; b.rotation.x = 0.32;
   [a, b].forEach(m => { m.castShadow = true; m.receiveShadow = true; group.add(m); });
   box.classList.add('on'); box.parentElement.classList.add('r3d');
   const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
   size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe(box);
-  // versie 2: een spot die boven de ringen in een grote cirkel draait; de omgeving draait mee zodat de glans meeloopt
-  const spot = new THREE.SpotLight(0xfff6e6, 140, 14, 0.42, 0.55, 1.1); spot.position.set(2.4, 0, 2.6); spot.target.position.set(0, 0, 0);
+  // versie 2: een spot die boven de ringen in een grote cirkel draait; glans en schaduw lopen mee, de omgeving blijft staan
+  const spot = new THREE.SpotLight(0xfff6e6, 190, 14, 0.42, 0.55, 1.1); spot.position.set(2.4, 0, 4); spot.target.position.set(0, 0, 0);
+  // de spot werpt zelf de schaduw, zodat die meedraait met het licht
+  spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 40; spot.shadow.blurSamples = 25; spot.shadow.bias = -0.0005; spot.shadow.camera.near = 0.5; spot.shadow.camera.far = 10;
   scene.add(spot, spot.target); spot.visible = false;
   let mode = 'spot', ang = 0; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {}
   const setMode = m => { mode = m;
     // zelfde look in beide versies: spot, mat-glanzend goud, gedimde omgeving. Alleen wat beweegt verschilt
-    spot.visible = true; sun.intensity = 0.5; scene.environmentIntensity = 1.15; gold.roughness = 0.55;
-    if (m === 'spot') group.rotation.z = 0; else { ang = 0; spot.position.set(2.4, 0, 2.6); scene.environmentRotation.set(0, 0, 0); }
+    spot.visible = true; sun.intensity = 0.15; fill.intensity = 0.35; scene.environmentIntensity = 1.15; gold.roughness = 0.55;
+    if (m === 'spot') group.rotation.z = 0; else { ang = 0; spot.position.set(2.4, 0, 4); scene.environmentRotation.set(0, 0, 0); }
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
     try { localStorage.setItem('ic-rings', m); } catch (_) {} };
   document.querySelectorAll('[data-rings]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.rings)));
@@ -1716,7 +1786,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const tick = now => {
     const dt = still ? 0 : (now - last) / 1000; last = now;
     if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;
-    else { ang += dt / 10 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 2.6); scene.environmentRotation.set(0, 0, ang); }
+    else { ang += dt / 10 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 4); }
     r.render(scene, cam); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();
@@ -1770,6 +1840,41 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
         s.style.transform = `translateY(${(r() * 14 - 7).toFixed(1)}px) rotate(${(r() * 10 - 6).toFixed(1)}deg)`; box.append(s); });
       return box; });
     src.replaceChildren(...boxes);
+  });
+})();
+
+// Mobiel-toggle: toont de versie in een kader van 390 px breed, zoals op een gsm
+(function(){
+  const b = document.getElementById('mobBtn'), f = document.getElementById('ptFrame'); if (!b || !f) return;
+  const set = on => { f.classList.toggle('mob', on); b.setAttribute('aria-pressed', on); try { localStorage.setItem('ic-mob', on ? '1' : ''); } catch (_) {} dispatchEvent(new Event('resize')); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-pressed') !== 'true'));
+  try { if (localStorage.getItem('ic-mob') === '1') set(true); } catch (_) {}
+})();
+
+// Carolle: menu scrolt binnen het scherm naar home, info of rsvp; het actieve woord volgt mee
+(function(){
+  document.querySelectorAll('.vc').forEach(vc => {
+    const links = [...vc.querySelectorAll('.cn a[data-to]')]; if (!links.length) return;
+    const scr = vc.closest('.pt-screen') || vc, targets = links.map(a => vc.querySelector(a.dataset.to));
+    const mark = i => links.forEach((a, k) => a.classList.toggle('on', k === i));
+    links.forEach((a, i) => { a.setAttribute('role', 'button'); a.tabIndex = 0;
+      const jump = () => { const t = targets[i]; if (!t) return; const top = i === 0 ? 0 : t.getBoundingClientRect().top - scr.getBoundingClientRect().top + scr.scrollTop - 24; scr.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); mark(i); };
+      a.addEventListener('click', jump); a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } }); });
+    scr.addEventListener('scroll', () => { const y = scr.getBoundingClientRect().top + scr.clientHeight / 3; let n = 0; targets.forEach((t, k) => { if (t && k && t.getBoundingClientRect().top < y) n = k; }); mark(n); }, { passive: true });
+  });
+})();
+
+// RSVP: "Ik kan niet" verbergt aantal en dieet; "Allergieën" toont een vrij veld
+(function(){
+  document.querySelectorAll('.vs .rsvp').forEach(f => {
+    const komst = f.querySelector('.seg.komst'), diet = f.querySelector('select'), welke = f.querySelector('.welke');
+    const sync = () => {
+      const niet = /kan niet/i.test(komst.querySelector('[aria-pressed="true"]')?.textContent || '');
+      f.querySelectorAll('.als-komt').forEach(e => e.hidden = niet);
+      welke.hidden = niet || diet.value !== 'allergie';
+    };
+    komst.addEventListener('click', () => setTimeout(sync));
+    diet.addEventListener('change', sync); sync();
   });
 })();
 

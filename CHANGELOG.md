@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: werkpagina gelijkgetrokken met het artefact: fotoboek met drie spreads, Tango met zacht zwart-wit en de hakken, nieuw RSVP-formulier, ringen met meedraaiende zachte schaduw, volledig scherm hersteld, mobiele weergave, knoppen herschikt.
 - `/ilona-christophe`: decision log weg van de werkpagina.
 - `/ilona-christophe`: werkpagina bijgewerkt: beslisde vragen naar de decision log, Content & tekst actueel, afgevallen inspiratie en ontwikkelaarsnotities weg.
 - `/ilona-christophe`: lichtspot rond de ringen 20% sneller (10 s per ronde).
