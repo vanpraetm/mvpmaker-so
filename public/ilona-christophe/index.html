@@ -1772,7 +1772,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   // trouwring met een echt profiel: de doorsnede is een afgeronde rechthoek (superellips), licht bol binnen en buiten
   // zoals een comfort-fit ring, met afgeronde randjes die scherpe glanslijnen vangen. Rond de as gedraaid en plat gelegd.
   // Het profiel is herbemonsterd op booglengte, zodat de textuur (gravure, krasjes) overal even groot blijft.
-  const ringGeo = (() => { const d = []; for (let i = 0; i <= 2000; i++) { const t = i / 2000 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), p = 2 / 5;
+  const ringGeo = (() => { const d = []; for (let i = 0; i <= 2000; i++) { const t = i / 2000 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), p = 2 / 3;
       d.push(new THREE.Vector2(0.62 + 0.072 * Math.sign(c) * Math.abs(c) ** p, 0.095 * Math.sign(s) * Math.abs(s) ** p)); }
     const len = [0]; for (let i = 1; i < d.length; i++) len.push(len[i - 1] + d[i].distanceTo(d[i - 1]));
     const pts = [], n = 180; let k = 0; for (let j = 0; j <= n; j++) { const L = j / n * len[len.length - 1];
