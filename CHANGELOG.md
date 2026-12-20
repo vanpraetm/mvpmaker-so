@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: RSVP is alles of niets; keuze vrijdag/zaterdag weg.
 - `/ilona-christophe`: nieuwe tekst in Tango ("We trouwen in Guéthary…", "Kom jij ook?"), met hoofdletters.
 - `/ilona-christophe`: in Tango "scroll of veeg" en de datumregel onder de namen weg.
 - `/ilona-christophe`: onderaan enkel "Ilona & Christophe", gecentreerd, in beide versies; monogram in Tango weg.
