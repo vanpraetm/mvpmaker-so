@@ -1649,7 +1649,7 @@ body{background:#fff}
   const canvas = box.querySelector('canvas');
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   r.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1) * 2, 3)); // supersampling: ook op gewone schermen scherp
-  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.2;
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -1671,7 +1671,7 @@ body{background:#fff}
     const y = c.height * (1 - 0.36), t = 'ilona  &  christophe';
     for (let i = 0; i < 1; i++) { x.save(); x.translate(c.width * 0.62, y); x.scale(1, 1.9); x.fillText(t, 0, 0); x.restore(); }
     const tx = new THREE.CanvasTexture(c); tx.anisotropy = 8; return tx; };
-  const gold = new THREE.MeshPhysicalMaterial({ color: 0xcf9a52, metalness: 1, roughness: 1, clearcoat: 0.25, clearcoatRoughness: 0.25,
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xdcb070, metalness: 1, roughness: 1, clearcoat: 0.25, clearcoatRoughness: 0.25,
     roughnessMap: engr('#4d4d4d', '#e6e6e6'), bumpMap: engr('#ffffff', '#000000'), bumpScale: 1.8 });
   const ringGeo = new THREE.TorusGeometry(0.62, 0.075, 48, 200); ringGeo.scale(1, 1, 1.25);
   const group = new THREE.Group(); scene.add(group);
@@ -1684,15 +1684,17 @@ body{background:#fff}
   // versie 2: een spot die boven de ringen in een grote cirkel draait; de omgeving draait mee zodat de glans meeloopt
   const spot = new THREE.SpotLight(0xfff6e6, 140, 14, 0.42, 0.55, 1.1); spot.position.set(2.4, 0, 2.6); spot.target.position.set(0, 0, 0);
   scene.add(spot, spot.target); spot.visible = false;
-  let mode = 'spot'; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {}
-  const setMode = m => { mode = m; spot.visible = m === 'spot'; sun.intensity = m === 'spot' ? 0.5 : 1.6; scene.environmentIntensity = m === 'spot' ? 0.9 : 1; gold.roughness = m === 'spot' ? 0.55 : 1; scene.environmentIntensity = m === 'spot' ? 0.9 : 0.8;
-    if (m === 'spot') group.rotation.z = 0; else scene.environmentRotation.set(0, 0, 0);
+  let mode = 'spot', ang = 0; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {}
+  const setMode = m => { mode = m;
+    // zelfde look in beide versies: spot, mat-glanzend goud, gedimde omgeving. Alleen wat beweegt verschilt
+    spot.visible = true; sun.intensity = 0.5; scene.environmentIntensity = 1.15; gold.roughness = 0.55;
+    if (m === 'spot') group.rotation.z = 0; else { ang = 0; spot.position.set(2.4, 0, 2.6); scene.environmentRotation.set(0, 0, 0); }
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
     try { localStorage.setItem('ic-rings', m); } catch (_) {} };
   document.querySelectorAll('[data-rings]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.rings)));
   setMode(mode);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let last = performance.now(), ang = 0;
+  let last = performance.now();
   const tick = now => {
     const dt = still ? 0 : (now - last) / 1000; last = now;
     if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;

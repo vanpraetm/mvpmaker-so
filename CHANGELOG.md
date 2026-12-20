@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: ringversie Draaien heeft dezelfde look als Lichtspot; goud lichter.
 - `/ilona-christophe`: 3D-ringen niet meer gepixeld op schermen zonder retina (2× supersampling, canvas schaalt mee).
 - `/ilona-christophe`: Carolle-boek met vijf foto's van het koppel en een handgeschreven datum; krabbels bij info en RSVP weg, naam in zwart, slotregel "Tot in Guéthary / xoxo Ilona & Christophe". `/api/ilona-foto` kent nu ook schoenen, tafel en koppel.
 - `/ilona-christophe`: Carolle heeft een fotoboek om door te klikken (pijltjes, toetsen, vegen), foto's liggen plat op de spread; handschrift in Zeyada, losse schuine woorden met een getekende pijl.
