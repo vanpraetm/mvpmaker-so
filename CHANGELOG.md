@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: nieuwe tekst in Tango ("We trouwen in Guéthary…", "Kom jij ook?"), met hoofdletters.
 - `/ilona-christophe`: in Tango "scroll of veeg" en de datumregel onder de namen weg.
 - `/ilona-christophe`: onderaan enkel "Ilona & Christophe", gecentreerd, in beide versies; monogram in Tango weg.
 - `/ilona-christophe`: fotoboek als gescande magazine-spread: gedrukte tekst en een scherpe tafelfoto als ondergrond, brede vouw, foto's als platte collage van gelijke grootte.
