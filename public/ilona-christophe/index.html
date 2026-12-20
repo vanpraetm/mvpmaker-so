@@ -1769,17 +1769,33 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(0.3, -0.4, 6); fill.castShadow = true;
   fill.shadow.mapSize.set(1024, 1024); fill.shadow.radius = 3; fill.shadow.blurSamples = 16; fill.shadow.bias = -0.0005;
   Object.assign(fill.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(fill);
-  // trouwring: torus met een platte, brede band (comfort fit)
-  // gravure "ilona & christophe" op de schuine binnenrand: mat in gepolijst goud, met reliëf, zodat ze oplicht als het licht erover schuift
-  const engr = (bg, fg) => { const c = document.createElement('canvas'); c.width = 4096; c.height = 512; const x = c.getContext('2d');
-    x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.fillStyle = fg; x.textBaseline = 'middle';
-    x.font = 'italic 96px "Libre Baskerville", Georgia, serif';
-    const y = c.height * (1 - 0.36), t = 'ilona  &  christophe';
-    for (let i = 0; i < 1; i++) { x.save(); x.translate(c.width * 0.62, y); x.scale(1, 1.9); x.fillText(t, 0, 0); x.restore(); }
+  // trouwring met een echt profiel: de doorsnede is een afgeronde rechthoek (superellips), licht bol binnen en buiten
+  // zoals een comfort-fit ring, met afgeronde randjes die scherpe glanslijnen vangen. Rond de as gedraaid en plat gelegd.
+  // Het profiel is herbemonsterd op booglengte, zodat de textuur (gravure, krasjes) overal even groot blijft.
+  const ringGeo = (() => { const d = []; for (let i = 0; i <= 2000; i++) { const t = i / 2000 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t), p = 2 / 5;
+      d.push(new THREE.Vector2(0.62 + 0.072 * Math.sign(c) * Math.abs(c) ** p, 0.095 * Math.sign(s) * Math.abs(s) ** p)); }
+    const len = [0]; for (let i = 1; i < d.length; i++) len.push(len[i - 1] + d[i].distanceTo(d[i - 1]));
+    const pts = [], n = 180; let k = 0; for (let j = 0; j <= n; j++) { const L = j / n * len[len.length - 1];
+      while (k < len.length - 2 && len[k + 1] < L) k++; const f = (L - len[k]) / ((len[k + 1] - len[k]) || 1); pts.push(d[k].clone().lerp(d[k + 1], f)); }
+    const g = new THREE.LatheGeometry(pts, 320); g.rotateX(Math.PI / 2); return g; })();
+  // oppervlak: één set vaste (geseede) krasjes, vooral in de richting van de band, plus een paar willekeurige.
+  // De gravure zit op de binnenkant, als laserwerk: schuine wanden (vervaagd reliëf), een ruwe, donkere bodem.
+  const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+  const scr = []; for (let i = 0; i < 2600; i++) { const along = i < 2350, a = along ? (rnd() - 0.5) * 0.12 : rnd() * Math.PI;
+    scr.push([rnd() * 4096, rnd() * 512, a, along ? 30 + rnd() * 420 : 10 + rnd() * 90, rnd()]); }
+  const ENGR_V = 0.40, ENGR_PX = 70;
+  const tex = (bg, fg, scratch, blur) => { const c = document.createElement('canvas'); c.width = 4096; c.height = 512; const x = c.getContext('2d');
+    x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
+    if (scratch) { x.lineWidth = 1; for (const [sx, sy, a, l, v] of scr) { x.strokeStyle = scratch(v); x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + Math.cos(a) * l, sy + Math.sin(a) * l); x.stroke(); } }
+    x.fillStyle = fg; x.textBaseline = 'middle'; x.font = `italic ${ENGR_PX}px "Libre Baskerville", Georgia, serif`; if (blur) x.filter = `blur(${blur}px)`;
+    x.save(); x.translate(c.width * 0.62, c.height * (1 - ENGR_V)); x.scale(1, 1.6); x.fillText('ilona  &  christophe', 0, 0); x.restore();
     const tx = new THREE.CanvasTexture(c); tx.anisotropy = 8; return tx; };
+  const albedo = tex('#ffffff', '#6e5536', null, 0.6); albedo.colorSpace = THREE.SRGBColorSpace; // donkere bodem in de gravure
   const gold = new THREE.MeshPhysicalMaterial({ color: 0xdcb070, metalness: 1, roughness: 1, clearcoat: 0.25, clearcoatRoughness: 0.25,
-    roughnessMap: engr('#4d4d4d', '#e6e6e6'), bumpMap: engr('#ffffff', '#000000'), bumpScale: 1.8 });
-  const ringGeo = new THREE.TorusGeometry(0.62, 0.075, 48, 200); ringGeo.scale(1, 1, 1.25);
+    map: albedo,
+    roughnessMap: tex('#4d4d4d', '#f0f0f0', v => v < 0.5 ? '#5e5e5e' : '#424242', 0),   // krasjes iets ruwer of gladder, gravurebodem mat
+    bumpMap: tex('#ffffff', '#000000', v => v < 0.3 ? '#f2f2f2' : '#fbfbfb', 3), bumpScale: 3, // schuine wanden, ondiepe krasjes
+    anisotropy: 0.45, anisotropyRotation: 0 });                                          // glans rekt mee in de richting van de band
   const group = new THREE.Group(); scene.add(group);
   const a = new THREE.Mesh(ringGeo, gold), b = new THREE.Mesh(ringGeo, gold);
   // in elkaar gehaakt: elke ring kantelt rond de lijn door de twee kruispunten, in tegengestelde zin,

@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- /ilona-christophe: ringen met echt profiel, diepere gravure en fijne krasjes.
 - /ilona-christophe: ringen krijgen een studio-omgeving die meedraait met de spot, en contactschaduw.
 - EProcurement: Hulpkas-oproep naar Moeilijk (veiligheidscertificaat bij de aanvraag); beste kans is nu Leerpunt.
 - `/ilona-christophe`: lorem ipsum in de uitklapblokken van beide versies, in Libre Baskerville.
