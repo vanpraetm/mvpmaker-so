@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: fotoboek bij Carolle heeft twee volle spreads in plaats van drie.
 - `/ilona-christophe`: overal "Ilona & Christophe", Ilona eerst; monogram I&C.
 - `/ilona-christophe`: ringversie Draaien heeft dezelfde look als Lichtspot; goud lichter.
 - `/ilona-christophe`: 3D-ringen niet meer gepixeld op schermen zonder retina (2× supersampling, canvas schaalt mee).
