@@ -961,6 +961,12 @@ body{background:#fff}
 .vs details .pd p,.vs details > p{font-family:var(--bask);line-height:1.7}
 .vc details .pd p{font-size:13px}
 .va details .pd p{font-size:14px}
+/* Boektekst schaalt mee met de pagina, niet met het scherm: op mobiel blijft ze in verhouding even groot als op desktop.
+   cqw verwijst hier naar de breedte van één pagina. Bovengrens = de grootte op desktop */
+.vc .pg{container-type:inline-size}
+.vc .pg .print.col{font-size:min(10px,2.16cqw)}
+.vc .pg .print.quote{font-size:min(15px,3.12cqw)}
+.vc .pg .pg-note{font-size:min(34px,6.87cqw)}
 
 </style>
 </head>
