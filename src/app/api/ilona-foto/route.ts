@@ -3,7 +3,7 @@ import { pinOk } from "@/lib/ilona-pin";
 
 // Photos of /ilona-christophe live in Blob under ilona-foto/, never in this public repo.
 // The page fetches them with the pin in a header and shows them as object URLs.
-const NAMES = new Set(["ring-zee", "samen"]);
+const NAMES = new Set(["ring-zee", "samen", "schoenen", "tafel", "koppel"]);
 
 export async function GET(req: Request) {
   if (!pinOk(req.headers.get("x-pin") ?? "")) return new Response(null, { status: 401 });
