@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: "Tot in Guéthary!" rechts onderaan; citaat in het fotoboek weg.
 - `/ilona-christophe`: "Tot in Guéthary!" handgeschreven terug onderaan bij Carolle.
 - `/ilona-christophe`: drie zwart-witfoto's in Tango (achter de pincode).
 - `/ilona-christophe`: RSVP is alles of niets; keuze vrijdag/zaterdag weg.
