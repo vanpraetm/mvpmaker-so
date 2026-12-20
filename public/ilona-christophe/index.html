@@ -1738,7 +1738,7 @@ body{background:#fff}
     const box = document.createElement('span'); box.className = 'scrib';
     words.forEach(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w;
       s.style.transform = `translateY(${(r() * 14 - 7).toFixed(1)}px) rotate(${(r() * 10 - 6).toFixed(1)}deg)`; box.append(s); });
-    box.insertAdjacentHTML('beforeend', arrow);
+    if (el.classList.contains('scr')) box.insertAdjacentHTML('beforeend', arrow);
     src.replaceChildren(box);
   });
 })();
