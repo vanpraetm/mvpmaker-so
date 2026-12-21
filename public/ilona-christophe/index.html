@@ -969,6 +969,7 @@ body{background:#fff}
 .vc .pg .pg-note{font-size:min(34px,6.87cqw)}
 /* Versie 1 en 2 staan als tabs bovenaan; de versieknoppen in de werkbalk zijn dan overbodig */
 .pt-sub .pt-lbl,.pt-sub [data-app]{display:none}
+.rg-pick{flex-wrap:wrap}
 
 </style>
 </head>
@@ -1108,7 +1109,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen als 3D-render, echt loodrecht van bovenaf, die rond hun as draaien zoals de borden bij Tango. De schaduw blijft liggen. De namen staan eronder.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
-  <div class="ctx-sec"><div class="ey">Ringen</div><div class="rg-pick" role="group" aria-label="Animatie van de ringen"><button type="button" data-rings="spot" aria-pressed="true">1 · Lichtspot</button><button type="button" data-rings="spin" aria-pressed="false">2 · Draaien</button></div><p class="rg-note">1: de ringen liggen stil naast elkaar, een spot cirkelt erboven en de glans draait mee. 2: de ringen draaien rond hun as. Binnenin staat "ilona &amp; christophe" gegraveerd.</p></div>
+  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="spot" aria-pressed="true">Ringen lichtspot</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button><button type="button" data-rings="bouquet" aria-pressed="false">Boeket</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. De ringen liggen stil onder een spot die rondcirkelt, of draaien zelf rond hun as. In de ringen staat "ilona &amp; christophe" gegraveerd. De bruidstaart (van bovenaf) en het boeket in een glazen vaas (van opzij) draaien langzaam rond hun as.</p></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1791,11 +1792,143 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   // de spot werpt zelf de schaduw, zodat die meedraait met het licht
   spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 40; spot.shadow.blurSamples = 25; spot.shadow.bias = -0.0005; spot.shadow.camera.near = 0.5; spot.shadow.camera.far = 10;
   scene.add(spot, spot.target); spot.visible = false;
-  let mode = 'spot', ang = 0; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {}
+  // ——— Objecten naast de ringen: bruidstaart en boeket, van bovenaf, draaiend rond hun as. Pas gebouwd als je ze kiest.
+  // Roos: elk blad is een gebogen vlak (kom in de breedte, omkrullende top), laag per laag verder open.
+  // Kleur per hoekpunt: diep in het hart, lichter naar de rand, met kleine verschillen per blad.
+  const R2 = (q => () => (q = (q * 48271) % 2147483647) / 2147483647)(5);
+  const roseGeo = (col, open = 1) => {
+    const P = [], C = [], I = [], base = new THREE.Color(col), deep = base.clone().multiplyScalar(0.58).lerp(new THREE.Color(0xb9b48c), 0.4), edge = base.clone().lerp(new THREE.Color(0xffffff), 0.22);
+    const NU = 10, NV = 12; let ga = R2() * 6.28;
+    [3, 4, 5, 6, 6, 7].forEach((n, k) => {
+      const L = 0.3 + 0.11 * k, W = 0.24 + 0.075 * k, th = Math.min(1.2, (0.05 + 0.22 * k) * open), cup = 0.9 - 0.08 * k, curl = 0.025 * k * k * open, r0 = 0.01 + 0.035 * k, z0 = -0.025 * k;
+      for (let p = 0; p < n; p++) {
+        const ph = ga + (p + R2() * 0.25) / n * 6.2832, ex = Math.cos(ph), ey = Math.sin(ph), ct = Math.cos(th), sn = Math.sin(th), st = P.length / 3, tint = 0.92 + R2() * 0.12;
+        for (let j = 0; j <= NV; j++) { const v = j / NV, w = W * v ** 0.45 * Math.max(0, 1 - v ** 7) ** 0.4 + 0.01; // breed met een ronde top
+          for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, a = u * w, al = v * L, off = cup * u * u * w - curl * v ** 3;
+            P.push(ex * (r0 + al * sn - off * ct) - ey * a, ey * (r0 + al * sn - off * ct) + ex * a, z0 + al * ct + off * sn);
+            const c = deep.clone().lerp(base, Math.min(1, 0.05 + v * 0.85 + k * 0.07)).lerp(edge, Math.max(0, v - 0.75) * 3 * Math.abs(u) ** 0.5).multiplyScalar(tint);
+            C.push(c.r, c.g, c.b); } }
+        for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const q = st + j * (NU + 1) + i; I.push(q, q + 1, q + NU + 1, q + 1, q + NU + 2, q + NU + 1); }
+      }
+      ga += 2.39996;
+    });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+  // blad: spits ovaal met middennerf (licht gevouwen) en een doorhangende punt; ligt langs +x
+  const leafGeo = (L, W, round) => { const P = [], I = [], NU = 6, NV = 10;
+    for (let j = 0; j <= NV; j++) { const v = j / NV, w = W * Math.sin(Math.PI * (round ? v : Math.min(1, v * 1.15))) ** (round ? 0.6 : 0.9);
+      for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1; P.push(v * L, u * w, Math.abs(u) * w * 0.35 - 0.25 * L * v * v); } }
+    for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const q = j * (NU + 1) + i; I.push(q, q + 1, q + NU + 1, q + 1, q + NU + 2, q + NU + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+  const petalMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.62, sheen: 1, sheenRoughness: 0.35, sheenColor: 0xffffff, side: THREE.DoubleSide, envMapIntensity: 0.28 });
+  const leafMat = new THREE.MeshPhysicalMaterial({ color: 0x55684a, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4, side: THREE.DoubleSide, envMapIntensity: 0.5 });
+  const eucMat = new THREE.MeshPhysicalMaterial({ color: 0x8ea095, roughness: 0.7, sheen: 0.6, sheenColor: 0xdfe8e2, side: THREE.DoubleSide, envMapIntensity: 0.45 });
+  const gypMat = new THREE.MeshStandardMaterial({ color: 0xfbfaf6, roughness: 0.85, envMapIntensity: 0.5 });
+  const shadowAll = g => g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  const rose = (col, size, x, y, z, tilt, open) => { const m = new THREE.Mesh(roseGeo(col, open), petalMat); m.scale.setScalar(size); m.position.set(x, y, z);
+    const ph = Math.atan2(y, x); m.rotateOnWorldAxis(new THREE.Vector3(-Math.sin(ph), Math.cos(ph), 0), tilt); m.rotateZ(R2() * 6.28); return m; };
+  const leaf = (mat, L, W, round, x, y, z, ph, down) => { const m = new THREE.Mesh(leafGeo(L, W, round), mat); m.position.set(x, y, z); m.rotation.set(0, down, 0); m.rotation.order = 'ZYX'; m.rotation.z = ph; return m; };
+  const gyps = (g, cx, cy, cz, n, spread) => { const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.017, 1), gypMat, n), d = new THREE.Object3D();
+    for (let i = 0; i < n; i++) { d.position.set(cx + (R2() - 0.5) * spread, cy + (R2() - 0.5) * spread, cz + R2() * 0.05); d.scale.setScalar(0.7 + R2() * 0.6); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
+    im.castShadow = true; g.add(im); };
+  const IVORY = 0xf6f2ea, BLUSH = 0xf9f7f2, BORD = 0xf1ece0; // alle rozen wit, met kleine verschillen in tint
+  // ——— Boeket zoals op de foto: los, kleurrijk veldboeket in een amberkleurige glazen vaas, van opzij gezien.
+  // Elke bloem is opgebouwd uit gebogen blaadjes (zelfde techniek als de rozen), op een steel die tot op de bodem van de vaas loopt.
+  const bloom = layers => { const P = [], C = [], I = [], NU = 8, NV = 10; let ga = R2() * 6.28;
+    layers.forEach(({ n, L, W, th, cup = 0.5, curl = 0, r0 = 0.02, z0 = 0, col, deep, tip }) => {
+      const cb = new THREE.Color(col), cd = deep != null ? new THREE.Color(deep) : cb.clone().multiplyScalar(0.6), cw = tip != null ? new THREE.Color(tip) : cb.clone();
+      for (let p = 0; p < n; p++) { const ph = ga + (p + R2() * 0.3) / n * 6.2832, ex = Math.cos(ph), ey = Math.sin(ph), ct = Math.cos(th), sn = Math.sin(th), st = P.length / 3, tint = 0.9 + R2() * 0.15;
+        for (let j = 0; j <= NV; j++) { const v = j / NV, w = W * v ** 0.45 * Math.max(0, 1 - v ** 7) ** 0.4 + 0.008;
+          for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, aa = u * w, al = v * L, off = cup * u * u * w - curl * v ** 3;
+            P.push(ex * (r0 + al * sn - off * ct) - ey * aa, ey * (r0 + al * sn - off * ct) + ex * aa, z0 + al * ct + off * sn);
+            const c = cd.clone().lerp(cb, Math.min(1, v * 1.6)).lerp(cw, Math.max(0, v - 0.6) * 2.5).multiplyScalar(tint); C.push(c.r, c.g, c.b); } }
+        for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const q = st + j * (NU + 1) + i; I.push(q, q + 1, q + NU + 1, q + 1, q + NU + 2, q + NU + 1); } }
+      ga += 2.39996; });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+  const flMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.6, sheen: 1, sheenRoughness: 0.4, sheenColor: 0xffffff, side: THREE.DoubleSide, envMapIntensity: 0.35 });
+  const yelMat = new THREE.MeshStandardMaterial({ color: 0xe9b92e, roughness: 0.8, envMapIntensity: 0.3 });
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x2b2a38, roughness: 0.8 });
+  const stemMat = new THREE.MeshStandardMaterial({ color: 0x5d7a3c, roughness: 0.6, envMapIntensity: 0.4 });
+  const Z = new THREE.Vector3(0, 0, 1);
+  const dots = (g, n, r, z, rad, mat) => { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(rad, 6, 4), mat, n), d = new THREE.Object3D();
+    for (let i = 0; i < n; i++) { const a = i / n * 6.2832; d.position.set(Math.cos(a) * r, Math.sin(a) * r, z); d.updateMatrix(); im.setMatrixAt(i, d.matrix); } g.add(im); };
+  const head = { // elke bloem kijkt langs +z
+    poppy: () => { const g = new THREE.Group(); g.add(new THREE.Mesh(bloom([{ n: 6, L: 0.5, W: 0.4, th: 1.0, cup: 0.45, curl: 0.04, col: 0x4f80d8, deep: 0x22408f, tip: 0x7fa6ea }]), flMat));
+      const c = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 8), yelMat); c.scale.z = 0.5; c.position.z = 0.05; g.add(c); dots(g, 22, 0.12, 0.05, 0.014, darkMat); return g; },
+    cosmos: col => { const g = new THREE.Group(); g.add(new THREE.Mesh(bloom([{ n: 8, L: 0.55, W: 0.18, th: 1.35, cup: 0.18, col, deep: 0x4a2a7a }]), flMat));
+      const c = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), yelMat); c.scale.z = 0.6; c.position.z = 0.03; g.add(c); return g; },
+    zinnia: (col, deep) => { const g = new THREE.Group(); g.add(new THREE.Mesh(bloom([{ n: 16, L: 0.46, W: 0.1, th: 1.45, cup: 0.3, col, deep }, { n: 14, L: 0.38, W: 0.1, th: 1.15, cup: 0.3, col, deep, z0: 0.02 }, { n: 12, L: 0.28, W: 0.09, th: 0.85, cup: 0.3, col, deep, z0: 0.04 }, { n: 9, L: 0.18, W: 0.08, th: 0.45, cup: 0.3, col, deep, z0: 0.06 }]), flMat)); return g; },
+    rose: (col, deep) => { const g = new THREE.Group(); g.add(new THREE.Mesh(bloom([3, 4, 5, 6, 6, 7].map((n, k) => ({ n, L: 0.3 + 0.11 * k, W: 0.24 + 0.075 * k, th: Math.min(1.2, 0.05 + 0.22 * k), cup: 0.9 - 0.08 * k, curl: 0.025 * k * k, r0: 0.01 + 0.035 * k, z0: -0.025 * k, col, deep }))), flMat)); return g; },
+    hydrangea: () => { const g = new THREE.Group(), fg = bloom([{ n: 4, L: 0.5, W: 0.44, th: 1.35, cup: 0.25, col: 0xea8ea6, deep: 0xbf4f72, tip: 0xf4b8c6 }]), N = 75, im = new THREE.InstancedMesh(fg, flMat, N), d = new THREE.Object3D();
+      for (let i = 0; i < N; i++) { const t = (i + 0.5) / N, zc = 1 - t * 1.15, rr = Math.sqrt(Math.max(0, 1 - zc * zc)), ph = i * 2.39996, nrm = new THREE.Vector3(Math.cos(ph) * rr, Math.sin(ph) * rr, zc).normalize();
+        d.position.copy(nrm).multiplyScalar(0.3); d.quaternion.setFromUnitVectors(Z, nrm); d.rotateZ(R2() * 6.28); d.scale.setScalar(0.11 + R2() * 0.03); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
+      g.add(im); return g; },
+  };
+  const curveTo = (H, bend) => new THREE.CatmullRomCurve3([new THREE.Vector3(H.x * 0.12, H.y * 0.12, -0.2), new THREE.Vector3(H.x * 0.22, H.y * 0.22, 1.25), new THREE.Vector3(H.x * 0.7 + (bend || 0), H.y * 0.7, (1.25 + H.z) / 2 + 0.15), H]);
+  const stem = (g, curve, rad) => g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, rad || 0.016, 6), stemMat));
+  const place = (g, h, x, y, z, s) => { const H = new THREE.Vector3(x * 1.5, y * 1.2, z), c = curveTo(H); stem(g, c); h.scale.setScalar(s); h.position.copy(H);
+    h.quaternion.setFromUnitVectors(Z, c.getTangent(1).add(new THREE.Vector3(0, 0, 0.3)).normalize()); g.add(h); };
+  const delphinium = g => { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, -0.2), new THREE.Vector3(0.08, 0, 1.25), new THREE.Vector3(0.35, 0.05, 2.4), new THREE.Vector3(0.55, 0.02, 3.65)]); stem(g, c, 0.02);
+    const fg = bloom([{ n: 5, L: 0.5, W: 0.44, th: 1.3, cup: 0.3, col: 0x4d74e6, deep: 0x26379c, tip: 0x86a3f0 }]), N = 46, im = new THREE.InstancedMesh(fg, flMat, N), d = new THREE.Object3D();
+    for (let i = 0; i < N; i++) { const t = 0.5 + i / N * 0.5, p = c.getPoint(t), tg = c.getTangent(t), ph = i * 2.39996, out = new THREE.Vector3(Math.cos(ph), Math.sin(ph), 0).addScaledVector(tg, 0.4).normalize();
+      d.position.copy(p).addScaledVector(out, 0.07); d.quaternion.setFromUnitVectors(Z, out); d.scale.setScalar(0.12 - t * 0.07 + R2() * 0.015); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
+    g.add(im); };
+  const eucalyptus = (g, H, bend) => { const c = curveTo(H, bend); stem(g, c, 0.012); const lg = leafGeo(0.16, 0.08, true);
+    for (let i = 0; i < 18; i++) { const t = 0.42 + i / 18 * 0.58, p = c.getPoint(t), tg = c.getTangent(t);
+      for (const sd of [-1, 1]) { const m = new THREE.Mesh(lg, eucMat), side = new THREE.Vector3().crossVectors(tg, Z).normalize().multiplyScalar(sd);
+        m.position.copy(p); m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), side.addScaledVector(tg, 0.4).normalize()); m.rotateX(R2() - 0.5); m.scale.setScalar(1 - t * 0.4); g.add(m); } } };
+  const buildBouquet = () => { const g = new THREE.Group();
+    // amberkleurige glazen vaas: druppelvorm, smalle hals met een lipje
+    const vp = [new THREE.Vector2(0.001, 0)]; for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI / 2; vp.push(new THREE.Vector2(0.3 + 0.06 * Math.sin(a), 0.06 - 0.06 * Math.cos(a))); }
+    for (let i = 1; i <= 40; i++) { const t = i / 40; vp.push(new THREE.Vector2(0.27 + 0.3 * Math.sin(Math.PI * t ** 0.75) * (1 - 0.15 * t) + 0.08 * (1 - t), 0.06 + t * 1.5)); }
+    vp.push(new THREE.Vector2(0.3, 1.58), new THREE.Vector2(0.28, 1.6));
+    const vg = new THREE.LatheGeometry(vp, 96); vg.rotateX(Math.PI / 2);
+    const glass = new THREE.MeshPhysicalMaterial({ color: 0xf0c48c, transmission: 1, roughness: 0.06, thickness: 0.5, ior: 1.5, attenuationColor: new THREE.Color(0xd08a3e), attenuationDistance: 2.6, side: THREE.DoubleSide, envMapIntensity: 1 });
+    const vase = new THREE.Mesh(vg, glass); vase.position.z = -0.32; g.add(vase);
+    delphinium(g);
+    place(g, head.hydrangea(), 0.02, -0.12, 2.35, 1);
+    place(g, head.rose(0xe7a0ab, 0x9e4a5e), -0.28, -0.05, 2.15, 0.22); place(g, head.rose(0xeeb3bb, 0xa85a6c), 0.3, 0.2, 2.05, 0.18);
+    place(g, head.poppy(), 0.55, -0.12, 2.15, 0.3); place(g, head.poppy(), 0.85, 0.05, 1.85, 0.27); place(g, head.poppy(), 0.18, -0.3, 1.75, 0.27);
+    place(g, head.cosmos(0x9a6ed8), -0.45, -0.12, 2.3, 0.3); place(g, head.cosmos(0xa47ae0), -0.55, 0.12, 1.85, 0.28); place(g, head.cosmos(0x8f64cf), -0.05, 0.2, 2.85, 0.26);
+    place(g, head.zinnia(0xf2782a, 0xc04a14), 0.62, 0.05, 2.85, 0.36); place(g, head.zinnia(0xf2b12a, 0xc98414), -0.55, 0.05, 2.62, 0.32); place(g, head.zinnia(0xf4a525, 0xc77a10), -0.75, -0.08, 2.0, 0.3);
+    place(g, head.rose(0x6a2f8e, 0x2f0f4a), -0.1, 0.05, 2.9, 0.2);
+    eucalyptus(g, new THREE.Vector3(1.35, -0.05, 1.95), 0.3); eucalyptus(g, new THREE.Vector3(-1.15, 0.1, 2.85), -0.2); eucalyptus(g, new THREE.Vector3(0.9, 0.25, 2.6), 0.1); eucalyptus(g, new THREE.Vector3(-0.9, -0.3, 2.2), -0.1); eucalyptus(g, new THREE.Vector3(0.35, -0.4, 3.0), 0.05); eucalyptus(g, new THREE.Vector3(-0.3, 0.4, 2.5), 0);
+    place(g, head.rose(0xf3c9cf, 0xb06a78), -0.95, -0.1, 1.95, 0.2); place(g, head.cosmos(0x9a6ed8), 0.95, -0.2, 2.45, 0.27); place(g, head.zinnia(0xf2782a, 0xc04a14), 0.3, -0.2, 2.55, 0.3);
+    for (let i = 0; i < 26; i++) { const ph = i / 26 * 6.28 * 3, zz = 1.4 + (i % 6) * 0.17, m = new THREE.Mesh(leafGeo(0.36 + R2() * 0.12, 0.1, false), leafMat); m.position.set(Math.cos(ph) * (0.15 + (zz - 1.4) * 0.5), Math.sin(ph) * (0.15 + (zz - 1.4) * 0.5), zz);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(Math.cos(ph), Math.sin(ph), 0.5).normalize()); g.add(m); }
+    g.traverse(m => { if (m.isMesh && m !== vase) { m.castShadow = true; m.receiveShadow = true; } });
+    g.visible = false; scene.add(g); return g; };
+  // het boeket is van opzij gezien (de vaas zie je niet van bovenaf), met raamlicht schuin van voren
+  const cam2 = new THREE.PerspectiveCamera(30, 1, 0.1, 50); cam2.up.set(0, 0, 1); cam2.position.set(0, -7.6, 2.1); cam2.lookAt(0, 0, 1.6);
+  const win = new THREE.DirectionalLight(0xfff1de, 0); win.position.set(-3, -4, 5); win.shadow.mapSize.set(2048, 2048); win.shadow.radius = 6; win.shadow.blurSamples = 16; win.shadow.normalBias = 0.02;
+  Object.assign(win.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.5, far: 20 }); scene.add(win);
+  const buildCake = () => { const g = new THREE.Group();
+    const nc = document.createElement('canvas'); nc.width = nc.height = 256; const nx = nc.getContext('2d'); nx.fillStyle = '#808080'; nx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 400; i++) { nx.fillStyle = `rgba(${R2() < 0.5 ? '255,255,255' : '0,0,0'},0.05)`; nx.beginPath(); nx.arc(R2() * 256, R2() * 256, 6 + R2() * 26, 0, 6.3); nx.fill(); }
+    const nt = new THREE.CanvasTexture(nc); nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.repeat.set(4, 2);
+    const fond = new THREE.MeshPhysicalMaterial({ color: 0xf6f1e9, roughness: 0.48, sheen: 0.5, sheenRoughness: 0.5, sheenColor: 0xffffff, bumpMap: nt, bumpScale: 0.6, envMapIntensity: 0.4 });
+    const pearl = new THREE.MeshPhysicalMaterial({ color: 0xf8f3ea, roughness: 0.3, clearcoat: 0.6, sheen: 0.5, envMapIntensity: 0.6 });
+    let z = -0.32; const top = [];
+    [[1.22, 0.44], [0.88, 0.4], [0.56, 0.38]].forEach(([r, h]) => { const e = 0.045, pts = [new THREE.Vector2(0.001, 0), new THREE.Vector2(r, 0), new THREE.Vector2(r, h - e)];
+      for (let i = 1; i <= 8; i++) { const t = i / 8 * Math.PI / 2; pts.push(new THREE.Vector2(r - e + e * Math.cos(t), h - e + e * Math.sin(t))); } pts.push(new THREE.Vector2(0.001, h));
+      const geo = new THREE.LatheGeometry(pts, 160); geo.rotateX(Math.PI / 2); const m = new THREE.Mesh(geo, fond); m.position.z = z; g.add(m);
+      const n = Math.round(r * 6.2832 / 0.056), im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.027, 12, 8), pearl, n), d = new THREE.Object3D();
+      for (let i = 0; i < n; i++) { const a = i / n * 6.2832; d.position.set(Math.cos(a) * (r + 0.012), Math.sin(a) * (r + 0.012), z + 0.027); d.updateMatrix(); im.setMatrixAt(i, d.matrix); } g.add(im);
+      z += h; top.push(z); });
+    // suikerbloemen: een tros bovenop, die als een waterval over de lagen naar beneden loopt
+    [[BORD, 0.2, 0.04, 0.02, 0], [IVORY, 0.21, -0.2, 0.16, 0.25], [BLUSH, 0.19, 0.14, -0.2, 0.3]].forEach(([c, s, x, y, t]) => g.add(rose(c, s, x, y, top[2] + 0.02, t, 0.95)));
+    [[BLUSH, 0.17, 0.5, -0.52, 1, 0.5], [IVORY, 0.16, 0.66, -0.32, 1, 0.5], [IVORY, 0.17, 0.84, -0.78, 0, 0.6], [BORD, 0.15, 1.02, -0.52, 0, 0.6]].forEach(([c, s, x, y, k, t]) => g.add(rose(c, s, x, y, top[k] + 0.02, t, 0.9)));
+    [[0.3, -0.08, 2], [-0.08, 0.36, 2], [0.38, -0.66, 1], [0.92, -0.32, 0], [1.08, -0.8, 0], [0.72, -0.95, 0]].forEach(([x, y, k]) => g.add(leaf(leafMat, 0.22, 0.06, false, x, y, top[k] + 0.02, Math.atan2(y, x) + (R2() - 0.5), 0.2)));
+    g.scale.setScalar(0.8); g.position.z = -0.064; // past ruim binnen het kader, voet blijft op de vloer
+    gyps(g, 0.24, 0.3, top[2] + 0.04, 10, 0.12); gyps(g, 0.62, -0.62, top[1] + 0.04, 10, 0.14); gyps(g, 1.0, -0.7, top[0] + 0.04, 8, 0.12);
+    shadowAll(g); g.visible = false; scene.add(g); return g; };
+  const OBJ = {}; const LABEL = { spot: 'Twee gouden ringen, van bovenaf', spin: 'Twee gouden ringen, van bovenaf', cake: 'Witte bruidstaart van drie lagen, van bovenaf', bouquet: 'Kleurrijk boeket in een amberkleurige glazen vaas' };
+  let mode = 'spot', ang = 0; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {} if (!LABEL[mode]) mode = 'spot';
   const setMode = m => { mode = m;
     // zelfde look in beide versies: spot, mat-glanzend goud, gedimde omgeving. Alleen wat beweegt verschilt
     spot.visible = true; sun.intensity = 0.15; fill.intensity = 0.35; scene.environmentIntensity = 1.15; gold.roughness = 0.35;
     if (m === 'spot') group.rotation.z = 0; else { ang = 0; spot.position.set(2.4, 0, 4); scene.environmentRotation.set(0, 0, 0); }
+    if (m === 'cake' && !OBJ.cake) OBJ.cake = buildCake(); if (m === 'bouquet' && !OBJ.bouquet) OBJ.bouquet = buildBouquet();
+    group.visible = m === 'spot' || m === 'spin'; r.toneMappingExposure = group.visible ? 1.2 : 0.85; spot.shadow.normalBias = fill.shadow.normalBias = group.visible ? 0 : 0.02; /* geen schaduwvlekjes op dunne blaadjes */ for (const k in OBJ) OBJ[k].visible = k === m; win.intensity = m === 'bouquet' ? 2.6 : 0; win.castShadow = m === 'bouquet'; spot.visible = m !== 'bouquet'; box.setAttribute('aria-label', LABEL[m] || LABEL.spot);
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
     try { localStorage.setItem('ic-rings', m); } catch (_) {} };
   document.querySelectorAll('[data-rings]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.rings)));
@@ -1805,8 +1938,9 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const tick = now => {
     const dt = still ? 0 : (now - last) / 1000; last = now;
     if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;
+    else if (OBJ[mode]) OBJ[mode].rotation.z -= dt / 24 * Math.PI * 2;
     else { ang += dt / 10 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 4); scene.environmentRotation.set(0, 0, ang); }
-    r.render(scene, cam); requestAnimationFrame(tick); };
+    r.render(scene, mode === 'bouquet' ? cam2 : cam); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();
 

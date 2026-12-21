@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- /ilona-christophe: objecten op het eerste scherm, met bruidstaart en boeket in 3D.
 - /ilona-christophe: werkpagina opgekuist, start op Versie 1.
 - /ilona-christophe: boektekst in Carolle schaalt mee met de pagina op mobiel.
 - /ilona-christophe: licht reliëf op de ringen.
