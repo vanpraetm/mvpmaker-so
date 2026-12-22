@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/eprocurement`: Nu open krijgt vijf oproepen erbij (VITO, ISPPC, VLAIO, BIPT, Enabel); verlopen oproepen zijn weg.
 - /ilona-christophe: boeket uit de objecten gehaald.
 - /ilona-christophe: objecten op het eerste scherm, met bruidstaart en boeket in 3D.
 - /ilona-christophe: werkpagina opgekuist, start op Versie 1.
