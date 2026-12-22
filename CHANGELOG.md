@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- /eprocurement: Nu open telt vier nieuwe oproepen (Antwerpen, Leerpunt, De Gelukkige Haard, Vlaams EnergieBedrijf); verlopen oproep verwijderd.
 - /ilona-christophe: draaiende ringen met raytracing en betere beweging.
 - /ilona-christophe: ringen met raytracing zijn het standaardbeeld.
 - /ilona-christophe: extra keuze met ringen in raytracing.
