@@ -1109,7 +1109,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen in 3D, loodrecht van bovenaf. Ze liggen stil, het licht cirkelt erboven: glans, schaduw en lichtvlekken bewegen mee. De namen staan eronder.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
-  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spot" aria-pressed="false">Ringen lichtspot</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. De ringen liggen stil onder een spot die rondcirkelt, of draaien zelf rond hun as. Bij raytracing wordt elke lichtstraal nagerekend: de ringen spiegelen elkaar en het goud kaatst licht op het papier. In de ringen staat "ilona &amp; christophe" gegraveerd. De bruidstaart draait langzaam rond haar as.</p></div>
+  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spot" aria-pressed="false">Ringen lichtspot</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. Raytracing: elke lichtstraal wordt nagerekend, de ringen liggen stil en het licht cirkelt erboven. Draaien: dezelfde raytracing, maar de ringen tollen binnen en draaien rustig verder. Sleep om ze zelf een zwier te geven. In de ringen staat "ilona &amp; christophe" gegraveerd. De bruidstaart draait langzaam rond haar as.</p></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1853,9 +1853,11 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   // ——— Ringen met raytracing: per pixel een lichtstraal die tot vier keer weerkaatst, dus de ringen spiegelen elkaar en het papier.
   // De softboxen staan op echte afstand (de glans rolt over het goud) en het goud werpt lichtvlekken op het papier (caustics).
   const RING = `
-    const float A=.072, B=.095, R0=.62, FL=-.32; const vec2 TL=vec2(.94923542,.31456656);
-    vec3 toA(vec3 p){ p.x+=.36; return vec3(p.x, TL.x*p.y-TL.y*p.z, TL.y*p.y+TL.x*p.z); }
-    vec3 toB(vec3 p){ p.x-=.36; return vec3(p.x, TL.x*p.y+TL.y*p.z, -TL.y*p.y+TL.x*p.z); }
+    const float A=.072, B=.095, R0=.62, FL=-.32; uniform vec2 TL; uniform vec2 sp; // TL: kanteling (cos, sin)
+    // sp: draaihoek van het paar (cos, sin)
+    vec2 un(vec2 q){ return vec2(sp.x*q.x+sp.y*q.y,-sp.y*q.x+sp.x*q.y); } vec2 ro(vec2 q){ return vec2(sp.x*q.x-sp.y*q.y,sp.y*q.x+sp.x*q.y); }
+    vec3 toA(vec3 p){ p.xy=un(p.xy); p.x+=.36; return vec3(p.x, TL.x*p.y-TL.y*p.z, TL.y*p.y+TL.x*p.z); }
+    vec3 toB(vec3 p){ p.xy=un(p.xy); p.x-=.36; return vec3(p.x, TL.x*p.y+TL.y*p.z, -TL.y*p.y+TL.x*p.z); }
     float prof(vec3 q){ vec2 d=abs(vec2(length(q.xy)-R0,q.z))/vec2(A,B); return (pow(d.x*d.x*d.x+d.y*d.y*d.y,1./3.)-1.)*A; }
     float map(vec3 p){ return min(prof(toA(p)),prof(toB(p))); }`;
   const buildTrace = () => {
@@ -1864,7 +1866,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     const engrave = () => { ex.filter = 'none'; ex.fillStyle = '#000'; ex.fillRect(0, 0, 2048, 256); ex.fillStyle = '#fff'; ex.textAlign = 'center'; ex.textBaseline = 'middle';
       ex.font = 'italic 185px "Libre Baskerville", Georgia, serif'; ex.filter = 'blur(2px)'; ex.fillText('ilona & christophe', 1024, 128, 1900); et.needsUpdate = true; };
     engrave(); if (document.fonts) document.fonts.load('italic 40px "Libre Baskerville"').then(engrave, () => {});
-    const U = { ang: { value: 0 }, engr: { value: et }, caus: { value: null } };
+    const U = { ang: { value: 0 }, sp: { value: new THREE.Vector2(1, 0) }, TL: { value: new THREE.Vector2() }, engr: { value: et }, caus: { value: null } };
     // fotonen: vanuit de lamp op de ringen, weerkaatst naar het papier, opgeteld in een kleine textuur
     const rt = new THREE.WebGLRenderTarget(384, 384, { type: THREE.HalfFloatType, depthBuffer: false }); U.caus.value = rt.texture;
     const N1 = 700, N2 = 30, ph = new Float32Array(N1 * N2 * 2 * 3), jit = new Float32Array(N1 * N2 * 2 * 3), rj = (q => () => (q = (q * 48271) % 2147483647) / 2147483647)(3);
@@ -1875,7 +1877,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
         void main(){ float c=cos(position.y), s=sin(position.y); vec2 q=vec2(sign(c)*pow(abs(c),.66667),sign(s)*pow(abs(s),.66667));
           vec2 g=normalize(vec2(sign(q.x)*q.x*q.x/A,sign(q.y)*q.y*q.y/B)); vec2 e=vec2(cos(position.x),sin(position.x));
           vec3 P=vec3(e*(R0+q.x*A),q.y*B), n=vec3(e*g.x,g.y); float t=position.z<.5?-1.:1.;
-          P=vec3(P.x+.36*t, TL.x*P.y-t*TL.y*P.z, t*TL.y*P.y+TL.x*P.z); n=vec3(n.x, TL.x*n.y-t*TL.y*n.z, t*TL.y*n.y+TL.x*n.z);
+          P=vec3(P.x+.36*t, TL.x*P.y-t*TL.y*P.z, t*TL.y*P.y+TL.x*P.z); n=vec3(n.x, TL.x*n.y-t*TL.y*n.z, t*TL.y*n.y+TL.x*n.z); P.xy=ro(P.xy); n.xy=ro(n.xy);
           vec3 L=normalize(vec3(cos(ang)*2.9,sin(ang)*2.9,4.)+vec3(jit.xy*.35,0.)-P); float d=dot(n,L); w=max(d,0.)*.26;
           vec3 r=reflect(-L,n); gl_Position=vec4(9.,9.,0.,1.); gl_PointSize=15.;
           if(d>0.&&r.z<-.05){ float k=.02; for(int i=0;i<20;i++){ if(map(P+L*k)<.001) w=0.; k+=.05; }
@@ -1904,12 +1906,12 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
           float k=texture2D(caus,p.xy/3.5+.5).r; k=max(k-.6,0.); k=k/(1.+k*.35); m+=k*vec3(.06,.042,.016); return m/max(1.,max(m.r,max(m.g,m.b))); }
         vec4 shade(vec2 xy){ vec3 p=vec3(xy,.42), d=vec3(0.,0.,-1.), T=vec3(1.), C=vec3(0.); 
           for(int b=0;b<4;b++){ float t=0.; bool hit=false; float tf=d.z<0.?(FL-p.z)/d.z:4.;
-            for(int i=0;i<72;i++){ float h=map(p+d*t); if(h<.0004&&(b==0||t>.03)){ hit=true; break; } h=max(h,b==0?0.:.004); t+=h; if(t>tf||t>2.6) break; }
+            for(int i=0;i<72;i++){ float h=map(p+d*t); if(h<.0004){ hit=true; break; } h=max(h,.0008); t+=h; if(t>tf||t>2.6) break; }
             if(!hit){ if(d.z<0.){ vec3 f=paper(p+d*tf); if(b==0){ float e=1.-smoothstep(1.35,1.72,length(xy)); f=mix(vec3(1.),f,e); float a=1.-min(f.r,min(f.g,f.b)); return vec4(f-(1.-a),a); } C+=T*f*.8; }
               else C+=T*env(p,d); T=vec3(0.); break; }
             p+=d*t; vec3 n=nrm(p); vec3 qa=toA(p), qb=toB(p); bool ia=prof(qa)<prof(qb); vec3 q=ia?qa:qb;
             float f=atan(q.y,q.x), rr=length(q.xy)-R0, th=atan(q.z,rr), id=ia?0.:40.;
-            vec3 tg=normalize(vec3(-q.y,q.x,0.)), lat; { float s=ia?-1.:1.; tg=vec3(tg.x,TL.x*tg.y,s*TL.y*tg.y); } lat=normalize(cross(tg,n));
+            vec3 tg=normalize(vec3(-q.y,q.x,0.)), lat; { float s=ia?-1.:1.; tg=vec3(tg.x,TL.x*tg.y,s*TL.y*tg.y); tg.xy=ro(tg.xy); } lat=normalize(cross(tg,n));
             // handwerk: heel lichte golving, plus fijne polijstlijnen in de richting van de band
             float wob=sin(f*7.+id)*.5+sin(f*13.+th*2.+id*2.)*.35+sin(f*23.-th*3.)*.2;
             float br=(n1(th*95.+id+sin(f*2.)*1.5)-.5)+(n1(th*210.+id*3.+sin(f*3.)*2.)-.5)*.7;
@@ -1920,32 +1922,44 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
             d=reflect(d,n); if(dot(d,n)<.02) d=normalize(d+n*.05); p+=n*.006; }
           C+=T*.25; C*=.92; C=(C*(2.51*C+.03))/(C*(2.43*C+.59)+.14); return vec4(pow(clamp(C,0.,1.),vec3(1./2.2)),1.); }
         void main(){ vec2 e=vec2(length(dFdx(v)),length(dFdy(v))); vec4 o=vec4(0.);
-          o+=shade((v+e*vec2(-.25,.25))*1.75); o+=shade((v+e*vec2(.25,-.25))*1.75); gl_FragColor=o*.5; }` })); quad.frustumCulled = false;
+          vec4 a=shade((v+e*vec2(-.25,.25))*1.75), b=shade((v+e*vec2(.25,-.25))*1.75); o=(a+b)*.5;
+          vec4 dv=abs(a-b); if(max(max(dv.r,dv.g),max(dv.b,dv.a))>.07||fwidth(o.g)>.16){ // onrustige pixel: zes extra stralen
+            for(int i=0;i<6;i++){ float k=float(i); o+=shade((v+e*(vec2(fract(k*.7549+.12),fract(k*.5698+.31))-.5)*1.25)*1.75)*.5; } o*=.25; }
+          gl_FragColor=o; }` })); quad.frustumCulled = false;
     const s1 = new THREE.Scene(), s2 = new THREE.Scene(); s1.add(pts); s2.add(quad);
-    return now => { U.ang.value = now; r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(s1, cam); r.setRenderTarget(null); r.render(s2, cam); }; };
+    return (now, turn, tilt) => { U.ang.value = now; U.TL.value.set(Math.cos(tilt), Math.sin(tilt)); U.sp.value.set(Math.cos(turn), Math.sin(turn)); r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(s1, cam); r.setRenderTarget(null); r.render(s2, cam); }; };
   let trace = null;
   const OBJ = {}; const LABEL = { trace: 'Twee gouden ringen, van bovenaf', spot: 'Twee gouden ringen, van bovenaf', spin: 'Twee gouden ringen, van bovenaf', cake: 'Witte bruidstaart van drie lagen, van bovenaf' };
-  let mode = 'trace', ang = 0; try { mode = localStorage.getItem('ic-object') || 'trace'; } catch (_) {} if (!LABEL[mode]) mode = 'trace';
-  const setMode = m => { mode = m;
+  let mode = 'trace', ang = 0, turn = 0, vel = 0, clock = 0, grab = null; try { mode = localStorage.getItem('ic-object') || 'trace'; } catch (_) {} if (!LABEL[mode]) mode = 'trace';
+  const setMode = m => { mode = m; grab = null; if (m === 'spin') { turn = 2.4; vel = -7; } canvas.style.cursor = m === 'spin' ? 'grab' : ''; canvas.style.touchAction = m === 'spin' ? 'pan-y' : '';
     // zelfde look in beide versies: spot, mat-glanzend goud, gedimde omgeving. Alleen wat beweegt verschilt
     spot.visible = true; sun.intensity = 0.15; fill.intensity = 0.35; scene.environmentIntensity = 1.15; gold.roughness = 0.35;
     if (m === 'spot') group.rotation.z = 0; else { ang = 0; spot.position.set(2.4, 0, 4); scene.environmentRotation.set(0, 0, 0); }
-    if (m === 'trace' && !trace) trace = buildTrace();
+    if ((m === 'trace' || m === 'spin') && !trace) trace = buildTrace();
     if (m === 'cake' && !OBJ.cake) OBJ.cake = buildCake();
-    group.visible = m === 'spot' || m === 'spin'; r.toneMappingExposure = group.visible ? 1.2 : 0.85; spot.shadow.normalBias = fill.shadow.normalBias = group.visible ? 0 : 0.02; /* geen schaduwvlekjes op dunne blaadjes */ for (const k in OBJ) OBJ[k].visible = k === m; box.setAttribute('aria-label', LABEL[m] || LABEL.spot);
+    group.visible = m === 'spot'; r.toneMappingExposure = group.visible ? 1.2 : 0.85; spot.shadow.normalBias = fill.shadow.normalBias = group.visible ? 0 : 0.02; /* geen schaduwvlekjes op dunne blaadjes */ for (const k in OBJ) OBJ[k].visible = k === m; box.setAttribute('aria-label', LABEL[m] || LABEL.spot);
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
     try { localStorage.setItem('ic-object', m); } catch (_) {} };
   document.querySelectorAll('[data-rings]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.rings)));
   setMode(mode);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, still1 = still ? 0 : 1; if (still) turn = 0;
+  // slepen draait de ringen mee met muis of vinger; bij loslaten houden ze hun snelheid
+  const hoek = e => { const q = canvas.getBoundingClientRect(); return Math.atan2(q.top + q.height / 2 - e.clientY, e.clientX - q.left - q.width / 2); };
+  canvas.addEventListener('pointerdown', e => { if (mode !== 'spin') return; canvas.setPointerCapture(e.pointerId); grab = { h: hoek(e), t: performance.now() }; vel = 0; canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', e => { if (!grab) return; const h = hoek(e), t = performance.now(), d = Math.atan2(Math.sin(h - grab.h), Math.cos(h - grab.h)), s = Math.max(t - grab.t, 4) / 1000;
+    turn += d; vel = vel * 0.6 + Math.max(-12, Math.min(12, d / s)) * 0.4; grab = { h, t }; });
+  const los = () => { if (!grab) return; if (still || performance.now() - grab.t > 80) vel = 0; grab = null; canvas.style.cursor = 'grab'; };
+  canvas.addEventListener('pointerup', los); canvas.addEventListener('pointercancel', los);
   let seen = true; if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(box); // buiten beeld niet rekenen
   let last = performance.now();
   const tick = now => {
     const dt = still ? 0 : (now - last) / 1000; last = now;
-    if (mode === 'spin') group.rotation.z -= dt / 10 * Math.PI * 2;
+    if (mode === 'spin') { // tempo ademt: traag als de gravure leesbaar ligt (turn = 0), vlotter ertussen; een zwier bolt vanzelf uit
+      const d = Math.min(dt, 0.05); clock += d; if (!grab) { const rust = -0.5 * (1 - 0.6 * Math.cos(turn)); vel += (rust - vel) * (1 - Math.exp(-d * 1.1)); turn += vel * d; } }
     else if (OBJ[mode]) OBJ[mode].rotation.z -= dt / 24 * Math.PI * 2;
     else { ang += dt / 10 * Math.PI * 2; spot.position.set(Math.cos(ang) * 2.4, Math.sin(ang) * 2.4, 4); scene.environmentRotation.set(0, 0, ang); }
-    if (seen) { if (mode === 'trace') trace(ang); else r.render(scene, cam); } requestAnimationFrame(tick); };
+    if (seen) { if (mode === 'trace') trace(ang, 0, 0.32); else if (mode === 'spin') trace(2.3 + 0.3 * Math.sin(clock * 0.4), turn, 0.315 + 0.03 * Math.sin(clock * 0.9) * still1); // licht van linksboven dat zacht wiegt, ringen wiebelen heel licht
+       else r.render(scene, cam); } requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();
 
