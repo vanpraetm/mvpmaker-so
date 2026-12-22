@@ -1108,8 +1108,8 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
 <div data-ctx="a">
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
-  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen als 3D-render, echt loodrecht van bovenaf, die rond hun as draaien zoals de borden bij Tango. De schaduw blijft liggen. De namen staan eronder.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
-  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="spot" aria-pressed="true">Ringen lichtspot</button><button type="button" data-rings="trace" aria-pressed="false">Ringen raytracing</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. De ringen liggen stil onder een spot die rondcirkelt, of draaien zelf rond hun as. Bij raytracing wordt elke lichtstraal nagerekend: de ringen spiegelen elkaar en het goud kaatst licht op het papier. In de ringen staat "ilona &amp; christophe" gegraveerd. De bruidstaart draait langzaam rond haar as.</p></div>
+  <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen in 3D, loodrecht van bovenaf. Ze liggen stil, het licht cirkelt erboven: glans, schaduw en lichtvlekken bewegen mee. De namen staan eronder.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
+  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spot" aria-pressed="false">Ringen lichtspot</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. De ringen liggen stil onder een spot die rondcirkelt, of draaien zelf rond hun as. Bij raytracing wordt elke lichtstraal nagerekend: de ringen spiegelen elkaar en het goud kaatst licht op het papier. In de ringen staat "ilona &amp; christophe" gegraveerd. De bruidstaart draait langzaam rond haar as.</p></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1925,7 +1925,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     return now => { U.ang.value = now; r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(s1, cam); r.setRenderTarget(null); r.render(s2, cam); }; };
   let trace = null;
   const OBJ = {}; const LABEL = { trace: 'Twee gouden ringen, van bovenaf', spot: 'Twee gouden ringen, van bovenaf', spin: 'Twee gouden ringen, van bovenaf', cake: 'Witte bruidstaart van drie lagen, van bovenaf' };
-  let mode = 'spot', ang = 0; try { mode = localStorage.getItem('ic-rings') || 'spot'; } catch (_) {} if (!LABEL[mode]) mode = 'spot';
+  let mode = 'trace', ang = 0; try { mode = localStorage.getItem('ic-object') || 'trace'; } catch (_) {} if (!LABEL[mode]) mode = 'trace';
   const setMode = m => { mode = m;
     // zelfde look in beide versies: spot, mat-glanzend goud, gedimde omgeving. Alleen wat beweegt verschilt
     spot.visible = true; sun.intensity = 0.15; fill.intensity = 0.35; scene.environmentIntensity = 1.15; gold.roughness = 0.35;
@@ -1934,7 +1934,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     if (m === 'cake' && !OBJ.cake) OBJ.cake = buildCake();
     group.visible = m === 'spot' || m === 'spin'; r.toneMappingExposure = group.visible ? 1.2 : 0.85; spot.shadow.normalBias = fill.shadow.normalBias = group.visible ? 0 : 0.02; /* geen schaduwvlekjes op dunne blaadjes */ for (const k in OBJ) OBJ[k].visible = k === m; box.setAttribute('aria-label', LABEL[m] || LABEL.spot);
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
-    try { localStorage.setItem('ic-rings', m); } catch (_) {} };
+    try { localStorage.setItem('ic-object', m); } catch (_) {} };
   document.querySelectorAll('[data-rings]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.rings)));
   setMode(mode);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- /ilona-christophe: ringen met raytracing zijn het standaardbeeld.
 - /ilona-christophe: extra keuze met ringen in raytracing.
 - `/eprocurement`: Nu open krijgt vijf oproepen erbij (VITO, ISPPC, VLAIO, BIPT, Enabel); verlopen oproepen zijn weg.
 - /ilona-christophe: boeket uit de objecten gehaald.
