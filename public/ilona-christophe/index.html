@@ -1114,7 +1114,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen in 3D, loodrecht van bovenaf. Ze liggen stil, het licht cirkelt erboven: glans, schaduw en lichtvlekken bewegen mee. De namen staan eronder.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
-  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. Raytracing: elke lichtstraal wordt nagerekend, de ringen liggen stil en het licht cirkelt erboven. Draaien: dezelfde raytracing, maar de ringen tollen binnen en draaien rustig verder. Sleep om ze zelf een zwier te geven. In de ringen staat "ilona &amp; christophe" gegraveerd. De witte bruidstaart, met een bruidspaar bovenop, begint van opzij, tolt steeds trager en eindigt van bovenaf. Tik erop om opnieuw te kijken.</p></div>
+  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. Raytracing: elke lichtstraal wordt nagerekend, de ringen liggen stil en het licht cirkelt erboven. Draaien: dezelfde raytracing, maar de ringen tollen binnen en draaien rustig verder. Sleep om ze zelf een zwier te geven. In de ringen staat "ilona &amp; christophe" gegraveerd. De witte bruidstaart, met een bruidspaar bovenop, begint van opzij, tolt steeds trager en ligt op het einde stil, van bovenaf. Tik erop om opnieuw te kijken.</p></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1792,14 +1792,13 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
   size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe(box);
 
-  // Bruidstaart: vooraf gerenderd met path tracing (shaping/render), als film. Eerst van opzij tollen tot recht erboven, daarna blijft het beeld zweven
-  const TOL = 4.6, film = document.createElement('video'); Object.assign(film, { muted: true, playsInline: true, preload: 'auto' }); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true');
+  // Bruidstaart: vooraf gerenderd met path tracing (shaping/render), als film. Eerst van opzij tollen tot recht erboven, daarna staat de taart stil
+  const EIND = 4.59, film = document.createElement('video'); Object.assign(film, { muted: true, playsInline: true, preload: 'auto' }); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true');
   // elk beeld gaat via een canvas: zo hangt de kleur niet af van hoe een browser video toont
   const doek = document.createElement('canvas'), pen = doek.getContext('2d'); doek.width = doek.height = 720; doek.className = 'film'; box.append(film, doek);
-  film.addEventListener('ended', () => { film.currentTime = TOL; film.play().catch(() => {}); }); // het zweven begint en eindigt stil: de naad valt niet op
-  film.addEventListener('loadeddata', () => { if (still) film.currentTime = TOL; doek.style.opacity = 1; }); film.addEventListener('seeked', () => pen.drawImage(film, 0, 0, 720, 720));
+  film.addEventListener('loadeddata', () => { if (still) film.currentTime = EIND; doek.style.opacity = 1; }); film.addEventListener('seeked', () => pen.drawImage(film, 0, 0, 720, 720));
   const FILM = '/ilona-christophe/film/taart.mp4', speel = async () => { if (!film.src) { let u = FILM; try { const q = await fetch(FILM); if (q.ok) u = URL.createObjectURL(await q.blob()); } catch (_) {} if (!film.src) film.src = u; } // volledig in het geheugen: springen werkt dan op elke server
-    film.currentTime = still ? TOL : 0; if (!still && mode === 'cake' && seen) film.play().catch(() => {}); };
+    film.currentTime = still ? EIND : 0; if (!still && mode === 'cake' && seen) film.play().catch(() => {}); };
   doek.addEventListener('click', () => { if (still) return; film.currentTime = 0; film.play().catch(() => {}); });
   const LABEL = { trace: 'Twee gouden ringen, van bovenaf', spin: 'Twee gouden ringen, van bovenaf', cake: 'Witte bruidstaart van drie lagen met een bruidspaar bovenop, draaiend van opzij tot van bovenaf' };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1820,7 +1819,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
     turn += d; vel = vel * 0.6 + Math.max(-12, Math.min(12, d / s)) * 0.4; grab = { h, t }; });
   const los = () => { if (!grab) return; if (still || performance.now() - grab.t > 80) vel = 0; grab = null; canvas.style.cursor = 'grab'; };
   canvas.addEventListener('pointerup', los); canvas.addEventListener('pointercancel', los);
-  if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (mode === 'cake' && !still && film.src) seen ? film.play().catch(() => {}) : film.pause(); }).observe(box); // buiten beeld niet rekenen
+  if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (mode === 'cake' && !still && film.src && !film.ended) seen ? film.play().catch(() => {}) : film.pause(); }).observe(box); // buiten beeld niet rekenen
   let last = performance.now();
   const tick = now => { requestAnimationFrame(tick);
     const dt = still ? 0 : Math.min((now - last) / 1000, 0.05); last = now; if (!seen) return; if (mode === 'cake') { if (film.readyState > 1 && !film.seeking) pen.drawImage(film, 0, 0, 720, 720); return; }
