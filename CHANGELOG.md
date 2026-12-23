@@ -7,7 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
-- `/ilona-christophe`: bruidstaart: meer ruimte tussen de taart en de namen
+- `/ilona-christophe`: bruidstaart: meer ruimte tussen de taart en de namen, en onder de namen
 - `/ilona-christophe`: bruidstaart in een ruimte met grijze muur die naar wit verschuift, groter in beeld, mat glazuur en een plastic bruidspaar
 - `/ilona-christophe`: Bruidstaart: nieuwe schaduwen (kleinere lamp, hoger; één slagschaduw, en lagen, roosjes en bruidspaar werpen hun eigen schaduw). De taart ligt op het einde stil in plaats van te kantelen.
 - `/ilona-christophe`: Bruidstaart is een film met path tracing, naar het glas van Tango: tolt van opzij, vertraagt en de camera blijft erboven zweven. Hogere lagen, en een beeldje van de bruidegom die de blonde bruid draagt. Tikken speelt opnieuw af.
