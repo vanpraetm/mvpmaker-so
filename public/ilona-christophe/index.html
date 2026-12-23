@@ -683,6 +683,11 @@ body{background:#fff}
 /* 3D-ringen (three.js); de getekende ringen zijn de terugval */
 .va .rings3{display:none;width:min(280px,56cqw);aspect-ratio:1/1}
 .va .rings3 canvas{display:block;width:100%;height:100%}
+.va .rings3{position:relative}
+.va .rings3 video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.va .rings3 canvas.film{display:none;cursor:pointer;opacity:0;transition:opacity .4s ease}
+.va .rings3.taart canvas{display:none}
+.va .rings3.taart canvas.film{display:block}
 .va .r3d .rings3{display:block}
 .va .r3d .rings2{display:none}
 /* Carolle: open boek, twee pagina's met een vouwlijn, elk met één foto, zoals carolleservayge.com */
@@ -1109,7 +1114,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   <h3 class="ctx-t">1 · Tango</h3>
   <p class="ctx-s">Geen pagina om te scrollen maar vier schermen die verticaal wisselen, zoals bij Tango. Wit, met bordeaux als tweede kleur.</p>
   <div class="ctx-sec"><div class="ey">Probeer</div><ul class="later"><li>Scroll in het frame: elk scherm schuift in 1 s in beeld.</li><li>Het eerste scherm is één centraal beeld: twee gouden ringen in 3D, loodrecht van bovenaf. Ze liggen stil, het licht cirkelt erboven: glans, schaduw en lichtvlekken bewegen mee. De namen staan eronder.</li><li>De tekst op scherm 2 en 4 typt zichzelf.</li></ul></div>
-  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. Raytracing: elke lichtstraal wordt nagerekend, de ringen liggen stil en het licht cirkelt erboven. Draaien: dezelfde raytracing, maar de ringen tollen binnen en draaien rustig verder. Sleep om ze zelf een zwier te geven. In de ringen staat "ilona &amp; christophe" gegraveerd. De witte bruidstaart, met een bruidspaar bovenop, draait op dezelfde manier.</p></div>
+  <div class="ctx-sec"><div class="ey">Objecten</div><div class="rg-pick" role="group" aria-label="Object op het eerste scherm"><button type="button" data-rings="trace" aria-pressed="true">Ringen raytracing</button><button type="button" data-rings="spin" aria-pressed="false">Ringen draaien</button><button type="button" data-rings="cake" aria-pressed="false">Bruidstaart</button></div><p class="rg-note">Het beeld op het eerste scherm, in 3D en van bovenaf. Raytracing: elke lichtstraal wordt nagerekend, de ringen liggen stil en het licht cirkelt erboven. Draaien: dezelfde raytracing, maar de ringen tollen binnen en draaien rustig verder. Sleep om ze zelf een zwier te geven. In de ringen staat "ilona &amp; christophe" gegraveerd. De witte bruidstaart, met een bruidspaar bovenop, begint van opzij, tolt steeds trager en eindigt van bovenaf. Tik erop om opnieuw te kijken.</p></div>
   <div class="ctx-sec"><div class="ey">Van Tango</div><ul class="later"><li>Menu als kleine kaders, actief kader gevuld.</li><li>Slides, typemachine.</li></ul></div>
 </div>
 <div data-ctx="c" hidden>
@@ -1694,7 +1699,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   });
 })();
 
-// Objecten op het eerste scherm van Tango, van bovenaf: ringen en bruidstaart, met raytracing in WebGL (three.js als dunne laag).
+// Objecten op het eerste scherm van Tango, van bovenaf: ringen met raytracing in WebGL (three.js als dunne laag) en een bruidstaart als film.
 // Zonder WebGL blijven de getekende ringen staan.
 (async function(){
   const box = document.querySelector('.va .rings3'); if (!box) return;
@@ -1703,7 +1708,7 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   try { r = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true }); } catch (e) { return; }
   r.setPixelRatio(Math.min(Math.max(devicePixelRatio, 1) * 2, 3)); r.setClearColor(0, 0); // supersampling: ook op gewone schermen scherp
   const cam = new THREE.Camera();
-  // de fotostudio, voor ringen en taart samen: grote softbox (draait rond), smalle strip ertegenover, diffuser boven, zwarte vlakken ernaast
+  // de fotostudio: grote softbox (draait rond), smalle strip ertegenover, diffuser boven, zwarte vlakken ernaast
   const STUDIO = `float bx(vec2 q, vec2 c, vec2 h, float e){ vec2 d=abs(q-c)-h; return (1.-smoothstep(-e,e,d.x))*(1.-smoothstep(-e,e,d.y)); }
         // de studio: grote softbox (draait rond), smalle strip ertegenover, zachte diffuser boven, donker plafond ertussen
         vec3 env(vec3 p, vec3 d){ float z=max(d.z,.02); vec2 q=p.xy+d.xy*(4.-p.z)/z; float c=cos(ang), s=sin(ang); q=vec2(c*q.x+s*q.y,-s*q.x+c*q.y);
@@ -1783,133 +1788,26 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
           gl_FragColor=o; }` })); quad.frustumCulled = false;
     const s1 = new THREE.Scene(), s2 = new THREE.Scene(); s1.add(pts); s2.add(quad);
     return (now, turn, tilt) => { U.ang.value = now; U.TL.value.set(Math.cos(tilt), Math.sin(tilt)); U.sp.value.set(Math.cos(turn), Math.sin(turn)); r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(s1, cam); r.setRenderTarget(null); r.render(s2, cam); }; };
-  // ——— Bruidstaart met raytracing. Van bovenaf is de taart een hoogtekaart: icing, parels, rozen en bruidspaar worden één keer
-  // in detail getekend naar hoogte, richting, kleur en glans. Daarna rekenen stralen over die kaart de schaduw van de softbox,
-  // het licht dat tussen blaadjes en lagen weerkaatst (en kleur meeneemt) en de spiegeling in porselein en goud.
-  const buildCake = () => {
-    const E = 1.36, S = 2048, G = 1024, V3 = THREE.Vector3, rd = (q => () => (q = (q * 48271) % 2147483647) / 2147483647)(21);
-    const sc = new THREE.Scene(), top = new THREE.OrthographicCamera(-E, E, E, -E, 0.1, 10); top.position.z = 5;
-    const NOISE = `float h3(vec3 p){ p=fract(p*.3183+vec3(.71,.113,.419)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-      float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }`;
-    // gloss: 0 mat … 1 glanzend, 2 = metaal. cream: straal van de laag, geeft een lichte golving in de icing
-    const mat = (col, gloss, o = {}) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: THREE.DoubleSide, vertexColors: !!o.vc,
-      uniforms: { col: { value: new THREE.Color(col) }, gloss: { value: gloss }, cream: { value: o.cream || 0 }, seed: { value: o.seed || 0 } },
-      vertexShader: `out vec3 vC, vN, vP; void main(){ mat4 M=modelMatrix;
-        #ifdef USE_INSTANCING
-          M=M*instanceMatrix;
-        #endif
-        vC=vec3(1.);
-        #ifdef USE_COLOR
-          vC=color;
-        #endif
-        vN=mat3(M)*normal; vec4 w=M*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `precision highp float; in vec3 vC, vN, vP; uniform vec3 col; uniform float gloss, cream, seed; layout(location=0) out vec4 A; layout(location=1) out vec4 B; ${NOISE}
-        float D(vec2 p){ return n3(vec3(p*7.,seed+4.))*.0035+n3(vec3(p*22.,seed))*.0006; } // icing: net niet perfect vlak
-        void main(){ vec3 n=normalize(vN); if(n.z<0.) n=-n; float z=vP.z, g=gloss; vec3 c=col*vC;
-          if(cream>0.){ float e=.0015, d=D(vP.xy); vec2 gr=vec2(D(vP.xy+vec2(e,0.))-d,D(vP.xy+vec2(0.,e))-d)/e; float f=smoothstep(.2,.8,n.z); n=normalize(n-vec3(gr*f,0.)); z+=d*f;
-            c*=.97+.05*n3(vec3(vP.xy*5.,seed)); }
-          A=vec4(n,z); B=vec4(c,g); }` });
-    const add = (g, m, x = 0, y = 0, z = 0, s = 1) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.scale.setScalar(s); sc.add(o); return o; };
-    const lathe = p => { const g = new THREE.LatheGeometry(p.map(q => new THREE.Vector2(q[0], q[1])), 256); g.rotateX(Math.PI / 2); return g; };
-    add(new THREE.PlaneGeometry(8, 8), mat(0xffffff, 0));
-    // schaal: ivoorwit porselein met een gouden rand
-    add(lathe([[1.0, 0], [1.2, 0.03], [1.225, 0.045], [1.22, 0.058], [1.19, 0.055], [1.1, 0.035], [0.001, 0.035]]), mat(0xe9e4da, 0.75));
-    add(new THREE.TorusGeometry(1.214, 0.011, 16, 512), mat(0xffa94f, 2), 0, 0, 0.052);
-    const TIER = [[0.98, 0.37], [0.68, 0.7], [0.4, 1.02]]; let z0 = 0.035;
-    TIER.forEach(([rad, h], k) => { const e = 0.03, p = [[rad, z0], [rad, h - e]]; for (let i = 1; i <= 10; i++) { const t = i / 10 * Math.PI / 2; p.push([rad - e + e * Math.cos(t), h - e + e * Math.sin(t)]); } for (let i = 1; i <= 20; i++) p.push([(rad - e) * (1 - i / 20) + 0.0005, h]);
-      const g = lathe(p), q = g.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), a = Math.atan2(y, x), w = 1 + 0.006 * Math.sin(a * 3 + k * 2) + 0.004 * Math.sin(a * 7 + k) + 0.002 * Math.sin(a * 17); q.setXY(i, x * w, y * w); }
-      g.computeVertexNormals(); add(g, mat(0xfaf6ee, 0.3, { cream: rad, seed: 3 + k * 11 }));
-      // fijne suikerparels langs de voet van elke laag
-      const R0 = rad + 0.015, n = Math.round(R0 * 6.2832 / 0.03), im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0138, 20, 14), mat(0xfaf6ee, 0.6), n), d = new THREE.Object3D();
-      for (let i = 0; i < n; i++) { const a = i / n * 6.2832; d.position.set(Math.cos(a) * R0, Math.sin(a) * R0, z0 + 0.012); d.updateMatrix(); im.setMatrixAt(i, d.matrix); } im.frustumCulled = false; sc.add(im); z0 = h; });
-    // roos: 40 blaadjes in een spiraal. Elk blad wikkelt rond het hart, leunt verder naar buiten en krult om aan de lip
-    const rose = (base, deep, tip) => { const P = [], C = [], I = [], N = 40, NU = 22, NV = 20, cb = new THREE.Color(base), cd = new THREE.Color(deep), ct = new THREE.Color(tip);
-      for (let k = 0; k < N; k++) { const t = k / (N - 1), ph = k * 2.39996 + rd() * 0.25, span = 1.35 - 0.62 * t, L = 0.5 + 0.06 * Math.sin(k * 1.7) + 0.04 * t, tA = 0.03 + 0.6 * t, tB = -0.12 + 1.42 * Math.pow(t, 0.85), curl = 0.55 + 0.75 * t, r0 = 0.012 + 0.12 * t, st = P.length / 3, f1 = rd() * 6, f2 = 0.5 + rd(), tint = 0.95 + rd() * 0.08;
-        for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, len = L * (1 - 0.2 * Math.pow(Math.abs(u), 3.5) + 0.035 * Math.cos(u * 3.1)); let r = r0 + 0.018 * u, z = -0.05 * t;
-          for (let j = 0; j <= NV; j++) { const v = j / NV; if (j) { const a = tA + (tB - tA) * Math.pow(v, 1.3) + curl * Math.pow(Math.max(0, (v - 0.72) / 0.28), 1.6) * (1 - 0.35 * u * u) + 0.1 * t * Math.sin(u * 5 * f2 + f1) * v * v; r += Math.sin(a) * len / NV; z += Math.cos(a) * len / NV; }
-            const w = ph + u * span * (0.55 + 0.45 * Math.sqrt(v)), rr = Math.max(0.004, r); P.push(Math.cos(w) * rr, Math.sin(w) * rr, z);
-            const c = cd.clone().lerp(cb, Math.min(1, v * 1.15 + t * 0.15)).lerp(ct, Math.max(0, v - 0.8) * 3.2).multiplyScalar(tint); C.push(c.r, c.g, c.b); } }
-        const W = NV + 1; for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const q = st + i * W + j; I.push(q, q + W, q + 1, q + 1, q + W, q + W + 1); } }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
-    const pm = mat(0xffffff, 0.08, { vc: true }), ivory = () => rose(0xf3ead9, 0xcdb27c, 0xfcf8f0);
-    const put = (g, x, y, z, s, lean = 0.2) => { const o = add(g, pm, x, y, z, s), a = Math.atan2(y, x); o.rotateOnWorldAxis(new V3(-Math.sin(a), Math.cos(a), 0), lean); o.rotateZ(rd() * 6.28); };
-    // blad met nerven: middennerf en zijnerven in reliëf en kleur
-    const leafG = (L, W, base) => { const P = [], C = [], I = [], NU = 24, NV = 60, cb = new THREE.Color(base), cl = cb.clone().lerp(new THREE.Color(0xc8cfa8), 0.45), bend = 0.15 + rd() * 0.35;
-      for (let j = 0; j <= NV; j++) { const v = j / NV, w = W * Math.pow(Math.sin(Math.PI * Math.pow(v, 0.8)), 0.75) + 0.0015; for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, mid = Math.exp(-u * u * 160), side = Math.pow(Math.abs(Math.sin((v * 9 - Math.abs(u) * 1.6) * Math.PI)), 14) * (1 - Math.abs(u));
-          P.push(v * L, u * w, L * (bend * 0.7 * Math.sin(v * 2.6) - bend * v * v) + Math.abs(u) * w * 0.35 - mid * 0.004 - side * 0.0016); const c = cb.clone().lerp(cl, mid * 0.8 + side * 0.35).multiplyScalar(0.9 + 0.2 * v); C.push(c.r, c.g, c.b); } }
-      for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const q = j * (NU + 1) + i; I.push(q, q + 1, q + NU + 1, q + 1, q + NU + 2, q + NU + 1); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
-    const lm = mat(0xffffff, 0.42, { vc: true }), leaf = (x, y, z, a, L, W, c) => { add(leafG(L, W, c), lm, x, y, z).rotation.z = a; };
-    const sph = new THREE.SphereGeometry(1, 32, 20), G1 = 0x4c6038;
-    // een trosje van drie witte rozen op de onderste laag, met een kleine op de middelste
-    [[-0.86, 0.83, 0.38, 0.26], [-0.57, 0.84, 0.38, 0.18], [-1.13, 0.84, 0.38, 0.17], [-0.74, 0.545, 0.71, 0.15]].forEach(([a, q, z, m]) => put(ivory(), Math.cos(a) * q, Math.sin(a) * q, z, m, 0.28));
-    // het bruidspaar: beschilderd porselein. Bruidegom links in donker pak, bruid rechts met sleepjurk, sluier en boeket; kijkrichting naar onder
-    { const Q = 1.32, zt = 1.022, el = (m, x, y, z, a, b, c, rz = 0) => { const o = add(sph, m, x * Q, y * Q, zt + z * Q); o.scale.set(a * Q, b * Q, c * Q); o.rotation.z = rz; return o; };
-      const arm = (m, p, q, w) => { const a = new V3(...p), b = new V3(...q), o = add(new THREE.CapsuleGeometry(w * Q, a.distanceTo(b) * Q, 8, 16), m); o.position.copy(a.clone().add(b).multiplyScalar(0.5 * Q)); o.position.z += zt; o.quaternion.setFromUnitVectors(new V3(0, 1, 0), b.clone().sub(a).normalize()); };
-      const huid = mat(0xe9bfa2, 0.45), pak = mat(0x15171d, 0.5), hemd = mat(0xfbf8f2, 0.4), jurk = mat(0xfcf9f3, 0.4), haarV = mat(0x6b4526, 0.55), haarM = mat(0x2e1c12, 0.55), das = mat(0x8c3b52, 0.5);
-      const g = -0.088; el(pak, g, 0, 0.1, 0.05, 0.04, 0.12); el(pak, g, 0, 0.2, 0.06, 0.04, 0.09); el(pak, g, 0.002, 0.262, 0.08, 0.037, 0.028); // bruidegom
-      el(hemd, g, -0.026, 0.262, 0.02, 0.018, 0.034); el(das, g, -0.042, 0.268, 0.013, 0.006, 0.007); el(das, g + 0.036, -0.034, 0.262, 0.009, 0.008, 0.009);
-      arm(pak, [g - 0.074, 0, 0.255], [g - 0.084, -0.02, 0.13], 0.019); arm(pak, [g + 0.07, 0, 0.255], [g + 0.1, -0.03, 0.18], 0.019); el(huid, g - 0.084, -0.022, 0.115, 0.014, 0.014, 0.016);
-      el(huid, g, -0.002, 0.29, 0.019, 0.019, 0.03); el(huid, g, -0.006, 0.338, 0.036, 0.042, 0.046); el(huid, g, -0.048, 0.333, 0.007, 0.009, 0.01); for (const q of [-1, 1]) el(huid, g + q * 0.037, 0, 0.335, 0.007, 0.011, 0.013);
-      el(haarM, g, 0.008, 0.349, 0.0385, 0.0415, 0.042); el(haarM, g - 0.008, -0.016, 0.371, 0.026, 0.02, 0.014, 0.4);
-      const b = 0.088, pl = (prof, a0, a1, cx, cy, wave, amp) => { const P = [], I = [], N = 160, M = prof.length - 1; for (let i = 0; i <= N; i++) { const a = a0 + (a1 - a0) * i / N; prof.forEach(([q, z], j) => { const w = q * (1 + amp * Math.sin(a * wave + Math.sin(a * 3) * 1.2) * (1 - j / M)); P.push((cx + Math.cos(a) * w) * Q, (cy + Math.sin(a) * w) * Q, zt + z * Q); if (i < N && j < M) { const k = i * (M + 1) + j; I.push(k, k + M + 1, k + 1, k + 1, k + M + 1, k + M + 2); } }); }
-        const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); m.setIndex(I); m.computeVertexNormals(); add(m, jurk); };
-      pl([[0.128, 0], [0.122, 0.02], [0.105, 0.06], [0.08, 0.11], [0.055, 0.155], [0.036, 0.19]], 0, 6.2832, b, 0, 14, 0.07); // rok met plooien
-      el(jurk, b, 0, 0.215, 0.041, 0.032, 0.05); el(huid, b, 0, 0.257, 0.058, 0.026, 0.02); el(huid, b, 0, 0.285, 0.014, 0.014, 0.03);
-      arm(huid, [b - 0.052, 0, 0.25], [b - 0.05, -0.035, 0.19], 0.0125); arm(huid, [b - 0.05, -0.035, 0.19], [b, -0.062, 0.2], 0.011); arm(huid, [b + 0.052, 0, 0.25], [b + 0.05, -0.035, 0.19], 0.0125); arm(huid, [b + 0.05, -0.035, 0.19], [b, -0.062, 0.2], 0.011);
-      el(huid, b, -0.006, 0.328, 0.033, 0.039, 0.043); el(huid, b, -0.045, 0.323, 0.006, 0.008, 0.009); el(haarV, b, 0.008, 0.337, 0.037, 0.04, 0.041); for (const q of [-1, 1]) el(haarV, b + q * 0.016, -0.014, 0.363, 0.021, 0.024, 0.013, q * 0.5); el(haarV, b, 0.046, 0.35, 0.023, 0.02, 0.023);
-      pl([[0.165, 0.004], [0.15, 0.03], [0.12, 0.09], [0.09, 0.17], [0.066, 0.26], [0.05, 0.325], [0.034, 0.362]], 0.42, 2.72, b, 0.012, 17, 0.06); // sluier
-      for (let i = 0; i < 9; i++) { const a = i * 2.4, q = 0.011 * Math.sqrt(i); const o = add(ivory(), pm, (b + Math.cos(a) * q) * Q, (-0.085 + Math.sin(a) * q) * Q, zt + (0.205 - q * 0.6) * Q, 0.034); o.rotation.z = a; }
-      for (let i = 0; i < 5; i++) { const a = -2.6 + i * 0.53; leaf((b + Math.cos(a) * 0.02) * Q, (-0.085 + Math.sin(a) * 0.02) * Q, zt + 0.2 * Q, a, 0.045, 0.012, G1); } }
-
-    const map = new THREE.WebGLRenderTarget(S, S, { count: 2, type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-    r.setRenderTarget(map); r.clear(); r.render(sc, top); r.setRenderTarget(null);
-    sc.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
-    const FULL = `out vec2 v; void main(){ v=position.xy; gl_Position=vec4(position.xy,0.,1.); }`, HEAD = `precision highp float; in vec2 v; out vec4 o; uniform sampler2D A, B, gi, Hm; const float E=${E}; vec2 uv(vec2 p){ return p/E*.5+.5; }`;
-    const U = { A: { value: map.textures[0] }, B: { value: map.textures[1] }, gi: { value: null }, Hm: { value: null }, fr: { value: 0 }, ang: { value: 0 }, sp: { value: new THREE.Vector2(1, 0) } };
-    const pass = fs => { const s = new THREE.Scene(), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, depthTest: false, depthWrite: false, blending: THREE.NoBlending, vertexShader: FULL, fragmentShader: HEAD + fs })); m.frustumCulled = false; s.add(m); return s; };
-    // weerkaatst licht: per punt telkens nieuwe willekeurige stralen, opgeteld over de tijd; een treffer geeft zijn eigen licht en kleur door
-    const bake = pass(`uniform float fr; uvec3 pcg(uvec3 x){ x=x*1664525u+1013904223u; x.x+=x.y*x.z; x.y+=x.z*x.x; x.z+=x.x*x.y; x^=x>>16u; x.x+=x.y*x.z; x.y+=x.z*x.x; x.z+=x.x*x.y; return x; }
-      void main(){ vec2 p=v*E; vec4 a=texture(A,uv(p)); vec3 n=normalize(a.xyz), s=vec3(0.); vec3 t1=normalize(cross(n,abs(n.x)<.7?vec3(1.,0.,0.):vec3(0.,1.,0.))), t2=cross(n,t1);
-        for(int k=0;k<2;k++){ vec3 h=vec3(pcg(uvec3(gl_FragCoord.xy,int(fr)*2+k)))/4294967295.; float ph=h.x*6.28318, q=sqrt(h.y); vec3 d=t1*cos(ph)*q+t2*sin(ph)*q+n*sqrt(1.-h.y);
-          float t=.007*(.6+h.z); vec3 L=vec3(1.); for(int i=0;i<32;i++){ vec3 x=vec3(p,a.w+.003)+d*t; if(x.z>1.57||max(abs(x.x),abs(x.y))>E) break; if(x.z<0.){ L=vec3(1.); break; } float H=texture(Hm,uv(x.xy)).r; if(x.z<H){ L=texture(B,uv(x.xy)).rgb*texture(gi,uv(x.xy)).rgb; break; } t*=1.18; }
-          s+=min(L,vec3(1.)); }
-        o=vec4(mix(texture(gi,uv(p)).rgb,s/2.,1./(fr+1.)),1.); }`);
-    const show = pass(`uniform float ang; uniform vec2 sp; ${STUDIO}
-      vec2 un(vec2 q){ return vec2(sp.x*q.x+sp.y*q.y,-sp.y*q.x+sp.x*q.y); } vec2 ro(vec2 q){ return vec2(sp.x*q.x-sp.y*q.y,sp.y*q.x+sp.x*q.y); }
-      float H(vec2 p){ vec2 q=un(p); return max(abs(q.x),abs(q.y))>E?0.:texture(Hm,uv(q)).r; }
-      float schaduw(vec2 xy){ vec2 q=un(xy); vec4 a=texture(A,uv(q)); vec3 n=normalize(vec3(ro(a.xy),a.z)), P=vec3(xy,a.w), L=normalize(vec3(cos(ang)*2.9,sin(ang)*2.9,4.)-P);
-        float sh=1., t=.008*(1.+.05*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))); float k=a.w<.006?2.2:6.5; for(int i=0;i<44;i++){ vec3 x=P+n*.003+L*t; if(x.z>1.57) break; sh=min(sh,.5+.5*(x.z-H(x.xy))*k/t); if(sh<=0.) break; t*=1.115; } sh=clamp(sh,0.,1.); return sh*sh*(3.-2.*sh); }
-      vec4 shade(vec2 xy, float sh){ vec2 q=un(xy); vec4 a=texture(A,uv(q)), b=texture(B,uv(q)); vec3 gl=texture(gi,uv(q)).rgb; // buiten de kaart: rand = vlak papier
-        vec3 n=normalize(vec3(ro(a.xy),a.z)), P=vec3(xy,a.w), Lv=vec3(cos(ang)*2.9,sin(ang)*2.9,4.)-P, L=normalize(Lv);
-        float nl=max(dot(n,L),0.), n0=normalize(Lv).z;
-        if(a.w<.006){ float e=1.-smoothstep(1.35,1.72,length(xy)); float ga=mix(1.,dot(gl,vec3(.33)),1.-smoothstep(1.24,1.35,length(xy))); vec3 m=vec3(1.)-(1.-ga)*vec3(.5,.52,.54)-vec3(.2,.21,.22)*(1.-sh); m=mix(vec3(1.),m,e); float al=1.-min(m.r,min(m.g,m.b)); return vec4(m-(1.-al),al); }
-        float g=min(b.a,1.), me=smoothstep(1.2,1.8,b.a), soft=(1.-smoothstep(.2,.5,g)); // crème en blaadjes laten licht door: zachtere, warmere schaduwrand
-        float w=mix(nl,(dot(n,L)+.35)/1.35,soft*.6); vec3 s3=mix(vec3(sh),vec3(pow(sh,.62),pow(sh,.8),sh),soft); w=max(w,0.);
-        vec3 C=b.rgb*(gl*vec3(.56,.57,.59)+s3*w*vec3(1.,.955,.89)*.98)*(1.-me);
-        vec3 d=reflect(vec3(0.,0.,-1.),n), F=mix(vec3(.04),b.rgb,me); F+=(1.-F)*pow(1.-max(n.z,0.),5.)*max(g,.15); 
-        float oc=1.; vec3 hit=vec3(0.); if(g>.5){ float k=.012; for(int i=0;i<16;i++){ vec3 x=P+n*.004+d*k; if(x.z>1.57) break; if(x.z<H(x.xy)){ oc=0.; hit=texture(B,uv(un(x.xy))).rgb*texture(gi,uv(un(x.xy))).rgb*.7; break; } k*=1.3; } }
-        vec3 ev=min(env(P,d),vec3(20.)); C+=F*mix(vec3(dot(gl,vec3(.33)))*.6,mix(hit,ev,oc),smoothstep(.3,.7,g))*mix(g,1.,me);
-        vec3 hv=normalize(L+vec3(0.,0.,1.)); C+=sh*nl*mix(.05,.35,g)*pow(max(dot(n,hv),0.),mix(14.,90.,g))*(1.-me);
-        C*=1.08; C=(C*(2.51*C+.03))/(C*(2.43*C+.59)+.14); return vec4(pow(clamp(C,0.,1.),vec3(1./2.2)),1.); }
-      void main(){ vec2 e=vec2(length(dFdx(v)),length(dFdy(v))); float sh=schaduw(v*1.75); o=(shade((v+e*vec2(-.25,.25))*1.75,sh)+shade((v+e*vec2(.25,-.25))*1.75,sh))*.5; }`);
-    const hm = new THREE.WebGLRenderTarget(G, G, { type: THREE.HalfFloatType, format: THREE.RedFormat, depthBuffer: false });
-    r.setRenderTarget(hm); r.render(pass(`void main(){ o=vec4(texture(A,v*.5+.5).w); }`), cam); r.setRenderTarget(null); U.Hm.value = hm.texture;
-    let g0 = new THREE.WebGLRenderTarget(G, G, { type: THREE.HalfFloatType, depthBuffer: false }), g1 = g0.clone();
-    const BAKES = 160; canvas.style.opacity = 0;
-    return (ang, turn) => { if (U.fr.value < BAKES) { for (let i = U.fr.value ? 1 : 8; i--;) { U.gi.value = g0.texture; r.setRenderTarget(g1); r.render(bake, cam); [g0, g1] = [g1, g0]; U.fr.value++; } r.setRenderTarget(null); }
-      canvas.style.opacity = Math.min(1, U.fr.value / 45); U.gi.value = g0.texture; U.ang.value = ang; U.sp.value.set(Math.cos(turn), Math.sin(turn)); r.render(show, cam); }; };
-
   box.classList.add('on'); box.parentElement.classList.add('r3d');
   const size = () => { const w = box.clientWidth || 280; r.setSize(w, w, false); };
   size(); addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe(box);
-  const LABEL = { trace: 'Twee gouden ringen, van bovenaf', spin: 'Twee gouden ringen, van bovenaf', cake: 'Witte bruidstaart van drie lagen met een bruidspaar bovenop, van bovenaf' };
+
+  // Bruidstaart: vooraf gerenderd met path tracing (shaping/render), als film. Eerst van opzij tollen tot recht erboven, daarna blijft het beeld zweven
+  const TOL = 4.6, film = document.createElement('video'); Object.assign(film, { muted: true, playsInline: true, preload: 'auto' }); film.setAttribute('playsinline', ''); film.setAttribute('aria-hidden', 'true');
+  // elk beeld gaat via een canvas: zo hangt de kleur niet af van hoe een browser video toont
+  const doek = document.createElement('canvas'), pen = doek.getContext('2d'); doek.width = doek.height = 720; doek.className = 'film'; box.append(film, doek);
+  film.addEventListener('ended', () => { film.currentTime = TOL; film.play().catch(() => {}); }); // het zweven begint en eindigt stil: de naad valt niet op
+  film.addEventListener('loadeddata', () => { if (still) film.currentTime = TOL; doek.style.opacity = 1; }); film.addEventListener('seeked', () => pen.drawImage(film, 0, 0, 720, 720));
+  const FILM = '/ilona-christophe/film/taart.mp4', speel = async () => { if (!film.src) { let u = FILM; try { const q = await fetch(FILM); if (q.ok) u = URL.createObjectURL(await q.blob()); } catch (_) {} if (!film.src) film.src = u; } // volledig in het geheugen: springen werkt dan op elke server
+    film.currentTime = still ? TOL : 0; if (!still && mode === 'cake' && seen) film.play().catch(() => {}); };
+  doek.addEventListener('click', () => { if (still) return; film.currentTime = 0; film.play().catch(() => {}); });
+  const LABEL = { trace: 'Twee gouden ringen, van bovenaf', spin: 'Twee gouden ringen, van bovenaf', cake: 'Witte bruidstaart van drie lagen met een bruidspaar bovenop, draaiend van opzij tot van bovenaf' };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let trace = null, cake = null, mode = 'trace', ang = 0, turn = 0, vel = 0, clock = 0, grab = null;
+  let seen = true, trace = null, mode = 'trace', ang = 0, turn = 0, vel = 0, clock = 0, grab = null;
   try { mode = localStorage.getItem('ic-object') || 'trace'; } catch (_) {} if (!LABEL[mode]) mode = 'trace';
-  const setMode = m => { mode = m; grab = null; ang = 0; const los = m !== 'trace'; canvas.style.opacity = '';
-    turn = still ? 0 : m === 'spin' ? 2.4 : 1.6; vel = still ? 0 : m === 'spin' ? -7 : -2.2; // zwier bij de start, bolt uit
-    if (m === 'cake') cake = cake || buildCake(); else trace = trace || buildTrace();
+  const setMode = m => { mode = m; grab = null; ang = 0; const los = m === 'spin'; canvas.style.opacity = '';
+    turn = still ? 0 : m === 'spin' ? 2.4 : 0; vel = !still && m === 'spin' ? -7 : 0; // zwier bij de start, bolt uit
+    const taart = m === 'cake'; box.classList.toggle('taart', taart); if (taart) speel(); else { film.pause(); trace = trace || buildTrace(); }
     canvas.style.cursor = los ? 'grab' : ''; canvas.style.touchAction = los ? 'pan-y' : ''; box.setAttribute('aria-label', LABEL[m]);
     document.querySelectorAll('[data-rings]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rings === m));
     try { localStorage.setItem('ic-object', m); } catch (_) {} };
@@ -1917,20 +1815,20 @@ Eén weekend lang, van 24 tot 25.09.2027.</p><div class="three fx"><div class="p
   setMode(mode);
   // slepen draait mee met muis of vinger; bij loslaten houden ze hun snelheid
   const hoek = e => { const q = canvas.getBoundingClientRect(); return Math.atan2(q.top + q.height / 2 - e.clientY, e.clientX - q.left - q.width / 2); };
-  canvas.addEventListener('pointerdown', e => { if (mode === 'trace') return; canvas.setPointerCapture(e.pointerId); grab = { h: hoek(e), t: performance.now() }; vel = 0; canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointerdown', e => { if (mode !== 'spin') return; canvas.setPointerCapture(e.pointerId); grab = { h: hoek(e), t: performance.now() }; vel = 0; canvas.style.cursor = 'grabbing'; });
   canvas.addEventListener('pointermove', e => { if (!grab) return; const h = hoek(e), t = performance.now(), d = Math.atan2(Math.sin(h - grab.h), Math.cos(h - grab.h)), s = Math.max(t - grab.t, 4) / 1000;
     turn += d; vel = vel * 0.6 + Math.max(-12, Math.min(12, d / s)) * 0.4; grab = { h, t }; });
   const los = () => { if (!grab) return; if (still || performance.now() - grab.t > 80) vel = 0; grab = null; canvas.style.cursor = 'grab'; };
   canvas.addEventListener('pointerup', los); canvas.addEventListener('pointercancel', los);
-  let seen = true; if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(box); // buiten beeld niet rekenen
+  if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (mode === 'cake' && !still && film.src) seen ? film.play().catch(() => {}) : film.pause(); }).observe(box); // buiten beeld niet rekenen
   let last = performance.now();
   const tick = now => { requestAnimationFrame(tick);
-    const dt = still ? 0 : Math.min((now - last) / 1000, 0.05); last = now; if (!seen) return;
+    const dt = still ? 0 : Math.min((now - last) / 1000, 0.05); last = now; if (!seen) return; if (mode === 'cake') { if (film.readyState > 1 && !film.seeking) pen.drawImage(film, 0, 0, 720, 720); return; }
     clock += dt; const licht = 2.3 + 0.3 * Math.sin(clock * 0.4); // licht van linksboven dat zacht wiegt
     if (mode === 'trace') { ang += dt / 10 * Math.PI * 2; trace(ang, 0, 0.32); return; }
-    // tempo van de ringen ademt: traag als de gravure leesbaar ligt (turn = 0), vlotter ertussen; de taart draait gelijkmatig
-    if (!grab) { const rust = mode === 'cake' ? -0.24 : -0.5 * (1 - 0.6 * Math.cos(turn)); vel += (rust - vel) * (1 - Math.exp(-dt * 1.1)); turn += vel * dt; }
-    if (mode === 'cake') cake(licht, turn); else trace(licht, turn, 0.315 + 0.03 * Math.sin(clock * 0.9)); };
+    // tempo van de ringen ademt: traag als de gravure leesbaar ligt (turn = 0), vlotter ertussen
+    if (!grab) { vel += (-0.5 * (1 - 0.6 * Math.cos(turn)) - vel) * (1 - Math.exp(-dt * 1.1)); turn += vel * dt; }
+    trace(licht, turn, 0.315 + 0.03 * Math.sin(clock * 0.9)); };
   requestAnimationFrame(tick);
 })();
 

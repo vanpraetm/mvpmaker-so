@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/ilona-christophe`: Bruidstaart is een film met path tracing, naar het glas van Tango: tolt van opzij, vertraagt en de camera blijft erboven zweven. Hogere lagen, en een beeldje van de bruidegom die de blonde bruid draagt. Tikken speelt opnieuw af.
 - /ilona-christophe: witte bruidstaart met raytracing en bruidspaar, ringen lichtspot verwijderd.
 - /eprocurement: Nu open telt vier nieuwe oproepen (Antwerpen, Leerpunt, De Gelukkige Haard, Vlaams EnergieBedrijf); verlopen oproep verwijderd.
 - /ilona-christophe: draaiende ringen met raytracing en betere beweging.
