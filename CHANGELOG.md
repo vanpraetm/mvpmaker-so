@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/eprocurement`: Nu open: beide opdrachten van Leerpunt naar Moeilijk, met de bedragen uit het bestek
 - `/ilona-christophe`: bruidstaart: meer ruimte tussen de taart en de namen, en onder de namen
 - `/ilona-christophe`: bruidstaart in een ruimte met grijze muur die naar wit verschuift, groter in beeld, mat glazuur en een plastic bruidspaar
 - `/ilona-christophe`: Bruidstaart: nieuwe schaduwen (kleinere lamp, hoger; één slagschaduw, en lagen, roosjes en bruidspaar werpen hun eigen schaduw). De taart ligt op het einde stil in plaats van te kantelen.
