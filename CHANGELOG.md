@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Gewijzigd
+- `/eprocurement`: nieuwe tab Nu open: duurzaamheid; Nu open telt negen oproepen meer, met label Dienst/Levering/Werk, en twee verlengde deadlines verbeterd
 - `/eprocurement`: Nu open: beide opdrachten van Leerpunt naar Moeilijk, met de bedragen uit het bestek
 - `/ilona-christophe`: bruidstaart: meer ruimte tussen de taart en de namen, en onder de namen
 - `/ilona-christophe`: bruidstaart in een ruimte met grijze muur die naar wit verschuift, groter in beeld, mat glazuur en een plastic bruidspaar
