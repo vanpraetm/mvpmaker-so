@@ -1,0 +1,80 @@
+// Bordtopologie + basisgegevens van Catan. Gedeeld door simulatie (node) en pagina (browser).
+(function (root) {
+  const RES = ['hout', 'steen', 'wol', 'graan', 'erts'];           // index 0..4, woestijn = 5
+  const PIPS = [0, 0, 1, 2, 3, 4, 5, 0, 5, 4, 3, 2, 1];
+  const hexes = [], verts = [], edges = [], vk = {}, ek = {};
+  const rows = [3, 4, 5, 4, 3], S3 = Math.sqrt(3);
+  rows.forEach((n, r) => { for (let i = 0; i < n; i++) hexes.push({ id: hexes.length, x: (i - (n - 1) / 2) * S3, y: (r - 2) * 1.5, v: [] }); });
+  for (const h of hexes) {
+    for (let k = 0; k < 6; k++) { // 0 = top, met de klok mee
+      const a = (-90 + 60 * k) * Math.PI / 180, x = h.x + Math.cos(a), y = h.y + Math.sin(a), key = x.toFixed(2).replace('-0.00', '0.00') + ',' + y.toFixed(2).replace('-0.00', '0.00');
+      if (!(key in vk)) { vk[key] = verts.length; verts.push({ id: verts.length, x, y, h: [], n: [], e: [] }); }
+      h.v.push(vk[key]); verts[vk[key]].h.push(h.id);
+    }
+    h.e = [];
+    for (let k = 0; k < 6; k++) { // zijde k: hoek k -> k+1 (0=NO,1=O,2=ZO,3=ZW,4=W,5=NW)
+      const a = h.v[k], b = h.v[(k + 1) % 6], key = Math.min(a, b) + '-' + Math.max(a, b);
+      if (!(key in ek)) { ek[key] = edges.length; edges.push({ id: edges.length, a, b }); verts[a].n.push(b); verts[b].n.push(a); verts[a].e.push(edges.length - 1); verts[b].e.push(edges.length - 1); }
+      h.e.push(ek[key]);
+    }
+  }
+  const adj = hexes.map(h => hexes.filter(o => o !== h && o.v.filter(v => h.v.includes(v)).length === 2).map(o => o.id));
+  // Havenplaatsen op het standaardkader, met de klok mee vanaf linksboven: [tegel, zijde]
+  const portAt = [[0, 5], [1, 0], [6, 0], [11, 1], [15, 2], [17, 2], [16, 3], [12, 4], [3, 4]].map(([h, k]) => ({ h, k, v: [hexes[h].v[k], hexes[h].v[(k + 1) % 6]] }));
+  const TILES = [0,0,0,0,1,1,1,2,2,2,2,3,3,3,3,4,4,4,5], TOKENS = [2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];
+  const PORTS = [5,5,5,5,0,1,2,3,4]; // 5 = 3:1
+  // Beginnersopstelling
+  const START = { res: [4,2,0, 3,1,2,1, 3,0,5,0,4, 0,4,3,2, 1,3,2], num: [10,2,9, 12,6,4,10, 9,11,0,3,8, 8,3,4,5, 5,6,11], ports: [5,3,4,5,2,5,5,1,0] };
+  function shuffle(a, rnd) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function randomBoard(rnd) {
+    rnd = rnd || Math.random;
+    const res = shuffle(TILES, rnd); let num;
+    do { const t = shuffle(TOKENS, rnd); num = res.map(r => r === 5 ? 0 : t.pop()); }
+    while (num.some((n, i) => PIPS[n] === 5 && adj[i].some(j => PIPS[num[j]] === 5)));
+    return { res, num, ports: shuffle(PORTS, rnd) };
+  }
+  function portOf(b, v) { const i = portAt.findIndex(p => p.v.includes(v)); return i < 0 ? -1 : b.ports[i]; }
+  // Kenmerken van een set dorpen
+  const FEAT = ['p_hout','p_steen','p_wol','p_graan','p_erts','soorten','getallen','haven31','haven21','bouwpaar','stadpaar','ruimte'];
+  // Beste vrije bouwplek op 2 wegen van elk dorp (in stippen), gemiddeld
+  function room(b, vs, occ) {
+    let s = 0; for (const v of vs) { let m = 0; for (const w of verts[v].n) for (const x of verts[w].n) if (x !== v && occ[x] < 0 && !vs.includes(x) && verts[x].n.every(n => occ[n] < 0 && !vs.includes(n))) m = Math.max(m, verts[x].h.reduce((a, h) => a + PIPS[b.num[h]], 0)); s += m; }
+    return s / vs.length;
+  }
+  function features(b, vs, occ) {
+    const p = [0,0,0,0,0], nums = new Set(), ports = new Set();
+    for (const v of vs) { for (const h of verts[v].h) if (b.res[h] < 5) { p[b.res[h]] += PIPS[b.num[h]]; nums.add(b.num[h]); } const q = portOf(b, v); if (q >= 0) ports.add(q); }
+    let p21 = 0; for (const q of ports) if (q < 5) p21 += p[q];
+    return [...p, p.filter(x => x).length, nums.size, ports.has(5) ? 1 : 0, p21, Math.min(p[0], p[1]), Math.min(p[3], p[4]), room(b, vs, occ)];
+  }
+  // Gewichten uit 320.000 gesimuleerde partijen (fit.js), zelfde volgorde als FEAT
+  const W = [0.1408, 0.1581, 0.1310, 0.1623, 0.1857, 0.1728, 0.0641, -0.0203, 0.0245, 0.0643, 0.1201, 0.0660];
+  const util = (b, vs, occ) => features(b, vs, occ).reduce((s, x, i) => s + x * W[i], 0);
+  const isFree = (occ, v) => occ[v] < 0 && verts[v].n.every(n => occ[n] < 0);
+  const order = N => [...Array(N).keys(), ...[...Array(N).keys()].reverse()];
+  function win(b, S, occ) { const u = S.map(s => Math.exp(util(b, s, occ))), z = u.reduce((a, c) => a + c, 0); return u.map(x => x / z); }
+  // S: dorpen per speler (in beurtvolgorde). Speelt de rest van de plaatsing n keer uit met licht wisselende tegenstanders
+  // en geeft per kandidaat de gemiddelde geschatte winkans van de speler die nu aan zet is.
+  function recommend(b, S, opt) {
+    const { cands = 16, n = 10, rnd = Math.random } = opt || {}, N = S.length, seq = order(N), at = S.reduce((a, s) => a + s.length, 0);
+    if (at >= 2 * N) return [];
+    const me = seq[at], occ0 = new Array(54).fill(-1); S.forEach((s, p) => s.forEach(v => occ0[v] = p));
+    const list = verts.map(v => v.id).filter(v => isFree(occ0, v) && verts[v].h.some(h => b.res[h] < 5)).map(v => ({ v, u: util(b, [...S[me], v], occ0) })).sort((x, y) => y.u - x.u).slice(0, cands);
+    const noise = Array.from({ length: n }, () => Array.from({ length: 54 }, () => rnd() * .5));
+    for (const c of list) {
+      c.p = 0; c.next = {};
+      for (const z of noise) {
+        const occ = occ0.slice(), T = S.map(s => s.slice()); occ[c.v] = me; T[me].push(c.v);
+        for (let i = at + 1; i < seq.length; i++) {
+          const p = seq[i]; let B = -1e9, bv = -1;
+          for (let v = 0; v < 54; v++) if (isFree(occ, v)) { const u = util(b, [...T[p], v], occ) + (p === me ? 0 : z[v]); if (u > B) { B = u; bv = v; } }
+          occ[bv] = p; T[p].push(bv); if (p === me) c.next[bv] = (c.next[bv] || 0) + 1;
+        }
+        c.p += win(b, T, occ)[me] / n;
+      }
+    }
+    return list.sort((x, y) => y.p - x.p);
+  }
+  const M = { W, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, TILES, TOKENS, PORTS, START, FEAT, randomBoard, features, portOf, shuffle };
+  if (typeof module !== 'undefined') module.exports = M; else root.Catan = M;
+})(typeof self !== 'undefined' ? self : this);

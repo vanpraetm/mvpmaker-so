@@ -1,0 +1,121 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+// Oefenvragen, gegenereerd met het rekenmodel uit model.js. Werkt in de browser en in node (voor tests).
+(function (root) {
+  const C = typeof module !== 'undefined' ? require('./model.js') : root.Catan;
+  const { verts, edges, PIPS, RES } = C, R = Math.random;
+  const pick = a => a[R() * a.length | 0], mix = a => C.shuffle(a, R);
+  const occOf = S => { const o = Array(54).fill(-1); S.forEach((s, p) => s.forEach(v => o[v] = p)); return o; };
+  const stip = (b, v) => verts[v].h.reduce((a, h) => a + PIPS[b.num[h]], 0);
+  const wegen = n => n === 1 ? '1 stip' : n + ' stippen';
+
+  // Waarom is plek g beter dan plek f? Vergelijkt de kenmerken met de gewichten van het model.
+  function waarom(b, own, g, f, occ) {
+    const G = C.features(b, [...own, g], occ), F = C.features(b, [...own, f], occ), W = C.W, sum = x => x[0] + x[1] + x[2] + x[3] + x[4];
+    const eg = x => x[3] + x[4], sg = stip(b, g), sf = stip(b, f), samen = own.length ? ' voor je twee dorpen samen' : '';
+    const r = [
+      [(sum(G) - sum(F)) * .155, `Meer stippen: ${sg} tegen ${sf}.`],
+      [(G[3] - F[3]) * (W[3] - .155) + (G[4] - F[4]) * (W[4] - .155) + (G[10] - F[10]) * W[10], eg(G) > eg(F) ? `Meer erts en graan: ${eg(G)} tegen ${eg(F)} stippen${samen}. Dat betaalt steden.` : `Erts en graan zijn beter in balans${samen}. Een stad kost beide.`],
+      [(G[5] - F[5]) * W[5], `Meer soorten grondstoffen${samen}: ${G[5]} tegen ${F[5]}.`],
+      [(G[6] - F[6]) * W[6], `Meer verschillende nummers${samen}: ${G[6]} tegen ${F[6]}. Je krijgt vaker iets.`],
+      [(G[9] - F[9]) * W[9], `Hout en steen passen beter samen. Een weg kost er van elk één.`],
+      [(G[8] - F[8]) * W[8], `De 2:1-haven past bij wat je zelf maakt.`],
+      [(G[11] - F[11]) * W[11], `Meer plaats om te groeien op twee wegen afstand.`],
+    ].filter(x => x[0] > .04).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]);
+    if (sf > sg) r.unshift(`Jouw plek heeft meer stippen (${sf} tegen ${sg}), maar stippen zijn niet alles.`);
+    return r;
+  }
+  // Tegenstanders plaatsen volgens het model, met wat variatie
+  function speelTot(b, N, n) {
+    const o = C.order(N), S = Array.from({ length: N }, () => []);
+    for (let i = 0; i < n; i++) { const p = o[i], occ = occOf(S); let B = -1e9, bv; for (let v = 0; v < 54; v++) if (C.isFree(occ, v)) { const u = C.util(b, [...S[p], v], occ) + R() * .6; if (u > B) { B = u; bv = v; } } S[p].push(bv); }
+    return S;
+  }
+  // Drie startzetten, met duidelijk verschil volgens het model
+  function plek(ronde, beurt) {
+    for (;;) {
+      const b = C.randomBoard(), N = 4, me = beurt === undefined ? R() * N | 0 : beurt, S = speelTot(b, N, ronde === 1 ? me : 2 * N - 1 - me), own = S[me], occ = occOf(S);
+      const l = C.recommend(b, S, { cands: 26, n: 8 }), g = l[0];
+      const slecht = l.slice(1).filter(x => g.p - x.p >= .03 && x.u < g.u - .1);
+      if (slecht.length < 2) continue;
+      const val = slecht.filter(x => stip(b, x.v) >= stip(b, g.v)); // valstrik: evenveel of meer stippen
+      const a = val.length ? pick(val) : pick(slecht.slice(0, 5)), rest = slecht.filter(x => x !== a); if (!rest.length) continue;
+      const opts = mix([g, a, pick(rest.slice(0, 8))]);
+      return { t: 'plek', b, S, me, own, titel: ronde === 1 ? 'Waar zet je je eerste dorp?' : 'Waar zet je je tweede dorp?', sub: ronde === 1 ? `Jij bent blauw en kiest als ${me + 1}e van 4.` : `Jij bent blauw en begon als ${me + 1}e. Kijk wat je eerste dorp nog mist.`, opts: opts.map(x => ({ v: x.v, p: x.p })), goed: opts.indexOf(g), uitleg: i => waarom(b, own, g.v, opts[i].v, occ) };
+    }
+  }
+  // Zelf de beste plek aantikken; goed als je binnen 1,5 procentpunt van de beste zit
+  function zelf() {
+    const ronde = R() < .5 ? 1 : 2, b = C.randomBoard(), me = R() * 4 | 0, S = speelTot(b, 4, ronde === 1 ? me : 7 - me), occ = occOf(S);
+    const l = C.recommend(b, S, { cands: 54, n: 6 }), g = l[0];
+    return { t: 'zelf', b, S, me, own: S[me], titel: `Tik zelf de beste plek voor je ${ronde === 1 ? 'eerste' : 'tweede'} dorp`, sub: `Jij bent blauw${ronde === 1 ? ` en kiest als ${me + 1}e van 4` : ''}. Een plek die bijna even sterk is, telt ook.`, lijst: l, juist: v => { const x = l.find(y => y.v === v); return !!x && g.p - x.p <= .015; }, uitleg: v => waarom(b, S[me], g.v, v, occ) };
+  }
+  // Startweg: welke richting leidt naar de beste vrije plek op twee wegen?
+  function weg() {
+    for (;;) {
+      const b = C.randomBoard(), S = speelTot(b, 4, 8), me = R() * 4 | 0, occ = occOf(S), v = pick(S[me]);
+      const o = verts[v].e.map(e => { const w = edges[e].a === v ? edges[e].b : edges[e].a; let m = 0, doel = -1; for (const x of verts[w].n) if (x !== v && C.isFree(occ, x) && stip(b, x) > m) { m = stip(b, x); doel = x; } return { e, w, m, doel }; });
+      if (o.length < 3) continue; const s = o.slice().sort((x, y) => y.m - x.m); if (s[0].m - s[1].m < 2) continue;
+      const opts = mix(o), g = s[0];
+      return { t: 'weg', b, S, me, own: S[me], van: v, titel: 'Welke kant gaat je startweg op?', sub: 'Jij bent blauw. Zoek de beste vrije plek op twee wegen afstand.', opts, goed: opts.indexOf(g), uitleg: i => [`Twee wegen verder ligt een vrije plek met ${wegen(g.m)}.`, opts[i].m ? `Jouw richting haalt er hoogstens ${opts[i].m}.` : 'In jouw richting kun je op die afstand niet bouwen.'] };
+    }
+  }
+  const keuze = (titel, opts, goed, uitleg, sub) => { const o = mix(opts.map((x, i) => [x, i])); return { t: 'keuze', titel, sub, opts: o.map(x => x[0]), goed: o.findIndex(x => x[1] === goed), uitleg: () => [uitleg] }; };
+  const fiche = n => ({ fiches: [n] });
+  function nummer() {
+    if (R() < .4) { let a; do a = mix([2, 3, 4, 5, 6, 8, 9, 10, 11, 12]).slice(0, 3); while (new Set(a.map(n => PIPS[n])).size < 3); const g = a.slice().sort((x, y) => PIPS[y] - PIPS[x])[0]; return keuze('Welk nummer valt het vaakst?', a.map(fiche), a.indexOf(g), `De ${g} valt gemiddeld ${PIPS[g]} keer op 36 worpen. Hoe dichter bij 7, hoe vaker.`); }
+    for (;;) { const a = [0, 1, 2].map(() => mix(C.TOKENS).slice(0, 3)), s = a.map(x => x.reduce((q, n) => q + PIPS[n], 0)), o = s.slice().sort((x, y) => y - x); if (o[0] === o[1] || o[0] - o[1] > 3 || a.some(x => new Set(x).size < 3)) continue; const g = s.indexOf(o[0]); return keuze('Welke plek geeft de meeste kaarten?', a.map(x => ({ fiches: x })), g, `${a[g].join(', ')} is samen ${o[0]} stippen. De andere hebben er ${o[1]} en ${o[2]}.`, 'Tel de stippen: 6 en 8 zijn er 5, 5 en 9 zijn er 4, dan 3, 2 en 1.'); }
+  }
+  const T = s => ({ tekst: s }), K = a => ({ res: a });
+  const FEITEN = () => [
+    keuze('Wat kost een stad?', [K([4, 4, 4, 3, 3]), K([4, 4, 3, 3, 3]), K([0, 1, 2, 3])], 0, 'Drie erts en twee graan. Daarom wegen erts en graan zo zwaar.'),
+    keuze('Wat kost een dorp?', [K([0, 1, 2, 3]), K([0, 1, 3, 4]), K([0, 0, 1, 1])], 0, 'Hout, steen, wol en graan. Erts heb je er niet voor nodig.'),
+    keuze('Wat kost een ontwikkelingskaart?', [K([2, 3, 4]), K([3, 3, 4]), K([0, 2, 3])], 0, 'Wol, graan en erts.'),
+    keuze('Wat kost een weg?', [K([0, 1]), K([0, 0]), K([0, 1, 2])], 0, 'Eén hout en één steen.'),
+    keuze('Welke grondstof mag je zeker niet missen bij de start?', [K([4]), K([2]), K([0])], 0, 'Zonder erts won een bot 18% van zijn partijen. Zonder hout 26%, zonder wol 29%.'),
+    keuze('Even veel stippen. Welke start wint het vaakst?', [K([3, 4, 2]), K([0, 1])], 0, 'Graan, erts en wol: 34%. Hout en steen: 28%.', 'Twee startdorpen samen, met 20 of 21 stippen.'),
+    keuze('Even veel stippen. Wat is beter?', [T('Alle vijf de grondstoffen'), T('Een dorp op een 3:1-haven')], 0, 'Vijf soorten: 32%. Een dorp op een 3:1-haven: 23%.', 'Twee startdorpen samen, met 20 of 21 stippen.'),
+    keuze('Je mist één grondstof. Welke mis je het liefst?', [K([2]), K([4]), K([3])], 0, 'Wol. Zonder wol won een bot nog 29%, zonder graan 19% en zonder erts 18%.'),
+    keuze('Hoeveel stippen wil je minstens voor je twee dorpen samen?', [T('20'), T('12'), T('16')], 0, 'Met 20 stippen won een bot 25% van de partijen, met 16 nog 12%.'),
+  ];
+  // Zetten midden in het spel: vooraf uitgespeeld met scripts/catan/puzzels.js
+  const NAAM = (p, me) => p === me ? 'jij' : ['rood', 'wit', 'oranje'][p > me ? p - 1 : p], lijst = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1];
+  function vertel(b, s, z) {
+    const me = s.p, mijn = new Set(verts.filter(v => s.occ[v.id] === me).flatMap(v => v.h.map(h => b.res[h])));
+    if (z.k === 'stad') return `Een stad geeft een punt en verdubbelt deze plek: ${stip(b, z.v)} stippen erbij.`;
+    if (z.k === 'dorp') { const nw = [...new Set(verts[z.v].h.map(h => b.res[h]))].filter(r => r < 5 && !mijn.has(r)); return `Een dorp geeft een punt en ${wegen(stip(b, z.v))} erbij${nw.length ? `, met ${lijst(nw.map(r => RES[r]))} als nieuwe grondstof` : ''}${(q => q < 0 ? '' : q === 5 ? ', plus een 3:1-haven' : `, plus de 2:1-haven voor ${RES[q]}`)(C.portOf(b, z.v))}.`; }
+    if (z.k === 'weg') return `Deze weg opent een vrije plek met ${wegen(stip(b, z.v))}, maar levert zelf nog geen punt op.`;
+    if (z.k === 'kaart') { const k = s.kn[me] + s.dev.filter(x => x === 'k').length; return s.LA !== me && k === 2 && s.LA < 0 ? 'Een ontwikkelingskaart is vaak een ridder. Met je derde pak je het grootste leger: 2 punten.' : 'Een ontwikkelingskaart is meestal een ridder, soms een punt. Ze brengt geen extra grondstoffen op.'; }
+    if (z.k === 'wacht') { const m = c => lijst(c.map((n, r) => [n - s.hand[r], r]).filter(x => x[0] > 0).map(([n, r]) => `${n} ${RES[r]}`)), st = m([0, 0, 0, 2, 3]), d = m([1, 1, 1, 1, 0]); return `Bewaren houdt je kaarten vrij voor een grotere aankoop.${st ? ` Voor een stad mis je nog ${st}.` : ''}${d ? ` Voor een dorp mis je nog ${d}.` : ''}`; }
+    const t = {}; for (const v of C.hexes[z.h].v) if (s.occ[v] >= 0) t[s.occ[v]] = (t[s.occ[v]] || 0) + PIPS[b.num[z.h]] * (1 + s.city[v]);
+    return `Dit blokkeert ${lijst(Object.entries(t).map(([p, n]) => `${wegen(n)} van ${NAAM(+p, me) === 'jij' ? 'jezelf' : `${NAAM(+p, me)} (${s.vp[p]} punten)`}`))}.`;
+  }
+  let BANK = [];
+  const zakken = {};
+  function uitBank(f, naam) { // geen herhaling tot de zak leeg is
+    if (!zakken[naam] || !zakken[naam].length) zakken[naam] = mix(BANK.filter(f)); const q = zakken[naam].pop(); if (!q) return plek(1);
+    const { b, s } = q, o = mix(q.z), goed = o.reduce((g, x, i) => x.p > o[g].p ? i : g, 0), eind = Math.max(...s.vp) >= 7;
+    return { t: 'zet', b, s, me: s.p, opts: o, goed, titel: q.z[0].k === 'rover' ? 'Je gooit 7. Waar zet je de struikrover?' : 'Jouw beurt. Wat is je beste zet?', sub: `${eind ? 'Eindspel' : 'Halfweg'}. Jij bent blauw.`, uitleg: i => [vertel(b, s, o[goed]), ...(i === goed ? [] : [`Jouw zet: ${vertel(b, s, o[i]).replace(/^./, c => c.toLowerCase())}`])] };
+  }
+  const isRover = q => q.z[0].k === 'rover', isEind = q => Math.max(...q.s.vp) >= 7;
+  const een = a => () => pick(a)();
+  // Spelmomenten: elk geeft eindeloos nieuwe puzzels
+  const MOMENTEN = [
+    { id: 'eerste', naam: 'Jij begint als eerste', wat: 'Eerste keuze, daarna lang wachten', maak: een([() => plek(1, 0), () => plek(2, 0)]) },
+    { id: 'midden', naam: 'Jij zit in het midden', wat: 'Tweede of derde in de rij', maak: een([() => plek(1, 1), () => plek(1, 2), () => plek(2, 1), () => plek(2, 2)]) },
+    { id: 'laatste', naam: 'Jij begint als laatste', wat: 'Twee dorpen na elkaar', maak: een([() => plek(1, 3), () => plek(2, 3)]) },
+    { id: 'weg', naam: 'Startweg', wat: 'Welke richting?', maak: weg },
+    { id: 'halfweg', naam: 'Halfweg', wat: 'Stad, dorp, kaart, weg of bewaren?', maak: () => uitBank(q => !isRover(q) && !isEind(q), 'h') },
+    { id: 'rover', naam: 'Struikrover', wat: 'Je gooit 7', maak: () => uitBank(isRover, 'r') },
+    { id: 'eind', naam: 'Eindspel', wat: 'Iemand heeft 7 punten of meer', maak: () => uitBank(q => !isRover(q) && isEind(q), 'e') },
+    { id: 'zelf', naam: 'Zelf zoeken', wat: 'Geen opties, tik de beste plek', maak: zelf },
+  ];
+  const alles = () => pick(MOMENTEN.concat(MOMENTEN.slice(4, 7))).maak();
+  const LESSEN = [
+    { id: 'nummers', naam: 'Nummers', wat: 'Welke plek geeft de meeste kaarten?', maak: () => Array.from({ length: 6 }, () => nummer) },
+    { id: 'grondstoffen', naam: 'Grondstoffen', wat: 'Wat heb je nodig om te winnen?', maak: () => mix(FEITEN()).map(q => () => q) },
+  ];
+  // Moeilijkheid op een schaakachtige schaal: hoe kleiner het verschil, hoe lastiger
+  function niveau(q) { if (q.t === 'zelf') return 1400; if (q.t === 'weg') return 850; const p = q.opts.map(o => o.p).sort((a, b) => b - a); return Math.round(Math.max(750, Math.min(1500, 1550 - 5000 * (p[0] - p[1])))); }
+  const V = { LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, laad: a => { BANK = a; }, vertel };
+  if (typeof module !== 'undefined') module.exports = V; else root.Vragen = V;
+})(typeof self !== 'undefined' ? self : this);

@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
       { source: "/otto", destination: "/otto/index.html" },
       { source: "/eprocurement", destination: "/eprocurement/index.html" },
       { source: "/ilona-christophe", destination: "/ilona-christophe/index.html" },
+      { source: "/catan", destination: "/catan/index.html" },
+      { source: "/catan/bord", destination: "/catan/bord.html" },
     ];
   },
   async redirects() {
@@ -26,6 +28,8 @@ const nextConfig: NextConfig = {
       { source: "/eprocurement/:path*", headers: noindex },
       { source: "/ilona-christophe", headers: noindex },
       { source: "/ilona-christophe/:path*", headers: noindex },
+      { source: "/catan", headers: noindex },
+      { source: "/catan/:path*", headers: noindex },
     ];
   },
 };

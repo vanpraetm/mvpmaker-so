@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catan aan tafel</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Rekenhulp voor de startplaatsing in het basisspel Catan (Kolonisten van Catan). Je tikt het bord in, zet de dorpen van elke speler en krijgt de vijf beste bouwplekken met geschatte winkans en startweg. Met een spiekbriefje over grondstoffen, nummers en havens. Een zeshoekig bord op een zeeblauwe achtergrond.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a9d8e6,#0c2a38);--ink:light-dark(#10272f,#eaf4f4);--card:light-dark(#fffdf4,#143a4b);--line:light-dark(#10272f33,#eaf4f433);--soft:light-dark(#3d565f,#b3cbd2);--hot:light-dark(#b30f5e,#ff6fb0);--onhot:light-dark(#fff,#2a0014);--sand:light-dark(#f1dfae,#3b3a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:800 clamp(30px,5vw,44px)/1.05 Alegreya,Georgia,serif;margin:0}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:19px;line-height:1.2;margin:0 0 6px}p{margin:0 0 10px;max-width:68ch}
+.w{max-width:1240px;margin:auto;padding:16px max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+button{font:700 16px/1.15 inherit;font-family:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+#bord{width:100%;display:block;max-height:86vh;touch-action:manipulation}
+#bord text{font-family:"Alegreya Sans",sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.panel{background:var(--card);border-radius:16px;padding:18px}
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.pal.n{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pal button{min-height:56px;padding:6px}.pal small{display:block;font-weight:500;font-size:14px}
+.pal .c{border:0}.soft{color:var(--soft);font-size:15px}
+ol{list-style:none;margin:0;padding:0}#rec li{border-top:1.5px solid var(--line)}
+#rec button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;text-align:left;background:none;border:0;border-radius:0;padding:11px 0;align-items:start;font-weight:500}
+#rec b{font-weight:800}.k{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:800}li:first-child .k{background:var(--hot);color:var(--onhot)}
+.pct{font-weight:800;font-size:22px}
+.chip{display:inline-block;border-radius:6px;padding:2px 7px;margin:0 4px 4px 0;font-weight:700;font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:7px 0}.bar i{display:block;height:20px;border-radius:0 5px 5px 0;background:var(--ink)}.bar.hi i{background:var(--hot)}.bar b{text-align:right}
+.spiek{background:var(--sand);margin-top:28px;padding-block:20px 36px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px;margin-top:22px}
+.g ol{list-style:decimal;padding-left:1.3em}.g li{margin-bottom:8px}a{color:inherit}
+</style></head><body>
+<div class="w"><header><h1>Aan tafel</h1>
+<a href="/catan">Naar de puzzels</a>
+<div class="r" id="modes" style="margin:0"><button data-m="res">Tegels</button><button data-m="num">Nummers</button><button data-m="port">Havens</button><button data-m="play">Dorpen</button></div></header></div>
+<div class="w main" style="padding-top:0"><svg id="bord" viewBox="-5.35 -5 10.7 10" role="group" aria-label="Catanbord"></svg><div class="panel" id="paneel" aria-live="polite"></div></div>
+<section class="spiek"><div class="w"><h2>Erts en graan wegen het zwaarst door</h2><div class="g">
+<div><h3>Winstkans als een grondstof ontbreekt</h3><p class="soft">Bij twee startdorpen met samen 20 of 21 stippen. Gemiddelde: 26%.</p><div id="mis"></div></div>
+<div><h3>Winstkans per combinatie</h3><p class="soft">Zelfde aantal stippen, andere grondstoffen.</p><div id="arch"></div></div>
+<div><h3>Hoe vaak valt een nummer?</h3><p class="soft">Op 36 worpen. Dit zijn de stippen op de fiches.</p><div id="nrs"></div></div>
+<div><h3>Zo kies je je startdorpen</h3><ol>
+<li>Tel stippen. Mik op 11 of meer voor dorp één en 20 of meer voor beide samen.</li>
+<li>Haal graan en erts binnen, met wat wol erbij. Dat betaalt steden en ontwikkelingskaarten.</li>
+<li>Pak liefst alle vijf de grondstoffen. Een ontbrekende soort is ongeveer één stip waard, erts of graan veel meer.</li>
+<li>Spreid je nummers. Vijf of zes verschillende nummers winnen vaker dan drie.</li>
+<li>Offer geen stippen op voor een 3:1-haven. Een 2:1-haven telt pas als je zelf veel van die grondstof maakt.</li>
+<li>Leg je startweg naar de beste vrije plek op twee wegen afstand.</li></ol></div>
+<div><h3>Tijdens het spel</h3><p class="soft">Vuistregels, niet gemeten in de simulatie.</p><ol>
+<li>Bouw je eerste stad op je dorp met de meeste stippen.</li>
+<li>Zit je boven zeven kaarten, bouw of ruil dan voor je de beurt doorgeeft.</li>
+<li>Zet de struikrover op de 6 of 8 van wie voorstaat.</li>
+<li>Hou een ridder achter de hand om de struikrover van je beste tegel te halen.</li>
+<li>Ruil niet meer met iemand op acht punten.</li></ol></div>
+<div><h3>Waar komen de cijfers vandaan?</h3><p>Ik vond online geen bruikbare dataset: <a href="https://vbfelix.github.io/posts/0005-settlers-of-catan">de best gedocumenteerde</a> telt 50 partijen. Daarom speelden vier bots 320.000 volledige partijen op willekeurige borden. De gewichten in deze tool komen daaruit.</p><p>Daarna liet ik één bot dit advies volgen, telkens 6.600 partijen. Tegen drie bots die enkel stippen tellen won die 32,8%. Tegen drie bots die ook op variatie letten 30,8%. Puur geluk is 25%.</p><p class="soft">Mensen ruilen en blokkeren anders dan bots. Lees de percentages als rangorde, niet als belofte. De gewichten zijn geschat met vier spelers; bij drie spelers zijn ze een benadering.</p></div>
+</div></div></section>
+<script src="/catan/model.js"></script>
+<script>{
+const C=Catan,{hexes,verts,edges,PIPS,RES,portAt}=C,$=i=>document.getElementById(i);
+const COL=['#2f6b3a','#b4502d','#a3cf62','#efc443','#7f8a99','#dec994'],TXT=['#fff','#fff','#14230a','#2a1f00','#10151c','#3a2f12'],PC=['#c62828','#1f5fbf','#f6f6f2','#ef8a1d'],PT=['#fff','#fff','#111','#111'],PN=['Rood','Blauw','Wit','Oranje'];
+const LET=[5,2,6,3,8,10,9,12,11,4,8,10,9,4,5,6,3,11],RING=[0,1,2,6,11,15,18,17,16,12,7,3],INN=[4,5,10,14,13,8],CIN={0:0,2:1,11:2,18:3,16:4,7:5};
+const NUMS=[2,3,4,5,6,8,9,10,11,12],cnt=(a,x)=>a.filter(y=>y===x).length;
+const fresh=()=>({m:'play',res:C.START.res.slice(),num:C.START.num.slice(),ports:C.START.ports.slice(),cur:0,N:4,me:1,log:[],voorbeeld:true});
+let s=fresh(),recs=[],tok=0;
+function load(d){if(d&&Array.isArray(d.res)&&d.res.length===19)s={...fresh(),...d}}
+try{load(JSON.parse(localStorage.getItem('catan-start')))}catch{}
+const snap=()=>JSON.parse(JSON.stringify(s));
+const save=()=>{try{localStorage.setItem('catan-start',JSON.stringify(s))}catch{}window.claude?.hot?.snapshot?.(snap)};
+const board=()=>({res:s.res.map(r=>r<0?5:r),num:s.num,ports:s.ports});
+const S=()=>{const o=C.order(s.N),a=Array.from({length:s.N},()=>[]);s.log.forEach((v,i)=>a[o[i]].push(v));return a};
+const occ=T=>{const o=Array(54).fill(-1);T.forEach((x,p)=>x.forEach(v=>o[v]=p));return o};
+const stip=v=>verts[v].h.reduce((a,h)=>a+PIPS[s.num[h]],0);
+const klaar=()=>s.res.every((r,i)=>r>=0&&(r===5||s.num[i]));
+const chips=v=>verts[v].h.filter(h=>s.res[h]>=0&&s.res[h]<5).map(h=>`<span class="chip" style="background:${COL[s.res[h]]};color:${TXT[s.res[h]]}">${RES[s.res[h]]} ${s.num[h]||'?'}</span>`).join('')+(q=>q<0?'':`<span class="chip" style="border:1.5px solid">haven ${q===5?'3:1':'2:1 '+RES[q]}</span>`)(C.portOf(board(),v));
+// startweg: richting beste vrije plek op twee wegen
+function weg(v,o){let m=-1,e=-1;for(const id of verts[v].e){const w=edges[id].a===v?edges[id].b:edges[id].a;if(o[w]>=0)continue;for(const x of verts[w].n)if(x!==v&&o[x]<0&&verts[x].n.every(n=>o[n]<0)&&stip(x)>m){m=stip(x);e=id}}return e}
+const motif=[
+ '<path d="M-.3 .12L-.12-.3L.06 .12ZM-.02 .16L.18-.22L.36 .16Z"/>','<path d="M-.32-.2h.3v.14h-.3zM.03-.2h.3v.14h-.3zM-.16-.02h.3v.14h-.3z"/>','<path d="M-.26-.02a.13 .13 0 0 1 .16-.16a.15 .15 0 0 1 .24 0a.13 .13 0 0 1 .12 .2a.12 .12 0 0 1-.14 .1h-.26a.12 .12 0 0 1-.12-.14zM.24-.12h.14v.12h-.14zM-.16 .1h.06v.1h-.06zM.08 .1h.06v.1h-.06z"/>','<path d="M-.03 .16V-.3h.06V.16zM-.2-.2q.16 0 .16 .14q-.16 0-.16-.14zM.2-.2q-.16 0-.16 .14q.16 0 .16-.14zM-.2-.02q.16 0 .16 .14q-.16 0-.16-.14zM.2-.02q-.16 0-.16 .14q.16 0 .16-.14z"/>','<path d="M-.38 .14L-.12-.26L.04-.02L.14-.16L.38 .14Z"/>',''];
+function draw(){
+ const T=S(),o=occ(T),play=s.m==='play',P=h=>h.v.map(v=>verts[v].x.toFixed(3)+','+verts[v].y.toFixed(3)).join(' ');
+ let g=`<path d="M-2.75-4.75H2.75L5.35 0L2.75 4.75H-2.75L-5.35 0Z" fill="light-dark(#5fb0cd,#164e66)"/>`;
+ portAt.forEach((p,i)=>{const a=verts[p.v[0]],b=verts[p.v[1]],h=hexes[p.h],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,x=mx+(mx-h.x)*.62,y=my+(my-h.y)*.62,q=s.ports[i],on=s.m==='port';
+  g+=`<path d="M${a.x} ${a.y}L${x} ${y}L${b.x} ${b.y}" stroke="#7a4b22" stroke-width=".09" fill="none"/><g data-port="${i}" ${on?`tabindex="0" role="button" aria-label="Haven ${i+1}: ${q===5?'3:1':RES[q]}" style="cursor:pointer"`:''}><circle cx="${x}" cy="${y}" r=".4" fill="${q===5?'#fffdf4':COL[q]}" stroke="${on?'var(--hot)':'#10272f'}" stroke-width="${on?.08:.04}"/><text x="${x}" y="${y}" font-size=".29" fill="${q===5?'#10272f':TXT[q]}">${q===5?'3:1':'2:1'}</text></g>`});
+ hexes.forEach((h,i)=>{const r=s.res[i],n=s.num[i],ed=s.m==='res'||s.m==='num',hot=PIPS[n]===5;
+  g+=`<g data-hex="${i}" ${ed?`tabindex="0" role="button" aria-label="Tegel ${i+1}: ${r<0?'leeg':RES[r]||'woestijn'} ${n||''}" style="cursor:pointer"`:''}><polygon points="${P(h)}" fill="${r<0?'#e9e4d4':COL[r]}" stroke="#f1dfae" stroke-width=".09"/>`+
+  (r>=0?`<g transform="translate(${h.x} ${h.y-.5})" fill="${TXT[r]}" opacity=".55">${motif[r]}</g>`:'')+
+  (r===5?`<text x="${h.x}" y="${h.y}" font-size=".25" fill="#3a2f12">woestijn</text>`:n?`<circle cx="${h.x}" cy="${h.y+.12}" r=".37" fill="#fffaf0" stroke="#0003" stroke-width=".03"/><text x="${h.x}" y="${h.y+.06}" font-size=".4" fill="${hot?'#c01818':'#111'}">${n}</text>`+Array.from({length:PIPS[n]},(_,k)=>`<circle cx="${h.x+(k-(PIPS[n]-1)/2)*.09}" cy="${h.y+.34}" r=".032" fill="${hot?'#c01818':'#111'}"/>`).join(''):`<text x="${h.x}" y="${h.y+.12}" font-size=".5" fill="${r<0?'#555':TXT[r]}">?</text>`)+`</g>`});
+ if(s.m==='res'||s.m==='num')g+=`<polygon points="${P(hexes[s.cur])}" fill="none" stroke="var(--hot)" stroke-width=".14" pointer-events="none"/>`;
+ if(play){
+  const road=(v,c)=>{const e=weg(v,o);if(e<0)return'';const w=edges[e].a===v?edges[e].b:edges[e].a,a=verts[v],b=verts[w];return`<path d="M${a.x+(b.x-a.x)*.2} ${a.y+(b.y-a.y)*.2}L${a.x+(b.x-a.x)*.9} ${a.y+(b.y-a.y)*.9}" stroke="${c}" stroke-width=".17" stroke-linecap="round" pointer-events="none"/>`};
+  if(s.log.length>=2*s.N)T[s.me].forEach(v=>g+=road(v,'#111')+road(v,PC[s.me]).replace('.17','.11'));else if(recs[0])g+=road(recs[0].v,'#b30f5e');
+  verts.forEach(v=>{const p=o[v.id],k=recs.findIndex(r=>r.v===v.id),f=C.isFree(o,v.id)&&s.log.length<2*s.N;
+   if(p>=0)g+=`<path transform="translate(${v.x} ${v.y})" d="M-.23 .22V-.05L0-.28L.23-.05V.22Z" fill="${PC[p]}" stroke="#111" stroke-width=".05"/>`;
+   else if(f)g+=`<g data-v="${v.id}" tabindex="0" role="button" aria-label="Bouwplek, ${stip(v.id)} stippen" style="cursor:pointer"><circle cx="${v.x}" cy="${v.y}" r=".45" fill="transparent"/>`+(k>=0?`<circle cx="${v.x}" cy="${v.y}" r=".27" fill="${k?'#10272f':'#b30f5e'}" stroke="#fff" stroke-width=".06"/><text x="${v.x}" y="${v.y+.01}" font-size=".33" fill="#fff">${k+1}</text>`:`<circle cx="${v.x}" cy="${v.y}" r=".1" fill="#fffdf4" stroke="#10272f" stroke-width=".04"/>`)+`</g>`})}
+ $('bord').innerHTML=g;
+ document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===s.m));
+}
+const presets=`<div class="r"><button data-a="leeg">Leeg bord</button><button data-a="begin">Beginnersbord</button><button data-a="rnd">Willekeurig</button></div>`;
+function panel(){
+ let h='';
+ if(s.m==='res'){const left=RES.concat('woestijn').map((_,r)=>cnt(C.TILES,r)-cnt(s.res,r));
+  h=`<h3>Welke tegel ligt op de roze plek?</h3><p class="soft">Kies een grondstof, de selectie schuift vanzelf door. Van links naar rechts, rij per rij.</p><div class="pal">${left.map((l,r)=>`<button class="c" data-res="${r}" style="background:${COL[r]};color:${TXT[r]}" ${l<=0&&s.res[s.cur]!==r?'disabled':''}>${RES[r]||'woestijn'}<small>nog ${Math.max(0,l)}</small></button>`).join('')}</div><div class="r"><button data-a="wis">Wis tegel</button></div>${presets}`}
+ if(s.m==='num'){const cor=s.cur in CIN;
+  h=`<h3>Welk nummer ligt op de roze plek?</h3><div class="pal n">${NUMS.map(n=>{const l=cnt(C.TOKENS,n)-cnt(s.num,n);return`<button data-num="${n}" ${l<=0&&s.num[s.cur]!==n?'disabled':''} ${PIPS[n]===5?'style="color:light-dark(#b01515,#ff9c9c)"':''}>${n}<small>nog ${Math.max(0,l)}</small></button>`}).join('')}</div><div class="r"><button data-a="wis">Wis nummer</button><button data-a="wisnum">Wis alle nummers</button></div><h3>Sneller: spiraal A tot R</h3><p class="soft">Leggen jullie de fiches op letter? Tik de hoektegel met fiche A aan en kies de richting.</p><div class="r"><button data-a="ccw" ${cor?'':'disabled'}>Tegen de klok in</button><button data-a="cw" ${cor?'':'disabled'}>Met de klok mee</button></div>`}
+ if(s.m==='port')h=`<h3>Tik een haven aan om ze te wijzigen</h3><p>Elke tik gaat naar de volgende soort. Er zijn vier 3:1-havens en één 2:1-haven per grondstof.</p><div>${[5,0,1,2,3,4].map(q=>{const n=cnt(s.ports,q),w=q===5?4:1;return`<span class="chip" style="background:${COL[q]};color:${TXT[q]}">${q===5?'3:1':RES[q]} ${n}/${w}</span>`}).join('')}</div><p class="soft" style="margin-top:10px">Havens wegen weinig door in het advies. Heb je haast, sla dit over.</p>`;
+ if(s.m==='play'){
+  const o=C.order(s.N),at=s.log.length,done=at>=2*s.N,T=S(),nu=o[at];
+  h=`<div class="r"><span>Spelers</span>${[3,4].map(n=>`<button data-n="${n}" aria-pressed="${s.N===n}">${n}</button>`).join('')}<span>Ik begin als</span>${Array.from({length:s.N},(_,i)=>`<button data-me="${i}" aria-pressed="${s.me===i}">${i+1}e</button>`).join('')}</div>`;
+  if(!klaar())h+=`<h3>Het bord is nog niet volledig</h3><p>Vul eerst alle tegels en nummers in.</p>`;
+  else if(done){const w=C.win(board(),T,occ(T)),p=C.features(board(),T[s.me],occ(T)),stad=Math.min(p[3],p[4])>=Math.min(p[0],p[1]),mis=RES.filter((_,i)=>!p[i]);
+   h+=`<h3>Geschatte winkans</h3>${w.map((x,i)=>`<div class="bar ${i===s.me?'hi':''}"><span>${i===s.me?'Jij':'Speler '+(i+1)} (${PN[i].toLowerCase()})</span><span><i style="width:${x*100}%"></i></span><b>${Math.round(x*100)}%</b></div>`).join('')}<h3 style="margin-top:16px">Jouw plan: ${stad?'steden en kaarten':'wegen en dorpen'}</h3><p>${stad?'Spaar eerst voor een stad (3 erts, 2 graan). Koop daarna ontwikkelingskaarten en ga voor het grootste leger.':'Bouw snel dorp drie en vier, neem de langste route en zoek onderweg graan en erts voor steden.'}${mis.length?` Je mist ${mis.join(' en ')}: ruil daar vroeg voor of bouw je volgende dorp er.`:' Je maakt alle vijf de grondstoffen.'}</p><p class="soft">De gekleurde lijnen op het bord zijn je startwegen.</p>`}
+  else h+=`<h3>${nu===s.me?`Jij bent aan zet: ${T[s.me].length?'tweede':'eerste'} dorp`:`Speler ${nu+1} (${PN[nu].toLowerCase()}) is aan zet`}</h3><p class="soft">${nu===s.me?'Tik je keuze aan. Percentages zijn geschatte winkansen; de roze lijn is je startweg.':'Tik op het bord waar deze speler bouwt. Dit zijn intussen jouw favoriete plekken.'}</p><ol id="rec">${recs.map((r,k)=>{const nx=r.next&&!T[s.me].length&&Object.entries(r.next).sort((a,b)=>b[1]-a[1])[0];return`<li><button ${nu===s.me?`data-pick="${r.v}"`:'disabled style="opacity:1"'}><span class="k">${k+1}</span><span>${chips(r.v)}<br><b>${stip(r.v)} stippen</b>${nx?`<br><span class="soft">Daarna wellicht: ${verts[nx[0]].h.filter(x=>s.res[x]<5).map(x=>RES[s.res[x]]+' '+s.num[x]).join(', ')}</span>`:''}</span><span class="pct">${r.p?Math.round(r.p*100)+'%':''}</span></button></li>`}).join('')||'<li>Rekenen…</li>'}</ol>`;
+  h+=`<div class="r" style="margin:12px 0 0"><button data-a="undo" ${at?'':'disabled'}>Laatste dorp terug</button><button data-a="reset" ${at?'':'disabled'}>Alle dorpen weg</button></div>${s.voorbeeld?'<p class="soft" style="margin:12px 0 0">Je ziet nu het beginnersbord. Tik je eigen bord in via Tegels en Nummers.</p>':''}`}
+ $('paneel').innerHTML=h}
+function render(){save();recs=[];const my=++tok,o=C.order(s.N),at=s.log.length;
+ draw();panel();
+ if(s.m==='play'&&klaar()&&at<2*s.N)setTimeout(()=>{if(my!==tok)return;const T=S(),b=board();
+  if(o[at]===s.me)recs=C.recommend(b,T).slice(0,5);
+  else if(T[s.me].length<2){const c=occ(T);recs=verts.filter(v=>C.isFree(c,v.id)).map(v=>({v:v.id,u:C.util(b,[...T[s.me],v.id],c)})).sort((a,b)=>b.u-a.u).slice(0,5)}
+  draw();panel()},30)}
+const next=()=>{s.cur=(s.cur+1)%19;if(s.m==='num'&&s.res[s.cur]===5)s.cur=(s.cur+1)%19};
+const place=v=>{if(klaar()&&s.log.length<2*s.N){s.log.push(+v);render()}};
+const edited=()=>{s.voorbeeld=false;s.log=[]};
+const act={leeg(){edited();s.res=Array(19).fill(-1);s.num=Array(19).fill(0);s.cur=0},begin(){Object.assign(s,{...fresh(),m:s.m,N:s.N,me:s.me})},rnd(){edited();Object.assign(s,C.randomBoard())},
+ wis(){edited();s.m==='res'?s.res[s.cur]=-1:s.num[s.cur]=0},wisnum(){edited();s.num=Array(19).fill(0);s.cur=s.res[0]===5?1:0},undo(){s.log.pop()},reset(){s.log=[]},ccw(){spiral(-1)},cw(){spiral(1)}};
+function spiral(d){edited();const a=RING.indexOf(s.cur),b=CIN[s.cur],m=(x,n)=>(x%n+n)%n,seq=[...RING.map((_,i)=>RING[m(a+d*i,12)]),...INN.map((_,i)=>INN[m(b+d*i,6)]),9];let k=0;s.num=Array(19).fill(0);for(const h of seq)if(s.res[h]!==5)s.num[h]=LET[k++]||0}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-m],[data-a],[data-res],[data-num],[data-n],[data-me],[data-pick],[data-hex],[data-port],[data-v]');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.v||d.pick)return place(d.v||d.pick);
+ if(d.m){s.m=d.m;if(d.m==='num'){const i=s.res.findIndex((r,i)=>r!==5&&!s.num[i]);s.cur=i<0?(s.res[0]===5?1:0):i}}
+ else if(d.a)act[d.a]();
+ else if(d.res){edited();s.res[s.cur]=+d.res;if(+d.res===5)s.num[s.cur]=0;if(s.res.every(r=>r>=0)&&s.cur===18){s.m='num';s.cur=s.res[0]===5?1:0}else next()}
+ else if(d.num){if(s.res[s.cur]!==5){edited();s.num[s.cur]=+d.num;if(klaar()&&s.cur>=17)s.m='play';else next()}}
+ else if(d.n){s.N=+d.n;s.me=Math.min(s.me,s.N-1);s.log=[]}else if(d.me)s.me=+d.me;
+ else if(d.hex){if(s.m!=='res'&&s.m!=='num')return;s.cur=+d.hex}
+ else if(d.port){if(s.m!=='port')return;edited();s.ports[d.port]=(s.ports[d.port]+1)%6}
+ render()});
+$('bord').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+const bars=(id,a,max,u)=>$(id).innerHTML=a.map(([n,x,hi])=>`<div class="bar ${hi?'hi':''}"><span>${n}</span><span><i style="width:${x/max*100}%"></i></span><b>${String(x).replace('.',',')}${u}</b></div>`).join('');
+bars('mis',[['Geen erts',18.2,1],['Geen graan',19,1],['Geen steen',23.1],['Geen hout',26],['Geen wol',29.4]],36,'%');
+bars('arch',[['Graan, erts en wol',34,1],['Alle vijf',32.4,1],['Hout en steen',27.7],['Dorp op 3:1-haven',22.8],['Hout en steen, geen erts',22.2]],36,'%');
+bars('nrs',[['6 en 8',5,1],['5 en 9',4],['4 en 10',3],['3 en 11',2],['2 en 12',1]],5,'×');
+const start=d=>{if(d&&d.res)load(d);render()};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script><script src="/catan/slot.js"></script></body></html>

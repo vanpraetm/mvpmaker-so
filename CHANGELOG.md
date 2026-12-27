@@ -6,6 +6,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ## Nog niet gemerged
 
+### Nieuw
+- `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
+
 ### Gewijzigd
 - `/eprocurement`: Partena en ecodesign (FOD Volksgezondheid) naar Moeilijk na lezing van het bestek
 - `/eprocurement`: Hoe starten? werkt vier oproepen uit (context, probleem, mogelijke oplossing, bestaat het al); bouwshift-tool naar Moeilijk

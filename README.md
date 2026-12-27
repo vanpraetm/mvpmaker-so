@@ -23,6 +23,8 @@ gewone pagina:
 
 **`/elveda` en `/otto` zijn geen React-pagina's.** `/otto` werkt net zo, met `public/otto/index.html`, `POST /api/otto-unlock` en `OTTO_PIN`; op localhost staat het slot uit.
 
+**`/catan` ook niet.** `public/catan/` bevat de puzzels en de hulp aan tafel (`/catan/bord`). Startpuzzels maakt de browser zelf met `model.js`. Puzzels halfweg en in het eindspel staan in `zetten.json`: `node scripts/catan/puzzels.js <seed> <seconden>` speelt elke zet 1.200 keer uit en houdt alleen duidelijke gevallen. Pincode via `POST /api/catan-unlock` en `CATAN_PIN` (drie cijfers), ook op localhost.
+
 **`/elveda` is geen React-pagina.** Het is één statisch HTML-bestand,
 `public/elveda/index.html`, met alle CSS en JavaScript inline en zonder
 build-stap. `next.config.ts` zet een rewrite van `/elveda` naar dat bestand en
@@ -57,6 +59,7 @@ Voor `/elveda` heb je lokaal een pincode nodig. Zet in `.env.local`:
 ```
 ELVEDA_PIN=<vier cijfers naar keuze>
 OTTO_PIN=<vier cijfers naar keuze>
+CATAN_PIN=<drie cijfers naar keuze>
 ```
 
 Zonder die regel keurt de route elke code af, ook de juiste. Dit is een
@@ -95,8 +98,10 @@ src/app/
   layout.tsx                    metadata, fonts
   proposals/Borro1_26/page.tsx  voorstelpagina
   api/elveda-unlock/route.ts    pincode van /elveda
+  api/catan-unlock/route.ts     pincode van /catan
   api/resources-signup/route.ts formulier van de homepage
 public/
   elveda/index.html             het hele Elveda-prototype
+  catan/                        Catan-puzzels en hulp aan tafel
   proposals/borro1/             beelden van de Borro-pagina
 ```
