@@ -61,7 +61,7 @@
       const o = verts[v].e.map(e => { const w = edges[e].a === v ? edges[e].b : edges[e].a; let m = 0, doel = -1; for (const x of verts[w].n) if (x !== v && C.isFree(occ, x) && stip(b, x) > m) { m = stip(b, x); doel = x; } return { e, w, m, doel }; });
       if (o.length < 3) continue; const s = o.slice().sort((x, y) => y.m - x.m); if (s[0].m - s[1].m < 2) continue;
       const opts = mix(o), g = s[0];
-      return { t: 'weg', b, S, me, own: S[me], van: v, titel: 'Welke kant gaat je startweg op?', sub: 'Jij bent blauw. Zoek de beste vrije plek op twee wegen afstand.', opts, goed: opts.indexOf(g), uitleg: i => [`Twee wegen verder ligt een vrije plek met ${wegen(g.m)}.`, opts[i].m ? `Jouw richting haalt er hoogstens ${opts[i].m}.` : 'In jouw richting kun je op die afstand niet bouwen.'] };
+      return { t: 'weg', b, S, me, own: S[me], van: v, titel: 'Welke kant gaat je startweg op?', sub: 'Jij bent blauw. Kies de weg naar de beste plek voor je volgende dorp.', opts, goed: opts.indexOf(g), uitleg: i => [`Twee wegen verder ligt een vrije plek met ${wegen(g.m)}.`, opts[i].m ? `Jouw richting haalt er hoogstens ${opts[i].m}.` : 'In jouw richting kun je op die afstand niet bouwen.'] };
     }
   }
   const keuze = (titel, opts, goed, uitleg, sub) => { const o = mix(opts.map((x, i) => [x, i])); return { t: 'keuze', titel, sub, opts: o.map(x => x[0]), goed: o.findIndex(x => x[1] === goed), uitleg: () => [uitleg] }; };
@@ -99,15 +99,15 @@
   function uitBank(f, naam) { // geen herhaling tot de zak leeg is
     if (!zakken[naam] || !zakken[naam].length) zakken[naam] = mix(BANK.filter(f)); const q = zakken[naam].pop(); if (!q) return plek(1);
     const { b, s } = q, o = mix(q.z), goed = o.reduce((g, x, i) => x.p > o[g].p ? i : g, 0), eind = Math.max(...s.vp) >= 7;
-    return { t: 'zet', b, s, me: s.p, opts: o, goed, titel: q.z[0].k === 'rover' ? 'Je gooit 7. Waar zet je de struikrover?' : 'Jouw beurt. Wat is je beste zet?', sub: `${eind ? 'Eindspel' : 'Halfweg'}. Jij bent blauw.`, uitleg: i => [vertel(b, s, o[goed]), ...(i === goed ? [] : [`Jouw zet: ${vertel(b, s, o[i]).replace(/^./, c => c.toLowerCase())}`])] };
+    return { t: 'zet', b, s, me: s.p, opts: o, goed, titel: q.z[0].k === 'rover' ? 'Waar zet je de struikrover?' : 'Jouw beurt. Wat is je beste zet?', sub: `${q.z[0].k === 'rover' ? 'Je gooit 7' : eind ? 'Eindspel' : 'Halfweg'}. Jij bent blauw.`, uitleg: i => [vertel(b, s, o[goed]), ...(i === goed ? [] : [`Jouw zet: ${vertel(b, s, o[i]).replace(/^./, c => c.toLowerCase())}`])] };
   }
   const isRover = q => q.z[0].k === 'rover', isEind = q => Math.max(...q.s.vp) >= 7;
   const een = a => () => pick(a)();
   // Spelmomenten: elk geeft eindeloos nieuwe puzzels
   const MOMENTEN = [
-    { id: 'eerste', naam: 'Jij begint als eerste', wat: 'Eerste keuze, daarna lang wachten', maak: een([() => plek(1, 0), () => plek(2, 0)]) },
-    { id: 'midden', naam: 'Jij zit in het midden', wat: 'Tweede of derde in de rij', maak: een([() => plek(1, 1), () => plek(1, 2), () => plek(2, 1), () => plek(2, 2)]) },
-    { id: 'laatste', naam: 'Jij begint als laatste', wat: 'Twee dorpen na elkaar', maak: een([() => plek(1, 3), () => plek(2, 3)]) },
+    { id: 'eerste', naam: 'Jij begint als eerste', kort: 'Als eerste', wat: 'Eerste keuze, daarna lang wachten', maak: een([() => plek(1, 0), () => plek(2, 0)]) },
+    { id: 'midden', naam: 'Jij zit in het midden', kort: 'In het midden', wat: 'Tweede of derde in de rij', maak: een([() => plek(1, 1), () => plek(1, 2), () => plek(2, 1), () => plek(2, 2)]) },
+    { id: 'laatste', naam: 'Jij begint als laatste', kort: 'Als laatste', wat: 'Twee dorpen na elkaar', maak: een([() => plek(1, 3), () => plek(2, 3)]) },
     { id: 'weg', naam: 'Startweg', wat: 'Welke richting?', maak: weg },
     { id: 'halfweg', naam: 'Halfweg', wat: 'Stad, dorp, kaart, weg of bewaren?', maak: () => uitBank(q => !isRover(q) && !isEind(q), 'h') },
     { id: 'rover', naam: 'Struikrover', wat: 'Je gooit 7', maak: () => uitBank(isRover, 'r') },
@@ -121,6 +121,23 @@
   ];
   // Moeilijkheid op een schaakachtige schaal: hoe kleiner het verschil, hoe lastiger
   function niveau(q) { if (q.t === 'zelf') return 1400; if (q.t === 'weg') return 850; const p = q.opts.map(o => o.p).sort((a, b) => b - a); return Math.round(Math.max(750, Math.min(1500, 1550 - 5000 * (p[0] - p[1])))); }
-  const V = { LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
+  // Van drie puzzels die nemen die het dichtst bij je rating ligt
+  function passend(maak, rating, n = 3) {
+    let best = maak(); if (best.t === 'zelf') return best;
+    for (let i = 1; i < n; i++) { const q = maak(); if (Math.abs(niveau(q) - rating) < Math.abs(niveau(best) - rating)) best = q; }
+    return best;
+  }
+  // Foute puzzels komen terug nadat je er drie andere gemaakt hebt
+  function fouten() {
+    const l = [];
+    return { bij: (q, mo, n) => { l.push({ q, mo, op: n + 3 }); }, haal: n => { const i = l.findIndex(x => x.op <= n); return i < 0 ? null : l.splice(i, 1)[0]; } };
+  }
+  // Zelfde puzzel met de antwoorden in een andere volgorde, zodat je niet op de letter speelt
+  function schud(q) {
+    if (!q.opts) return q;
+    const o = mix(q.opts.map((_, i) => i));
+    return { ...q, opts: o.map(i => q.opts[i]), goed: o.indexOf(q.goed), uitleg: i => q.uitleg(o[i]) };
+  }
+  const V = { passend, fouten, schud, LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
   if (typeof module !== 'undefined') module.exports = V; else root.Vragen = V;
 })(typeof self !== 'undefined' ? self : this);

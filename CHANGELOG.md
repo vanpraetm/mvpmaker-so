@@ -7,6 +7,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan` Puzzels: een fout gemaakte puzzel komt na drie andere terug, met de antwoorden in een andere volgorde
+- `/catan` Puzzels: puzzels volgen je rating (behalve Zelf zoeken), en bij bordpuzzels toont Hint de stippen (halve ratingwinst)
+- `/catan` Puzzels: stop je na drie of meer puzzels, dan zie je je score per spelmoment en wat je best oefent
 - `/catan`: Aan tafel. Neem een foto van je bord, kijk na wat de app leest, kies de ronde en zie de drie beste plekken voor je eerste of tweede dorp. Je kan het bord ook zelf invullen. Fotoherkenning via `POST /api/catan-foto` (Claude via Vercel AI Gateway)
 - `/catan`: puzzelstuk als favicon en als icoon op je beginscherm
 - `/catan`: homescreen met drie onderdelen. Sessies (nieuw: zet je twee startdorpen op vier vrije borden, met punten en feedback per dorp), Puzzels en Tips & Tricks (de cijfers en vuistregels die onder `/catan/bord` stonden)
@@ -16,6 +19,8 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
+- `/catan`: mobiele versie nagelopen. Dunnere straten, scorebord per speler, kortere titels, uitleg en winkans meteen bij het oordeel, lessen bovenaan voor wie begint
+- `/catan` Startweg: antwoorden noemen de richting en tonen na je keuze welke plek daar ligt, in plaats van drie keer "Deze richting"
 - `/catan`: Sessies toont bij je eerste dorp welk tweede dorp je daarna mag verwachten, bij jouw plek en bij de beste, met het verschil in cijfers
 - `/catan`: Start heeft het huisje als icoon, Sessies de tegel
 
