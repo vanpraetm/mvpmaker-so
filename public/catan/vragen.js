@@ -25,9 +25,14 @@
     return r;
   }
   // Tegenstanders plaatsen volgens het model, met wat variatie
+  function tegenzet(b, S, p) {
+    const occ = occOf(S); let B = -1e9, bv;
+    for (let v = 0; v < 54; v++) if (C.isFree(occ, v)) { const u = C.util(b, [...S[p], v], occ) + R() * .6; if (u > B) { B = u; bv = v; } }
+    return bv;
+  }
   function speelTot(b, N, n) {
     const o = C.order(N), S = Array.from({ length: N }, () => []);
-    for (let i = 0; i < n; i++) { const p = o[i], occ = occOf(S); let B = -1e9, bv; for (let v = 0; v < 54; v++) if (C.isFree(occ, v)) { const u = C.util(b, [...S[p], v], occ) + R() * .6; if (u > B) { B = u; bv = v; } } S[p].push(bv); }
+    for (let i = 0; i < n; i++) S[o[i]].push(tegenzet(b, S, o[i]));
     return S;
   }
   // Drie startzetten, met duidelijk verschil volgens het model
@@ -116,6 +121,6 @@
   ];
   // Moeilijkheid op een schaakachtige schaal: hoe kleiner het verschil, hoe lastiger
   function niveau(q) { if (q.t === 'zelf') return 1400; if (q.t === 'weg') return 850; const p = q.opts.map(o => o.p).sort((a, b) => b - a); return Math.round(Math.max(750, Math.min(1500, 1550 - 5000 * (p[0] - p[1])))); }
-  const V = { LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, laad: a => { BANK = a; }, vertel };
+  const V = { LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
   if (typeof module !== 'undefined') module.exports = V; else root.Vragen = V;
 })(typeof self !== 'undefined' ? self : this);

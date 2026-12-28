@@ -23,7 +23,7 @@ gewone pagina:
 
 **`/elveda` en `/otto` zijn geen React-pagina's.** `/otto` werkt net zo, met `public/otto/index.html`, `POST /api/otto-unlock` en `OTTO_PIN`; op localhost staat het slot uit.
 
-**`/catan` ook niet.** `public/catan/` bevat de puzzels en de hulp aan tafel (`/catan/bord`). Startpuzzels maakt de browser zelf met `model.js`. Puzzels halfweg en in het eindspel staan in `zetten.json`: `node scripts/catan/puzzels.js <seed> <seconden>` speelt elke zet 1.200 keer uit en houdt alleen duidelijke gevallen. Pincode via `POST /api/catan-unlock` en `CATAN_PIN` (drie cijfers), ook op localhost.
+**`/catan` ook niet.** `public/catan/` bevat de puzzels en de hulp aan tafel (`/catan/bord`). De pagina heeft drie onderdelen: Sessies (`#sessies`, spelregels en punten in `sessie.js`), Puzzels (`#puzzels`) en Tips & Tricks (`#tips`). Tests: `node --test scripts/catan/sessie.test.js`. Startpuzzels maakt de browser zelf met `model.js`. Puzzels halfweg en in het eindspel staan in `zetten.json`: `node scripts/catan/puzzels.js <seed> <seconden>` speelt elke zet 1.200 keer uit en houdt alleen duidelijke gevallen. Pincode via `POST /api/catan-unlock` en `CATAN_PIN` (drie cijfers), ook op localhost.
 
 **`/elveda` is geen React-pagina.** Het is één statisch HTML-bestand,
 `public/elveda/index.html`, met alle CSS en JavaScript inline en zonder

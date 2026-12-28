@@ -7,6 +7,10 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan`: homescreen met drie onderdelen. Sessies (nieuw: zet je twee startdorpen op vier vrije borden, met punten en feedback per dorp), Puzzels en Tips & Tricks (de cijfers en vuistregels die onder `/catan/bord` stonden)
+- `/catan`: tegels in vlakke, felle kleuren zonder figuren, met het cijfer groot in het midden, gedeeld via `tegels.js`
+- `/catan`: in Sessies en Puzzels zie je de stippen onder de cijfers pas na je antwoord
+- `/catan`: nieuw design naar patronen van chess.com: donker thema, bord links en paneel rechts, menu met iconen (tabbalk op gsm), oordeel per zet van beste zet tot blunder, analyse na een sessie, rij met resultaten bij puzzels
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
