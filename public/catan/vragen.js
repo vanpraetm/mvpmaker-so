@@ -9,18 +9,21 @@
   const wegen = n => n === 1 ? '1 stip' : n + ' stippen';
 
   // Waarom is plek g beter dan plek f? Vergelijkt de kenmerken met de gewichten van het model.
-  function waarom(b, own, g, f, occ) {
+  function redenen(b, own, g, f, occ) {
     const G = C.features(b, [...own, g], occ), F = C.features(b, [...own, f], occ), W = C.W, sum = x => x[0] + x[1] + x[2] + x[3] + x[4];
     const eg = x => x[3] + x[4], sg = stip(b, g), sf = stip(b, f), samen = own.length ? ' voor je twee dorpen samen' : '';
-    const r = [
-      [(sum(G) - sum(F)) * .155, `Meer stippen: ${sg} tegen ${sf}.`],
-      [(G[3] - F[3]) * (W[3] - .155) + (G[4] - F[4]) * (W[4] - .155) + (G[10] - F[10]) * W[10], eg(G) > eg(F) ? `Meer erts en graan: ${eg(G)} tegen ${eg(F)} stippen${samen}. Dat betaalt steden.` : `Erts en graan zijn beter in balans${samen}. Een stad kost beide.`],
-      [(G[5] - F[5]) * W[5], `Meer soorten grondstoffen${samen}: ${G[5]} tegen ${F[5]}.`],
-      [(G[6] - F[6]) * W[6], `Meer verschillende nummers${samen}: ${G[6]} tegen ${F[6]}. Je krijgt vaker iets.`],
-      [(G[9] - F[9]) * W[9], `Hout en steen passen beter samen. Een weg kost er van elk één.`],
-      [(G[8] - F[8]) * W[8], `De 2:1-haven past bij wat je zelf maakt.`],
-      [(G[11] - F[11]) * W[11], `Meer plaats om te groeien op twee wegen afstand.`],
-    ].filter(x => x[0] > .04).sort((x, y) => y[0] - x[0]).slice(0, 2).map(x => x[1]);
+    return [
+      [(sum(G) - sum(F)) * .155, `Meer stippen: ${sg} tegen ${sf}.`, 'stip'],
+      [(G[3] - F[3]) * (W[3] - .155) + (G[4] - F[4]) * (W[4] - .155) + (G[10] - F[10]) * W[10], eg(G) > eg(F) ? `Meer erts en graan: ${eg(G)} tegen ${eg(F)} stippen${samen}. Dat betaalt steden.` : `Erts en graan zijn beter in balans${samen}. Een stad kost beide.`, eg(G) > eg(F) ? 'erts' : 'balans'],
+      [(G[5] - F[5]) * W[5], `Meer soorten grondstoffen${samen}: ${G[5]} tegen ${F[5]}.`, 'soort'],
+      [(G[6] - F[6]) * W[6], `Meer verschillende nummers${samen}: ${G[6]} tegen ${F[6]}. Je krijgt vaker iets.`, 'nummer'],
+      [(G[9] - F[9]) * W[9], `Hout en steen passen beter samen. Een weg kost er van elk één.`, 'hout'],
+      [(G[8] - F[8]) * W[8], `De 2:1-haven past bij wat je zelf maakt.`, 'haven'],
+      [(G[11] - F[11]) * W[11], `Meer plaats om te groeien op twee wegen afstand.`, 'groei'],
+    ].filter(x => x[0] > .04).sort((x, y) => y[0] - x[0]);
+  }
+  function waarom(b, own, g, f, occ) {
+    const sg = stip(b, g), sf = stip(b, f), r = redenen(b, own, g, f, occ).slice(0, 2).map(x => x[1]);
     if (sf > sg) r.unshift(`Jouw plek heeft meer stippen (${sf} tegen ${sg}), maar stippen zijn niet alles.`);
     return r;
   }
@@ -95,6 +98,43 @@
     const t = {}; for (const v of C.hexes[z.h].v) if (s.occ[v] >= 0) t[s.occ[v]] = (t[s.occ[v]] || 0) + PIPS[b.num[z.h]] * (1 + s.city[v]);
     return `Dit blokkeert ${lijst(Object.entries(t).map(([p, n]) => `${wegen(n)} van ${NAAM(+p, me) === 'jij' ? 'jezelf' : `${NAAM(+p, me)} (${s.vp[p]} punten)`}`))}.`;
   }
+  // Eén regel voor aan tafel bij een foute keuze k. Uitspraken over 'vaak' en 'zelden' komen uit de puzzelbank, zie regel.test.js.
+  const PLEK = {
+    stip: () => 'Tel eerst de stippen. Elke stip is gemiddeld één kaart per 36 worpen.',
+    erts: () => 'Kies bij twijfel erts en graan. Daarmee betaal je steden.',
+    balans: () => 'Zorg voor erts én graan. Met maar één van de twee bouw je geen stad.',
+    soort: own => own.length ? 'Zoek met je tweede dorp de grondstoffen die je eerste mist.' : 'Neem liever drie verschillende grondstoffen dan twee keer dezelfde.',
+    nummer: () => 'Spreid je nummers. Dan hangt je spel niet af van één worp.',
+    hout: () => 'Hout en steen horen samen. Met maar één van de twee leg je geen weg.',
+    haven: () => 'Een 2:1-haven loont pas als je die grondstof zelf veel maakt.',
+    groei: () => 'Kijk ook rond je dorp. Je hebt vrije plekken nodig op twee wegen afstand.',
+  };
+  function regelRover(q, g, x) {
+    const { b, s, me } = q, an = [0, 1, 2, 3].filter(p => p !== me), top = Math.max(...an.map(p => s.vp[p]));
+    const last = (o, p) => C.hexes[o.h].v.reduce((a, v) => a + (s.occ[v] === p ? PIPS[b.num[o.h]] * (1 + s.city[v]) : 0), 0), leider = o => Math.max(...an.filter(p => s.vp[p] === top).map(p => last(o, p)));
+    if (last(x, me) && !last(g, me)) return 'Zet de struikrover niet op een tegel waar je zelf van leeft.';
+    if (leider(g) && !leider(x)) return 'Zet de struikrover op wie voorstaat, niet op de tegel met de meeste stippen.';
+    if (leider(g) > leider(x)) return 'Zoek bij wie voorstaat de tegel met de meeste stippen. Een stad telt dubbel.';
+    return 'Hier geldt geen vaste regel. Meestal zet je de struikrover op wie voorstaat.';
+  }
+  function regelZet(q, g, x) {
+    const { b, s, me } = q, punt = k => k === 'stad' || k === 'dorp';
+    if (x.k === 'wacht') return 'Kan je iets bouwen of kopen, doe het dan. Bewaren is zelden de beste zet.';
+    if (g.k === 'wacht') return 'Dit is een uitzondering. Meestal is bouwen of kopen beter dan bewaren.';
+    if (g.k === 'kaart' && s.LA < 0 && s.kn[me] + s.dev.filter(d => d === 'k').length === 2) return 'Heb je twee ridders, koop dan een ontwikkelingskaart. Een derde ridder geeft twee punten.';
+    if (g.k === 'kaart' && x.k === 'weg') return Math.max(...s.vp) >= 7 ? 'Koop in het eindspel liever een ontwikkelingskaart dan een weg. Een weg geeft zelf geen punt.' : 'Leg een weg als je er snel een dorp mee bouwt. Anders is een ontwikkelingskaart vaak beter.';
+    if (g.k === 'kaart') return 'Een punt nu is niet altijd de beste zet. Een ontwikkelingskaart kan een ridder of een punt zijn.';
+    if (g.k === 'weg') return x.k === 'kaart' ? 'Opent een weg een goede plek voor een dorp, dan mag die voorgaan op een ontwikkelingskaart.' : 'Een punt nu is niet altijd de beste zet. Een weg naar een goede plek kan later meer opleveren.';
+    if (g.k === x.k && stip(b, g.v) > stip(b, x.v)) return 'Kan je op twee plekken bouwen, neem dan die met de meeste stippen.';
+    if (punt(x.k)) return 'Tel wat erbij komt. Een stad verdubbelt een plek die je al hebt, een dorp voegt er een toe.';
+    return `Een ${g.k} geeft zeker een punt en extra kaarten. ${x.k === 'weg' ? 'Een weg geeft zelf geen van beide.' : 'Een ontwikkelingskaart is een gok.'}`;
+  }
+  function regel(q, k) {
+    if (q.t === 'plek' || q.t === 'zelf') { const own = q.own || [], r = redenen(q.b, own, q.t === 'zelf' ? q.lijst[0].v : q.opts[q.goed].v, q.t === 'zelf' ? k : q.opts[k].v, occOf(q.S))[0]; return r ? PLEK[r[2]](own) : 'Weeg alles samen: stippen, erts en graan, en hoeveel soorten je hebt.'; }
+    if (q.t === 'weg') return q.opts[k].m ? 'Tel de stippen op twee wegen afstand en leg je weg naar de hoogste plek.' : 'Kijk eerst of je twee wegen verder nog kan bouwen. Leg dan pas je weg.';
+    if (q.t === 'zet') return q.opts[0].k === 'rover' ? regelRover(q, q.opts[q.goed], q.opts[k]) : regelZet(q, q.opts[q.goed], q.opts[k]);
+    return '';
+  }
   let BANK = [];
   const zakken = {};
   function uitBank(f, naam) { // geen herhaling tot de zak leeg is
@@ -143,6 +183,6 @@
   const sleutel = q => JSON.stringify([q.t, q.titel, q.me, q.b.res.join(''), q.b.num.join('.'), (q.s ? q.s.occ : occOf(q.S)).join('.'), (q.opts || []).map(o => [o.k, o.v, o.e, o.h].join('/')).sort()]);
   const pak = q => { const { b, s, S, me, own, van, t, titel, sub } = q, d = { b, s, S, me, own, van, t, titel, sub }; return t === 'zelf' ? { ...d, lijst: q.lijst.map(({ v, p }) => ({ v, p })) } : { ...d, opts: q.opts, goed: q.goed, u: q.opts.map((_, i) => q.uitleg(i)) }; };
   const heropen = d => d.t === 'zelf' ? zelfMet(d) : { ...d, uitleg: i => d.u[i] };
-  const V = { sleutel, pak, heropen, passend, fouten, schud, LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
+  const V = { regel, sleutel, pak, heropen, passend, fouten, schud, LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
   if (typeof module !== 'undefined') module.exports = V; else root.Vragen = V;
 })(typeof self !== 'undefined' ? self : this);

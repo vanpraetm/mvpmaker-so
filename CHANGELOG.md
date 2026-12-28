@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan` Puzzels: elke fout eindigt met één regel voor aan tafel, en na je reeks zie je de laatste drie. De regels voor het midden en einde van het spel zijn nageteld in de puzzelbank
 - `/catan` Puzzels: fouten komen ook op latere dagen terug, na 1, 3 en 7 dagen. Drie keer juist en de puzzel is geleerd. Bewaard in je browser, hoogstens 60 puzzels
 - `/catan` Puzzels: een fout gemaakte puzzel komt na drie andere terug, met de antwoorden in een andere volgorde
 - `/catan` Puzzels: puzzels volgen je rating (behalve Zelf zoeken), en bij bordpuzzels toont Hint de stippen (halve ratingwinst)
