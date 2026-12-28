@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan`: animaties. Je zet wordt op het bord gespeeld (dorp valt, weg wordt getrokken, struikrover loopt), bij een fout volgt de beste zet, je rating telt op en na een stap of foutloze reeks is er een klein feestje. Staat 'minder beweging' aan op je toestel, dan blijft alles stil
 - `/catan` Puzzels: leerpad met vijf stappen (nummers, grondstoffen, eerste dorp, tweede dorp, startweg). Een bordstap is klaar bij 4 juist van je laatste 5 nieuwe puzzels. Wie al 10 puzzels maakte zonder het pad, vindt het onderaan
 - `/catan` Puzzels: elke fout eindigt met één regel voor aan tafel, en na je reeks zie je de laatste drie. De regels voor het midden en einde van het spel zijn nageteld in de puzzelbank
 - `/catan` Puzzels: fouten komen ook op latere dagen terug, na 1, 3 en 7 dagen. Drie keer juist en de puzzel is geleerd. Bewaard in je browser, hoogstens 60 puzzels
