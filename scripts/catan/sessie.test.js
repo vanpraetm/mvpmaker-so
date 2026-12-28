@@ -65,11 +65,13 @@ test('elke zet krijgt een oordeel, van beste zet tot blunder', () => {
 });
 
 // Bord uit een echte sessie: jij bent derde, de beste plek pakt beide vrije steentegels en laat een beter tweede dorp over
+// Vaste reeks toevalsgetallen, want de twee beste plekken liggen dicht bij elkaar
+const reeks = (x = 7) => () => (x = (x * 16807) % 2147483647) / 2147483647;
 const voorbeeld = () => {
   const b = { res: [3,2,1, 0,0,2,3, 0,3,0,4,5, 2,3,1,2, 4,4,1], num: [12,9,8, 3,4,4,10, 8,11,6,10,0, 9,2,3,11, 6,5,5], ports: [5,5,4,5,2,5,0,1,3] };
   const op = (...h) => C.verts.find(v => v.h.length === 3 && h.every(x => v.h.includes(x))).id;
   const S0 = [[op(13, 16, 17)], [op(2, 5, 6)], [], []];
-  return { op, s: { b, me: 2, log: [{ p: 0, v: S0[0][0] }, { p: 1, v: S0[1][0] }], zetten: [], punten: 0, klaar: false, lijst: C.recommend(b, S0, { only: [op(9, 10, 14), op(14, 17, 18), op(7, 8, 12)], n: 800 }) } };
+  return { op, s: { b, me: 2, log: [{ p: 0, v: S0[0][0] }, { p: 1, v: S0[1][0] }], zetten: [], punten: 0, klaar: false, lijst: C.recommend(b, S0, { only: [op(9, 10, 14), op(14, 17, 18), op(7, 8, 12)], n: 800, rnd: reeks() }) } };
 };
 test('na een zwakker eerste dorp zie je welk tweede dorp je mag verwachten, bij jou en bij de beste plek', () => {
   const { op, s } = voorbeeld();
@@ -88,4 +90,18 @@ test('bij de beste zet en bij het tweede dorp is er geen verwachting', () => {
   assert.equal(s.zetten[0].straks, null);
   const l = S.advies(s); S.zet(s, l[l.length - 1].v);
   assert.equal(s.zetten[1].straks, null);
+});
+
+test('als vierde zet je twee dorpen na elkaar en telt de volgorde niet', () => {
+  const basis = S.spel(3), kopie = () => ({ ...basis, log: basis.log.slice(), zetten: [], lijst: null });
+  const l = S.advies(basis), goed = l[0].v, slecht = l[l.length - 1].v;
+  const a = kopie(), b = kopie();
+  S.zet(a, slecht); S.zet(a, goed); S.zet(b, goed); S.zet(b, slecht);
+  // Je sterkste dorp wordt eerst beoordeeld, het andere als aanvulling daarop
+  assert.equal(a.zetten[0].v, goed); assert.equal(a.zetten[1].v, slecht);
+  assert.ok(a.zetten[0].punten >= 45, `kreeg ${a.zetten[0].punten}`);
+  assert.ok(Math.abs(a.punten - b.punten) <= 8, `${a.punten} tegen ${b.punten}`);
+  assert.equal(a.punten, a.zetten[0].punten + a.zetten[1].punten);
+  // Het bord zelf houdt de dorpen waar jij ze zette
+  assert.deepEqual(a.log.filter(z => z.p === 3).map(z => z.v), [slecht, goed]);
 });

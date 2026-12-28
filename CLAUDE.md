@@ -43,9 +43,10 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 | EProcurement-onderzoek | `public/eprocurement/index.html`, één bestand, geen pincode. Gebouwd buiten deze repo (`~/eprocurement`, `scripts/build_site.py`) en hierheen gekopieerd |
 | Trouwsite-werkpagina | `public/ilona-christophe/index.html` en `insp/`. Gebouwd in `~/Code/trouwilona&christophe/shaping` (`python3 build.py` schrijft hierheen); niet hier bewerken |
 | Pincode en post-its trouwsite | `src/lib/ilona-pin.ts` (`ILONA_PIN`), `src/app/api/ilona-unlock`, `src/app/api/ilona-notes` (Vercel Blob, `BLOB_READ_WRITE_TOKEN`) |
-| Catan | `public/catan/index.html` (homescreen, Sessies, Puzzels, Tips & Tricks), `bord.html` (hulp aan tafel), `model.js` (bord en gewichten), `sessie.js` (sessies en punten, test in `scripts/catan/sessie.test.js`), `vragen.js` (puzzels en uitleg), `tegels.js` (kleuren van de tegels en de struikrover), `stijl.css` en `nav.js` (kleuren, knoppen en menu, gedeeld met `bord.html`), `slot.js` (pincodescherm) |
+| Catan | `public/catan/index.html` (homescreen, Sessies, Puzzels, Aan tafel, Tips & Tricks), `model.js` (bord en gewichten), `sessie.js` (sessies en punten, test in `scripts/catan/sessie.test.js`), `foto.js` (van foto naar bord en advies, test in `scripts/catan/foto.test.js`), `vragen.js` (puzzels en uitleg), `tegels.js` (kleuren van de tegels en de struikrover), `stijl.css` en `nav.js` (kleuren, knoppen en menu), `slot.js` (pincodescherm) |
 | Catan-puzzelbank | `public/catan/zetten.json`, gegenereerd met `scripts/catan/puzzels.js`; niet met de hand bewerken |
-| Pincode van Catan | `src/app/api/catan-unlock/route.ts` (`CATAN_PIN`, drie cijfers) |
+| Pincode van Catan | `src/lib/catan-pin.ts` en `src/app/api/catan-unlock/route.ts` (`CATAN_PIN`, drie cijfers); zet ook het pasje voor de fotoroute |
+| Foto van een Catanbord lezen | `src/app/api/catan-foto/route.ts` (Vercel AI Gateway, OIDC op Vercel, `AI_GATEWAY_API_KEY` lokaal). Altijd achter het pasje houden, elke foto kost geld |
 | Formulier homepage | `src/app/api/resources-signup/route.ts` |
 | Rewrite en noindex | `next.config.ts` |
 

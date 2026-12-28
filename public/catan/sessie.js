@@ -48,9 +48,20 @@
     const straks = i && !S[s.me].length ? vooruit(s, S, occ, v, g.v) : null;
     if (straks) uitleg = [...uitleg, waaromStraks(straks)];
     else if (i && !uitleg.some(x => !x.startsWith('Jouw'))) uitleg = [...uitleg, 'Het verschil zit in kleine dingen: nummers, ruimte en wat de anderen nog kunnen pakken.'];
+    if (!s.zetten.length) s.eerste = l;
     s.zetten.push({ v, p: l[i].p, beste: g.v, pBeste: g.p, rang: i + 1, aantal: l.length, punten: pt, uitleg, straks, top: l.slice(0, 3).map(x => x.v), voor: s.log.slice() });
-    s.punten += pt; zetDorp(s, s.me, v); verder(s);
+    s.punten += pt; zetDorp(s, s.me, v);
+    if (!s.vast && s.zetten.length === 2 && s.me === N - 1) besteVolgorde(s);
+    if (!s.vast) verder(s);
     return true;
+  }
+  // Als laatste zet je beide dorpen na elkaar, dus de volgorde mag niets uitmaken. Je sterkste dorp wordt eerst
+  // beoordeeld en het andere als aanvulling daarop, tenzij de omgekeerde volgorde je duidelijk meer oplevert.
+  function besteVolgorde(s) {
+    const [a, b] = s.zetten, plek = v => s.eerste.findIndex(x => x.v === v), [sterk, zwak] = plek(a.v) <= plek(b.v) ? [a.v, b.v] : [b.v, a.v];
+    const speel = (x, y) => { const t = { b: s.b, me: s.me, log: a.voor.slice(), zetten: [], punten: 0, klaar: false, lijst: s.eerste, vast: true }; zet(t, x); zet(t, y); return t; };
+    const [t, om] = [speel(sterk, zwak), speel(zwak, sterk)], k = om.punten > t.punten + 5 ? om : t;
+    s.zetten = k.zetten; s.punten = k.punten;
   }
   const kans = s => C.win(s.b, stand(s), V.occOf(stand(s)))[s.me];
   // Een sessie is vier borden: elke plaats één keer, of vier keer dezelfde

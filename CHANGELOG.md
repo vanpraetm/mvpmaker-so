@@ -7,6 +7,8 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan`: Aan tafel. Neem een foto van je bord, kijk na wat de app leest, kies de ronde en zie de drie beste plekken voor je eerste of tweede dorp. Je kan het bord ook zelf invullen. Fotoherkenning via `POST /api/catan-foto` (Claude via Vercel AI Gateway)
+- `/catan`: puzzelstuk als favicon en als icoon op je beginscherm
 - `/catan`: homescreen met drie onderdelen. Sessies (nieuw: zet je twee startdorpen op vier vrije borden, met punten en feedback per dorp), Puzzels en Tips & Tricks (de cijfers en vuistregels die onder `/catan/bord` stonden)
 - `/catan`: tegels in vlakke, felle kleuren zonder figuren, met het cijfer groot in het midden, gedeeld via `tegels.js`
 - `/catan`: in Sessies en Puzzels zie je de stippen onder de cijfers pas na je antwoord
@@ -15,8 +17,13 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 
 ### Gewijzigd
 - `/catan`: Sessies toont bij je eerste dorp welk tweede dorp je daarna mag verwachten, bij jouw plek en bij de beste, met het verschil in cijfers
+- `/catan`: Start heeft het huisje als icoon, Sessies de tegel
+
+### Verwijderd
+- `/catan/bord`: de oude hulp aan tafel is weg, vervangen door Aan tafel met een foto
 
 ### Opgelost
+- `/catan`: zet je als vierde twee dorpen na elkaar, dan telt de volgorde niet meer mee in je punten. Je sterkste dorp wordt eerst beoordeeld, het andere als aanvulling
 - `/catan`: een tik op het bord toonde een groot geel vlak (focusrand die meeschaalde met het bord)
 
 ### Gewijzigd

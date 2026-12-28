@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
       { source: "/eprocurement", destination: "/eprocurement/index.html" },
       { source: "/ilona-christophe", destination: "/ilona-christophe/index.html" },
       { source: "/catan", destination: "/catan/index.html" },
-      { source: "/catan/bord", destination: "/catan/bord.html" },
     ];
   },
   async redirects() {

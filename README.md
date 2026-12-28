@@ -23,7 +23,7 @@ gewone pagina:
 
 **`/elveda` en `/otto` zijn geen React-pagina's.** `/otto` werkt net zo, met `public/otto/index.html`, `POST /api/otto-unlock` en `OTTO_PIN`; op localhost staat het slot uit.
 
-**`/catan` ook niet.** `public/catan/` bevat de puzzels en de hulp aan tafel (`/catan/bord`). De pagina heeft drie onderdelen: Sessies (`#sessies`, spelregels en punten in `sessie.js`), Puzzels (`#puzzels`) en Tips & Tricks (`#tips`). Tests: `node --test scripts/catan/sessie.test.js`. Startpuzzels maakt de browser zelf met `model.js`. Puzzels halfweg en in het eindspel staan in `zetten.json`: `node scripts/catan/puzzels.js <seed> <seconden>` speelt elke zet 1.200 keer uit en houdt alleen duidelijke gevallen. Pincode via `POST /api/catan-unlock` en `CATAN_PIN` (drie cijfers), ook op localhost.
+**`/catan` ook niet.** `public/catan/` is één pagina om Catan te oefenen. Ze heeft vier onderdelen: Sessies (`#sessies`, spelregels en punten in `sessie.js`), Puzzels (`#puzzels`), Aan tafel (`#tafel`) en Tips & Tricks (`#tips`). Tests: `node --test scripts/catan/*.test.js`. Aan tafel verkleint je foto in de browser en stuurt ze naar `POST /api/catan-foto`. Die laat Claude het bord lezen via Vercel AI Gateway en bewaart de foto niet. `foto.js` maakt er een bord van en rekent het advies uit. Op Vercel meldt de route zich aan met het OIDC-token van het project; het team heeft AI Gateway-tegoed nodig. Lokaal is `AI_GATEWAY_API_KEY` nodig, zonder sleutel vul je het bord zelf in. Startpuzzels maakt de browser zelf met `model.js`. Puzzels halfweg en in het eindspel staan in `zetten.json`: `node scripts/catan/puzzels.js <seed> <seconden>` speelt elke zet 1.200 keer uit en houdt alleen duidelijke gevallen. Pincode via `POST /api/catan-unlock` en `CATAN_PIN` (drie cijfers), ook op localhost.
 
 **`/elveda` is geen React-pagina.** Het is één statisch HTML-bestand,
 `public/elveda/index.html`, met alle CSS en JavaScript inline en zonder
@@ -60,6 +60,7 @@ Voor `/elveda` heb je lokaal een pincode nodig. Zet in `.env.local`:
 ELVEDA_PIN=<vier cijfers naar keuze>
 OTTO_PIN=<vier cijfers naar keuze>
 CATAN_PIN=<drie cijfers naar keuze>
+AI_GATEWAY_API_KEY=<enkel lokaal, voor de foto's van /catan>
 ```
 
 Zonder die regel keurt de route elke code af, ook de juiste. Dit is een
@@ -99,9 +100,10 @@ src/app/
   proposals/Borro1_26/page.tsx  voorstelpagina
   api/elveda-unlock/route.ts    pincode van /elveda
   api/catan-unlock/route.ts     pincode van /catan
+  api/catan-foto/route.ts       leest een foto van een Catanbord
   api/resources-signup/route.ts formulier van de homepage
 public/
   elveda/index.html             het hele Elveda-prototype
-  catan/                        Catan-puzzels en hulp aan tafel
+  catan/                        Catan oefenen: sessies, puzzels, aan tafel en tips
   proposals/borro1/             beelden van de Borro-pagina
 ```

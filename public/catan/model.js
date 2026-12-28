@@ -21,10 +21,12 @@
   const adj = hexes.map(h => hexes.filter(o => o !== h && o.v.filter(v => h.v.includes(v)).length === 2).map(o => o.id));
   // Havenplaatsen op het standaardkader, met de klok mee vanaf linksboven: [tegel, zijde]
   const portAt = [[0, 5], [1, 0], [6, 0], [11, 1], [15, 2], [17, 2], [16, 3], [12, 4], [3, 4]].map(([h, k]) => ({ h, k, v: [hexes[h].v[k], hexes[h].v[(k + 1) % 6]] }));
+  // Leg je het kader een zesde slag gedraaid (bv. omdat je van een andere kant kijkt), dan liggen de havens hier
+  const draaiHex = i => { const { x, y } = hexes[i], X = x / 2 - y * S3 / 2, Y = x * S3 / 2 + y / 2; return hexes.find(h => Math.hypot(h.x - X, h.y - Y) < .01).id; };
+  const portAtDraai = portAt.map(p => { const h = draaiHex(p.h), k = (hexes[p.h].v.indexOf(p.v[0]) + 1) % 6; return { h, k, v: [hexes[h].v[k], hexes[h].v[(k + 1) % 6]] }; });
+  const havens = b => b.draai ? portAtDraai : portAt;
   const TILES = [0,0,0,0,1,1,1,2,2,2,2,3,3,3,3,4,4,4,5], TOKENS = [2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12];
   const PORTS = [5,5,5,5,0,1,2,3,4]; // 5 = 3:1
-  // Beginnersopstelling
-  const START = { res: [4,2,0, 3,1,2,1, 3,0,5,0,4, 0,4,3,2, 1,3,2], num: [10,2,9, 12,6,4,10, 9,11,0,3,8, 8,3,4,5, 5,6,11], ports: [5,3,4,5,2,5,5,1,0] };
   function shuffle(a, rnd) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function randomBoard(rnd) {
     rnd = rnd || Math.random;
@@ -33,7 +35,7 @@
     while (num.some((n, i) => PIPS[n] === 5 && adj[i].some(j => PIPS[num[j]] === 5)));
     return { res, num, ports: shuffle(PORTS, rnd) };
   }
-  function portOf(b, v) { const i = portAt.findIndex(p => p.v.includes(v)); return i < 0 ? -1 : b.ports[i]; }
+  function portOf(b, v) { const i = havens(b).findIndex(p => p.v.includes(v)); return i < 0 ? -1 : b.ports[i]; }
   // Kenmerken van een set dorpen
   const FEAT = ['p_hout','p_steen','p_wol','p_graan','p_erts','soorten','getallen','haven31','haven21','bouwpaar','stadpaar','ruimte'];
   // Beste vrije bouwplek op 2 wegen van elk dorp (in stippen), gemiddeld
@@ -76,6 +78,6 @@
     }
     return list.sort((x, y) => y.p - x.p);
   }
-  const M = { W, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, TILES, TOKENS, PORTS, START, FEAT, randomBoard, features, portOf, shuffle };
+  const M = { W, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, havens, TILES, TOKENS, PORTS, FEAT, randomBoard, features, portOf, shuffle };
   if (typeof module !== 'undefined') module.exports = M; else root.Catan = M;
 })(typeof self !== 'undefined' ? self : this);

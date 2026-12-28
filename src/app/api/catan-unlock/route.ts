@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
-import { timingSafeEqual } from "node:crypto";
+import { CATAN_COOKIE, pas, pinOk } from "@/lib/catan-pin";
 
-// The 3-digit code lives only in the CATAN_PIN environment variable (set it in Vercel).
 export async function POST(req: Request) {
-  const expected = process.env.CATAN_PIN ?? "";
   let pin = "";
   try {
     const body = await req.json();
@@ -11,9 +9,15 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
-  const ok =
-    /^\d{3}$/.test(expected) &&
-    pin.length === expected.length &&
-    timingSafeEqual(Buffer.from(pin), Buffer.from(expected));
-  return NextResponse.json({ ok }, { headers: { "Cache-Control": "no-store" } });
+  const ok = pinOk(pin);
+  const res = NextResponse.json({ ok }, { headers: { "Cache-Control": "no-store" } });
+  if (ok)
+    res.cookies.set(CATAN_COOKIE, pas(), {
+      httpOnly: true,
+      sameSite: "strict",
+      secure: process.env.NODE_ENV === "production",
+      path: "/api",
+      maxAge: 60 * 60 * 24 * 180,
+    });
+  return res;
 }

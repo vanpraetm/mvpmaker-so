@@ -1,4 +1,4 @@
-// Kleuren van de tegels en de struikrover, gedeeld door index.html en bord.html.
+// Kleuren van de tegels en de struikrover.
 // Volgorde: hout, steen, wol, graan, erts, woestijn. De struikrover is getekend rond (0,0).
 window.CatanTegels = {
   ZEE: '#2baee6',
