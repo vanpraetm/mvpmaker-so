@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan` Puzzels: leerpad met vijf stappen (nummers, grondstoffen, eerste dorp, tweede dorp, startweg). Een bordstap is klaar bij 4 juist van je laatste 5 nieuwe puzzels. Wie al 10 puzzels maakte zonder het pad, vindt het onderaan
 - `/catan` Puzzels: elke fout eindigt met één regel voor aan tafel, en na je reeks zie je de laatste drie. De regels voor het midden en einde van het spel zijn nageteld in de puzzelbank
 - `/catan` Puzzels: fouten komen ook op latere dagen terug, na 1, 3 en 7 dagen. Drie keer juist en de puzzel is geleerd. Bewaard in je browser, hoogstens 60 puzzels
 - `/catan` Puzzels: een fout gemaakte puzzel komt na drie andere terug, met de antwoorden in een andere volgorde
@@ -21,6 +22,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
+- `/catan`: bord fijner getekend. Zandkleurige randen in plaats van blauwe, een vloeiende kust, kleinere fiches, en havens verder van de tegels met steigers tot aan de kust
 - `/catan`: mobiele versie nagelopen. Dunnere straten, scorebord per speler, kortere titels, uitleg en winkans meteen bij het oordeel, lessen bovenaan voor wie begint
 - `/catan` Startweg: antwoorden noemen de richting en tonen na je keuze welke plek daar ligt, in plaats van drie keer "Deze richting"
 - `/catan`: Sessies toont bij je eerste dorp welk tweede dorp je daarna mag verwachten, bij jouw plek en bij de beste, met het verschil in cijfers
