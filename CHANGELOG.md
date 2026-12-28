@@ -13,6 +13,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: nieuw design naar patronen van chess.com: donker thema, bord links en paneel rechts, menu met iconen (tabbalk op gsm), oordeel per zet van beste zet tot blunder, analyse na een sessie, rij met resultaten bij puzzels
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
+### Gewijzigd
+- `/catan`: Sessies toont bij je eerste dorp welk tweede dorp je daarna mag verwachten, bij jouw plek en bij de beste, met het verschil in cijfers
+
 ### Opgelost
 - `/catan`: een tik op het bord toonde een groot geel vlak (focusrand die meeschaalde met het bord)
 

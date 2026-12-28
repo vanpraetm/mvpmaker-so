@@ -55,11 +55,12 @@
   function win(b, S, occ) { const u = S.map(s => Math.exp(util(b, s, occ))), z = u.reduce((a, c) => a + c, 0); return u.map(x => x / z); }
   // S: dorpen per speler (in beurtvolgorde). Speelt de rest van de plaatsing n keer uit met licht wisselende tegenstanders
   // en geeft per kandidaat de gemiddelde geschatte winkans van de speler die nu aan zet is.
+  // only: reken enkel deze plekken door. c.next telt welk volgend dorp de speler zelf daarna koos.
   function recommend(b, S, opt) {
-    const { cands = 16, n = 10, rnd = Math.random } = opt || {}, N = S.length, seq = order(N), at = S.reduce((a, s) => a + s.length, 0);
+    const { cands = 16, n = 10, rnd = Math.random, only } = opt || {}, N = S.length, seq = order(N), at = S.reduce((a, s) => a + s.length, 0);
     if (at >= 2 * N) return [];
     const me = seq[at], occ0 = new Array(54).fill(-1); S.forEach((s, p) => s.forEach(v => occ0[v] = p));
-    const list = verts.map(v => v.id).filter(v => isFree(occ0, v) && verts[v].h.some(h => b.res[h] < 5)).map(v => ({ v, u: util(b, [...S[me], v], occ0) })).sort((x, y) => y.u - x.u).slice(0, cands);
+    const list = verts.map(v => v.id).filter(v => isFree(occ0, v) && (!only || only.includes(v)) && verts[v].h.some(h => b.res[h] < 5)).map(v => ({ v, u: util(b, [...S[me], v], occ0) })).sort((x, y) => y.u - x.u).slice(0, cands);
     const noise = Array.from({ length: n }, () => Array.from({ length: 54 }, () => rnd() * .5));
     for (const c of list) {
       c.p = 0; c.next = {};

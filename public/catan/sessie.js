@@ -20,14 +20,35 @@
   // Oordeel zoals bij een schaakanalyse
   const OORDEEL = [[45, 'Uitstekend', '!', '#5cc2ae'], [33, 'Goed', '✓', '#9cc98a'], [18, 'Onnauwkeurig', '?!', '#f2c94c'], [5, 'Fout', '?', '#f2994a'], [0, 'Blunder', '??', '#f0705c']];
   const oordeel = z => { const [, naam, teken, kleur] = z.rang === 1 ? [0, 'Beste zet', '★', '#7ed06a'] : OORDEEL.find(o => z.punten >= o[0]); return { naam, teken, kleur }; };
+  // Wat blijft er over na een eerste dorp? Speelt de plaatsing vaker uit voor jouw plek en de beste plek:
+  // het meest gekozen tweede dorp, en het gemiddelde van beide dorpen samen.
+  function vooruit(s, S, occ, jij, beste) {
+    const l = C.recommend(s.b, S, { only: [jij, beste], n: 40 }), kijk = v => {
+      const nx = Object.entries(l.find(x => x.v === v).next).map(([w, k]) => [+w, k / 40]).sort((x, y) => y[1] - x[1]);
+      const gem = C.FEAT.map(() => 0); nx.forEach(([w, k]) => C.features(s.b, [v, w], occ).forEach((x, i) => gem[i] += x * k));
+      return { v: nx[0][0], kans: nx[0][1], gem };
+    };
+    return { jij: kijk(jij), beste: kijk(beste) };
+  }
+  function waaromStraks({ jij, beste }) {
+    const F = jij.gem, G = beste.gem, W = C.W, som = x => x[0] + x[1] + x[2] + x[3] + x[4], eg = x => x[3] + x[4], r = Math.round;
+    const zin = [
+      [.155, som, 'stippen', ''], [.03, eg, 'stippen op erts en graan', ' Dat betaalt steden.'], [W[5], x => x[5], 'soorten grondstoffen', ''],
+      [W[6], x => x[6], 'verschillende nummers', ''], [W[9], x => x[9], 'stippen op zowel hout als steen', ' Dat betaalt wegen en dorpen.'],
+    ].map(([w, f, naam, slot]) => [(f(G) - f(F)) * w, r(f(G)) > r(f(F)) && `Met je tweede dorp erbij geeft de beste plek gemiddeld ${r(f(G))} ${naam}, die van jou ${r(f(F))}.${slot}`]).filter(x => x[1] && x[0] > .04).sort((x, y) => y[0] - x[0])[0];
+    if (!zin && r(som(F)) > r(som(G))) return `Met je tweede dorp erbij kom jij gemiddeld op ${r(som(F))} stippen, de beste plek op ${r(som(G))}. Die van jou zijn minder goed verdeeld.`;
+    return zin ? zin[1] : `Met je tweede dorp erbij komen beide plekken op ongeveer ${r(som(G))} stippen. Het verschil zit in de verdeling en in de ruimte om te groeien.`;
+  }
   function zet(s, v) {
     const S = stand(s), occ = V.occOf(S);
     if (s.klaar || !C.isFree(occ, v)) return false;
     const l = advies(s), g = l[0], i = l.findIndex(x => x.v === v); if (i < 0) return false;
     const pt = punten(l[i].p, g.p);
     let uitleg = i === 0 ? [] : V.waarom(s.b, S[s.me], g.v, v, occ);
-    if (i && !uitleg.some(x => !x.startsWith('Jouw'))) uitleg = [...uitleg, S[s.me].length ? 'Het verschil zit in kleine dingen: nummers, ruimte en wat de anderen nog kunnen pakken.' : 'De beste plek laat na de zetten van de anderen een sterker tweede dorp over.'];
-    s.zetten.push({ v, p: l[i].p, beste: g.v, pBeste: g.p, rang: i + 1, aantal: l.length, punten: pt, uitleg, top: l.slice(0, 3).map(x => x.v), voor: s.log.slice() });
+    const straks = i && !S[s.me].length ? vooruit(s, S, occ, v, g.v) : null;
+    if (straks) uitleg = [...uitleg, waaromStraks(straks)];
+    else if (i && !uitleg.some(x => !x.startsWith('Jouw'))) uitleg = [...uitleg, 'Het verschil zit in kleine dingen: nummers, ruimte en wat de anderen nog kunnen pakken.'];
+    s.zetten.push({ v, p: l[i].p, beste: g.v, pBeste: g.p, rang: i + 1, aantal: l.length, punten: pt, uitleg, straks, top: l.slice(0, 3).map(x => x.v), voor: s.log.slice() });
     s.punten += pt; zetDorp(s, s.me, v); verder(s);
     return true;
   }

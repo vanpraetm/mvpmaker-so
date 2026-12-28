@@ -31,6 +31,7 @@
 .info{font-size:16px;display:grid;gap:6px}.sp{white-space:nowrap;display:inline-block;margin-right:12px}.sp i{display:inline-block;width:13px;height:13px;border-radius:3px;border:1.5px solid #fff;margin-right:5px;vertical-align:-1px}
 .uit{margin-top:14px}.reeks{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}.reeks i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:900 14px/1 "Alegreya Sans",sans-serif;color:#142127;background:var(--ok)}.reeks .x{background:var(--no)}
 /* sessies */
+.straks{display:block;margin:4px 0 2px;padding-left:12px;border-left:2px solid var(--line);color:var(--soft)}
 .dorp{display:block;width:100%;margin-bottom:8px;font-weight:500;padding:14px;box-shadow:inset 0 0 0 2px transparent}.dorp[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--soft)}
 .dorp .kop{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;margin-bottom:10px}.dorp .kop b{margin-left:auto;font-weight:900}.dorp .regel{display:block;margin-top:6px}
 .kans{display:grid;grid-template-columns:52px minmax(0,1fr) 42px;gap:8px;align-items:center;margin-top:4px}.kans i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--jij)}.kans .top{background:var(--ok)}.kans b{text-align:right;font-weight:900}
@@ -105,6 +106,7 @@ function tekst(q,x){if(x.fiches)return x.fiches.map(ficheH).join('');if(x.res)re
 function info(q){if(!q.s)return'';const s=q.s,me=s.p,D={k:'ridder',r:'wegenbouw',y:'uitvinding',m:'monopolie'};
  return`<div class="info"><div>${[0,1,2,3].map(i=>(me+i)%4).map(p=>`<span class="sp"><i style="background:${kleur(p,me)}"></i>${V.NAAM(p,me)} ${s.vp[p]+(p===me?s.vpc:0)} ptn, ${s.n[p]} krt${s.LA===p?', leger':''}${s.LR===p?', route':''}</span>`).join('')}</div><div>Je hand: ${s.hand.map((n,r)=>n?`<span class="chip" style="background:${COL[r]};color:${TXT[r]}">${n} ${RES[r]}</span>`:'').join('')||'leeg'}${s.dev.length?`<br>Ontwikkelingskaarten: ${s.dev.map(x=>D[x]).join(', ')}`:''}</div></div>`}
 let ses=null,sp=null;
+const straks=(b,x)=>x?`<span class="straks">Daarna in ${Math.round(x.kans*100)}% van de gevallen<br>${plaats(b,x.v)}</span>`:'';
 // Eén kader voor alle schermen met een bord
 const kader=({veld,balk,vraag='',zij,actie='',kl='',cls=''})=>`<div class="kader ${cls}"><header class="balk">${balk}</header>${vraag?`<div class="vraag">${vraag}</div>`:''}${veld?`<div class="veld">${veld}</div>`:''}<div class="zij">${zij}</div><footer class="actie ${kl}" ${kl?'role="status"':''}>${actie}</footer></div>`;
 const stop='<button class="sluit" data-stop aria-label="Stop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>';
@@ -139,7 +141,7 @@ function toonSessie(focus){const g=sp.spel,q={t:'sessie',b:g.b,me:g.me,S:S.stand
  else{const z=g.zetten[sp.kijk],T=[[],[],[],[]],o=S.oordeel(z);z.voor.forEach(x=>T[x.p].push(x.v));
   app.innerHTML=kader({balk,veld:bord({...q,S:T},{stip:true,merk:z.top.map((v,i)=>({v,t:i+1})).filter(m=>m.v!==z.v),badge:{v:z.v,...o}}),
    vraag:aanzet(`Je ${sp.kijk?'tweede':'eerste'} dorp`,z.rang<=3?'De andere topplekken zijn groen genummerd.':'De drie beste plekken zijn groen genummerd.'),
-   zij:g.zetten.map((x,i)=>{const y=S.oordeel(x);return`<button class="dorp" data-kijk="${i}" aria-pressed="${sp.kijk===i}"><span class="kop">${badge(y)}<span>${i?'Dorp 2':'Dorp 1'}: ${y.naam.toLowerCase()}</span><b>${x.punten}/50</b></span>${kansen(x.p,x.pBeste)}${x.rang===1?`<span class="regel">${plaats(g.b,x.v)}</span>`:`<span class="regel">Jij, nummer ${x.rang} van ${x.aantal}<br>${plaats(g.b,x.v)}</span><span class="regel">Beste plek<br>${plaats(g.b,x.beste)}</span>${x.punten===50?'':x.uitleg.map(u=>`<span class="regel soft">${u}</span>`).join('')}`}</button>`}).join(''),
+   zij:g.zetten.map((x,i)=>{const y=S.oordeel(x);return`<button class="dorp" data-kijk="${i}" aria-pressed="${sp.kijk===i}"><span class="kop">${badge(y)}<span>${i?'Dorp 2':'Dorp 1'}: ${y.naam.toLowerCase()}</span><b>${x.punten}/50</b></span>${kansen(x.p,x.pBeste)}${x.rang===1?`<span class="regel">${plaats(g.b,x.v)}</span>`:`<span class="regel">Jij, nummer ${x.rang} van ${x.aantal}<br>${plaats(g.b,x.v)}${straks(g.b,x.straks?.jij)}</span><span class="regel">Beste plek<br>${plaats(g.b,x.beste)}${straks(g.b,x.straks?.beste)}</span>${x.punten===50?'':x.uitleg.map(u=>`<span class="regel soft">${u}</span>`).join('')}`}</button>`}).join(''),
    kl:g.punten>=66?'ok':g.punten<36?'no':'',actie:`<div class="oordeel"><span>${g.punten} van 100 punten</span></div><button class="primair" data-verder>${sp.i<3?'Volgend bord':'Bekijk je analyse'}</button>`})}
  if(focus)app.querySelector(focus)?.focus({preventScroll:true})}
 function bouw(){const g=sp.spel,voor=g.log.length;if(sp.k===null||!S.zet(g,sp.k))return;sp.k=null;sp.nieuw=g.log.slice(voor+1).map(z=>z.v);
