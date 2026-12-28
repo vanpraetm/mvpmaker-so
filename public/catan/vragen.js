@@ -48,11 +48,12 @@
       return { t: 'plek', b, S, me, own, titel: ronde === 1 ? 'Waar zet je je eerste dorp?' : 'Waar zet je je tweede dorp?', sub: ronde === 1 ? `Jij bent blauw en kiest als ${me + 1}e van 4.` : `Jij bent blauw en begon als ${me + 1}e. Kijk wat je eerste dorp nog mist.`, opts: opts.map(x => ({ v: x.v, p: x.p })), goed: opts.indexOf(g), uitleg: i => waarom(b, own, g.v, opts[i].v, occ) };
     }
   }
+  const zelfMet = q => { const g = q.lijst[0], occ = occOf(q.S); return { ...q, juist: v => { const x = q.lijst.find(y => y.v === v); return !!x && g.p - x.p <= .015; }, uitleg: v => waarom(q.b, q.S[q.me], g.v, v, occ) }; };
   // Zelf de beste plek aantikken; goed als je binnen 1,5 procentpunt van de beste zit
   function zelf() {
-    const ronde = R() < .5 ? 1 : 2, b = C.randomBoard(), me = R() * 4 | 0, S = speelTot(b, 4, ronde === 1 ? me : 7 - me), occ = occOf(S);
-    const l = C.recommend(b, S, { cands: 54, n: 6 }), g = l[0];
-    return { t: 'zelf', b, S, me, own: S[me], titel: `Tik zelf de beste plek voor je ${ronde === 1 ? 'eerste' : 'tweede'} dorp`, sub: `Jij bent blauw${ronde === 1 ? ` en kiest als ${me + 1}e van 4` : ''}. Een plek die bijna even sterk is, telt ook.`, lijst: l, juist: v => { const x = l.find(y => y.v === v); return !!x && g.p - x.p <= .015; }, uitleg: v => waarom(b, S[me], g.v, v, occ) };
+    const ronde = R() < .5 ? 1 : 2, b = C.randomBoard(), me = R() * 4 | 0, S = speelTot(b, 4, ronde === 1 ? me : 7 - me);
+    const l = C.recommend(b, S, { cands: 54, n: 6 });
+    return zelfMet({ t: 'zelf', b, S, me, own: S[me], titel: `Tik zelf de beste plek voor je ${ronde === 1 ? 'eerste' : 'tweede'} dorp`, sub: `Jij bent blauw${ronde === 1 ? ` en kiest als ${me + 1}e van 4` : ''}. Een plek die bijna even sterk is, telt ook.`, lijst: l });
   }
   // Startweg: welke richting leidt naar de beste vrije plek op twee wegen?
   function weg() {
@@ -138,6 +139,10 @@
     const o = mix(q.opts.map((_, i) => i));
     return { ...q, opts: o.map(i => q.opts[i]), goed: o.indexOf(q.goed), uitleg: i => q.uitleg(o[i]) };
   }
-  const V = { passend, fouten, schud, LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
+  // Bewaren voor een andere dag: gewone gegevens, met de uitleg per antwoord al uitgeschreven
+  const sleutel = q => JSON.stringify([q.t, q.titel, q.me, q.b.res.join(''), q.b.num.join('.'), (q.s ? q.s.occ : occOf(q.S)).join('.'), (q.opts || []).map(o => [o.k, o.v, o.e, o.h].join('/')).sort()]);
+  const pak = q => { const { b, s, S, me, own, van, t, titel, sub } = q, d = { b, s, S, me, own, van, t, titel, sub }; return t === 'zelf' ? { ...d, lijst: q.lijst.map(({ v, p }) => ({ v, p })) } : { ...d, opts: q.opts, goed: q.goed, u: q.opts.map((_, i) => q.uitleg(i)) }; };
+  const heropen = d => d.t === 'zelf' ? zelfMet(d) : { ...d, uitleg: i => d.u[i] };
+  const V = { sleutel, pak, heropen, passend, fouten, schud, LESSEN, MOMENTEN, alles, niveau, plek, zelf, weg, nummer, FEITEN, stip, occOf, NAAM, waarom, tegenzet, laad: a => { BANK = a; }, vertel };
   if (typeof module !== 'undefined') module.exports = V; else root.Vragen = V;
 })(typeof self !== 'undefined' ? self : this);
