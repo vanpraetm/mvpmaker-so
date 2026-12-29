@@ -64,7 +64,7 @@
 .pag{max-width:1120px;margin:auto;padding:20px 20px 40px}.pag>h1{margin-bottom:16px}
 .delen{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}.deel{background:var(--paneel);border-radius:14px;padding:18px;text-decoration:none;display:grid;gap:14px;align-content:space-between}.deel:hover{background:#22353e}
 .deel .t{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;align-items:center}.deel .t svg{width:52px;height:52px;grid-row:span 2}.deel h2{font-size:27px}.deel.s{grid-row:span 3}.deel .bord{height:auto;max-height:430px}.deel p{color:var(--soft)}.deel .st{color:var(--ink);font-weight:800}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}.g>div{background:var(--paneel);border-radius:14px;padding:18px}.g h3{margin-bottom:6px;font-size:21px}.g p{margin-bottom:10px}.g ol{margin:0;padding-left:1.3em}.g li{margin-bottom:8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}.g>div{background:var(--paneel);border-radius:14px;padding:18px}.g h3{margin-bottom:6px;font-size:21px}.g p{margin-bottom:10px}.g :is(ol,ul){margin:0;padding-left:1.3em}.g li{margin-bottom:8px}
 .bar{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:7px 0}.bar i{display:block;height:18px;border-radius:0 5px 5px 0;background:#6d8894}.bar.hi i{background:var(--hot)}.bar b{text-align:right}
 .los{grid-template-columns:minmax(0,560px);grid-template-areas:"balk" "vraag" "zij" "actie";justify-content:center;height:auto;grid-template-rows:none}.los .vraag i{display:none}.los .vraag{display:block}
 @media(max-width:780px){.kader,.los{display:flex;flex-direction:column;height:auto;min-height:calc(100dvh - 64px - env(safe-area-inset-bottom));padding:0}.speelt .kader{min-height:100dvh}
@@ -80,20 +80,24 @@
 <div><h3>Winstkans als een grondstof ontbreekt</h3><p class="soft">Bij twee startdorpen met samen 20 of 21 stippen. Gemiddelde: 26%.</p><div id="mis"></div></div>
 <div><h3>Winstkans per combinatie</h3><p class="soft">Zelfde aantal stippen, andere grondstoffen.</p><div id="arch"></div></div>
 <div><h3>Hoe vaak valt een nummer?</h3><p class="soft">Op 36 worpen. Dit aantal heet hier stippen.</p><div id="nrs"></div></div>
-<div><h3>Zo kies je je startdorpen</h3><ol>
-<li>Tel stippen. Mik op 11 of meer voor dorp één en 20 of meer voor beide samen.</li>
-<li>Lukt vijf soorten niet, ga dan voor graan en erts met wat wol erbij. Dat betaalt steden en ontwikkelingskaarten.</li>
-<li>Pak liefst alle vijf de grondstoffen. Een extra soort is ongeveer anderhalve stip waard. Wol mis je het makkelijkst, graan en steen het moeilijkst.</li>
-<li>Kijk welke grondstof weinig stippen heeft op het bord. Een stip daarop is meer waard, want iedereen heeft er een tekort aan.</li>
-<li>Spreid je nummers. Vijf of zes verschillende nummers winnen vaker dan drie.</li>
-<li>Offer geen stippen op voor een 3:1-haven. Een 2:1-haven telt pas als je zelf veel van die grondstof maakt.</li>
-<li>Leg je startweg naar de beste vrije plek op twee wegen afstand.</li></ol></div>
-<div><h3>Tijdens het spel</h3><p class="soft">Vuistregels, niet gemeten in de simulatie.</p><ol>
+<div><h3>Vuistregels voor je startdorpen</h3><p class="soft">Uit 320.000 partijen tussen bots. Gemiddeld win je 25%.</p><ol>
+<li><b>Tel stippen.</b> Met 18 stippen op je twee dorpen samen win je 18%, met 22 al 31%. Mik op 11 of meer voor dorp één.</li>
+<li><b>Pak alle vijf de grondstoffen.</b> Bij 20 of 21 stippen win je met vijf soorten 35%, met vier 26% en met drie 18%.</li>
+<li><b>Laat graan en steen niet liggen.</b> Zonder graan win je 19%, zonder steen 20%. Wol mis je het makkelijkst.</li>
+<li><b>Lukt vijf niet, ga dan voor graan, erts en wol.</b> Dat betaalt steden en ontwikkelingskaarten.</li>
+<li><b>Spreid je nummers.</b> Met zes verschillende nummers win je 29%, met drie maar 19%.</li>
+<li><b>Pak vroeg wat schaars is op het bord.</b> Een stip daarop is meer waard, want iedereen heeft er een tekort aan.</li>
+<li><b>Geef geen stippen op voor een 3:1-haven.</b> Ze is minder waard dan één stip. Een 2:1-haven telt pas als je zelf veel van die grondstof maakt.</li></ol></div>
+<div><h3>Vuistregels tijdens het spel</h3><p class="soft">Uit 272 beurten, elke zet 1.200 keer uitgespeeld.</p><ol start="8">
+<li><b>Kan je een stad bouwen, doe het.</b> Dat was 63 van de 71 keer de beste zet. Een dorp was dat 55 van de 67 keer.</li>
+<li><b>Bewaar je kaarten niet als je iets kan kopen.</b> Bewaren was maar 3 van de 175 keer het beste.</li>
+<li><b>Zet de struikrover op wie voorstaat.</b> Dat was 46 van de 59 keer het beste.</li></ol></div>
+<div><h3>Ook handig</h3><p class="soft">Niet gemeten in de simulatie.</p><ul>
+<li>Leg je startweg naar een goede vrije plek op twee wegen afstand.</li>
 <li>Bouw je eerste stad op je dorp met de meeste stippen.</li>
 <li>Zit je boven zeven kaarten, bouw of ruil dan voor je de beurt doorgeeft.</li>
-<li>Zet de struikrover op de 6 of 8 van wie voorstaat.</li>
 <li>Hou een ridder achter de hand om de struikrover van je beste tegel te halen.</li>
-<li>Ruil niet meer met iemand op acht punten.</li></ol></div>
+<li>Ruil niet meer met iemand op acht punten.</li></ul></div>
 <div><h3>Waar komen de cijfers vandaan?</h3><p>Ik vond online geen bruikbare dataset: <a href="https://vbfelix.github.io/posts/0005-settlers-of-catan">de best gedocumenteerde</a> telt 50 partijen. Daarom speelden vier bots 320.000 volledige partijen op willekeurige borden. De gewichten in deze tool komen daaruit. De bots zelf zijn afgesteld door ze tegen elkaar te laten spelen tot geen kleine wijziging nog duidelijk vaker won.</p><p>Aan tafel en Sessies spelen de plekken uit op jouw bord. Ik mat dat op 126 borden, telkens 150 partijen, tegen drie bots die op stippen en variatie letten. Met dit advies won een bot 36%. Zonder advies, op dezelfde borden, 25%.</p><p>Ook de puzzels zijn vooraf uitgespeeld, minstens 1.200 keer per antwoord. Een puzzel met drie keuzes blijft alleen over als het beste antwoord ook wint tegen drie andere speelstijlen.</p><p class="soft">Mensen ruilen en blokkeren anders dan bots. Lees de percentages als rangorde, niet als belofte. De gewichten zijn geschat met vier spelers; bij drie spelers zijn ze een benadering.</p></div>
 </div></template>
 <script src="/catan/nav.js"></script><script src="/catan/tegels.js"></script><script src="/catan/model.js"></script><script src="/catan/sim.js"></script><script src="/catan/speel.js"></script><script src="/catan/vragen.js"></script><script src="/catan/pad.js"></script><script src="/catan/herhaal.js"></script><script src="/catan/sessie.js"></script><script src="/catan/foto.js"></script>
