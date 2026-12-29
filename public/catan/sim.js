@@ -9,7 +9,7 @@ function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.im
 const OUD = { stad: 1.3, dorp: .75, plek: .06, ver: .45, kaart: .45, ridder: .35, route: 1.7, geduld: 1.2, slot: .4, leider: .15 };
 const STIJL = { ...OUD, dorp: 1.2, kaart: .72, route: 1.063, geduld: .75 };
 const pv = (b, v) => verts[v].h.reduce((s, h) => s + PIPS[b.num[h]], 0);
-const free = (occ, v) => occ[v] < 0 && verts[v].n.every(n => occ[n] < 0);
+const free = M.isFree;
 
 // Productie van één grondstof: is de bank te klein voor iedereen, dan krijgt niemand iets, tenzij maar één speler er recht op heeft.
 function deel(bank, vraag) { const n = vraag.reduce((a, x) => a + x); if (n <= bank) return vraag; return vraag.filter(x => x).length > 1 ? vraag.map(() => 0) : vraag.map(x => Math.min(x, bank)); }
@@ -37,23 +37,27 @@ function draft(b, N, pickers, rnd) {
 function play(b, S, rnd, maxT = 400, opt = {}) {
   const N = S.length, Q = opt.stijl || S.map(() => STIJL), occ = new Array(54).fill(-1), city = new Array(54).fill(0), road = new Array(72).fill(-1);
   const P = S.map(s => ({ hand: [0,0,0,0,0], dev: [], fresh: [], vpc: 0, kn: 0, st: 2, ct: 0, rd: 2, lr: 1, ratio: [4,4,4,4,4], rate: [0,0,0,0,0] }));
+  const { pv: stip, port, land } = M.prep(b);
   let robber = b.res.indexOf(5), LR = -1, LA = -1;
   const bank = [19,19,19,19,19];
   const deck = M.shuffle([...Array(14).fill('k'), ...Array(5).fill('v'), 'r','r','y','y','m','m'], rnd);
   const stand = (p, t, zeven, gespeeld) => JSON.parse(JSON.stringify({ p, t, zeven, gespeeld, occ, city, road, P, robber, LR, LA, bank, deck, vp: P.map((_, i) => vp(i)), pub: P.map((_, i) => pub(i)) }));
   const vp = p => P[p].st + 2 * P[p].ct + P[p].vpc + (LR === p ? 2 : 0) + (LA === p ? 2 : 0);
   const pub = p => vp(p) - P[p].vpc;
-  function setRates(p) { const r = [0,0,0,0,0]; for (let v = 0; v < 54; v++) if (occ[v] === p) for (const h of verts[v].h) if (b.res[h] < 5) r[b.res[h]] += PIPS[b.num[h]] * (1 + city[v]) / 36 * (h === robber ? .5 : 1); P[p].rate = r; }
-  function addPort(p, v) { const q = M.portOf(b, v); if (q === 5) P[p].ratio = P[p].ratio.map(x => Math.min(x, 3)); else if (q >= 0) P[p].ratio[q] = 2; }
+  function setRates(p) { const r = P[p].rate = [0,0,0,0,0]; for (let v = 0; v < 54; v++) if (occ[v] === p) for (const x of land[v]) r[x.r] += x.s * (1 + city[v]) / 36 * (x.h === robber ? .5 : 1); }
+  function addPort(p, v) { const q = port[v]; if (q === 5) P[p].ratio = P[p].ratio.map(x => Math.min(x, 3)); else if (q >= 0) P[p].ratio[q] = 2; }
   const give = (p, r, n) => { n = Math.min(n, bank[r]); bank[r] -= n; P[p].hand[r] += n; };
-  const pay = (p, c) => c.forEach((n, r) => { P[p].hand[r] -= n; bank[r] += n; });
-  const can = (p, c) => c.every((n, r) => P[p].hand[r] >= n);
+  const pay = (p, c) => { const h = P[p].hand; for (let r = 0; r < 5; r++) { h[r] -= c[r]; bank[r] += c[r]; } };
+  const can = (p, c) => { const h = P[p].hand; for (let r = 0; r < 5; r++) if (h[r] < c[r]) return false; return true; };
   // bereikbare bouwplekken: BFS over vrije wegen, geeft [plek, afstand, eerste weg]
+  const sd = new Int8Array(54), sf = new Int8Array(54), rij = new Int8Array(400);
   function spots(p, max = 3) {
-    const d = new Array(54).fill(9), f = new Array(54).fill(-1); let q = [];
-    for (let e = 0; e < 72; e++) if (road[e] === p) for (const v of [edges[e].a, edges[e].b]) if (d[v] && (occ[v] < 0 || occ[v] === p)) { d[v] = 0; q.push(v); }
-    const out = [];
-    while (q.length) { const nq = []; for (const v of q) { if (free(occ, v)) out.push([v, d[v], f[v]]); if (d[v] < max) for (const [e, w] of ev[v]) if (road[e] < 0 && d[w] > d[v] + 1) { d[w] = d[v] + 1; f[w] = d[v] ? f[v] : e; if (occ[w] < 0) nq.push(w); } } q = nq; }
+    sd.fill(9); sf.fill(-1); let n = 0; const out = [];
+    for (let e = 0; e < 72; e++) if (road[e] === p) for (let k = 0; k < 2; k++) { const v = k ? edges[e].b : edges[e].a; if (sd[v] && (occ[v] < 0 || occ[v] === p)) { sd[v] = 0; rij[n++] = v; } }
+    for (let i = 0; i < n; i++) {
+      const v = rij[i], d = sd[v]; if (free(occ, v)) out.push([v, d, sf[v]]); if (d >= max) continue;
+      const l = ev[v]; for (let k = 0; k < l.length; k++) { const e = l[k][0], w = l[k][1]; if (road[e] < 0 && sd[w] > d + 1) { sd[w] = d + 1; sf[w] = d ? sf[v] : e; if (occ[w] < 0) rij[n++] = w; } }
+    }
     return out;
   }
   const used = new Uint8Array(72); let best = 0;
@@ -61,10 +65,24 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
     if (n > best) best = n; if (n && occ[v] >= 0 && occ[v] !== p) return;
     const l = ev[v]; for (let i = 0; i < l.length; i++) { const e = l[i][0]; if (road[e] === p && !used[e]) { used[e] = 1; go(p, l[i][1], n + 1); used[e] = 0; } }
   }
-  function longest(p, via) { // via: enkel routes die door deze nieuwe weg lopen kunnen langer zijn, dus blijf in dat netwerk
-    best = 0; const zien = new Uint8Array(54), q = [];
-    if (via !== undefined) q.push(edges[via].a, edges[via].b); else for (let e = 0; e < 72; e++) if (road[e] === p) q.push(edges[e].a, edges[e].b);
-    while (q.length) { const v = q.pop(); if (zien[v]) continue; zien[v] = 1; go(p, v, 0); if (via !== undefined) for (const [e, w] of ev[v]) if (road[e] === p && !zien[w]) q.push(w); }
+  // Langste route van p, per netwerk. Een langste route begint waar een oneven aantal eigen wegen samenkomt of waar een ander
+  // de doorgang blokkeert. Is er zo geen plek, dan is het netwerk een gesloten lus en is elk begin even goed.
+  // via: enkel het netwerk met deze nieuwe weg. min: een netwerk met niet meer wegen dan dit kan niets verbeteren.
+  const zien = new Uint8Array(54), net = new Int8Array(54);
+  function netwerk(p, v0, min) {
+    let n = 1, graad = 0, begin = 0; net[0] = v0; zien[v0] = 1;
+    for (let i = 0; i < n; i++) {
+      const v = net[i], l = ev[v]; let g = 0;
+      for (let k = 0; k < l.length; k++) if (road[l[k][0]] === p) { g++; const w = l[k][1]; if (!zien[w]) { zien[w] = 1; net[n++] = w; } }
+      graad += g; if (g & 1 || (occ[v] >= 0 && occ[v] !== p)) { zien[v] = 2; begin++; }
+    }
+    const wegen = graad / 2; if (wegen <= min) return;
+    if (!begin) { go(p, v0, 0); return; }
+    for (let i = 0; i < n && best < wegen; i++) if (zien[net[i]] === 2) go(p, net[i], 0);
+  }
+  function longest(p, via, min = 0) {
+    best = 0; zien.fill(0);
+    if (via !== undefined) netwerk(p, edges[via].a, min); else for (let e = 0; e < 72; e++) if (road[e] === p && !zien[edges[e].a]) netwerk(p, edges[e].a, Math.max(min, best));
     return best;
   }
   function updLR(wie) { // wie: enkel de route van die speler kan veranderd zijn
@@ -74,7 +92,7 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
     const w = P.map((x, i) => i).filter(i => P[i].lr === m); LR = m >= 5 && w.length === 1 ? w[0] : -1;
   }
   function putRoad(p, e) { road[e] = p; P[p].rd++; updLR(p); }
-  function spotValue(p, v) { const r = P[p].rate; let s = 0; for (const h of verts[v].h) if (b.res[h] < 5) s += PIPS[b.num[h]] * (r[b.res[h]] < .06 ? 1.6 : r[b.res[h]] < .14 ? 1.15 : .9); const q = M.portOf(b, v); if (q === 5) s += 1.2; else if (q >= 0) s += r[q] * 9; return s; }
+  function spotValue(p, v) { const r = P[p].rate; let s = 0; for (const x of land[v]) s += x.s * (r[x.r] < .06 ? 1.6 : r[x.r] < .14 ? 1.15 : .9); const q = port[v]; if (q === 5) s += 1.2; else if (q >= 0) s += r[q] * 9; return s; }
   // verwachte beurten (rondes) om kost te halen, met eigen productie + bankruil
   function eta(p, c) {
     const { hand, rate, ratio } = P[p]; let need = 0, inc = 0, sur = 0, worst = 0;
@@ -96,12 +114,13 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
     const h = P[p].hand;
     for (let it = 0; it < 6; it++) {
       if (can(p, c)) return true;
-      const need = [0,1,2,3,4].filter(r => h[r] < c[r]), sur = [0,1,2,3,4].filter(r => h[r] > c[r]).sort((x, y) => (h[y] - c[y]) - (h[x] - c[x]));
+      const need = [], sur = []; // sur: grootste overschot eerst
+      for (let r = 0; r < 5; r++) if (h[r] < c[r]) need.push(r); else if (h[r] > c[r]) { let i = sur.length; while (i && h[sur[i - 1]] - c[sur[i - 1]] < h[r] - c[r]) { sur[i] = sur[i - 1]; i--; } sur[i] = r; }
       let done = false;
       if (pub(p) < 8) for (const r of need) { for (const s of sur) { for (let o = 0; o < N && !done; o++) if (o !== p && P[o].hand[r] >= 2 && P[o].hand[s] === 0 && rnd() < .5) { P[o].hand[r]--; P[o].hand[s]++; h[r]++; h[s]--; done = true; } if (done) break; } if (done) break; }
       if (done) continue;
       // bankruil enkel als het doel er volledig mee lukt
-      let short = need.reduce((a, r) => a + c[r] - h[r], 0), avail = sur.reduce((a, s) => a + Math.floor((h[s] - c[s]) / P[p].ratio[s]), 0);
+      let short = 0, avail = 0; for (const r of need) short += c[r] - h[r]; for (const s of sur) avail += Math.floor((h[s] - c[s]) / P[p].ratio[s]);
       if (avail < short) return false;
       const s = sur.find(s => h[s] - c[s] >= P[p].ratio[s]), r = need.find(r => bank[r] > 0); if (s === undefined || r === undefined) return false;
       h[s] -= P[p].ratio[s]; bank[s] += P[p].ratio[s]; give(p, r, 1);
@@ -109,15 +128,16 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
     return can(p, c);
   }
   function moveRobber(p, vast) {
-    let best = -1e9, bh = 0;
-    if (vast !== undefined) bh = vast; else for (const h of hexes) { if (h.id === robber) continue; let s = rnd() * .5; for (const v of h.v) if (occ[v] >= 0) { const w = PIPS[b.num[h.id]] * (1 + city[v]); s += occ[v] === p ? -w * 2 : w * (1 + pub(occ[v]) * Q[p].leider) + (P[occ[v]].hand.some(x => x) ? .5 : 0); } if (s > best) { best = s; bh = h.id; } }
+    let best = -1e9, bh = 0; const oud = robber, pb = P.map((_, i) => 1 + pub(i) * Q[p].leider), rijk = P.map(x => x.hand.some(n => n) ? .5 : 0);
+    if (vast !== undefined) bh = vast; else for (const h of hexes) { if (h.id === robber) continue; let s = rnd() * .5; for (const v of h.v) if (occ[v] >= 0) { const w = PIPS[b.num[h.id]] * (1 + city[v]); s += occ[v] === p ? -w * 2 : w * pb[occ[v]] + rijk[occ[v]]; } if (s > best) { best = s; bh = h.id; } }
     robber = bh; const vic = [...new Set(hexes[bh].v.map(v => occ[v]).filter(o => o >= 0 && o !== p && P[o].hand.some(x => x)))].sort((x, y) => pub(y) - pub(x))[0];
     if (vic !== undefined) { const c = P[vic].hand.flatMap((n, r) => Array(n).fill(r)), r = c[rnd() * c.length | 0]; P[vic].hand[r]--; P[p].hand[r]++; }
-    for (let i = 0; i < N; i++) setRates(i);
+    for (let i = 0; i < N; i++) if (hexes[bh].v.some(v => occ[v] === i) || hexes[oud]?.v.some(v => occ[v] === i)) setRates(i); // de andere opbrengsten blijven gelijk
   }
   function knight(p) { P[p].dev.splice(P[p].dev.indexOf('k'), 1); P[p].kn++; if (P[p].kn >= 3 && (LA < 0 || P[p].kn > P[LA].kn)) LA = p; moveRobber(p); }
+  function sluit(p, v) { if (occ[v] >= 0 && occ[v] !== p) return false; const l = ev[v]; for (let i = 0; i < l.length; i++) if (road[l[i][0]] === p) return true; return false; }
   function lrRoad(p) { // weg die de langste route verlengt
-    let top = P[p].lr, be = -1; for (let e = 0; e < 72; e++) { if (road[e] >= 0) continue; const { a, b: w } = edges[e]; if (![a, w].some(v => (occ[v] < 0 || occ[v] === p) && ev[v].some(([x]) => road[x] === p))) continue; road[e] = p; const l = longest(p, e); road[e] = -1; if (l > top) { top = l; be = e; } } return be;
+    let top = P[p].lr, be = -1; for (let e = 0; e < 72; e++) { if (road[e] >= 0) continue; const { a, b: w } = edges[e]; if (!sluit(p, a) && !sluit(p, w)) continue; road[e] = p; const l = longest(p, e, top); road[e] = -1; if (l > top) { top = l; be = e; } } return be;
   }
   const van = opt.van;
   if (van) {
@@ -126,7 +146,7 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
   } else {
   S.forEach((s, p) => s.forEach((v, i) => { occ[v] = p; addPort(p, v); if (i === 1) for (const h of verts[v].h) if (b.res[h] < 5) give(p, b.res[h], 1); }));
   S.forEach((s, p) => s.forEach(v => { if (opt.weg?.[v] !== undefined) { road[opt.weg[v]] = p; return; } // startweg richting beste vrije plek
-    let best = -1, be = ev[v].find(([e]) => road[e] < 0)[0]; for (const [e, w] of ev[v]) if (road[e] < 0) for (const [e2, x] of ev[w]) if (e2 !== e && free(occ, x) && pv(b, x) > best) { best = pv(b, x); be = e; } road[be] = p; }));
+    let best = -1, be = ev[v].find(([e]) => road[e] < 0)[0]; for (const [e, w] of ev[v]) if (road[e] < 0) for (const [e2, x] of ev[w]) if (e2 !== e && free(occ, x) && stip[x] > best) { best = stip[x]; be = e; } road[be] = p; }));
   }
   if (!van) updLR();
   for (let p = 0; p < N; p++) setRates(p);
@@ -153,8 +173,8 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
       moveRobber(p);
     } else {
       const vraag = [0,1,2,3,4].map(() => Array(N).fill(0));
-      for (const h of hexes) if (b.num[h.id] === d && h.id !== robber) for (const v of h.v) if (occ[v] >= 0) vraag[b.res[h.id]][occ[v]] += 1 + city[v];
-      vraag.forEach((x, g) => deel(bank[g], x).forEach((n, o) => n && give(o, g, n)));
+      let iets = false; for (const h of hexes) if (b.num[h.id] === d && h.id !== robber) for (const v of h.v) if (occ[v] >= 0) { vraag[b.res[h.id]][occ[v]] += 1 + city[v]; iets = true; }
+      if (iets) vraag.forEach((x, g) => deel(bank[g], x).forEach((n, o) => n && give(o, g, n)));
     }
     if (d !== 7 && opt.stop && opt.stop({ p, t, zeven: false, vp })) return { stand: stand(p, t, false, played) };
     }
@@ -172,7 +192,7 @@ function play(b, S, rnd, maxT = 400, opt = {}) {
         const cost = x.k === 'lr' || (x.k === 'settle' && x.d > 0) ? COST.road : COST[x.k];
         if (x !== top && !full && x.c.some((n, r) => n && top.c[r] && me.hand[r] <= top.c[r])) continue; // niet de kaarten van het hoofddoel opbranden
         if (!(can(p, cost) || trade(p, cost))) continue;
-        if (x.k === 'city') { const v = verts.map(v => v.id).filter(v => occ[v] === p && !city[v]).sort((x, y) => pv(b, y) - pv(b, x))[0]; pay(p, cost); city[v] = 1; me.st--; me.ct++; setRates(p); }
+        if (x.k === 'city') { const v = verts.map(v => v.id).filter(v => occ[v] === p && !city[v]).sort((x, y) => stip[y] - stip[x])[0]; pay(p, cost); city[v] = 1; me.st--; me.ct++; setRates(p); }
         else if (x.k === 'dev') { pay(p, cost); const c = deck.pop(); if (c === 'v') me.vpc++; else me.fresh.push(c); }
         else if (x.k === 'lr') { const e = lrRoad(p); if (e < 0) continue; pay(p, cost); putRoad(p, e); }
         else if (x.d > 0) { pay(p, cost); putRoad(p, x.e); }

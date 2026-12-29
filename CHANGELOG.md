@@ -40,6 +40,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan/bord`: de oude hulp aan tafel is weg, vervangen door Aan tafel met een foto
 
 ### Opgelost
+- `/catan`: Sessies en Aan tafel rekenen drie tot vier keer sneller, met dezelfde partijen en uitslagen. De eerste schatting draait niet meer op de pagina zelf, workers blijven klaarstaan, en jouw eigen plek laat niet langer de hele zoektocht opnieuw lopen
 - `/catan` Puzzels: twee vuistregels over ontwikkelingskaarten afgezwakt. Uitgespeeld is een kaart ongeveer even vaak de beste zet als een weg
 - `/catan`: de simulator kende de langste handelsroute soms niet of te laat toe, en deelde kaarten uit als de bank te weinig had
 - `/catan` Startweg: de kant met de meeste stippen gold altijd als juist, terwijl ze uitgespeeld maar in ongeveer de helft van de gevallen de beste was

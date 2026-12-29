@@ -38,35 +38,53 @@
   function portOf(b, v) { const i = havens(b).findIndex(p => p.v.includes(v)); return i < 0 ? -1 : b.ports[i]; }
   // Kenmerken van een set dorpen
   const FEAT = ['p_hout','p_steen','p_wol','p_graan','p_erts','soorten','getallen','haven31','haven21','bouwpaar','stadpaar','ruimte','schaars'];
+  // Alles wat per bord vastligt, één keer uitgerekend: per hoekpunt de stippen, de haven en de tegels met hun grondstof.
+  // Roep dit opnieuw aan als het bord wijzigt; er wordt niets onthouden.
+  function prep(b) {
+    const pv = new Array(54).fill(0), port = new Array(54).fill(-1), T = [0,0,0,0,0], land = verts.map(() => []);
+    havens(b).forEach((p, i) => { for (const v of p.v) port[v] = b.ports[i]; });
+    for (const h of hexes) { const r = b.res[h.id], s = PIPS[b.num[h.id]]; if (r < 5) T[r] += s; for (const v of h.v) { pv[v] += s; if (r < 5) land[v].push({ h: h.id, r, s, n: b.num[h.id] }); } }
+    return { pv, port, T, land };
+  }
+  // Plekken op precies twee wegen
+  const ver = verts.map(v => v.n.flatMap(w => verts[w].n.filter(x => x !== v.id)));
   // Beste vrije bouwplek op 2 wegen van elk dorp (in stippen), gemiddeld
-  function room(b, vs, occ) {
-    let s = 0; for (const v of vs) { let m = 0; for (const w of verts[v].n) for (const x of verts[w].n) if (x !== v && occ[x] < 0 && !vs.includes(x) && verts[x].n.every(n => occ[n] < 0 && !vs.includes(n))) m = Math.max(m, verts[x].h.reduce((a, h) => a + PIPS[b.num[h]], 0)); s += m; }
+  function room(k, vs, occ) {
+    let s = 0;
+    for (const v of vs) {
+      let m = 0;
+      zoek: for (const x of ver[v]) {
+        if (k.pv[x] <= m || occ[x] >= 0 || vs.includes(x)) continue;
+        for (const n of verts[x].n) if (occ[n] >= 0 || vs.includes(n)) continue zoek;
+        m = k.pv[x];
+      }
+      s += m;
+    }
     return s / vs.length;
   }
-  function features(b, vs, occ) {
-    const p = [0,0,0,0,0], nums = new Set(), ports = new Set();
-    for (const v of vs) { for (const h of verts[v].h) if (b.res[h] < 5) { p[b.res[h]] += PIPS[b.num[h]]; nums.add(b.num[h]); } const q = portOf(b, v); if (q >= 0) ports.add(q); }
+  function features(b, vs, occ, k = prep(b)) {
+    const p = [0,0,0,0,0], T = k.T; let nums = 0, ports = 0, getallen = 0, soorten = 0, sch = 0, p21 = 0; // nums en ports: één bit per nummer of haven
+    for (const v of vs) { for (const x of k.land[v]) { p[x.r] += x.s; nums |= 1 << x.n; } if (k.port[v] >= 0) ports |= 1 << k.port[v]; }
+    for (; nums; nums &= nums - 1) getallen++;
     // Aandeel in alles wat het bord van een grondstof geeft: een stip op schaarse steen is meer waard dan op ruime wol
-    const T = [0,0,0,0,0]; for (let h = 0; h < 19; h++) if (b.res[h] < 5) T[b.res[h]] += PIPS[b.num[h]];
-    let sch = 0; for (let r = 0; r < 5; r++) if (T[r]) sch += p[r] / T[r];
-    let p21 = 0; for (const q of ports) if (q < 5) p21 += p[q];
-    return [...p, p.filter(x => x).length, nums.size, ports.has(5) ? 1 : 0, p21, Math.min(p[0], p[1]), Math.min(p[3], p[4]), room(b, vs, occ), sch];
+    for (let r = 0; r < 5; r++) { if (p[r]) soorten++; if (T[r]) sch += p[r] / T[r]; if (ports >> r & 1) p21 += p[r]; }
+    return [p[0], p[1], p[2], p[3], p[4], soorten, getallen, ports >> 5 & 1, p21, Math.min(p[0], p[1]), Math.min(p[3], p[4]), room(k, vs, occ), sch];
   }
   // Gewichten uit 320.000 gesimuleerde partijen met de afgestelde bots (gen.js, fit.js), zelfde volgorde als FEAT
   const W = [0.0883, 0.0885, 0.0897, 0.1153, 0.0837, 0.2870, 0.0764, 0.1540, 0.0479, 0.0753, 0.0884, 0.1060, 1.0846];
   const STIP = (W[0] + W[1] + W[2] + W[3] + W[4]) / 5 + W[12] * 5 / 58; // wat één stip gemiddeld weegt; een bord heeft er 58
-  const util = (b, vs, occ) => features(b, vs, occ).reduce((s, x, i) => s + x * W[i], 0);
-  const isFree = (occ, v) => occ[v] < 0 && verts[v].n.every(n => occ[n] < 0);
+  const util = (b, vs, occ, k) => { const f = features(b, vs, occ, k); let s = 0; for (let i = 0; i < 13; i++) s += f[i] * W[i]; return s; };
+  const isFree = (occ, v) => { if (occ[v] >= 0) return false; for (const n of verts[v].n) if (occ[n] >= 0) return false; return true; };
   const order = N => [...Array(N).keys(), ...[...Array(N).keys()].reverse()];
-  function win(b, S, occ) { const u = S.map(s => Math.exp(util(b, s, occ))), z = u.reduce((a, c) => a + c, 0); return u.map(x => x / z); }
+  function win(b, S, occ, k = prep(b)) { const u = S.map(s => Math.exp(util(b, s, occ, k))), z = u.reduce((a, c) => a + c, 0); return u.map(x => x / z); }
   // S: dorpen per speler (in beurtvolgorde). Speelt de rest van de plaatsing n keer uit met licht wisselende tegenstanders
   // en geeft per kandidaat de gemiddelde geschatte winkans van de speler die nu aan zet is.
   // only: reken enkel deze plekken door. c.next telt welk volgend dorp de speler zelf daarna koos.
   function recommend(b, S, opt) {
     const { cands = 16, n = 10, rnd = Math.random, only } = opt || {}, N = S.length, seq = order(N), at = S.reduce((a, s) => a + s.length, 0);
     if (at >= 2 * N) return [];
-    const me = seq[at], occ0 = new Array(54).fill(-1); S.forEach((s, p) => s.forEach(v => occ0[v] = p));
-    const list = verts.map(v => v.id).filter(v => isFree(occ0, v) && (!only || only.includes(v)) && verts[v].h.some(h => b.res[h] < 5)).map(v => ({ v, u: util(b, [...S[me], v], occ0) })).sort((x, y) => y.u - x.u).slice(0, cands);
+    const me = seq[at], occ0 = new Array(54).fill(-1), k = prep(b); S.forEach((s, p) => s.forEach(v => occ0[v] = p));
+    const list = verts.map(v => v.id).filter(v => isFree(occ0, v) && (!only || only.includes(v)) && verts[v].h.some(h => b.res[h] < 5)).map(v => ({ v, u: util(b, [...S[me], v], occ0, k) })).sort((x, y) => y.u - x.u).slice(0, cands);
     const noise = Array.from({ length: n }, () => Array.from({ length: 54 }, () => rnd() * .5));
     for (const c of list) {
       c.p = 0; c.next = {};
@@ -74,14 +92,14 @@
         const occ = occ0.slice(), T = S.map(s => s.slice()); occ[c.v] = me; T[me].push(c.v);
         for (let i = at + 1; i < seq.length; i++) {
           const p = seq[i]; let B = -1e9, bv = -1;
-          for (let v = 0; v < 54; v++) if (isFree(occ, v)) { const u = util(b, [...T[p], v], occ) + (p === me ? 0 : z[v]); if (u > B) { B = u; bv = v; } }
+          for (let v = 0; v < 54; v++) if (isFree(occ, v)) { const u = util(b, [...T[p], v], occ, k) + (p === me ? 0 : z[v]); if (u > B) { B = u; bv = v; } }
           occ[bv] = p; T[p].push(bv); if (p === me) c.next[bv] = (c.next[bv] || 0) + 1;
         }
-        c.p += win(b, T, occ)[me] / n;
+        c.p += win(b, T, occ, k)[me] / n;
       }
     }
     return list.sort((x, y) => y.p - x.p);
   }
-  const M = { W, STIP, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, havens, TILES, TOKENS, PORTS, FEAT, randomBoard, features, portOf, shuffle };
+  const M = { W, STIP, prep, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, havens, TILES, TOKENS, PORTS, FEAT, randomBoard, features, portOf, shuffle };
   if (typeof module !== 'undefined') module.exports = M; else root.Catan = M;
 })(typeof self !== 'undefined' ? self : this);

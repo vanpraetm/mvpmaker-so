@@ -30,3 +30,9 @@ test('op een echt bord vindt uitspelen de plek met ruimte die het model mist', a
   const op = (...h) => C.verts.find(v => v.h.length === 3 && h.every(x => v.h.includes(x))).id;
   assert.equal((await S.zoek(e, [[op(13, 16, 17)], [op(2, 5, 6)], [], []]))[0].v, op(14, 15, 18));
 });
+test('onthoud speelt enkel nieuwe plekken en geeft dezelfde uitslag', async () => {
+  const v = C.recommend(b, leeg, { cands: 4, rnd: Sim.rng(3) }).map(x => x.v), gevraagd = [], f = S.onthoud(new Map(), async (p, n, van) => { gevraagd.push(p); return S.winst(b, leeg, p, n, van); });
+  await f(v.slice(0, 3), 20, 0); assert.deepEqual(await f(v, 20, 0), S.winst(b, leeg, v, 20)); assert.deepEqual(gevraagd, [v.slice(0, 3), [v[3]]]);
+  await f(v.slice(0, 1), 20, 20); assert.equal(gevraagd.length, 3, 'andere partijen zijn een nieuwe vraag');
+});
+test('hetzelfde bord geeft altijd dezelfde lijst', async () => { const k = () => S.zoek(b, leeg, { rondes: [[3, 10]] }); assert.deepEqual(await k(), await k()); });
