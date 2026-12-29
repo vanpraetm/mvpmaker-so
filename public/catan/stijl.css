@@ -1,22 +1,24 @@
 /* Kleuren, knoppen en menu */
-:root{color-scheme:dark;--bg:#142127;--paneel:#1d2d35;--card:#273b45;--ink:#f3f1e8;--soft:#b4c3c8;--line:#3a505b;--hot:#f0b92e;--onhot:#241a00;--diep:#b98508;--ok:#7ed06a;--okbg:#22402f;--no:#ff9583;--nobg:#4a2824;--jij:#3f86ea}
+:root{color-scheme:dark;--bg:#142127;--paneel:#1d2d35;--card:#273b45;--ink:#f3f1e8;--soft:#b4c3c8;--line:#3a505b;--hot:#f0b92e;--onhot:#241a00;--diep:#b98508;--ok:#7ed06a;--okbg:#22402f;--no:#ff9583;--nobg:#4a2824;--jij:#3f86ea;--diepst:#0e191e;--op:#2f4651;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:900;margin:0;line-height:1.1}h1{font-size:30px}h2{font-size:23px}h3{font-size:19px;line-height:1.2}p{margin:0}a{color:inherit}
-button{font:700 17px/1.2 "Alegreya Sans",sans-serif;color:inherit;background:var(--card);border:0;border-radius:10px;min-height:48px;padding:10px 14px;cursor:pointer;text-align:left}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3{font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;margin:0;line-height:1.1}h1{font-size:30px}h2{font-size:24px}h3{font-size:20px;line-height:1.2}p{margin:0}a{color:inherit}
+button{font:700 17px/1.2 "Alegreya Sans",sans-serif;color:inherit;background:var(--card);border:0;border-radius:12px;min-height:48px;padding:12px 16px;cursor:pointer;text-align:left;transition:background-color .15s var(--ease)}
 button:disabled{cursor:default}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 /* Op het bord schaalt een outline in px mee met de viewBox; daar krijgt de vorm zelf een ring */
 svg :focus,svg :focus-visible{outline:none}svg :focus-visible>:first-child{stroke:var(--hot);stroke-width:.08}
-.primair{display:block;width:100%;background:var(--hot);color:var(--onhot);text-align:center;font-size:22px;font-weight:900;min-height:60px;border-radius:12px;box-shadow:inset 0 -5px 0 var(--diep);padding:10px 14px 14px;text-decoration:none}
+.primair{display:block;width:100%;background:var(--hot);color:var(--onhot);text-align:center;font-size:20px;font-weight:700;min-height:60px;border-radius:12px;box-shadow:inset 0 -5px 0 var(--diep);padding:12px 16px 16px;text-decoration:none}
 .primair:hover:not(:disabled){filter:brightness(1.07)}.primair:active:not(:disabled){box-shadow:inset 0 -2px 0 var(--diep);transform:translateY(2px)}.primair:disabled{background:var(--card);color:var(--soft);box-shadow:none}
 .soft{color:var(--soft)}
-.nav{position:fixed;inset:0 auto 0 0;width:176px;background:#0e191e;padding:16px 8px;display:flex;flex-direction:column;gap:4px;z-index:5}
-.nav b{font-size:26px;font-weight:900;padding:2px 10px 14px}
-.nav a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:8px;text-decoration:none;font-weight:700;color:var(--soft)}
-.nav a:hover,.nav a[aria-current]{background:var(--paneel);color:var(--ink)}.nav svg{width:28px;height:28px;flex:none}
+/* Eén lijnstijl voor alle iconen, in de kleur van de tekst */
+.lijn{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:fixed;inset:0 auto 0 0;width:176px;background:var(--diepst);padding:16px 8px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.nav b{font-size:24px;font-weight:700;padding:2px 12px 16px}
+.nav a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;color:var(--soft)}
+.nav a:hover,.nav a[aria-current]{background:var(--paneel);color:var(--ink)}.nav svg{width:24px;height:24px;flex:none}.nav a[aria-current] svg{color:var(--hot)}
 body{padding-left:176px}
 @media(max-width:1060px){.nav{width:64px}.nav b,.nav span{display:none}body{padding-left:64px}}
 @media(max-width:780px){body,body.speelt{padding:0 0 calc(64px + env(safe-area-inset-bottom))}.nav{inset:auto 0 0 0;width:auto;flex-direction:row;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.nav a{flex:1;flex-direction:column;gap:1px;padding:4px 2px;font-size:14px;line-height:1.1;justify-content:center;min-height:56px}.nav span{display:block}.nav a:hover,.nav a[aria-current]{background:none}
+.nav a{flex:1;flex-direction:column;gap:1px;padding:4px 2px;font-size:15px;line-height:1.1;justify-content:center;min-height:56px}.nav span{display:block}.nav a:hover,.nav a[aria-current]{background:none}
 body.speelt{padding-bottom:0}.speelt .nav{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
