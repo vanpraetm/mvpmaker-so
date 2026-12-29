@@ -37,7 +37,7 @@
   }
   function portOf(b, v) { const i = havens(b).findIndex(p => p.v.includes(v)); return i < 0 ? -1 : b.ports[i]; }
   // Kenmerken van een set dorpen
-  const FEAT = ['p_hout','p_steen','p_wol','p_graan','p_erts','soorten','getallen','haven31','haven21','bouwpaar','stadpaar','ruimte'];
+  const FEAT = ['p_hout','p_steen','p_wol','p_graan','p_erts','soorten','getallen','haven31','haven21','bouwpaar','stadpaar','ruimte','schaars'];
   // Beste vrije bouwplek op 2 wegen van elk dorp (in stippen), gemiddeld
   function room(b, vs, occ) {
     let s = 0; for (const v of vs) { let m = 0; for (const w of verts[v].n) for (const x of verts[w].n) if (x !== v && occ[x] < 0 && !vs.includes(x) && verts[x].n.every(n => occ[n] < 0 && !vs.includes(n))) m = Math.max(m, verts[x].h.reduce((a, h) => a + PIPS[b.num[h]], 0)); s += m; }
@@ -46,11 +46,15 @@
   function features(b, vs, occ) {
     const p = [0,0,0,0,0], nums = new Set(), ports = new Set();
     for (const v of vs) { for (const h of verts[v].h) if (b.res[h] < 5) { p[b.res[h]] += PIPS[b.num[h]]; nums.add(b.num[h]); } const q = portOf(b, v); if (q >= 0) ports.add(q); }
+    // Aandeel in alles wat het bord van een grondstof geeft: een stip op schaarse steen is meer waard dan op ruime wol
+    const T = [0,0,0,0,0]; for (let h = 0; h < 19; h++) if (b.res[h] < 5) T[b.res[h]] += PIPS[b.num[h]];
+    let sch = 0; for (let r = 0; r < 5; r++) if (T[r]) sch += p[r] / T[r];
     let p21 = 0; for (const q of ports) if (q < 5) p21 += p[q];
-    return [...p, p.filter(x => x).length, nums.size, ports.has(5) ? 1 : 0, p21, Math.min(p[0], p[1]), Math.min(p[3], p[4]), room(b, vs, occ)];
+    return [...p, p.filter(x => x).length, nums.size, ports.has(5) ? 1 : 0, p21, Math.min(p[0], p[1]), Math.min(p[3], p[4]), room(b, vs, occ), sch];
   }
-  // Gewichten uit 320.000 gesimuleerde partijen (fit.js), zelfde volgorde als FEAT
-  const W = [0.1408, 0.1581, 0.1310, 0.1623, 0.1857, 0.1728, 0.0641, -0.0203, 0.0245, 0.0643, 0.1201, 0.0660];
+  // Gewichten uit 320.000 gesimuleerde partijen met de afgestelde bots (gen.js, fit.js), zelfde volgorde als FEAT
+  const W = [0.0883, 0.0885, 0.0897, 0.1153, 0.0837, 0.2870, 0.0764, 0.1540, 0.0479, 0.0753, 0.0884, 0.1060, 1.0846];
+  const STIP = (W[0] + W[1] + W[2] + W[3] + W[4]) / 5 + W[12] * 5 / 58; // wat één stip gemiddeld weegt; een bord heeft er 58
   const util = (b, vs, occ) => features(b, vs, occ).reduce((s, x, i) => s + x * W[i], 0);
   const isFree = (occ, v) => occ[v] < 0 && verts[v].n.every(n => occ[n] < 0);
   const order = N => [...Array(N).keys(), ...[...Array(N).keys()].reverse()];
@@ -78,6 +82,6 @@
     }
     return list.sort((x, y) => y.p - x.p);
   }
-  const M = { W, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, havens, TILES, TOKENS, PORTS, FEAT, randomBoard, features, portOf, shuffle };
+  const M = { W, STIP, util, isFree, order, win, recommend, RES, PIPS, hexes, verts, edges, adj, portAt, havens, TILES, TOKENS, PORTS, FEAT, randomBoard, features, portOf, shuffle };
   if (typeof module !== 'undefined') module.exports = M; else root.Catan = M;
 })(typeof self !== 'undefined' ? self : this);

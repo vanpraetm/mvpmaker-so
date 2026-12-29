@@ -3,7 +3,7 @@
 const test = require('node:test'), assert = require('node:assert');
 const V = require('../../public/catan/vragen.js'), C = require('../../public/catan/model.js'), Z = require('../../public/catan/zetten.json');
 V.laad(Z);
-const maak = id => V.MOMENTEN.find(m => m.id === id).maak(), eind = s => Math.max(...s.vp) >= 7;
+const maak = id => V.MOMENTEN.find(m => m.id === id).maak();
 const zet = ({ b, s, z }) => ({ t: 'zet', b, s, me: s.p, opts: z, goed: z.reduce((g, x, i) => x.p > z[g].p ? i : g, 0) });
 const vraag = (goed, fout, s = {}) => ({ t: 'zet', b: Z[0].b, me: 0, s: { ...Z[0].s, p: 0, vp: [4, 4, 4, 4], kn: [0, 0, 0, 0], dev: [], LA: -1, ...s }, opts: [{ k: goed, v: 2 }, { k: fout, v: 4 }], goed: 0 });
 
@@ -14,8 +14,7 @@ test('elke foute keuze krijgt precies één korte regel', () => {
 });
 test('de regel past bij de fout', () => {
   assert.match(V.regel(vraag('kaart', 'wacht'), 1), /Bewaren is zelden/);
-  assert.match(V.regel(vraag('kaart', 'weg', { vp: [4, 8, 4, 4] }), 1), /eindspel/);
-  assert.doesNotMatch(V.regel(vraag('kaart', 'weg'), 1), /eindspel/);
+  assert.match(V.regel(vraag('kaart', 'weg'), 1), /geen vaste regel/);
   assert.match(V.regel(vraag('kaart', 'dorp', { kn: [2, 0, 0, 0] }), 1), /twee ridders/);
   assert.match(V.regel(vraag('wacht', 'weg'), 1), /uitzondering/i);
 });
@@ -34,5 +33,5 @@ test('na bewaren en heropenen blijft de regel dezelfde', () => {
 test('de puzzelbank steunt de vuistregels', () => {
   const duel = (a, c, f = () => true) => { let w = 0, l = 0; for (const x of Z.filter(q => f(q.s))) { const g = x.z.reduce((m, y) => y.p > m.p ? y : m); for (const y of x.z) if (y !== g) { if (a(g.k) && c(y.k)) w++; if (c(g.k) && a(y.k)) l++; } } return w / (w + l); };
   assert.ok(duel(k => k !== 'wacht', k => k === 'wacht') > .9, 'kopen boven bewaren');
-  assert.ok(duel(k => k === 'kaart', k => k === 'weg', eind) > .65, 'eindspel: kaart boven weg');
+  const kw = duel(k => k === 'kaart', k => k === 'weg'); assert.ok(kw > .35 && kw < .65, `kaart tegen weg is geen vaste regel: ${kw}`);
 });

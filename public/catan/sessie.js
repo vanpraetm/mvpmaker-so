@@ -33,12 +33,17 @@
   function waaromStraks({ jij, beste }) {
     const F = jij.gem, G = beste.gem, W = C.W, som = x => x[0] + x[1] + x[2] + x[3] + x[4], eg = x => x[3] + x[4], r = Math.round;
     const zin = [
-      [.155, som, 'stippen', ''], [.03, eg, 'stippen op erts en graan', ' Dat betaalt steden.'], [W[5], x => x[5], 'soorten grondstoffen', ''],
+      [C.STIP, som, 'stippen', ''], [.025, eg, 'stippen op erts en graan', ' Dat betaalt steden.'], [W[5], x => x[5], 'soorten grondstoffen', ''],
       [W[6], x => x[6], 'verschillende nummers', ''], [W[9], x => x[9], 'stippen op zowel hout als steen', ' Dat betaalt wegen en dorpen.'],
     ].map(([w, f, naam, slot]) => [(f(G) - f(F)) * w, r(f(G)) > r(f(F)) && `Met je tweede dorp erbij geeft de beste plek gemiddeld ${r(f(G))} ${naam}, die van jou ${r(f(F))}.${slot}`]).filter(x => x[1] && x[0] > .04).sort((x, y) => y[0] - x[0])[0];
     if (!zin && r(som(F)) > r(som(G))) return `Met je tweede dorp erbij kom jij gemiddeld op ${r(som(F))} stippen, de beste plek op ${r(som(G))}. Die van jou zijn minder goed verdeeld.`;
     return zin ? zin[1] : `Met je tweede dorp erbij komen beide plekken op ongeveer ${r(som(G))} stippen. Het verschil zit in de verdeling en in de ruimte om te groeien.`;
   }
+  // Neem de uitgespeelde lijst over (zie speel.js) in plaats van de schatting van het model
+  const verrijk = (s, lijst) => { if (lijst) s.lijst = lijst; };
+  // Als laatste telt de volgorde van je twee dorpen niet. Voor de omgekeerde volgorde is ook een uitgespeelde lijst nodig:
+  // geeft de stand met enkel dorp v erop, waarna s.na[v] de lijst voor je andere dorp wordt.
+  const omgekeerd = (s, v) => { const S = Array.from({ length: N }, () => []); s.zetten[0].voor.forEach(z => S[z.p].push(z.v)); S[s.me].push(v); return S; };
   function zet(s, v) {
     const S = stand(s), occ = V.occOf(S);
     if (s.klaar || !C.isFree(occ, v)) return false;
@@ -47,7 +52,7 @@
     let uitleg = i === 0 ? [] : V.waarom(s.b, S[s.me], g.v, v, occ);
     const straks = i && !S[s.me].length ? vooruit(s, S, occ, v, g.v) : null;
     if (straks) uitleg = [...uitleg, waaromStraks(straks)];
-    else if (i && !uitleg.some(x => !x.startsWith('Jouw'))) uitleg = [...uitleg, 'Het verschil zit in kleine dingen: nummers, ruimte en wat de anderen nog kunnen pakken.'];
+    else if (i && !uitleg.some(x => !x.startsWith('Jouw'))) uitleg = [...uitleg, 'Op papier schelen ze weinig, maar uitgespeeld wint de beste plek vaker. Het zit in nummers, ruimte en wat de anderen nog kunnen pakken.'];
     if (!s.zetten.length) s.eerste = l;
     s.zetten.push({ v, p: l[i].p, beste: g.v, pBeste: g.p, rang: i + 1, aantal: l.length, punten: pt, uitleg, straks, top: l.slice(0, 3).map(x => x.v), voor: s.log.slice() });
     s.punten += pt; zetDorp(s, s.me, v);
@@ -59,13 +64,13 @@
   // beoordeeld en het andere als aanvulling daarop, tenzij de omgekeerde volgorde je duidelijk meer oplevert.
   function besteVolgorde(s) {
     const [a, b] = s.zetten, plek = v => s.eerste.findIndex(x => x.v === v), [sterk, zwak] = plek(a.v) <= plek(b.v) ? [a.v, b.v] : [b.v, a.v];
-    const speel = (x, y) => { const t = { b: s.b, me: s.me, log: a.voor.slice(), zetten: [], punten: 0, klaar: false, lijst: s.eerste, vast: true }; zet(t, x); zet(t, y); return t; };
+    const speel = (x, y) => { const t = { b: s.b, me: s.me, log: a.voor.slice(), zetten: [], punten: 0, klaar: false, lijst: s.eerste, vast: true }; zet(t, x); if (s.na?.[x]) t.lijst = s.na[x]; zet(t, y); return t; };
     const [t, om] = [speel(sterk, zwak), speel(zwak, sterk)], k = om.punten > t.punten + 5 ? om : t;
     s.zetten = k.zetten; s.punten = k.punten;
   }
   const kans = s => C.win(s.b, stand(s), V.occOf(stand(s)))[s.me];
   // Een sessie is vier borden: elke plaats één keer, of vier keer dezelfde
   const sessie = plaats => plaats === undefined ? C.shuffle([0, 1, 2, 3], Math.random) : Array(4).fill(plaats);
-  const M = { spel, zet, advies, punten, oordeel, sessie, stand, kans, MAX };
+  const M = { spel, zet, verrijk, omgekeerd, advies, punten, oordeel, sessie, stand, kans, MAX };
   if (node) module.exports = M; else root.Sessie = M;
 })(typeof self !== 'undefined' ? self : this);

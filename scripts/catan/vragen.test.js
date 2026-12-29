@@ -28,3 +28,18 @@ test('schud houdt het juiste antwoord en de uitleg bij de juiste optie', () => {
   }
   assert.deepEqual(x.opts, ['a', 'b', 'c']);
 });
+test('de bank met startpuzzels: elk antwoord wint duidelijk, is te bouwen en heeft een uitleg', () => {
+  const P = require('../../public/catan/plekken.json'), C = require('../../public/catan/model.js'); V.laadPlekken(P);
+  assert.ok(P.length > 100);
+  for (const x of P) {
+    const occ = V.occOf(x.S); assert.equal(x.S.length, 4);
+    if (x.l) { assert.ok(x.l[0].p - x.l[4].p >= .03 - 1e-9); assert.equal(x.l.length, C.verts.filter(v => C.isFree(occ, v.id) && v.h.some(h => x.b.res[h] < 5)).length); continue; }
+    const p = x.z.map(o => o.p).sort((a, b) => b - a); assert.ok(p[0] - p[1] >= (x.van === undefined ? .049 : .024), JSON.stringify(p));
+    if (x.van === undefined) assert.ok(x.z.every(o => C.isFree(occ, o.v))); else { assert.equal(occ[x.van], x.me); const b = x.z.reduce((a, o) => o.p > a.p ? o : a); assert.equal(b.m, Math.max(...x.z.map(o => o.m))); }
+  }
+});
+test('puzzels op niveau slaan geen puzzels uit de bank over', () => {
+  const n = require('../../public/catan/plekken.json').filter(x => x.r === 1 && x.me === 0 && !x.l).length, zien = new Set();
+  for (let i = 0; i < n * 2; i++) zien.add(V.sleutel(V.passend(() => V.plek(1, 0), 1000)));
+  assert.ok(zien.size > n / 2, `${zien.size} van ${n}`);
+});

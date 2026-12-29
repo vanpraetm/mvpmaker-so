@@ -7,6 +7,9 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan` Aan tafel en Sessies: elk advies wordt echt uitgespeeld. Vier bots spelen de twaalf beste plekken uit op jouw bord, de drie sterkste 800 keer. Voordien was het een schatting. Gemeten op 126 borden wint een bot met dit advies 35,7%, met de schatting 30,1% en zonder advies 25,3%
+- `/catan` Puzzels: startdorpen, startwegen en Zelf zoeken komen uit een bank (`plekken.json`) waarvan elk antwoord is uitgespeeld
+- `/catan`: tests voor de spelregels van de bots en voor het uitspelen
 - `/catan`: animaties. Je zet wordt op het bord gespeeld (dorp valt, weg wordt getrokken, struikrover loopt), bij een fout volgt de beste zet, je rating telt op en na een stap of foutloze reeks is er een klein feestje. Staat 'minder beweging' aan op je toestel, dan blijft alles stil
 - `/catan` Puzzels: leerpad met vijf stappen (nummers, grondstoffen, eerste dorp, tweede dorp, startweg). Een bordstap is klaar bij 4 juist van je laatste 5 nieuwe puzzels. Wie al 10 puzzels maakte zonder het pad, vindt het onderaan
 - `/catan` Puzzels: elke fout eindigt met één regel voor aan tafel, en na je reeks zie je de laatste drie. De regels voor het midden en einde van het spel zijn nageteld in de puzzelbank
@@ -23,6 +26,10 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
+- `/catan`: sterkere bots. Opnieuw afgesteld door ze tegen elkaar te laten spelen; een nieuwe bot wint 36% tegen drie oude, bij toeval is dat 25%
+- `/catan`: startgewichten opnieuw geschat op 320.000 partijen met de nieuwe bots. Een stip op een grondstof die schaars is op het bord telt nu zwaarder
+- `/catan`: beurtpuzzels opnieuw gemaakt. Elke zet is 1.200 keer uitgespeeld, met de verborgen kaarten van de anderen telkens opnieuw geloot, en moet ook tegen drie andere speelstijlen winnen
+- `/catan`: fouten die op latere dagen terugkomen uit de oude puzzelbank zijn vervallen, hun antwoord is niet met de nieuwe bots nagespeeld
 - `/catan`: bord fijner getekend. Zandkleurige randen in plaats van blauwe, een vloeiende kust, kleinere fiches, en havens verder van de tegels met steigers tot aan de kust
 - `/catan`: mobiele versie nagelopen. Dunnere straten, scorebord per speler, kortere titels, uitleg en winkans meteen bij het oordeel, lessen bovenaan voor wie begint
 - `/catan` Startweg: antwoorden noemen de richting en tonen na je keuze welke plek daar ligt, in plaats van drie keer "Deze richting"
@@ -33,6 +40,10 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan/bord`: de oude hulp aan tafel is weg, vervangen door Aan tafel met een foto
 
 ### Opgelost
+- `/catan` Puzzels: twee vuistregels over ontwikkelingskaarten afgezwakt. Uitgespeeld is een kaart ongeveer even vaak de beste zet als een weg
+- `/catan`: de simulator kende de langste handelsroute soms niet of te laat toe, en deelde kaarten uit als de bank te weinig had
+- `/catan` Startweg: de kant met de meeste stippen gold altijd als juist, terwijl ze uitgespeeld maar in ongeveer de helft van de gevallen de beste was
+- `/catan`: een kustplek die enkel aan de woestijn grenst, kon je aantikken maar niet bouwen
 - `/catan`: zet je als vierde twee dorpen na elkaar, dan telt de volgorde niet meer mee in je punten. Je sterkste dorp wordt eerst beoordeeld, het andere als aanvulling
 - `/catan`: een tik op het bord toonde een groot geel vlak (focusrand die meeschaalde met het bord)
 

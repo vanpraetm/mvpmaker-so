@@ -12,7 +12,7 @@ function fit(map,D){const x0=map(G[0],0),k=x0.length;let w=Array(k).fill(0),H;fo
  const n=G.length-cut;return{w,se:H.map((r,j)=>Math.sqrt(r[j])),ll:ll/n,hit:hit/n}}
 const f=(g,p)=>g.subarray(1+p*K,1+p*K+K),sum=x=>x[0]+x[1]+x[2]+x[3]+x[4];
 const V={pips:(g,p)=>[sum(f(g,p))],lineair:(g,p)=>[...f(g,p)],
- 'zonder ruimte':(g,p)=>[...f(g,p).subarray(0,K-1)],
+ 'zonder schaars':(g,p)=>[...f(g,p).subarray(0,K-1)],
  'wortel':(g,p)=>{const x=f(g,p);return[...[0,1,2,3,4].map(i=>Math.sqrt(x[i])),...x]}};
 const R={};for(const n in V){R[n]=fit(V[n]);console.log(n,'ll',R[n].ll.toFixed(5),'top1',(R[n].hit*100).toFixed(1)+'%')}
 console.log('kans-ll',Math.log(.25).toFixed(5));F.forEach((n,j)=>console.log(n.padEnd(10),R.lineair.w[j].toFixed(4),'±',R.lineair.se[j].toFixed(4)));

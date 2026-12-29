@@ -40,10 +40,12 @@
     for (let p = 0; p < N; p++) if (p !== ik) { if (ronde === 2 && p > ik) S[p] = paren.shift(); else if (over.length) S[p] = [over.shift().v]; }
     return S;
   }
-  function advies(b, dorpen, ronde, N, ik) {
+  // lijst: de uitgespeelde plekken uit speel.js, beste eerst. Zonder lijst blijft het bij de schatting van het model.
+  function advies(b, dorpen, ronde, N, ik, lijst) {
     const S = stand(dorpen, ronde, N, ik); if (!S) return null;
     const n = 40, occ = Array(54).fill(-1); S.forEach((s, p) => s.forEach(v => occ[v] = p));
-    return C.recommend(b, S, { cands: 16, n }).slice(0, 3).map(x => {
+    const top = lijst && lijst.slice(0, 3), l = C.recommend(b, S, top ? { only: top.map(x => x.v), n } : { cands: 16, n });
+    return (top ? top.map(x => ({ ...l.find(y => y.v === x.v), p: x.p })) : l.slice(0, 3)).map(x => {
       const st = Object.entries(x.next).sort((a, c) => c[1] - a[1])[0], f = C.features(b, [...S[ik], x.v], occ);
       return { v: x.v, p: x.p, straks: st ? { v: +st[0], kans: st[1] / n } : null, stippen: f[0] + f[1] + f[2] + f[3] + f[4], soorten: f[5] };
     });

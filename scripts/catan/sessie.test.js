@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 // node --test scripts/catan/sessie.test.js
 const test = require('node:test'), assert = require('node:assert');
-const S = require('../../public/catan/sessie.js'), C = require('../../public/catan/model.js');
+const S = require('../../public/catan/sessie.js'), C = require('../../public/catan/model.js'), Speel = require('../../public/catan/speel.js');
 const dorpen = s => s.log.map(z => z.p);
 
 test('voor jouw eerste dorp staan de dorpen van wie voor jou komt er al', () => {
@@ -65,28 +65,29 @@ test('elke zet krijgt een oordeel, van beste zet tot blunder', () => {
 });
 
 // Bord uit een echte sessie: jij bent derde, de beste plek pakt beide vrije steentegels en laat een beter tweede dorp over
-// Vaste reeks toevalsgetallen, want de twee beste plekken liggen dicht bij elkaar
-const reeks = (x = 7) => () => (x = (x * 16807) % 2147483647) / 2147483647;
-const voorbeeld = () => {
+// Het model schat hout 8, graan 11, wol 9 hoger in. Uitgespeeld wint steen 3, wol 11, steen 5:
+// vandaar kan je nog naar erts 5, steen 5 met haven, terwijl een dorp op steen 3, erts 5, steen 5 die plek zelf blokkeert.
+const voorbeeld = async () => {
   const b = { res: [3,2,1, 0,0,2,3, 0,3,0,4,5, 2,3,1,2, 4,4,1], num: [12,9,8, 3,4,4,10, 8,11,6,10,0, 9,2,3,11, 6,5,5], ports: [5,5,4,5,2,5,0,1,3] };
   const op = (...h) => C.verts.find(v => v.h.length === 3 && h.every(x => v.h.includes(x))).id;
   const S0 = [[op(13, 16, 17)], [op(2, 5, 6)], [], []];
-  return { op, s: { b, me: 2, log: [{ p: 0, v: S0[0][0] }, { p: 1, v: S0[1][0] }], zetten: [], punten: 0, klaar: false, lijst: C.recommend(b, S0, { only: [op(9, 10, 14), op(14, 17, 18), op(7, 8, 12)], n: 800, rnd: reeks() }) } };
+  const lijst = await Speel.zoek(b, S0);
+  return { op, s: { b, me: 2, log: [{ p: 0, v: S0[0][0] }, { p: 1, v: S0[1][0] }], zetten: [], punten: 0, klaar: false, lijst } };
 };
-test('na een zwakker eerste dorp zie je welk tweede dorp je mag verwachten, bij jou en bij de beste plek', () => {
-  const { op, s } = voorbeeld();
+test('na een zwakker eerste dorp zie je welk tweede dorp je mag verwachten, bij jou en bij de beste plek', async () => {
+  const { op, s } = await voorbeeld();
   S.zet(s, op(9, 10, 14));
   const z = s.zetten[0];
-  assert.equal(z.beste, op(14, 17, 18));
+  assert.equal(z.beste, op(14, 15, 18));
   assert.equal(z.straks.beste.v, op(4, 8, 9)); // hout 4, graan 11, hout 6
   assert.ok(z.straks.beste.kans > .6 && z.straks.beste.kans <= 1);
-  assert.ok([op(8, 9, 13), op(7, 8, 12)].includes(z.straks.jij.v));
+  assert.ok(C.isFree(Array.from({ length: 54 }, (_, v) => [op(13, 16, 17), op(2, 5, 6), op(9, 10, 14)].includes(v) ? 0 : -1), z.straks.jij.v));
   assert.ok(z.uitleg.length > 0 && z.uitleg.every(x => !x.includes('laat na de zetten van de anderen')));
   assert.ok(z.uitleg.some(x => /\d/.test(x)), z.uitleg.join(' | '));
 });
-test('bij de beste zet en bij het tweede dorp is er geen verwachting', () => {
-  const { op, s } = voorbeeld();
-  S.zet(s, op(14, 17, 18));
+test('bij de beste zet en bij het tweede dorp is er geen verwachting', async () => {
+  const { op, s } = await voorbeeld();
+  S.zet(s, op(14, 15, 18));
   assert.equal(s.zetten[0].straks, null);
   const l = S.advies(s); S.zet(s, l[l.length - 1].v);
   assert.equal(s.zetten[1].straks, null);
