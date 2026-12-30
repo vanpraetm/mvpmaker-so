@@ -27,6 +27,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
+- `/catan`: de uitleg telt vrije bouwplekken nadat iedereen gezet heeft, en bij je eerste dorp staat voorop welke grondstof je straks tegenhoudt
 - `/catan`: bij je tweede dorp zegt de uitleg welke grondstof je nog mist en de beste plek wel geeft
 - `/catan`: bij je tweede dorp zegt de uitleg hoeveel vrije bouwplekken er op twee wegen liggen, bij de beste plek en bij die van jou
 - `/catan`: rustiger ontwerp. Start toont het bord met één knop naar je volgende stap, iconen in één grijze lijnstijl, zeshoeken als voortgang in het leerpad, minder vette tekst, cijfers op één lijn, vaste maten voor letters, hoeken en afstanden, en beweging zonder stuiter
@@ -46,6 +47,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan/bord`: de oude hulp aan tafel is weg, vervangen door Aan tafel met een foto
 
 ### Opgelost
+- `/catan`: de zin over schaarse grondstoffen schreef de stippen van de beste plek aan jou toe
 - `/catan` Sessies en Aan tafel: je eerste dorp kreeg een te lage score. De app liet je tweede dorp kiezen door een vuistregel, en die koos vaak slecht. Nu zoeken de partijen zelf uit welk tweede dorp er het best bij past. Drie borden uit een echte sessie staan als vaste test in `speel.test.js`
 - `/catan` Puzzels: alle puzzels over het eerste dorp opnieuw nagespeeld met die berekening. Van de 144 hadden er 7 een fout antwoord en 15 geen duidelijke winnaar meer; die 22 zijn weg. Bij Zelf zoeken veranderde de beste plek in 11 van de 29. Fouten over een eerste dorp die op latere dagen terugkomen vervallen, de andere blijven staan
 - `/catan`: Sessies en Aan tafel rekenen drie tot vier keer sneller, met dezelfde partijen en uitslagen. De eerste schatting draait niet meer op de pagina zelf, workers blijven klaarstaan, en jouw eigen plek laat niet langer de hele zoektocht opnieuw lopen

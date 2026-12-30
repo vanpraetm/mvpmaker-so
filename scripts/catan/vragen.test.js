@@ -69,10 +69,22 @@ test('de uitleg noemt een grondstof enkel als je ze echt mist', () => {
   for (const q of bank) {
     const own = q.S[q.me], occ = V.occOf(q.S), g = q.z.reduce((a, x) => x.p > a.p ? x : a), geeft = vs => new Set(vs.flatMap(v => C.verts[v].h.map(h => C.RES[q.b.res[h]])));
     for (const x of q.z) for (const zin of V.waarom(q.b, own, g.v, x.v, occ)) {
-      const m = zin.match(/^Je hebt nog geen (.+)\. De beste plek geeft (het|ze) wel\.$/); if (!m) continue; n++;
-      const l = m[1].split(/, | en /); assert.equal(m[2], l.length > 1 ? 'ze' : 'het');
+      const m = zin.match(/^Je hebt nog geen (.+)\. De beste plek geeft (het|die|ze) wel\.$/); if (!m) continue; n++;
+      const l = m[1].split(/, | en /); assert.equal(m[2], l.length > 1 ? 'ze' : l[0] === 'wol' ? 'die' : 'het');
       for (const r of l) { assert.ok(!geeft([...own, x.v]).has(r)); assert.ok(geeft([g.v]).has(r)); }
     }
   }
   assert.ok(n > 20, `${n} keer`);
+});
+// Bord uit een echte sessie als vierde: je zet je tweede dorp voor de anderen dat doen, en zij bouwen je daarna in.
+const LAATST = { b: { res: [2,1,2, 3,3,3,0, 2,1,0,4,1, 4,2,3,0, 5,0,4], num: [6,12,3, 3,9,9,4, 6,11,10,5,8, 11,8,2,4, 0,5,10], ports: [0,5,1,5,5,2,3,5,4] }, h: (...h) => require('../../public/catan/model.js').verts.find(v => v.h.length === 3 && h.every(x => v.h.includes(x))).id };
+LAATST.S = [[LAATST.h(5, 6, 10)], [LAATST.h(10, 11, 15)], [LAATST.h(8, 9, 13)]];
+test('ruimte telt wat er overblijft nadat iedereen gezet heeft', () => {
+  const { b, h, S } = LAATST, own = [h(0, 1, 4)], occ = V.occOf([...S, own]), r = V.waarom(b, own, h(14, 17, 18), h(9, 10, 14), occ);
+  assert.ok(r.includes('Meer plaats om te groeien: als iedereen gezet heeft, zijn er nog 4 vrije bouwplekken op twee wegen, tegen 2.'), r.join(' | '));
+  assert.deepEqual(r, V.waarom(b, own, h(14, 17, 18), h(9, 10, 14), occ), 'dezelfde stand geeft altijd dezelfde uitleg');
+});
+test('de zin over schaarste klopt voor wie juist en voor wie fout koos', () => {
+  const { b, h, S } = LAATST, r = V.waarom(b, [], h(14, 17, 18), h(0, 1, 4), V.occOf([...S, []]));
+  assert.ok(r.includes('Erts is schaars op dit bord: samen 9 stippen. De beste plek geeft er 3, de andere 0.'), r.join(' | '));
 });

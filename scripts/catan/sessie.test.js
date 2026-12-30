@@ -106,3 +106,11 @@ test('als vierde zet je twee dorpen na elkaar en telt de volgorde niet', () => {
   // Het bord zelf houdt de dorpen waar jij ze zette
   assert.deepEqual(a.log.filter(z => z.p === 3).map(z => z.v), [slecht, goed]);
 });
+test('bij een eerste dorp staat de reden met je tweede dorp erbij voorop, met de grondstof die knelt', () => {
+  const b = { res: [2,1,2, 3,3,3,0, 2,1,0,4,1, 4,2,3,0, 5,0,4], num: [6,12,3, 3,9,9,4, 6,11,10,5,8, 11,8,2,4, 0,5,10], ports: [0,5,1,5,5,2,3,5,4] };
+  const h = (...x) => C.verts.find(v => v.h.length === 3 && x.every(y => v.h.includes(y))).id, jij = h(0, 1, 4), best = h(14, 17, 18), ander = h(3, 7, 8);
+  const s = { b, me: 3, zetten: [], punten: 0, klaar: false, log: [h(5, 6, 10), h(10, 11, 15), h(8, 9, 13)].map((v, p) => ({ p, v })), lijst: [{ v: best, p: .351, straks: [[ander, 1]] }, { v: jij, p: .188, straks: [[best, 1]] }] };
+  S.zet(s, jij); const u = s.zetten[0].uitleg;
+  assert.equal(u[0], 'Jouw plek heeft meer stippen (10 tegen 8), maar stippen zijn niet alles.');
+  assert.equal(u[1], 'Met je tweede dorp erbij geeft de beste plek 2 stippen steen, die van jou 1. Zonder steen bouw je geen wegen of dorpen.', u.join(' | '));
+});

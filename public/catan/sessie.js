@@ -30,14 +30,18 @@
     };
     return { jij: kijk(jij), beste: kijk(beste) };
   }
+  // kern: een echt verschil, dat komt vooraan in de uitleg. Anders is het een slotzin.
   function waaromStraks({ jij, beste }) {
-    const F = jij.gem, G = beste.gem, W = C.W, som = x => x[0] + x[1] + x[2] + x[3] + x[4], eg = x => x[3] + x[4], r = Math.round;
+    const F = jij.gem, G = beste.gem, W = C.W, som = x => x[0] + x[1] + x[2] + x[3] + x[4], eg = x => x[3] + x[4], r = Math.round, knelt = F[0] < F[1] ? 0 : 1;
     const zin = [
       [C.STIP, som, 'stippen', ''], [.025, eg, 'stippen op erts en graan', ' Dat betaalt steden.'], [W[5], x => x[5], 'soorten grondstoffen', ''],
-      [W[6], x => x[6], 'verschillende nummers', ''], [W[9], x => x[9], 'stippen op zowel hout als steen', ' Dat betaalt wegen en dorpen.'],
-    ].map(([w, f, naam, slot]) => [(f(G) - f(F)) * w, r(f(G)) > r(f(F)) && `Met je tweede dorp erbij geeft de beste plek gemiddeld ${r(f(G))} ${naam}, die van jou ${r(f(F))}.${slot}`]).filter(x => x[1] && x[0] > .04).sort((x, y) => y[0] - x[0])[0];
-    if (!zin && r(som(F)) > r(som(G))) return `Met je tweede dorp erbij kom jij gemiddeld op ${r(som(F))} stippen, de beste plek op ${r(som(G))}. Die van jou zijn minder goed verdeeld.`;
-    return zin ? zin[1] : `Met je tweede dorp erbij komen beide plekken op ongeveer ${r(som(G))} stippen. Het verschil zit in de verdeling en in de ruimte om te groeien.`;
+      [W[6], x => x[6], 'verschillende nummers', ''],
+    ].map(([w, f, naam, slot]) => [(f(G) - f(F)) * w, r(f(G)) > r(f(F)) && `Met je tweede dorp erbij geeft de beste plek ${r(f(G))} ${naam}, die van jou ${r(f(F))}.${slot}`]).concat([
+      // Hout en steen: noem die van de twee waar jij het minst van hebt, want die houdt je tegen
+      [(G[9] - F[9]) * W[9], r(G[9]) > r(F[9]) && `Met je tweede dorp erbij geeft de beste plek ${r(G[knelt])} ${r(G[knelt]) === 1 ? 'stip' : 'stippen'} ${C.RES[knelt]}, die van jou ${r(F[knelt])}. Zonder ${C.RES[knelt]} bouw je geen wegen of dorpen.`],
+    ]).filter(x => x[1] && x[0] > .04).sort((x, y) => y[0] - x[0])[0];
+    if (!zin && r(som(F)) > r(som(G))) return { zin: `Met je tweede dorp erbij kom jij gemiddeld op ${r(som(F))} stippen, de beste plek op ${r(som(G))}. Die van jou zijn minder goed verdeeld.` };
+    return zin ? { zin: zin[1], kern: true } : { zin: `Met je tweede dorp erbij komen beide plekken op ongeveer ${r(som(G))} stippen. Het verschil zit in de verdeling en in de ruimte om te groeien.` };
   }
   // Neem de uitgespeelde lijst over (zie speel.js) in plaats van de schatting van het model
   const verrijk = (s, lijst) => { if (lijst) s.lijst = lijst; };
@@ -51,7 +55,7 @@
     const pt = punten(l[i].p, g.p);
     let uitleg = i === 0 ? [] : V.waarom(s.b, S[s.me], g.v, v, occ);
     const straks = i && !S[s.me].length ? vooruit(s, S, occ, v, g.v) : null;
-    if (straks) uitleg = [...uitleg, waaromStraks(straks)];
+    if (straks) { const { zin, kern } = waaromStraks(straks), k = !kern ? uitleg.length : uitleg[0]?.startsWith('Jouw') ? 1 : 0; uitleg = [...uitleg.slice(0, k), zin, ...uitleg.slice(k)]; }
     else if (i && !uitleg.some(x => !x.startsWith('Jouw'))) uitleg = [...uitleg, 'Op papier schelen ze weinig, maar uitgespeeld wint de beste plek vaker. Het zit in nummers, ruimte en wat de anderen nog kunnen pakken.'];
     if (!s.zetten.length) s.eerste = l;
     s.zetten.push({ v, p: l[i].p, beste: g.v, pBeste: g.p, rang: i + 1, aantal: l.length, punten: pt, uitleg, straks, top: l.slice(0, 3).map(x => x.v), voor: s.log.slice() });
