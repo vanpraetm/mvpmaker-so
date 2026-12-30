@@ -15,7 +15,15 @@
     const r = [0, 1, 2, 3, 4].sort((x, y) => (G[y] - F[y]) / T[y] - (G[x] - F[x]) / T[x])[0];
     return G[r] > F[r] && T[r] < 11 ? `${RES[r].replace(/^./, c => c.toUpperCase())} is schaars op dit bord: samen ${T[r]} stippen. Jij pakt er ${G[r]}, tegen ${F[r]}.` : '';
   }
+  // Vrije bouwplekken op precies twee wegen van dorp v, als je andere dorp er al staat.
+  // Telt enkel bij je tweede dorp: in de puzzelbank geeft elke extra plek daar zo'n 7% meer winst (±3), bij je eerste dorp niets.
+  const PLAATS = .07;
+  function vrij(b, v, occ) {
+    const o = occ.slice(); o[v] = 9;
+    return new Set(verts[v].n.flatMap(w => verts[w].n).filter(x => x !== v && C.isFree(o, x) && verts[x].h.some(h => b.res[h] < 5))).size;
+  }
   function redenen(b, own, g, f, occ) {
+    const vg = own.length ? vrij(b, g, occ) : 0, vf = own.length ? vrij(b, f, occ) : 0;
     const G = C.features(b, [...own, g], occ), F = C.features(b, [...own, f], occ), W = C.W, sum = x => x[0] + x[1] + x[2] + x[3] + x[4];
     const eg = x => x[3] + x[4], sg = stip(b, g), sf = stip(b, f), samen = own.length ? ' voor je twee dorpen samen' : '';
     return [
@@ -27,7 +35,7 @@
       [(G[9] - F[9]) * W[9], `Hout en steen passen beter samen. Een weg kost er van elk één.`, 'hout'],
       [(G[8] - F[8]) * W[8], `De 2:1-haven past bij wat je zelf maakt.`, 'haven'],
       [(G[7] - F[7]) * W[7], `Er ligt een 3:1-haven bij. Je ruilt goedkoper.`, 'haven31'],
-      [(G[11] - F[11]) * W[11], `Meer plaats om te groeien op twee wegen afstand.`, 'groei'],
+      [(G[11] - F[11]) * W[11] + (vg - vf) * PLAATS, vg > vf ? `Meer plaats om te groeien: ${vg} vrije ${vg === 1 ? 'bouwplek' : 'bouwplekken'} op twee wegen, tegen ${vf}.` : G[11] > F[11] && `Er ligt een sterkere bouwplek op twee wegen afstand.`, 'groei'],
     ].filter(x => x[0] > .04 && x[1]).sort((x, y) => y[0] - x[0]);
   }
   function waarom(b, own, g, f, occ) {

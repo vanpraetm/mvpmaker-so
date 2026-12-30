@@ -7,6 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
+- `/catan` Tips & Tricks: de vuistregels voor je startdorpen zijn nu een algoritme, met punten die je uit het hoofd telt. Gemeten op 1.800 borden wint een bot ermee 27,5%, met enkel stippen tellen 22,2%. Na te meten met `scripts/catan/regels.js`. De regel over schaarse grondstoffen is weg: een bonus daarvoor won niet vaker
 - `/catan` Aan tafel en Sessies: elk advies wordt echt uitgespeeld. Vier bots spelen de twaalf beste plekken uit op jouw bord, de drie sterkste 800 keer. Voordien was het een schatting. Gemeten op 126 borden wint een bot met dit advies 35,7%, met de schatting 30,1% en zonder advies 25,3%
 - `/catan` Puzzels: startdorpen, startwegen en Zelf zoeken komen uit een bank (`plekken.json`) waarvan elk antwoord is uitgespeeld
 - `/catan`: tests voor de spelregels van de bots en voor het uitspelen
@@ -26,6 +27,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
+- `/catan`: bij je tweede dorp zegt de uitleg hoeveel vrije bouwplekken er op twee wegen liggen, bij de beste plek en bij die van jou
 - `/catan`: rustiger ontwerp. Start toont het bord met één knop naar je volgende stap, iconen in één grijze lijnstijl, zeshoeken als voortgang in het leerpad, minder vette tekst, cijfers op één lijn, vaste maten voor letters, hoeken en afstanden, en beweging zonder stuiter
 - `/catan` Tips & Tricks: één grote grafiek over ontbrekende grondstoffen, de andere cijfers compacter. Sessies legt de punten pas uit na je eerste bord
 - `/catan` Tips & Tricks: tien vuistregels met hun gemeten cijfers, zeven voor je startdorpen en drie voor tijdens het spel. Wat niet gemeten is, staat apart

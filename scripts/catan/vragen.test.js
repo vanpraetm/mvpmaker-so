@@ -43,3 +43,16 @@ test('puzzels op niveau slaan geen puzzels uit de bank over', () => {
   for (let i = 0; i < n * 2; i++) zien.add(V.sleutel(V.passend(() => V.plek(1, 0), 1000)));
   assert.ok(zien.size > n / 2, `${zien.size} van ${n}`);
 });
+// Een bord uit een echte sessie: het tweede dorp (steen 2, wol 3, graan 8) zat ingesloten, maar de uitleg zei niet hoe erg.
+const INGESLOTEN = { b: { res: [0,3,1, 5,2,4,2, 4,0,1,2,4, 2,3,3,0, 0,3,1], num: [6,11,6, 0,4,5,10, 5,12,2,3,8, 4,9,8,11, 3,9,10], ports: [5,1,4,2,3,0,5,5,5] }, S: [[8], [43, 2], [38, 24], [18, 41]] };
+test('bij je tweede dorp zegt de uitleg hoeveel vrije bouwplekken er op twee wegen liggen', () => {
+  const { b, S } = INGESLOTEN, occ = V.occOf(S);
+  assert.ok(V.waarom(b, S[0], 29, 31, occ).includes('Meer plaats om te groeien: 3 vrije bouwplekken op twee wegen, tegen 1.'));
+  // Wie juist antwoordt ziet dezelfde zin, dus 'jouw plek' mag er niet in staan
+  assert.ok(V.waarom(b, S[0], 29, 31, occ).every(x => !/jouw/i.test(x) || x.startsWith('Jouw')));
+  assert.ok(!V.waarom(b, S[0], 31, 29, occ).some(x => x.startsWith('Meer plaats')), 'minder plekken is nooit meer plaats');
+});
+test('bij je eerste dorp noemt de uitleg geen aantal, want daar voorspelt het de winst niet', () => {
+  const C = require('../../public/catan/model.js'), { b } = INGESLOTEN, occ = Array(54).fill(-1);
+  for (let g = 0; g < 54; g++) for (let f = 0; f < 54; f++) if (g !== f) assert.ok(!V.waarom(b, [], g, f, occ).some(x => x.startsWith('Meer plaats')), `${C.verts[g].id} tegen ${f}`);
+});
