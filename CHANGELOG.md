@@ -27,6 +27,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: eindeloze Catan-puzzels per spelmoment (als eerste, midden, als laatste, startweg, halfweg, struikrover, eindspel) met de beste zet, uitleg en rating; `/catan/bord` als hulp aan tafel. Achter een pincode (`CATAN_PIN`). Simulator en puzzelgenerator in `scripts/catan/`
 
 ### Gewijzigd
+- `/catan`: bij je tweede dorp zegt de uitleg welke grondstof je nog mist en de beste plek wel geeft
 - `/catan`: bij je tweede dorp zegt de uitleg hoeveel vrije bouwplekken er op twee wegen liggen, bij de beste plek en bij die van jou
 - `/catan`: rustiger ontwerp. Start toont het bord met één knop naar je volgende stap, iconen in één grijze lijnstijl, zeshoeken als voortgang in het leerpad, minder vette tekst, cijfers op één lijn, vaste maten voor letters, hoeken en afstanden, en beweging zonder stuiter
 - `/catan` Tips & Tricks: één grote grafiek over ontbrekende grondstoffen, de andere cijfers compacter. Sessies legt de punten pas uit na je eerste bord

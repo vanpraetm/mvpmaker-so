@@ -56,3 +56,23 @@ test('bij je eerste dorp noemt de uitleg geen aantal, want daar voorspelt het de
   const C = require('../../public/catan/model.js'), { b } = INGESLOTEN, occ = Array(54).fill(-1);
   for (let g = 0; g < 54; g++) for (let f = 0; f < 54; f++) if (g !== f) assert.ok(!V.waarom(b, [], g, f, occ).some(x => x.startsWith('Meer plaats')), `${C.verts[g].id} tegen ${f}`);
 });
+// Nog een bord uit een echte sessie: geen hout, en de uitleg zei enkel dat hout en steen beter samen passen.
+test('bij je tweede dorp zegt de uitleg welke grondstof je nog mist', () => {
+  const b = { res: [1,0,4, 5,1,2,0, 2,4,3,3,2, 4,2,0,3, 1,3,0], num: [6,9,11, 0,10,2,5, 3,6,4,4,8, 12,5,11,3, 8,10,9], ports: [5,5,5,4,2,1,3,5,0] }, occ = V.occOf([[29], [42], [24, 14], [2, 44]]);
+  const r = V.waarom(b, [42], 13, 25, occ);
+  assert.ok(r.includes('Je hebt nog geen hout. De beste plek geeft het wel.'), r.join(' | '));
+  assert.ok(!r.some(x => x.startsWith('Hout en steen passen')));
+});
+test('de uitleg noemt een grondstof enkel als je ze echt mist', () => {
+  const C = require('../../public/catan/model.js'), bank = require('../../public/catan/plekken.json').filter(q => q.r === 2 && q.z);
+  let n = 0;
+  for (const q of bank) {
+    const own = q.S[q.me], occ = V.occOf(q.S), g = q.z.reduce((a, x) => x.p > a.p ? x : a), geeft = vs => new Set(vs.flatMap(v => C.verts[v].h.map(h => C.RES[q.b.res[h]])));
+    for (const x of q.z) for (const zin of V.waarom(q.b, own, g.v, x.v, occ)) {
+      const m = zin.match(/^Je hebt nog geen (.+)\. De beste plek geeft (het|ze) wel\.$/); if (!m) continue; n++;
+      const l = m[1].split(/, | en /); assert.equal(m[2], l.length > 1 ? 'ze' : 'het');
+      for (const r of l) { assert.ok(!geeft([...own, x.v]).has(r)); assert.ok(geeft([g.v]).has(r)); }
+    }
+  }
+  assert.ok(n > 20, `${n} keer`);
+});
