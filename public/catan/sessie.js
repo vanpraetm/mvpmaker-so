@@ -20,11 +20,11 @@
   // Oordeel zoals bij een schaakanalyse
   const OORDEEL = [[45, 'Uitstekend', '!', '#5cc2ae'], [33, 'Goed', '✓', '#9cc98a'], [18, 'Onnauwkeurig', '?!', '#f2c94c'], [5, 'Fout', '?', '#f2994a'], [0, 'Blunder', '??', '#f0705c']];
   const oordeel = z => { const [, naam, teken, kleur] = z.rang === 1 ? [0, 'Beste zet', '★', '#7ed06a'] : OORDEEL.find(o => z.punten >= o[0]); return { naam, teken, kleur }; };
-  // Wat blijft er over na een eerste dorp? Speelt de plaatsing vaker uit voor jouw plek en de beste plek:
+  // Wat blijft er over na een eerste dorp, bij jouw plek en bij de beste? Komt uit de uitgespeelde partijen; zonder die speelt het model de plaatsing vaker uit:
   // het meest gekozen tweede dorp, en het gemiddelde van beide dorpen samen.
   function vooruit(s, S, occ, jij, beste) {
-    const l = C.recommend(s.b, S, { only: [jij, beste], n: 40 }), kijk = v => {
-      const nx = Object.entries(l.find(x => x.v === v).next).map(([w, k]) => [+w, k / 40]).sort((x, y) => y[1] - x[1]);
+    const echt = v => advies(s).find(x => x.v === v)?.straks, l = echt(jij) && echt(beste) ? null : C.recommend(s.b, S, { only: [jij, beste], n: 40 }), kijk = v => {
+      const nx = !l ? echt(v) : Object.entries(l.find(x => x.v === v).next).map(([w, k]) => [+w, k / 40]).sort((x, y) => y[1] - x[1]);
       const gem = C.FEAT.map(() => 0); nx.forEach(([w, k]) => C.features(s.b, [v, w], occ).forEach((x, i) => gem[i] += x * k));
       return { v: nx[0][0], kans: nx[0][1], gem };
     };

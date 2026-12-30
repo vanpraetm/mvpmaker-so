@@ -45,9 +45,9 @@
     const S = stand(dorpen, ronde, N, ik); if (!S) return null;
     const n = 40, occ = Array(54).fill(-1); S.forEach((s, p) => s.forEach(v => occ[v] = p));
     const top = lijst && lijst.slice(0, 3), l = C.recommend(b, S, top ? { only: top.map(x => x.v), n } : { cands: 16, n });
-    return (top ? top.map(x => ({ ...l.find(y => y.v === x.v), p: x.p })) : l.slice(0, 3)).map(x => {
-      const st = Object.entries(x.next).sort((a, c) => c[1] - a[1])[0], f = C.features(b, [...S[ik], x.v], occ);
-      return { v: x.v, p: x.p, straks: st ? { v: +st[0], kans: st[1] / n } : null, stippen: f[0] + f[1] + f[2] + f[3] + f[4], soorten: f[5] };
+    return (top ? top.map(x => ({ ...l.find(y => y.v === x.v), p: x.p, echt: x.straks })) : l.slice(0, 3)).map(x => {
+      const st = x.echt ? x.echt[0] : Object.entries(x.next).map(([v, k]) => [+v, k / n]).sort((a, c) => c[1] - a[1])[0], f = C.features(b, [...S[ik], x.v], occ);
+      return { v: x.v, p: x.p, straks: st ? { v: st[0], kans: st[1] } : null, stippen: f[0] + f[1] + f[2] + f[3] + f[4], soorten: f[5] };
     });
   }
   const M = { SOORT, lees, open, telling, verwacht, stand, advies };

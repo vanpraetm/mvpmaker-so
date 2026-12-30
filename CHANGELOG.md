@@ -43,6 +43,8 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan/bord`: de oude hulp aan tafel is weg, vervangen door Aan tafel met een foto
 
 ### Opgelost
+- `/catan` Sessies en Aan tafel: je eerste dorp kreeg een te lage score. De app liet je tweede dorp kiezen door een vuistregel, en die koos vaak slecht. Nu zoeken de partijen zelf uit welk tweede dorp er het best bij past. Drie borden uit een echte sessie staan als vaste test in `speel.test.js`
+- `/catan` Puzzels: alle puzzels over het eerste dorp opnieuw nagespeeld met die berekening. Van de 144 hadden er 7 een fout antwoord en 15 geen duidelijke winnaar meer; die 22 zijn weg. Bij Zelf zoeken veranderde de beste plek in 11 van de 29. Fouten over een eerste dorp die op latere dagen terugkomen vervallen, de andere blijven staan
 - `/catan`: Sessies en Aan tafel rekenen drie tot vier keer sneller, met dezelfde partijen en uitslagen. De eerste schatting draait niet meer op de pagina zelf, workers blijven klaarstaan, en jouw eigen plek laat niet langer de hele zoektocht opnieuw lopen
 - `/catan` Puzzels: twee vuistregels over ontwikkelingskaarten afgezwakt. Uitgespeeld is een kaart ongeveer even vaak de beste zet als een weg
 - `/catan`: de simulator kende de langste handelsroute soms niet of te laat toe, en deelde kaarten uit als de bank te weinig had

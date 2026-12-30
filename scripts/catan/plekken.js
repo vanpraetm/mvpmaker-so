@@ -10,7 +10,7 @@ const ronde = q => q.S[q.me].length + 1, rond = x => +x.toFixed(3);
 (async () => {
   while (Date.now() < eind) {
     if (soort === 'zelf') {
-      const q = V.maakZelf(), l = await S.zoek(q.b, q.S, { rondes: [[16, 150], [8, 250], [5, 800]] });
+      const q = V.maakZelf(), l = await S.zoek(q.b, q.S, { rondes: q.S[q.me].length ? [[16, 150], [8, 250], [5, 800]] : [[16, 200, 10], [8, 600, 8], [5, 800, 3], [5, 800, 1]] });
       if (l[0].p - l[4].p < .03) continue; // anders is bijna alles goed
       console.log(JSON.stringify({ b: q.b, S: q.S, me: q.me, r: ronde(q), l: l.map(x => ({ v: x.v, p: rond(x.p) })) })); continue;
     }
@@ -24,9 +24,11 @@ const ronde = q => q.S[q.me].length + 1, rond = x => +x.toFixed(3);
     }
     const q = V.maakPlek(r() < .5 ? 1 : 2, r() * 4 | 0), v = q.opts.map(x => x.v), g = q.goed, ok = (w, n, d) => w.every((x, i) => i === g || (w[g] - x) / n >= d);
     if (v.some((_, i) => i !== g && !q.uitleg(i).some(x => !x.startsWith('Jouw')))) continue; // zonder reden valt er niets te leren
-    if (!ok(S.winst(q.b, q.S, v, 150), 150, .02)) { console.error('x model'); continue; }
-    const w = S.winst(q.b, q.S, v, 1200, 1000); if (!ok(w, 1200, .05)) { console.error('x klein'); continue; }
-    if (ANDERS.some(st => !ok(S.winst(q.b, q.S, v, 400, 5000, st), 400, .02))) { console.error('x stijl'); continue; }
+    // Een eerste dorp telt met het tweede dorp dat er het best bij past, niet met wat het model toevallig kiest
+    const na = q.S[q.me].length ? undefined : S.vervolg(q.b, q.S, v, undefined, 20000);
+    if (!ok(S.winst(q.b, q.S, v, 150, 0, undefined, na), 150, .02)) { console.error('x model'); continue; }
+    const w = S.winst(q.b, q.S, v, 1200, 1000, undefined, na); if (!ok(w, 1200, .05)) { console.error('x klein'); continue; }
+    if (ANDERS.some(st => !ok(S.winst(q.b, q.S, v, 400, 5000, st, na), 400, .02))) { console.error('x stijl'); continue; }
     console.log(JSON.stringify({ b: q.b, S: q.S, me: q.me, r: ronde(q), z: v.map((x, i) => ({ v: x, p: rond(w[i] / 1200) })) }));
   }
 })();
