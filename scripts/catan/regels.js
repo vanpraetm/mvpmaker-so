@@ -11,8 +11,9 @@ function vrij(b, occ, v) { const o = occ.slice(); o[v] = 9; return new Set(verts
 const hoogste = (l, f) => l.map(v => [v, f(v)]).sort((x, y) => { for (let i = 0; i < x[1].length; i++) if (x[1][i] !== y[1][i]) return y[1][i] - x[1][i]; return x[0] - y[0]; })[0][0];
 // Dorp 1: stippen, +2 bij drie verschillende grondstoffen. Gelijk? Meeste stippen op erts en graan.
 const dorp1 = (b, occ) => hoogste(plekken(b, occ), v => { const L = land(b, v); return [stip(L) + (soorten(L).size === 3 ? 2 : 0), stip(L.filter(x => x.r > 2))]; });
-// Dorp 2: sla plekken met minder dan twee vrije bouwplekken over. Stippen, +2 per grondstof die je nog niet hebt. Gelijk? Meeste vrije bouwplekken.
-const punten2 = (b, occ, eerste, v) => { const heb = soorten(land(b, eerste)), L = land(b, v); return stip(L) + 2 * [...soorten(L)].filter(r => !heb.has(r)).length; };
+// Dorp 2: sla plekken met minder dan twee vrije bouwplekken over. Stippen, en per grondstof die je nog mist +3 voor graan, steen en erts en +2 voor hout en wol. Gelijk? Meeste vrije bouwplekken.
+const MIST = [2, 3, 2, 3, 3]; // hout, steen, wol, graan, erts
+const punten2 = (b, occ, eerste, v) => { const heb = soorten(land(b, eerste)), L = land(b, v); return [...soorten(L)].filter(r => !heb.has(r)).reduce((a, r) => a + MIST[r], stip(L)); };
 const dorp2 = (b, occ, eerste) => hoogste(plekken(b, occ), v => { const n = vrij(b, occ, v); return [n < 2 ? 0 : 1, punten2(b, occ, eerste, v), n]; });
 function meet(borden, van = 0, per = 3) {
   const kies = { regels: (b, o, own) => own.length ? dorp2(b, o, own[0]) : dorp1(b, o), stippen: (b, o) => hoogste(plekken(b, o), v => [stip(land(b, v))]) }, uit = {};

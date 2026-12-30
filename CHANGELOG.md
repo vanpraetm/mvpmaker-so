@@ -7,7 +7,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 ## Nog niet gemerged
 
 ### Nieuw
-- `/catan` Tips & Tricks: de vuistregels voor je startdorpen zijn nu een algoritme, met punten die je uit het hoofd telt. Gemeten op 1.800 borden wint een bot ermee 27,5%, met enkel stippen tellen 22,2%. Na te meten met `scripts/catan/regels.js`. De regel over schaarse grondstoffen is weg: een bonus daarvoor won niet vaker
+- `/catan` Tips & Tricks: de vuistregels voor je startdorpen zijn nu een algoritme, met punten die je uit het hoofd telt. Gemeten op 1.800 borden wint een bot ermee 27,8%, met enkel stippen tellen 22,2%. Na te meten met `scripts/catan/regels.js`. De regel over schaarse grondstoffen is weg: een bonus daarvoor won niet vaker
 - `/catan` Aan tafel en Sessies: elk advies wordt echt uitgespeeld. Vier bots spelen de twaalf beste plekken uit op jouw bord, de drie sterkste 800 keer. Voordien was het een schatting. Gemeten op 126 borden wint een bot met dit advies 35,7%, met de schatting 30,1% en zonder advies 25,3%
 - `/catan` Puzzels: startdorpen, startwegen en Zelf zoeken komen uit een bank (`plekken.json`) waarvan elk antwoord is uitgespeeld
 - `/catan`: tests voor de spelregels van de bots en voor het uitspelen

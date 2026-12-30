@@ -16,3 +16,7 @@ test('dorp 1: drie grondstoffen winnen het van één stip meer', () => {
   for (const x of C.verts) assert.ok(x.h.reduce((a, h) => a + C.PIPS[b.num[h]], 0) <= st + 2);
 });
 test('de regels winnen vaker dan enkel stippen tellen', () => { const m = G.meet(250); assert.ok(m.regels.kans > m.stippen.kans, JSON.stringify(m)); });
+test('dorp 2: graan, steen en erts die je mist tellen 3, hout en wol 2', () => {
+  // Eerste dorp op enkel wol 4. Hout 12, steen 2 en graan 9 geeft 6 stippen + 2 + 3 + 3; erts 5, hout 12 en wol 4 geeft 8 stippen + 3 + 2.
+  assert.equal(G.punten2(b, occ, 40, 29), 14); assert.equal(G.punten2(b, occ, 40, 25), 13);
+});
