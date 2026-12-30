@@ -88,3 +88,15 @@ test('de zin over schaarste klopt voor wie juist en voor wie fout koos', () => {
   const { b, h, S } = LAATST, r = V.waarom(b, [], h(14, 17, 18), h(0, 1, 4), V.occOf([...S, []]));
   assert.ok(r.includes('Erts is schaars op dit bord: samen 9 stippen. De beste plek geeft er 3, de andere 0.'), r.join(' | '));
 });
+// Bord uit een echte sessie: graan 8, graan 10 en hout 4 won 23%, maar 47% als niemand de beste plek nam. De uitleg zei enkel "12 tegen 11 stippen".
+const GEPAKT = { b: { res: [0,5,2, 3,3,4,1, 2,4,4,0,1, 1,3,0,2, 3,0,2], num: [4,0,2, 10,11,11,6, 8,3,3,9,12, 5,8,5,9, 10,4,6], ports: [4,2,5,5,0,5,5,1,3] } };
+GEPAKT.S = [[LAATST.h(9, 13, 14)], [LAATST.h(8, 12, 13)], [LAATST.h(5, 6, 10)], [LAATST.h(14, 17, 18), LAATST.h(3, 7, 8)]];
+const PAKZIN = 'Laat je de beste plek liggen, dan bouwt een ander daar, vlak naast jou.';
+test('de uitleg waarschuwt als een ander de beste plek naast jou pakt', () => {
+  const { b, S } = GEPAKT, h = LAATST.h, r = V.waarom(b, S[2], h(10, 14, 15), h(13, 16, 17), V.occOf(S));
+  assert.ok(r.includes(PAKZIN), r.join(' | '));
+});
+test('geen waarschuwing als na jou niemand meer zet, of als je eigen keuze die plek al blokkeert', () => {
+  const C = require('../../public/catan/model.js'), { b, S } = INGESLOTEN; assert.ok(!V.waarom(b, S[0], 29, 31, V.occOf(S)).includes(PAKZIN));
+  const g = LAATST.h(10, 14, 15); for (const f of C.verts[g].n) if (C.isFree(V.occOf(GEPAKT.S), f)) assert.ok(!V.waarom(GEPAKT.b, GEPAKT.S[2], g, f, V.occOf(GEPAKT.S)).includes(PAKZIN));
+});

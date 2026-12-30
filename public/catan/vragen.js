@@ -24,18 +24,22 @@
   }
   // Wie nog maar één dorp heeft, zet na jou, de laatste in de rij eerst. Gemiddeld over 20 keer, met vast toeval: dezelfde stand geeft dezelfde uitleg.
   const nogTeZetten = (own, occ) => [3, 2, 1, 0].filter(p => p !== occ[own[0]] && occ.filter(x => x === p).length === 1);
-  function vrijNa(b, v, occ, wie) {
-    if (!wie.length) return vrij(b, v, occ);
-    const k = C.prep(b), N = 20; let z = 7, som = 0; const r = () => (z = z * 16807 % 2147483647) / 2147483647;
+  // vrij: bouwplekken die v overhoudt. weg: hoe vaak een ander intussen plek g neemt.
+  function naZetten(b, v, occ, wie, g) {
+    if (!wie.length) return { vrij: vrij(b, v, occ), weg: 0 };
+    const k = C.prep(b), N = 20; let z = 7, som = 0, weg = 0; const r = () => (z = z * 16807 % 2147483647) / 2147483647;
     for (let i = 0; i < N; i++) {
       const o = occ.slice(); o[v] = 9;
       for (const p of wie) { const had = o.indexOf(p); let B = -1e9, bv; for (let x = 0; x < 54; x++) if (C.isFree(o, x)) { const u = C.util(b, [had, x], o, k) + r() * .6; if (u > B) { B = u; bv = x; } } o[bv] = p; }
-      som += vrij(b, v, o);
+      som += vrij(b, v, o); if (g !== v && wie.includes(o[g])) weg++;
     }
-    return som / N;
+    return { vrij: som / N, weg: weg / N };
   }
+  // Neemt een ander de beste plek, dan kost dat enkel duidelijk winst dicht bij een dorp van jou. Gemeten op nieuwe borden:
+  // op twee wegen zo'n 4 procentpunt (een kwart van je kans), verder maar aan dezelfde tegel 2,3 (een achtste). Verder weg niets.
+  const hinder = (x, y) => verts[x].n.some(w => verts[w].n.includes(y)) ? .25 : verts[x].h.some(t => verts[y].h.includes(t)) ? .12 : 0;
   function redenen(b, own, g, f, occ) {
-    const wie = own.length ? nogTeZetten(own, occ) : [], [vg, vf] = own.length ? [vrijNa(b, g, occ, wie), vrijNa(b, f, occ, wie)] : [0, 0], [ng, nf] = [Math.round(vg), Math.round(vf)];
+    const wie = own.length ? nogTeZetten(own, occ) : [], leeg = { vrij: 0, weg: 0 }, [{ vrij: vg }, { vrij: vf, weg }] = own.length ? [naZetten(b, g, occ, wie, g), naZetten(b, f, occ, wie, g)] : [leeg, leeg], [ng, nf] = [Math.round(vg), Math.round(vf)];
     const G = C.features(b, [...own, g], occ), F = C.features(b, [...own, f], occ), W = C.W, sum = x => x[0] + x[1] + x[2] + x[3] + x[4];
     const eg = x => x[3] + x[4], sg = stip(b, g), sf = stip(b, f), samen = own.length ? ' voor je twee dorpen samen' : '';
     // Wat je eerste dorp mist en g wel geeft maar f niet. Mist daardoor hout of steen, dan telt het paar voor wegen hierin mee.
@@ -51,6 +55,7 @@
       [(G[8] - F[8]) * W[8], `De 2:1-haven past bij wat je zelf maakt.`, 'haven'],
       [(G[7] - F[7]) * W[7], `Er ligt een 3:1-haven bij. Je ruilt goedkoper.`, 'haven31'],
       [(G[11] - F[11]) * W[11] + (vg - vf) * PLAATS, ng > nf ? `Meer plaats om te groeien: ${wie.length ? `als iedereen gezet heeft, ${ng === 1 ? 'is' : 'zijn'} er nog ` : ''}${ng} vrije ${ng === 1 ? 'bouwplek' : 'bouwplekken'} op twee wegen, tegen ${nf}.` : G[11] > F[11] && `Er ligt een sterkere bouwplek op twee wegen afstand.`, 'groei'],
+      [weg >= .8 ? Math.max(...[...own, f].map(x => hinder(x, g))) : 0, `Laat je de beste plek liggen, dan bouwt een ander daar, vlak naast jou.`, 'gepakt'],
     ].filter(x => x[0] > .04 && x[1]).sort((x, y) => y[0] - x[0]);
   }
   function waarom(b, own, g, f, occ) {
@@ -153,6 +158,7 @@
     haven: () => 'Een 2:1-haven loont pas als je die grondstof zelf veel maakt.',
     haven31: () => 'Kies een 3:1-haven alleen als de plek verder even sterk is. Ze is minder waard dan één stip.',
     schaars: () => 'Kijk welke grondstof weinig stippen heeft op dit bord. Pak die vroeg, voor de anderen dat doen.',
+    gepakt: () => 'Vraag je af welke plek een ander zeker neemt. Ligt ze naast jouw dorp, neem ze dan zelf.',
     groei: () => 'Kijk ook rond je dorp. Je hebt vrije plekken nodig op twee wegen afstand.',
   };
   function regelRover(q, g, x) {
