@@ -25,7 +25,7 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 - **Geen pincodes, sleutels of mailadressen in de code of in deze documenten.**
   `ELVEDA_PIN` en `RESEND_API_KEY` leven in Vercel en in `.env.local`.
 - **`/otto` bevat geen o2o-codepaden en geen klant- of bikergegevens.** De repo is publiek; namen in het prototype zijn nep.
-- **`/elveda`, `/otto`, `/eprocurement`, `/ilona-christophe` en `/catan` blijven op `noindex`.** De headers staan in `next.config.ts`.
+- **`/elveda`, `/otto`, `/eprocurement` en `/catan` blijven op `noindex`.** De headers staan in `next.config.ts`.
 - **Elke wijziging krijgt een regel in `CHANGELOG.md`.** Raakt ze de opzet, de
   routes, de env vars of deze regels, werk dan ook `README.md` en dit bestand
   bij in dezelfde commit.
@@ -41,8 +41,6 @@ Regels en kaart van deze repo. Voor de persoonlijke werkafspraken geldt
 | Otto-artefact (o2o) | `public/otto/index.html`, screenshots in `public/otto/shots/` |
 | Pincode van Otto | `src/app/api/otto-unlock/route.ts` (`OTTO_PIN`) |
 | EProcurement-onderzoek | `public/eprocurement/index.html`, één bestand, geen pincode. Gebouwd buiten deze repo (`~/eprocurement`, `scripts/build_site.py`) en hierheen gekopieerd |
-| Trouwsite-werkpagina | `public/ilona-christophe/index.html` en `insp/`. Gebouwd in `~/Code/trouwilona&christophe/shaping` (`python3 build.py` schrijft hierheen); niet hier bewerken |
-| Pincode en post-its trouwsite | `src/lib/ilona-pin.ts` (`ILONA_PIN`), `src/app/api/ilona-unlock`, `src/app/api/ilona-notes` (Vercel Blob, `BLOB_READ_WRITE_TOKEN`) |
 | Catan | `public/catan/index.html` (homescreen, Sessies, Puzzels, Aan tafel, Tips & Tricks), `model.js` (bord en gewichten), `sessie.js` (sessies en punten, test in `scripts/catan/sessie.test.js`), `foto.js` (van foto naar bord en advies, test in `scripts/catan/foto.test.js`), `vragen.js` (puzzels, uitleg, niveau en terugkerende fouten, tests in `scripts/catan/vragen.test.js` en `regel.test.js`), `pad.js` (leerpad in vijf stappen, voortgang in `localStorage` `catan-puzzels` onder `pad` en `les`, test in `scripts/catan/pad.test.js`), `herhaal.js` (fouten terug na 1, 3 en 7 dagen, `localStorage` `catan-herhaal`, test in `scripts/catan/herhaal.test.js`), `sim.js` (vier bots spelen een volledige partij, test in `scripts/catan/sim.test.js`), `speel.js` (speelt startplekken uit in Web Workers, voor Aan tafel en Sessies, test in `scripts/catan/speel.test.js`), `tegels.js` (kleuren van de tegels en de struikrover), `stijl.css` en `nav.js` (kleuren, knoppen en menu), `slot.js` (pincodescherm) |
 | Startregels van Catan | De kaart "Vuistregels voor je startdorpen" in Tips & Tricks staat als code in `scripts/catan/regels.js` (test in `regels.test.js`). Wijzig je de regels, `model.js` of `sim.js`, meet dan opnieuw met `node scripts/catan/regels.js 1800` en pas de percentages op de kaart aan |
 | Catan-puzzelbanken | `public/catan/zetten.json` (beurten, uit `scripts/catan/puzzels.js`) en `public/catan/plekken.json` (startdorpen, startwegen en Zelf zoeken, uit `scripts/catan/plekken.js`), samengevoegd met `bundel.js`; niet met de hand bewerken. Wijzig je `model.js` of `sim.js`, maak dan beide banken opnieuw (bij `speel.js` enkel `plekken.json`) en verhoog `BANK` in `index.html` |

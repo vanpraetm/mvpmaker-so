@@ -45,6 +45,7 @@ dus elke regel draagt de commit in plaats van een PR-nummer.
 - `/catan`: Start heeft het huisje als icoon, Sessies de tegel
 
 ### Verwijderd
+- `/ilona-christophe`: werkpagina van de trouwsite offline gehaald, samen met `/api/ilona-foto`, `/api/ilona-notes` en `/api/ilona-unlock`
 - `/catan/bord`: de oude hulp aan tafel is weg, vervangen door Aan tafel met een foto
 
 ### Opgelost
